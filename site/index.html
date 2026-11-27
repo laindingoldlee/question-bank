@@ -152,6 +152,26 @@ details.sol[open] > summary .when-closed, details.sol:not([open]) > summary .whe
 .tex mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 .loading { color: var(--muted); font-style: italic; }
 
+/* import tray */
+.tray { position: fixed; right: 18px; bottom: 18px; width: min(380px, calc(100vw - 36px)); max-height: 60vh; display: flex; flex-direction: column; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 8px 28px rgba(15,25,45,.18); z-index: 15; }
+.tray[hidden] { display: none; }
+.tray-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
+.tray.min .tray-body { display: none; } .tray.min .tray-head { border-bottom: 0; }
+.tray-body { overflow-y: auto; padding: 6px 14px 12px; display: flex; flex-direction: column; gap: 12px; }
+.job { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; font-size: 12.5px; }
+.job + .job { border-top: 1px solid var(--rule); padding-top: 12px; }
+.job .jname { font-weight: 600; overflow-wrap: anywhere; display: flex; justify-content: space-between; gap: 8px; }
+.job .jstate { color: var(--muted); }
+.job .jstate.ok { color: var(--ok); } .job .jstate.warn { color: var(--flag); } .job .jstate.bad { color: var(--exclude); }
+.bar-o { height: 6px; background: var(--paper); border-radius: 99px; overflow: hidden; }
+.bar-i { height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.job.done .bar-i { background: var(--ok); } .job.stopped .bar-i { background: var(--flag); }
+.job .jacts { display: flex; gap: 10px; }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--accent); font-size: 12.5px; }
+.linkbtn:hover { text-decoration: underline; }
+#importbtn .spin { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; animation: pulse 1s infinite alternate; }
+@keyframes pulse { from { opacity: .25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #importbtn .spin { animation: none; } .bar-i { transition: none; } }
 /* dialogs */
 dialog { border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); color: var(--ink); padding: 18px; width: min(460px, 92vw); }
 dialog::backdrop { background: rgba(10,14,20,.4); }
@@ -222,7 +242,7 @@ dialog textarea { min-height: 80px; resize: vertical; }
         </select>
         <button class="btn" id="selall" type="button">Select all results</button>
         <button class="btn" id="importbtn" type="button">Import ZIP</button>
-        <input type="file" id="importfile" accept=".zip" hidden>
+        <input type="file" id="importfile" accept=".zip" multiple hidden>
       </div>
     </div>
     <div class="activefilters" id="active"></div>
@@ -241,6 +261,11 @@ dialog textarea { min-height: 80px; resize: vertical; }
     <div class="pager" id="pager"></div>
   </main>
 </div>
+
+<aside class="tray" id="tray" aria-label="Imports" hidden>
+  <div class="tray-head"><b id="tray-title">Imports</b><button type="button" class="linkbtn" id="tray-toggle">Hide</button></div>
+  <div class="tray-body" id="tray-body"></div>
+</aside>
 
 <dialog id="dlg"><form method="dialog" id="dlgform"></form></dialog>
 
@@ -335,7 +360,7 @@ async function loadAllTextInBackground() {
 
 /* ---------- overlay store ---------- */
 // S holds the current overlay. Shard maps are keyed by sha1(id)[0].
-const S = { folders: {}, place: {}, trash: {}, flags: {}, imported: {}, info: {} };
+const S = { folders: {}, place: {}, trash: {}, flags: {}, imported: {}, info: {}, jobs: {} };
 let store = null;
 const placeOf = q => (S.place[q.h] || {})[q.id] || null;
 const trashOf = q => { const t = (S.trash[q.h] || {})[q.id]; return t || null; };
@@ -353,6 +378,7 @@ class ClaudeStore {
     sub("flags", s => { S.flags = {}; s.docs.forEach(d => { S.flags[d.id] = d.data(); }); });
     sub("imported", s => { S.imported = {}; s.docs.forEach(d => { S.imported[d.id] = d.data(); }); syncImported(); });
     sub("meta", s => { S.info = {}; s.docs.forEach(d => { S.info[d.id] = d.data(); }); });
+    sub("imports", s => { S.jobs = {}; s.docs.forEach(d => { S.jobs[d.id] = d.data(); }); renderTray(); });
   }
   async writeShards(coll, changes) { // changes: {qid: value|null}
     const by = {};
@@ -372,6 +398,8 @@ class ClaudeStore {
   setFlag(id, data) { S.flags[id] = data; return this.db.doc("flags/" + id).set(data); }
   clearFlag(id) { delete S.flags[id]; return this.db.doc("flags/" + id).delete(); }
   putImported(id, data) { return this.db.doc("imported/" + id).set(data); }
+  saveJob(id, data) { return this.db.doc("imports/" + id).set(data); }
+  deleteJob(id) { return this.db.doc("imports/" + id).delete(); }
 }
 function clean(m) { const o = {}; for (const [k, v] of Object.entries(m || {})) if (v != null) o[k] = v; return o; }
 
@@ -395,6 +423,8 @@ class LocalStore { // standalone mode: overlay from data/base_state.json + brows
   async setFlag(id, d) { S.flags[id] = d; this.persist(); }
   async clearFlag(id) { delete S.flags[id]; this.persist(); }
   async putImported(id, d) { S.imported[id] = d; this.persist(); syncImported(); }
+  async saveJob(id, d) { S.jobs[id] = d; renderTray(); }
+  async deleteJob(id) { delete S.jobs[id]; renderTray(); }
 }
 
 // Imported questions live in the overlay until Claude folds them into the static data.
@@ -408,7 +438,12 @@ async function syncImported() {
                 qn: src.question_number, ndiag: (m.diagram_previews || []).length, h: (await sha1hex(id))[0], imported: true };
     D.qs.push(q); D.byId.set(id, q);
   }
-  if (ready) { buildStatic(); refresh(); }
+  if (ready) { buildStatic(); refreshSoon(); }
+}
+let refreshTimer = null;
+function refreshSoon() { // many snapshots arrive during an import; redraw at most every 1.5 s
+  if (refreshTimer) return;
+  refreshTimer = setTimeout(() => { refreshTimer = null; refresh(true); }, Object.keys(JOBS).length ? 1500 : 300);
 }
 
 /* ---------- filter state ---------- */
@@ -914,29 +949,133 @@ function exportTex(ids) {
 }
 
 /* ---------- import ---------- */
+/* Each ZIP is an import job. Jobs run side by side; their writes share one queue
+   (a few at a time, retried with back-off when the database says to slow down).
+   Progress shows in the tray and is saved to the database (imports/<job>), so it
+   is still visible after closing and reopening the page. */
+const JOBS = {};             // running in this tab: id -> job
+const POOL = { active: 0, max: 4, waiting: [] };
+function poolRun(fn) {
+  return new Promise((resolve, reject) => {
+    const go = async () => { POOL.active++; try { resolve(await fn()); } catch (e) { reject(e); } finally { POOL.active--; const n = POOL.waiting.shift(); if (n) n(); } };
+    POOL.active < POOL.max ? go() : POOL.waiting.push(go);
+  });
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function writeWithRetry(fn) {
+  for (let tries = 0; ; tries++) {
+    try { return await fn(); }
+    catch (e) {
+      const c = e && e.code;
+      if ((c === "resource_exhausted" || c === "unavailable") && tries < 6) { await sleep(800 * 2 ** tries + Math.random() * 400); continue; }
+      throw e;
+    }
+  }
+}
+function jobRecord(j) {
+  return { file: j.file, total: j.total, done: j.done, added: j.added, skipped: j.skipped, failed: j.failed.slice(0, 50), nfailed: j.failed.length,
+           status: j.status, started: j.started, updated: new Date().toISOString(), message: j.message || "" };
+}
+let jobSaveTimers = {};
+function saveJobSoon(j, now) {
+  const go = () => { delete jobSaveTimers[j.id]; store.saveJob(j.id, jobRecord(j)).catch(() => {}); };
+  if (now) { clearTimeout(jobSaveTimers[j.id]); go(); return; }
+  if (!jobSaveTimers[j.id]) jobSaveTimers[j.id] = setTimeout(go, 3000);
+}
 async function importZip(file) {
-  if (typeof JSZip === "undefined") { toast("The ZIP library didn't load. Reload the page and try again."); return; }
-  let z; try { z = await JSZip.loadAsync(file); } catch (e) { toast("That file isn't a readable ZIP."); return; }
-  const mf = z.file("manifest.json"); if (!mf) { toast("No manifest.json in this ZIP, so it isn't in the import format."); return; }
-  let man; try { man = JSON.parse(await mf.async("string")); } catch (e) { toast("manifest.json couldn't be read."); return; }
-  const ids = man.question_ids || []; let added = 0, skipped = 0, failed = [];
-  for (const [i, id] of ids.entries()) {
-    $("#count").textContent = `Importing ${i + 1}/${ids.length}…`;
-    if (D.byId.has(id)) { skipped++; continue; }
+  const j = { id: "j" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), file: file.name, total: 0, done: 0, added: 0, skipped: 0,
+              failed: [], status: "reading", started: new Date().toISOString(), cancel: false };
+  JOBS[j.id] = j; renderTray(); updateImportButton();
+  const finish = (status, message) => { j.status = status; j.message = message || ""; saveJobSoon(j, true); delete JOBS[j.id]; renderTray(); updateImportButton(); refresh(true); };
+  if (typeof JSZip === "undefined") return finish("failed", "The ZIP library didn't load. Reload the page and try again.");
+  let z; try { z = await JSZip.loadAsync(file); } catch (e) { return finish("failed", "This file isn't a readable ZIP."); }
+  const mf = z.file("manifest.json"); if (!mf) return finish("failed", "No manifest.json inside, so this isn't in the import format.");
+  let man; try { man = JSON.parse(await mf.async("string")); } catch (e) { return finish("failed", "manifest.json couldn't be read."); }
+  const ids = [...new Set(man.question_ids || [])];
+  j.total = ids.length; j.status = "uploading"; saveJobSoon(j, true); renderTray();
+  const one = async id => {
+    if (j.cancel) return;
+    if (D.byId.has(id)) { j.skipped++; return; }
     const dir = `questions/${id}/`;
     try {
-      const m = JSON.parse(await z.file(dir + "metadata.json").async("string"));
+      const mfile = z.file(dir + "metadata.json"); if (!mfile) { j.failed.push(id + " (missing files)"); return; }
+      const m = JSON.parse(await mfile.async("string"));
       const rd = async n => { const f = z.file(dir + n); return f ? f.async("string") : ""; };
       const assets = {}; for (const a of m.assets || []) if (/\.svg$/i.test(a.path) && z.file(dir + a.path)) assets[a.path] = await rd(a.path);
       const doc = { m, q: await rd(m.question_file || "question.tex"), s: await rd(m.solution_file || "solution.tex"), assets, at: new Date().toISOString(), from: file.name };
-      if (JSON.stringify(doc).length > 250000) { failed.push(id + " (too large)"); continue; }
-      if (await guard(store.putImported(id, doc))) added++; else failed.push(id);
-    } catch (e) { failed.push(id); }
+      if (JSON.stringify(doc).length > 250000) { j.failed.push(id + " (too large)"); return; }
+      if (j.cancel) return;
+      await poolRun(() => writeWithRetry(() => store.putImported(id, doc)));
+      j.added++;
+    } catch (e) {
+      if (e && e.code === "quota_exceeded") { j.cancel = true; j.message = "The page's database is full. Ask Claude to fold imported questions into the main data, then import again."; }
+      j.failed.push(id + (e && e.code ? ` (${e.code})` : ""));
+    }
+  };
+  // feed the shared pool in small waves so cancelling stops quickly
+  for (let i = 0; i < ids.length && !j.cancel; i += 8) {
+    await Promise.all(ids.slice(i, i + 8).map(async id => { await one(id); j.done++; }));
+    renderJob(j); saveJobSoon(j);
   }
-  dialog(`<h3>Import finished</h3><p>${added.toLocaleString()} added, ${skipped.toLocaleString()} skipped because their IDs already exist${failed.length ? `, ${failed.length} failed: ${esc(failed.slice(0, 10).join(", "))}${failed.length > 10 ? "…" : ""}` : ""}.</p><p class="hint">New questions show under "Imported, waiting for backup" until Claude folds them into the main data.</p>`, () => {});
-  $("#dlg-cancel").hidden = true;
-  refresh(true);
+  if (j.cancel && !j.message) return finish("stopped", `Stopped after ${j.done.toLocaleString()} of ${j.total.toLocaleString()}. Import the same ZIP again to continue; questions already imported are skipped.`);
+  finish(j.message ? "failed" : "done", j.message);
 }
+function jobView(id) { // running jobs in this tab win over the saved copy
+  if (JOBS[id]) return { ...JOBS[id], live: true };
+  const r = S.jobs[id]; if (!r) return null;
+  const stale = (r.status === "uploading" || r.status === "reading") && Date.now() - Date.parse(r.updated || r.started) > 90000;
+  return { ...r, id, live: false, status: stale ? "interrupted" : r.status };
+}
+function jobHtml(v) {
+  const pct = v.total ? Math.round(100 * v.done / v.total) : 0;
+  const nf = v.live ? v.failed.length : (v.nfailed || 0);
+  const counts = `${(v.added || 0).toLocaleString()} added · ${(v.skipped || 0).toLocaleString()} already in the bank${nf ? ` · ${nf.toLocaleString()} failed` : ""}`;
+  const state = {
+    reading: ["", "Reading the ZIP…"],
+    uploading: ["", `Uploading ${v.done.toLocaleString()} of ${v.total.toLocaleString()} (${pct}%)${v.live ? "" : " in another tab"}`],
+    done: ["ok", `Finished: ${v.total.toLocaleString()} questions checked`],
+    stopped: ["warn", v.message || "Stopped"],
+    interrupted: ["warn", `Interrupted at ${(v.done || 0).toLocaleString()} of ${(v.total || 0).toLocaleString()}: the page was closed or reloaded. Import the same ZIP again to finish; questions already imported are skipped.`],
+    failed: ["bad", v.message || "Failed"],
+  }[v.status] || ["", v.status];
+  const finished = !(v.live || v.status === "uploading" || v.status === "reading");
+  return `<div class="job ${v.status === "done" ? "done" : v.status === "stopped" || v.status === "interrupted" ? "stopped" : ""}" data-job="${esc(v.id)}">
+    <div class="jname"><span>${esc(v.file)}</span><span>${v.total ? pct + "%" : ""}</span></div>
+    <div class="bar-o" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div class="bar-i" style="width:${v.status === "reading" ? 3 : pct}%"></div></div>
+    <div class="jstate ${state[0]}">${esc(state[1])}</div>
+    ${v.total ? `<div class="jstate">${counts}</div>` : ""}
+    ${nf && !v.live ? `<details class="jstate"><summary>Failed IDs</summary>${esc((v.failed || []).join(", "))}${nf > (v.failed || []).length ? "…" : ""}</details>` : ""}
+    <div class="jacts">${v.live ? `<button type="button" class="linkbtn" data-jact="stop">Stop</button>` : finished ? `<button type="button" class="linkbtn" data-jact="dismiss">Dismiss</button>` : ""}</div>
+  </div>`;
+}
+function renderTray() {
+  const ids = [...new Set([...Object.keys(JOBS), ...Object.keys(S.jobs || {})])];
+  const views = ids.map(jobView).filter(Boolean).sort((a, b) => String(b.started).localeCompare(String(a.started)));
+  $("#tray").hidden = !views.length;
+  if (!views.length) return;
+  const running = views.filter(v => v.live || v.status === "uploading" || v.status === "reading").length;
+  $("#tray-title").textContent = running ? `Importing ${running} ZIP${running > 1 ? "s" : ""}…` : "Imports";
+  $("#tray-body").innerHTML = views.map(jobHtml).join("");
+}
+function renderJob(j) {
+  const el = document.querySelector(`.job[data-job="${CSS.escape(j.id)}"]`);
+  if (el) el.outerHTML = jobHtml(jobView(j.id)); else renderTray();
+  updateImportButton();
+}
+function updateImportButton() {
+  const live = Object.values(JOBS);
+  if (!live.length) { $("#importbtn").textContent = "Import ZIP"; return; }
+  const done = live.reduce((s, j) => s + j.done, 0), total = live.reduce((s, j) => s + j.total, 0);
+  $("#importbtn").innerHTML = `<span class="spin" aria-hidden="true"></span>Importing${total ? ` ${Math.round(100 * done / total)}%` : "…"}`;
+}
+$("#tray").addEventListener("click", e => {
+  if (e.target.id === "tray-toggle") { const m = $("#tray").classList.toggle("min"); e.target.textContent = m ? "Show" : "Hide"; return; }
+  const b = e.target.closest("[data-jact]"); if (!b) return; const id = b.closest("[data-job]").dataset.job;
+  if (b.dataset.jact === "stop" && JOBS[id]) { JOBS[id].cancel = true; b.textContent = "Stopping…"; b.disabled = true; }
+  if (b.dataset.jact === "dismiss") { delete S.jobs[id]; renderTray(); store.deleteJob(id).catch(() => {}); }
+});
+window.addEventListener("beforeunload", e => { if (Object.keys(JOBS).length) { e.preventDefault(); e.returnValue = ""; } });
+setInterval(() => { if (!Object.keys(JOBS).length && Object.keys(S.jobs || {}).length) renderTray(); }, 30000); // turns stale "uploading" into "interrupted"
 
 /* ---------- events ---------- */
 let qTimer = null;
@@ -1011,7 +1150,7 @@ $("#selbar").addEventListener("click", e => {
      restore: () => trashIds(ids, true), purge: () => purgeIds(ids), clear: () => { sel.clear(); renderSel(); renderList(); } })[a.dataset.act]();
 });
 $("#importbtn").onclick = () => $("#importfile").click();
-$("#importfile").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) importZip(f); };
+$("#importfile").onchange = e => { const fs = [...e.target.files]; e.target.value = ""; fs.forEach(f => importZip(f)); };
 /* ---------- start ---------- */
 (async function main() {
   try { await loadIndex(); }
@@ -1021,7 +1160,7 @@ $("#importfile").onchange = e => { const f = e.target.files[0]; e.target.value =
   store = db ? new ClaudeStore(db) : new LocalStore();
   let first = true;
   const loadTimer = setTimeout(() => { if (first) toast("Your folders and flags can't be reached yet; showing questions without them."); }, 10000);
-  await store.start(() => { if (first) { first = false; clearTimeout(loadTimer); } refresh(true); });
+  await store.start(() => { if (first) { first = false; clearTimeout(loadTimer); refresh(true); } else refreshSoon(); });
   ready = true; refresh();
   updateSearchHint();
   loadAllTextInBackground();
