@@ -260,8 +260,8 @@ dialog textarea { min-height: 80px; resize: vertical; }
     <div class="selbar" id="selbar" hidden>
       <span class="what" id="selwhat"></span>
       <button class="btn" type="button" data-act="move">Move to folder</button>
-      <button class="btn" type="button" data-act="zip">Export ZIP</button>
-      <button class="btn" type="button" data-act="tex">Export .tex</button>
+      <button class="btn primary" type="button" data-act="tex">Export LaTeX</button>
+      <button class="btn" type="button" data-act="zip" title="Import-format ZIP with diagram previews, for importing into a question bank">Export ZIP for re-import</button>
       <button class="btn" type="button" data-act="flag">Flag for Claude</button>
       <button class="btn danger" type="button" data-act="trash">Delete</button>
       <button class="btn" type="button" data-act="restore" hidden>Restore</button>
@@ -967,28 +967,53 @@ async function exportZip(ids) {
   renderSel();
   await saveFile(`question_bank_export_${items.length}.zip`, blob);
 }
-function exportTex(ids) {
-  dialog(`<h3>Export ${ids.length.toLocaleString()} as .tex</h3>
-    <label for="tx-title">Title</label><input type="text" id="tx-title" value="Problem set">
-    <label for="tx-sol">Solutions</label><select id="tx-sol"><option value="end">Solutions at the end</option><option value="after">Solution after each question</option><option value="none">Questions only</option></select>
-    <label><input type="checkbox" id="tx-ids" checked> Show question IDs</label>
-    <p class="hint">Compile with pdflatex, then run asy on the generated .asy files and pdflatex again for diagrams.</p>`, async f => {
-    const title = $("#tx-title", f).value, mode = $("#tx-sol", f).value, showIds = $("#tx-ids", f).checked;
-    const items = await gather(ids, false);
-    const pk = new Set(["amsmath", "amssymb", "asymptote", "enumitem"]);
-    items.forEach(x => ((x.t && x.t.m.latex_dependencies || {}).packages || []).forEach(p => pk.add(p.name)));
-    const strip = s => String(s || "").split("\n").filter(l => !/^\s*%/.test(l)).join("\n").trim();
-    const lab = x => showIds ? `\\hfill{\\scriptsize\\texttt{${x.q.id}}}` : "";
-    let body = "";
-    if (mode === "after") body = items.map((x, i) => `\\subsection*{Problem ${i + 1}${lab(x)}}\n${strip(x.t && x.t.q)}\n\n\\paragraph{Solution.} ${strip(x.t && x.t.s)}\n`).join("\n");
-    else {
-      body = "\\begin{enumerate}[label=\\textbf{\\arabic*.}]\n" + items.map(x => `\\item ${lab(x)}\n${strip(x.t && x.t.q)}\n`).join("\n") + "\\end{enumerate}\n";
-      if (mode === "end") body += "\n\\newpage\n\\section*{Solutions}\n\\begin{enumerate}[label=\\textbf{\\arabic*.}]\n" + items.map(x => `\\item ${strip(x.t && x.t.s)}\n`).join("\n") + "\\end{enumerate}\n";
-    }
-    const tex = `\\documentclass[11pt]{article}\n\\usepackage[margin=2cm]{geometry}\n${[...pk].map(p => `\\usepackage{${p}}`).join("\n")}\n\\setlength{\\parindent}{0pt}\n\\begin{document}\n\\section*{${title.replace(/[\\{}$&#%_^~]/g, "")}}\n${body}\\end{document}\n`;
-    await saveFile(`${(title || "problems").replace(/[^\w-]+/g, "_")}.tex`, new Blob([tex], { type: "text/plain" }));
-  });
+/* LaTeX export: plain text only. Diagrams stay as their Asymptote code; no image files. */
+async function buildTex(ids, opt) {
+  let items = (await gather(ids, false)).filter(x => x.t);
+  if (opt.order === "diff") items = items.map((x, k) => [x, k]).sort((a, b) => (a[0].q.diff ?? 99) - (b[0].q.diff ?? 99) || a[1] - b[1]).map(p => p[0]);
+  const pk = new Map([["amsmath", []], ["amssymb", []], ["enumitem", []]]), pre = new Set();
+  let asy = false;
+  for (const x of items) {
+    const dep = x.t.m.latex_dependencies || {};
+    for (const p of dep.packages || []) if (!pk.has(p.name) || (p.options || []).length) pk.set(p.name, p.options || []);
+    for (const c of dep.preamble_commands || []) pre.add(c);
+    if (/\\begin\{asy\}/.test(x.t.q + x.t.s)) asy = true;
+  }
+  if (asy) pk.set("asymptote", pk.get("asymptote") || []); else pk.delete("asymptote");
+  const strip = s => String(s || "").split("\n").filter(l => !/^\s*%/.test(l)).join("\n").trim();
+  const lab = x => opt.ids ? `\\hfill{\\scriptsize\\texttt{${x.q.id}}}` : "";
+  let body = "";
+  if (opt.sol === "after") body = items.map((x, i) => `\\subsection*{Problem ${i + 1}${lab(x)}}\n${strip(x.t.q)}\n\n\\paragraph{Solution.} ${strip(x.t.s)}\n`).join("\n");
+  else {
+    body = "\\begin{enumerate}[label=\\textbf{\\arabic*.}]\n" + items.map(x => `\\item ${lab(x)}\n${strip(x.t.q)}\n`).join("\n") + "\\end{enumerate}\n";
+    if (opt.sol === "end") body += "\n\\newpage\n\\section*{Solutions}\n\\begin{enumerate}[label=\\textbf{\\arabic*.}]\n" + items.map(x => `\\item ${strip(x.t.s)}\n`).join("\n") + "\\end{enumerate}\n";
+  }
+  const pkgs = [...pk].map(([n, o]) => `\\usepackage${o.length ? `[${o.join(",")}]` : ""}{${n}}`).join("\n");
+  const head = asy ? "% Diagrams are Asymptote code (asy environments). Compile: pdflatex, then asy on the generated .asy files, then pdflatex again.\n" : "";
+  return { n: items.length, tex: `${head}\\documentclass[11pt]{article}\n\\usepackage[margin=2cm]{geometry}\n${pkgs}\n${[...pre].join("\n")}${pre.size ? "\n" : ""}\\setlength{\\parindent}{0pt}\n\\begin{document}\n\\section*{${String(opt.title || "").replace(/[\\{}$&#%_^~]/g, "")}}\n${body}\\end{document}\n` };
 }
+function exportTex(ids) {
+  dialog(`<h3>Export ${ids.length.toLocaleString()} question${ids.length > 1 ? "s" : ""} as LaTeX</h3>
+    <p class="hint">Plain LaTeX text. Diagrams are included as their Asymptote code, with no image files.</p>
+    <label for="tx-title">Title</label><input type="text" id="tx-title" value="Problem set">
+    <label for="tx-order">Order</label><select id="tx-order"><option value="diff">Easiest first</option><option value="list">As listed on the page</option></select>
+    <label for="tx-sol">Solutions</label><select id="tx-sol"><option value="end">All questions, then all solutions</option><option value="after">Solution after each question</option><option value="none">Questions only</option></select>
+    <label><input type="checkbox" id="tx-ids" checked> Show question IDs</label>
+    <div id="tx-out" hidden><label for="tx-text">Copying was blocked, so select this text and copy it:</label><textarea id="tx-text" readonly rows="8"></textarea></div>
+    <div class="actions" style="justify-content:flex-start;margin-top:12px"><button class="btn" type="button" id="tx-copy">Copy LaTeX</button></div>`, async f => {
+    const r = await buildTex(ids, readTexOpts(f));
+    await saveFile(`${($("#tx-title", f).value || "problems").replace(/[^\w-]+/g, "_")}.tex`, new Blob([r.tex], { type: "text/plain" }));
+  });
+  $("#dlg-ok").textContent = "Download .tex";
+  $("#tx-copy").onclick = async () => {
+    const f = $("#dlgform"); const b = $("#tx-copy"); b.disabled = true; b.textContent = "Preparing…";
+    const r = await buildTex(ids, readTexOpts(f));
+    try { await navigator.clipboard.writeText(r.tex); b.textContent = `Copied ${r.n.toLocaleString()} question${r.n > 1 ? "s" : ""}`; }
+    catch (e) { $("#tx-out").hidden = false; $("#tx-text").value = r.tex; $("#tx-text").select(); b.textContent = "Copy LaTeX"; }
+    b.disabled = false;
+  };
+}
+function readTexOpts(f) { return { title: $("#tx-title", f).value, order: $("#tx-order", f).value, sol: $("#tx-sol", f).value, ids: $("#tx-ids", f).checked }; }
 
 /* ---------- import ---------- */
 /* Each ZIP is an import job. Jobs run side by side; their writes share one queue.
