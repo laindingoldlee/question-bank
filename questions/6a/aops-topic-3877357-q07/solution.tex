@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3877357_500th_post
+% Stable identity: aops-topic-3877357-q07
+The points $A,\dots,H$ lie on a circle with centre $O$. Equal chords subtend equal arcs, so the arcs $AB,BC,CD,DE$ each measure $\alpha$ and the arcs $EF,FG,GH,HA$ each measure $\beta$, with $4\alpha+4\beta=360^\circ$, i.e.\ $\alpha+\beta=90^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real a=55, bb=35; real[] ang; real t=100; for(int k=0;k<4;++k){ang.push(t); t-=a;} for(int k=0;k<4;++k){ang.push(t); t-=bb;}
+string[] nm={"A","B","C","D","E","F","G","H"}; pair[] P; for(int k=0;k<8;++k) P.push(dir(ang[k]));
+draw(unitcircle,gray); for(int k=0;k<8;++k) draw(P[k]--P[(k+1)%8],linewidth(0.9));
+for(int k=0;k<8;++k){dot(P[k]); label("$"+nm[k]+"$",P[k],P[k]);} dot(O); label("$O$",O,S);
+draw(P[3]--P[4]--P[5],blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The inscribed angle $\angle DEF$ subtends the arc $DF$ that does not contain $E$, which measures $360^\circ-(\alpha+\beta)=270^\circ$. Hence $\angle DEF=\dfrac{270^\circ}{2}=\boxed{135^\circ}$.

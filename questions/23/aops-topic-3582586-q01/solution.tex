@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3582586_not_obvious_trig_identity
+% Stable identity: aops-topic-3582586-q01
+\emph{Case $\sin\dfrac {x}{2}=0$.} Then $x=2\pi m$ for an integer $m$, the numerator is $0$, the denominator is $n$, and $\tan\big((n+1)\pi m\big)=0$. The identity holds.
+
+\emph{Case $\sin\dfrac {x}{2}\ne0$.} By the product-to-sum formulas,
+\[2\sin\dfrac {x}{2}\sin kx=\cos\left(k-\dfrac{1}{2}\right)x-\cos\left(k+\dfrac{1}{2}\right)x,\qquad 2\sin\dfrac {x}{2}\cos kx=\sin\left(k+\dfrac{1}{2}\right)x-\sin\left(k-\dfrac{1}{2}\right)x .\]
+Summing over $k=1,\dots,n$, both sums telescope:
+\[2\sin\dfrac {x}{2}\sum_{k=1}^n\sin kx=\cos\dfrac {x}{2}-\cos\dfrac{(2n+1)x}{2}=2\sin\dfrac{nx}{2}\sin\dfrac{(n+1)x}{2},\]
+\[2\sin\dfrac {x}{2}\sum_{k=1}^n\cos kx=\sin\dfrac{(2n+1)x}{2}-\sin\dfrac {x}{2}=2\sin\dfrac{nx}{2}\cos\dfrac{(n+1)x}{2}.\]
+So $\sum\sin kx=\dfrac{\sin\dfrac{nx}{2}\sin\dfrac{(n+1)x}{2}}{\sin\dfrac {x}{2}}$ and $\sum\cos kx=\dfrac{\sin\dfrac{nx}{2}\cos\dfrac{(n+1)x}{2}}{\sin\dfrac {x}{2}}$. The hypothesis $\sum\cos kx\ne0$ means $\sin\dfrac{nx}{2}\ne0$ and $\cos\dfrac{(n+1)x}{2}\ne0$, so the left side is defined and dividing gives
+\[\dfrac{\sum\sin kx}{\sum\cos kx}=\dfrac{\sin\dfrac{(n+1)x}{2}}{\cos\dfrac{(n+1)x}{2}}=\tan\dfrac{(n+1)x}{2}.\]
+
+\emph{Geometric picture.} $\sum\cos kx$ and $\sum\sin kx$ are the coordinates of the sum of the unit vectors at angles $x,2x,\dots,nx$. Placed head to tail they form an arc of a regular polygon, symmetric about the direction $\dfrac{(n+1)x}{2}$, the average of the first and last angles, so the resultant points in that direction (drawn for $n=5$, $x=25^\circ$):
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real t=25; int n=5;
+pair P=(0,0);
+for(int k=1;k<=n;++k){ pair Q=P+dir(k*t); draw(P--Q,blue,Arrow(4)); P=Q; }
+draw((0,0)--P,red+linewidth(1),Arrow(5));
+draw((0,0)--1.15*P,red+dashed);
+draw((0,0)--(1.6,0),gray);
+draw(arc((0,0),0.75,0,(n+1)*t/2),red);
+draw(arc((0,0),0.35,0,t),blue);
+label("$\dfrac{(n+1)x}{2}$",0.75*dir(78),W,fontsize(8pt)+red);
+label("$x$",0.45*dir(t/2),E,fontsize(8pt)+blue);
+dot((0,0)); label("$O$",(0,0),SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

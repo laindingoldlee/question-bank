@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3875896_2026_ap_precalculus_3
+% Stable identity: aops-topic-3875896-q01
+The radius is $6$ feet (at $t=0$ the point $W$ is at the top of the wheel, $6$ feet above the centre). The height above the centre line oscillates between $6$ and $-6$ about the midline $h=0$, so $a=6$ and $d=0$. One revolution takes $10$ seconds, so the period is $\dfrac{2\pi}{b}=10$ and $b=\dfrac{\pi}{5}$.
+
+At $t=0$ the height is the maximum: $h(t)=6\cos\left(\dfrac{\pi t}{5}\right)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph; real f(real t){return 6*cos(pi*t/5);}
+real sx=0.35;
+draw(graph(new real(real t){return f(t);},0,20,operator ..),blue+linewidth(0.9));
+draw((-0.5,0)--(21,0),Arrow(5)); draw((0,-7)--(0,7.5),Arrow(5));
+for(int k=1;k<=4;++k){ draw((5*k,-0.25)--(5*k,0.25)); label("$"+string(5*k)+"$",(5*k,0),S,fontsize(8)); }
+draw((-0.25,6)--(0.25,6)); label("$6$",(0,6),W,fontsize(8)); draw((-0.25,-6)--(0.25,-6)); label("$-6$",(0,-6),W,fontsize(8));
+label("$t$",(21,0),E); label("$h$",(0,7.5),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\cos\theta=\sin\left(\theta+\dfrac{\pi}{2}\right)$,
+\[h(t)=6\sin\left(\dfrac{\pi}{5}t+\dfrac{\pi}{2}\right)=6\sin\left(\dfrac{\pi}{5}\left(t+\dfrac{5}{2}\right)\right).\]
+So $a=6$, $b=\dfrac{\pi}{5}$, $c=\dfrac{5}{2}$, $d=0$. (Without the normalisation, $c$ can be $\dfrac{5}{2}+10k$ for any integer $k$, and the direction of rotation does not affect the height.)

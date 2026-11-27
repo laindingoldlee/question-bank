@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3704234_max_trapezoid_area_2023_czech_and_slovak_juniors_p4_iii_z9
+% Stable identity: aops-topic-3704234-q01
+The centres $O_1$ and $O_2$ are the midpoints of $AB$ and $CD$, and since the circles touch externally, $O_1O_2=3+7=10$ cm.
+
+The height $h$ of the trapezoid is the distance between the parallel lines $AB$ and $CD$. As $O_1$ is on one line and $O_2$ on the other, $h\le O_1O_2=10$, with equality exactly when both diameters are perpendicular to $O_1O_2$. Hence
+\[[ABCD]=\dfrac{AB+CD}{2}\cdot h\le\dfrac{6+14}{2}\cdot10=100 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0),O2=(10,0),A=(0,3),B=(0,-3),C=(10,-7),D=(10,7);
+fill(A--B--C--D--cycle,rgb(0.85,0.9,1));
+draw(circle(O1,3)); draw(circle(O2,7));
+draw(A--B--C--D--cycle,linewidth(1)); draw(O1--O2,dashed);
+dot(O1); dot(O2); dot((3,0));
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE);
+label("$O_1$",O1,W); label("$O_2$",O2,E); label("$10$",(6.5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Equality is attained: take both diameters perpendicular to $O_1O_2$, with $A$ and $D$ on the same side of the line $O_1O_2$ (as in the figure), so that $ABCD$ is a convex trapezoid of height $10$. The largest area is $\boxed{100\text{ cm}^2}$.

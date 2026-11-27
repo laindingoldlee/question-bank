@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h1834148_return_of_the_circle_bmt_2019_algebra_6
+% Stable identity: aops-topic-1834148-q01
+Completing squares, $(x-4)^2+(y-3)^2=5$: a circle with centre $(4,3)$ and radius $\sqrt5$. On it $y\ge3-\sqrt5>0$, so $\dfrac {x}{y}$ is defined. The value $\dfrac {x}{y}=t$ is attained exactly when the line $x=ty$ through the origin meets the circle, i.e. when the distance from $(4,3)$ to the line is at most $\sqrt5$:
+\[\dfrac{|4-3t|}{\sqrt{1+t^2}}\le\sqrt5\iff16-24t+9t^2\le5+5t^2\iff4t^2-24t+11\le0\iff\dfrac{1}{2}\le t\le\dfrac{11}{2} .\]
+The extreme values are attained on the two tangent lines from $O$, touching at $(2,4)$ and $\left(\dfrac{11}{2},1\right)$:
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph; pair Cc=(4,3); real r=sqrt(5);
+draw((-0.5,0)--(8,0),gray,Arrow(4)); draw((0,-0.5)--(0,6.2),gray,Arrow(4));
+draw(circle(Cc,r),blue+linewidth(1)); dot(Cc,blue); label("$(4,3)$",Cc,S,blue);
+pair T1=(5.5,1), T2=(2,4);
+draw((0,0)--(7.7,1.4),red); draw((0,0)--(3,6),heavygreen);
+dot(T1,red); dot(T2,heavygreen); dot((0,0)); label("$O$",(0,0),SW);
+label("$y=\dfrac{2}{11}x$",(7.7,1.4),N,red); label("$y=2x$",(3,6),E,heavygreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The maximum is $\boxed{\dfrac{11}{2}}$, at $(x,y)=\left(\dfrac{11}{2},1\right)$, which indeed satisfies $\dfrac{9}{4}+4=5$.

@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c3h3737109_kpmt_2025_individual_round_problems
+% Stable identity: aops-topic-3737109-q40
+Since $1^2+7^2=50=(5\sqrt2)^2$ and $5^2+5^2=50$, the angles at $B$ and $D$ are right angles. Put $B=(0,0)$, $A=(1,0)$, $C=(0,7)$; let $M=\left(\dfrac{1}{2},\dfrac{7}{2}\right)$ be the midpoint of $AC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(1,0),C=(0,7),M=(0.5,3.5); pair u=unit(A-C); pair n=(-u.y,u.x); if(n.x<0) n=-n; pair D=M+length(A-C)/2*n;
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--C,gray+dashed); draw(B--M,blue); draw(D--M,red); dot(M);
+draw(B+(0.25,0)--B+(0.25,0.25)--B+(0,0.25));
+label("$B$",B,SW);label("$A$",A,E);label("$C$",C,NW);label("$D$",D,E);label("$P=M$",M,SE);label("$1$",(0.5,0),S);label("$7$",(0,5.3),W);label("$5$",(C+D)/2,NE);label("$5$",(A+D)/2,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For $P=(x,y)$ inside, $PP_1=y$ and $PP_2=x$, so $PP_1=7\,PP_2$ means $y=7x$: $P$ lies on line $BM$. The condition $PP_3=PP_4$ means $P$ is equidistant from lines $DC$ and $DA$, so (being inside the angle $ADC$) $P$ lies on the bisector of angle $D$; as $DA=DC$, this bisector is line $DM$. The lines $BM$ and $DM$ are different (line $DM$ is perpendicular to $AC$, and $BM$ is not, since $BA\ne BC$), so they meet only at $M$. Hence $P=M$ and $PP_1=\boxed{\dfrac{7}{2}}$.

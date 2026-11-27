@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3632563_pmo20_areas_ii2
+% Stable identity: aops-topic-3632563-q01
+The semiperimeter is $s=27$, and by Heron's formula the area is
+\[\sqrt{27\cdot14\cdot7\cdot6}=\sqrt{15876}=126,\]
+so the inradius is $r=\dfrac{126}{27}=\dfrac{14}{3}$.
+
+The triangle is acute (since $13^2+20^2>21^2$), so for an interior point the distance to each side equals the distance to the line of that side. The circle misses all three sides exactly when $P$ is at distance more than $1$ from all three side lines. These points form the inner triangle whose sides are parallel to the original sides at distance $1$; it is the image of the triangle under the homothety at the incentre $I$ with ratio $\dfrac{r-1}{r}=\dfrac{11}{14}$ (the dashed triangle below; the shaded band is where the circle meets a side).
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(5,12),B=(0,0),C=(21,0),I=(7,14/3);
+real k=11/14; pair A1=I+k*(A-I),B1=I+k*(B-I),C1=I+k*(C-I);
+fill(A--B--C--cycle,lightgray); fill(A1--B1--C1--cycle,white);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A1--B1--C1--cycle,dashed);
+dot(I); label("$I$",I,N);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$13$",(A+B)/2,NW); label("$20$",(A+C)/2,NE); label("$21$",(B+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the inner triangle has area $\left(\dfrac{11}{14}\right)^2=\dfrac{121}{196}$ of the whole, and the required probability is
+\[1-\dfrac{121}{196}=\boxed{\dfrac{75}{196}}.\]

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3555979_tangent_to_circle_in_desmos
+% Stable identity: aops-topic-3555979-q01
+The two lines are parallel, at distance $\dfrac{|a-b|}{\sqrt2}$ apart. A circle tangent to both has diameter equal to this distance and its centre on the midline $y=x+m$, $m=\dfrac{a+b}{2}$:
+\[r=\dfrac{|a-b|}{2\sqrt2}=\dfrac{\sqrt2\,|a-b|}{4}.\]
+Tangency to the $y$-axis means the centre $(h,h+m)$ is at distance $r$ from it, $|h|=r$. So there are exactly two circles,
+\[\boxed{\left(x-r\right)^2+\left(y-m-r\right)^2=r^2\quad\text{and}\quad\left(x+r\right)^2+\left(y-m+r\right)^2=r^2},\]
+with $r=\dfrac{\sqrt2\,|a-b|}{4}$ and $m=\dfrac{a+b}{2}$. (The sketch shows $a=3$, $b=-1$, so $r=\sqrt2$, $m=1$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real r=sqrt(2), m=1;
+draw((-3.5,0)--(3.5,0),gray,Arrow(TeXHead)); draw((0,-3.5)--(0,4.5),gray,Arrow(TeXHead));
+draw((-3.5,-0.5)--(1.5,4.5),blue); draw((-2.5,-3.5)--(3.5,2.5),blue);
+label("$y=x+a$",(1.5,4.5),E,blue); label("$y=x+b$",(3.5,2.5),E,blue);
+pair P1=(r,r+m),P2=(-r,-r+m);
+draw(circle(P1,r),red); draw(circle(P2,r),red); dot(P1,red); dot(P2,red);
+draw((-3.5,-3.5+m)--(3.5,3.5+m),dashed+gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

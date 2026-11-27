@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3741349_ad__cd_2011_omk_muda_b1_malaysia_intermediate
+% Stable identity: aops-topic-3741349-q01
+We give the proof for the configuration in the figure ($T$ and $C$ on opposite sides of $AB$, $D$ on segment $BC$); with directed angles the same argument covers every configuration.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(100), B=dir(-10), C=dir(220);
+pair T=(A+B)/(1+dot(A,B));
+pair D=extension(T,T+(C-A),B,C);
+draw(unitcircle);
+draw(A--T--B);
+draw(A--C--B);
+draw(T--D);
+draw(A--D,dashed);
+dot(A);dot(B);dot(C);dot(T);dot(D);
+label("$A$",A,N); label("$B$",B,E); label("$C$",C,SW); label("$T$",T,NE); label("$D$",D,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Step 1: $A,T,B,D$ are concyclic.} By the tangent--chord angle, $\angle TAB=\angle ACB$. Since $TD\parallel AC$ and $D$ lies on $BC$, the corresponding angles give $\angle TDB=\angle ACB$. Hence $\angle TDB=\angle TAB$, and $A$, $D$ lie on the same side of $TB$, so $A,T,B,D$ lie on a circle.
+
+\emph{Step 2.} In that circle, $\angle ADT=\angle ABT$ (both subtend $AT$). By the tangent--chord angle at $B$, $\angle ABT=\angle ACB$. So $\angle ADT=\angle ACB$.
+
+\emph{Step 3.} Because $TD\parallel AC$, the alternate angles give $\angle ADT=\angle DAC$. Therefore
+\[\angle DAC=\angle ACB=\angle ACD,\]
+so triangle $ADC$ is isosceles with $AD=CD$.

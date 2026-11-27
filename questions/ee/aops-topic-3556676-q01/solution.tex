@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3556676_2_rectangles__2024_tmc_aime_mock_5
+% Stable identity: aops-topic-3556676-q01
+Place $A=(0,0)$, $B=(w,0)$, $C=(w,52)$, $D=(0,52)$, $E=(w,e)$ and $F=(f,52)$. Since $AEFG$ is a rectangle, $G=A+F-E=(f-w,\,52-e)$. Then
+\[AG^2=(f-w)^2+(52-e)^2=1681,\qquad DG^2=(f-w)^2+e^2=225 .\]
+Subtracting, $(52-e)^2-e^2=1456$, so $2704-104e=1456$ and $e=12$; then $(f-w)^2=81$, and since $F$ is on segment $CD$, $f-w=-9$. So $G=(-9,40)$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real w=160/3;
+pair A=(0,0),B=(w,0),C=(w,52),D=(0,52),Ep=(w,12),F=(w-9,52),G=(-9,40);
+draw(A--B--C--D--cycle);
+filldraw(A--Ep--F--G--cycle,lightblue+opacity(0.4),blue);
+draw(D--G,dashed+red);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,N);
+label("$E$",Ep,E);label("$F$",F,N);label("$G$",G,W);
+label("$15$",(D+G)/2,NW,red);label("$41$",(A+G)/2,W);label("$52$",(A+D)/2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The angle at $E$ is right: $\overrightarrow{EA}\cdot\overrightarrow{EF}=0$, i.e. $(-w)(-9)+(-12)(40)=0$, so $w=\dfrac{480}{9}=\dfrac{160}{3}$ (and $f=w-9=\dfrac{133}{9}>0$, so $F$ is indeed on $CD$). Therefore
+\[AE=\sqrt{w^2+12^2}=\sqrt{\dfrac{25600+1296}{9}}=\dfrac{164}{3},\]
+and $m+n=\boxed{167}$.

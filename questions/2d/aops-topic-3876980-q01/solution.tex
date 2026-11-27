@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3876980_easy_geo_problem
+% Stable identity: aops-topic-3876980-q01
+Let $O$ be the centre. Joining $O$ to the vertices splits the polygon into $n$ congruent isosceles triangles with apex angle $\dfrac{360^\circ}{n}$ and base $x$. The altitude from $O$ (the apothem $h$) bisects the apex angle and the base, so
+\[\tan\dfrac{180^\circ}{n}=\dfrac{\dfrac {x}{2}}{h},\qquad h=\dfrac{x}{2\tan\dfrac{180^\circ}{n}}.\]
+Each triangle has area $\dfrac{1}{2}xh$, so the polygon has area
+\[n\cdot\dfrac{1}{2}\,x\cdot\dfrac{x}{2\tan\dfrac{180^\circ}{n}}=\boxed{\dfrac{nx^2}{4\tan\dfrac{180^\circ}{n}}}.\]
+For example $n=4$ gives $\dfrac{4x^2}{4\tan45^\circ}=x^2$ and $n=6$ gives $\dfrac{6x^2}{4\tan30^\circ}=\dfrac{3\sqrt3}{2}x^2$, as expected. (In the figure, for $n=6$, the marked angle is $\theta=\dfrac{180^\circ}{n}$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+int n=6; real s=2; real R=s/(2*Sin(180/n));
+pair O=(0,0);
+pair[] P; for(int i=0;i<n;++i) P.push(R*dir(90+360*i/n));
+draw(P[0]--P[1]--P[2]--P[3]--P[4]--P[5]--cycle,linewidth(0.9));
+pair H=(P[3]+P[4])/2;
+fill(O--P[3]--P[4]--cycle,lightblue);
+draw(O--P[3]); draw(O--P[4]); draw(O--H,dashed);
+draw(H+0.12*unit(O-H)--H+0.12*unit(O-H)+0.12*unit(P[4]-H)--H+0.12*unit(P[4]-H));
+draw(arc(O,0.45,degrees(P[3]-O),degrees(H-O)),red);
+label("$\theta$",O+0.45*dir((degrees(P[3]-O)+degrees(H-O))/2),dir((degrees(P[3]-O)+degrees(H-O))/2),red);
+label("$h$",(O+H)/2,NE);
+label("$x$",(P[3]+P[4])/2,dir(degrees(H)));
+dot(O); label("$O$",O,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

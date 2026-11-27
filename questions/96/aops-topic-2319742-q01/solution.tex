@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h2319742_asympotes_of_hyperbola_and_lattice_points_2009_el_nmero_de_oro_p2
+% Stable identity: aops-topic-2319742-q01
+A line through two distinct lattice points has an equation $L(x,y)=px+qy+r=0$ with integers $p,q,r$, $(p,q)\ne(0,0)$. Let $L_1=0$ and $L_2=0$ be the asymptotes, written this way.
+
+\textbf{The equation of the hyperbola.} In suitable rotated and translated coordinates $X,Y$ the hyperbola is $\dfrac{X^2}{\alpha^2}-\dfrac{Y^2}{\beta^2}=1$, i.e. $\left(\dfrac {X}{\alpha}-\dfrac {Y}{\beta}\right)\left(\dfrac {X}{\alpha}+\dfrac {Y}{\beta}\right)=1$, and the asymptotes are the zero sets of the two factors. A linear function vanishing on a given line is a constant multiple of any other one, so $L_1=\lambda\left(\dfrac {X}{\alpha}-\dfrac {Y}{\beta}\right)$ and $L_2=\mu\left(\dfrac {X}{\alpha}+\dfrac {Y}{\beta}\right)$ with nonzero constants $\lambda,\mu$. Hence the hyperbola is exactly the set
+\[L_1(x,y)\cdot L_2(x,y)=k,\qquad k=\lambda\mu\ne0 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph;
+unitsize(0.55cm);
+for(int i=-4;i<=4;++i) for(int j=-3;j<=3;++j) dot((i,j),gray+1.2);
+draw((-4.5,-4.5)--(4.5,4.5),dashed+blue); draw((-4.5,4.5)--(4.5,-4.5),dashed+blue);
+real ch(real t){return (exp(t)+exp(-t))/2;} real sh(real t){return (exp(t)-exp(-t))/2;}
+pair h1(real t){return sqrt(3)*(ch(t),sh(t));} pair h2(real t){return sqrt(3)*(-ch(t),sh(t));}
+draw(graph(h1,-1.3,1.3),red+linewidth(0.9)); draw(graph(h2,-1.3,1.3),red+linewidth(0.9));
+dot((2,1),red+4);dot((2,-1),red+4);dot((-2,1),red+4);dot((-2,-1),red+4);
+label("$x^2-y^2=3$",(3.6,3),E,red+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Finiteness.} If the hyperbola has no lattice point we are done. Otherwise, at a lattice point $L_1$ and $L_2$ are integers, so $k$ is a nonzero integer. For every lattice point on the hyperbola, $(L_1,L_2)=(u,v)$ is a pair of integers with $uv=k$; there are only finitely many such pairs (at most $2\,d(|k|)$, where $d$ counts divisors). For each pair the point lies on the lines $L_1=u$ and $L_2=v$, which are parallel to the two asymptotes; these are not parallel to each other, so they meet in exactly one point. Hence there are at most $2\,d(|k|)$ lattice points on the hyperbola. (Example: $x^2-y^2=3$, asymptotes $y=\pm x$, has exactly the four lattice points $(\pm2,\pm1)$.)

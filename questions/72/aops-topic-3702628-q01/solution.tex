@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3702628_comc_2023_c3
+% Stable identity: aops-topic-3702628-q01
+Let $p(n)$ be the probability that the player about to move with $n$ stones wins, with $p(0)=0$ (the previous player took the last stone). Each roll $r\in\{1,2,3\}$ has probability $\dfrac{1}{3}$, and after rolling $r$ the player moves to the position $n-k$ ($1\le k\le\min(r,n)$) that minimises the opponent's chance $p(n-k)$:
+\[p(n)=\dfrac{1}{3}\sum_{r=1}^{3}\left(1-\min_{1\le k\le\min(r,n)}p(n-k)\right).\]
+
+\emph{Small cases.} $p(1)=1$. For $n=2$: with a $1$ she must leave $1$ stone and loses; with $2$ or $3$ she takes both. So $p(2)=\dfrac{2}{3}$. Next $p(3)=\dfrac{1}{3}\left(\dfrac{1}{3}+\dfrac{1}{3}+1\right)=\dfrac{5}{9}$, and for $n=4$ every option leaves $3$, $2$ or $1$ stones, the best being $3$ stones, so $p(4)=1-\dfrac{5}{9}=\dfrac{4}{9}<\dfrac{1}{2}$.
+
+\emph{General pattern.} Let $e_k=\dfrac{1}{2\cdot9^k}$. We claim that for all $k\ge0$
+\[p(4k)=\dfrac{1}{2}-e_k,\quad p(4k+1)=\dfrac{1}{2}+e_k,\quad p(4k+2)=\dfrac{1}{2}+\dfrac{e_k}{3},\quad p(4k+3)=\dfrac{1}{2}+\dfrac{e_k}{9}.\]
+This holds for $k=0$ by the values above. Suppose it holds for $k$ and write $e=e_k$; for $n\ge4$ every roll allows all moves up to its value.
+\begin{itemize}
+\item $n=4k+4$: the options $4k+3,4k+2,4k+1$ have values $\dfrac{1}{2}+\dfrac {e}{9},\ \dfrac{1}{2}+\dfrac {e}{3},\ \dfrac{1}{2}+e$, the smallest being $4k+3$, which is available on every roll. So $p=\dfrac{1}{2}-\dfrac {e}{9}=\dfrac{1}{2}-e_{k+1}$.
+\item $n=4k+5$: moving to $4k+4$ (value $\dfrac{1}{2}-\dfrac {e}{9}$, the smallest) is available on every roll, so $p=\dfrac{1}{2}+e_{k+1}$.
+\item $n=4k+6$: a roll of $1$ only allows $4k+5$ (value $\dfrac{1}{2}+\dfrac {e}{9}$); rolls $2,3$ allow $4k+4$. So $p=\dfrac{1}{3}\left(\dfrac{1}{2}-\dfrac {e}{9}\right)+\dfrac{2}{3}\left(\dfrac{1}{2}+\dfrac {e}{9}\right)=\dfrac{1}{2}+\dfrac{e}{27}=\dfrac{1}{2}+\dfrac{e_{k+1}}{3}$.
+\item $n=4k+7$: the options $4k+6,4k+5,4k+4$ have values $\dfrac{1}{2}+\dfrac {e}{27},\ \dfrac{1}{2}+\dfrac {e}{9},\ \dfrac{1}{2}-\dfrac {e}{9}$. Rolls $1$ and $2$ give at best $\dfrac{1}{2}-\dfrac {e}{27}$; a roll of $3$ reaches $4k+4$ and gives $\dfrac{1}{2}+\dfrac {e}{9}$. So $p=\dfrac{1}{2}+\dfrac{1}{3}\left(-\dfrac{2e}{27}+\dfrac {e}{9}\right)=\dfrac{1}{2}+\dfrac{e}{81}=\dfrac{1}{2}+\dfrac{e_{k+1}}{9}$.
+\end{itemize}
+This completes the induction.
+
+Hence Alice (the first player) is less likely to win exactly when $n$ is a multiple of $4$.
+
+(a) $\boxed{\dfrac{2}{3}}$. \quad (b) $\boxed{4}$. \quad (c) Bob is more likely to win exactly when $\boxed{4\mid n}$.

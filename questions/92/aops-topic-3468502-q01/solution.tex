@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3468502_multinomial_and_parity
+% Stable identity: aops-topic-3468502-q01
+\textbf{(a)} Count the words of length $n$ that contain the letter $L_i$ exactly $a_i$ times ($i=1,\dots,k$). Choose the $a_1$ positions of $L_1$ in $\binom{n}{a_1}$ ways, then the positions of $L_2$ among the remaining $n-a_1$ in $\binom{n-a_1}{a_2}$ ways, and so on. The number of words is
+\[\binom{n}{a_1}\binom{n-a_1}{a_2}\cdots\binom{a_k}{a_k}=\dfrac{n!}{a_1!\,(n-a_1)!}\cdot\dfrac{(n-a_1)!}{a_2!\,(n-a_1-a_2)!}\cdots=\dfrac{n!}{a_1!\,a_2!\cdots a_k!},\]
+a product of binomial coefficients, hence an integer (it is a count).
+
+\textbf{(b)} Let $s(m)$ be the binary digit sum of $m$. By Legendre's formula $v_2(m!)=m-s(m)$, so
+\[v_2\left(\dfrac{n!}{a_1!\cdots a_k!}\right)=s(a_1)+\dots+s(a_k)-s(n).\]
+For nonnegative integers $x,y$, $s(x)+s(y)-s(x+y)$ is the number of carries when $x$ and $y$ are added in binary, so it is $\ge0$, with equality iff $x$ and $y$ have no common $1$ bit. Write $b_j=a_1+\dots+a_j$. Then
+\[s(a_1)+\dots+s(a_k)-s(n)=\sum_{j=2}^{k}\bigl[s(b_{j-1})+s(a_j)-s(b_j)\bigr],\]
+a sum of nonnegative terms. It is $0$ iff for every $j$ there is no carry in $b_{j-1}+a_j$. By induction on $j$ this means: the $1$ bits of $b_j$ are the disjoint union of those of $a_1,\dots,a_j$, i.e. no two of $a_1,\dots,a_j$ share a $1$ bit. So the coefficient is odd iff no two of the $a_i$ share a $1$ bit. $\blacksquare$

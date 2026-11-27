@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3776910_2026_kazakhstan_district_olympiad_for_rural_schools_11_grade_q2630
+% Stable identity: aops-topic-3776910-q30
+Put $C$ at the origin and let $\mathbf e,\mathbf f$ be the unit vectors along $CE$ and $CD$, so $E=7\mathbf e$, $D=7\mathbf f$ and $P=\dfrac{7}{2}(\mathbf e+\mathbf f)$. Write $A=u\mathbf e$ with $u<0$ (beyond $C$) and $B=v\mathbf f$. Since $P$ lies on line $AB$, $P=\lambda A+(1-\lambda)B$ for some $\lambda$, so $\lambda u=\dfrac{7}{2}$ and $(1-\lambda)v=\dfrac{7}{2}$; adding $\lambda+(1-\lambda)=1$ gives
+\[\dfrac{7}{2u}+\dfrac{7}{2v}=1\iff\dfrac{1}{v}-\dfrac{1}{|u|}=\dfrac{2}{7}\iff|u|-v=\dfrac{2|u|v}{7}.\]
+In particular $v>0$. Let $\sigma=\sin\angle ECD$. Then $h_a=|u|\sigma$, $h_b=v\sigma$ and $[ABC]=\dfrac{1}{2}|u|v\sigma=35$. Therefore
+\[|h_a-h_b|=(|u|-v)\sigma=\dfrac{2}{7}\,|u|v\sigma=\dfrac{2}{7}\cdot70=\boxed{20}\ \textbf{(A)}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real u=23.038405; real v=7*u/(2*u+7);
+pair C=(0,0),Ep=(7,0),D=(0,7),A=(-u,0),B=(0,v),P=(3.5,3.5);
+draw(C--Ep--D--cycle,linewidth(0.9)); draw(A--C,dashed); draw(A--P,red+linewidth(0.9));
+draw(A--(A.x,0.001)); draw(B--(-1.9,v),dotted);
+dot(A);dot(B);dot(P);
+label("$C$",C,S);label("$E$",Ep,S);label("$D$",D,N);label("$A$",A,S);label("$B$",B,NW);label("$P$",P,NE);
+label("$7$",(3.5,0),S); label("$7$",(0,5.6),W);
+label("$h_a=CA$",A/2,S,fontsize(8pt)); label("$h_b=CB$",B/2,W,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The figure is drawn with $\angle C=90^\circ$, where $|u|=10+\sqrt{170}$. If instead the line met both rays $CE$ and $CD$, the same computation would give $h_a+h_b=20$, and $|h_a-h_b|$ would not be determined.)

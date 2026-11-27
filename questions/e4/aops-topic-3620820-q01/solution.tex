@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3620820_what_is_the_length_of_ap
+% Stable identity: aops-topic-3620820-q01
+Use vectors from $A$: let $\vec b=\overrightarrow{AB}$ and $\vec c=\overrightarrow{AC}$, so $|\vec b|=|\vec c|=3$ and $\vec b\cdot\vec c=9\cos60^\circ=\dfrac{9}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(3,0),C=(1.5,1.5*sqrt(3));
+pair M=B+(C-B)*2/3, Nn=C+(A-C)*2/3, P=(1.25,0);
+draw(A--B--C--cycle);
+draw(A--M,blue); draw(Nn--P,red);
+dot(M);dot(Nn);dot(P);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);
+label("$M$",M,NE);label("$N$",Nn,W);label("$P$",P,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $BM=2$ and $CN=2$, we have $AN=1$ and
+\[\overrightarrow{AM}=\vec b+\dfrac{2}{3}(\vec c-\vec b)=\dfrac{1}{3}\vec b+\dfrac{2}{3}\vec c,\qquad \overrightarrow{AN}=\dfrac{1}{3}\vec c .\]
+Let $AP=p$, so $\overrightarrow{AP}=\dfrac {p}{3}\vec b$. Then
+\[\overrightarrow{NP}\cdot\overrightarrow{AM}=\left(\dfrac {p}{3}\vec b-\dfrac{1}{3}\vec c\right)\cdot\left(\dfrac{1}{3}\vec b+\dfrac{2}{3}\vec c\right)=\dfrac{1}{9}\left(9p+9p-\dfrac{9}{2}-18\right).\]
+This is zero when $18p=\dfrac{45}{2}$, so $AP=\boxed{\dfrac{5}{4}}$.

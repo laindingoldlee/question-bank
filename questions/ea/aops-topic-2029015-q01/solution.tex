@@ -1,0 +1,49 @@
+% Source: https://artofproblemsolving.com/community/c4h2029015_tangent_circles_wanted_cyclic_pentagon_related_kharkiv_city_x_2013__ukr
+% Stable identity: aops-topic-2029015-q01
+We use directed angles between lines, taken modulo $180^\circ$; then four points $P,Q,R,S$ are concyclic if and only if $\angle(RP,RQ)=\angle(SP,SQ)$, and for a circle through $A,P,Q$ the tangent $t$ at $A$ satisfies $\angle(t,AP)=\angle(QA,QP)$.
+
+\emph{Step 1: $A,T,Y,E$ are concyclic.} Since $XY\parallel CD$ and $Y$ lies on $CE$,
+\[\angle(YT,YE)=\angle(CD,CE)=\angle(AD,AE)=\angle(AT,AE),\]
+where the middle equality holds because $A,C,D,E$ lie on $\omega$, and the last because $T$ lies on $AD$. Hence $A,T,Y,E$ are concyclic.
+
+\emph{Step 2: the tangents at $A$ coincide.} Let $t$ be the tangent to $\omega$ at $A$ and $t'$ the tangent at $A$ to the circle $AXY$. By Step 1 (and since $T$ lies on $XY$ and on $BE$),
+\[\angle(YA,YX)=\angle(YA,YT)=\angle(EA,ET)=\angle(EA,EB).\]
+By the tangent-chord property, $\angle(t',AX)=\angle(YA,YX)$ in circle $AXY$ and $\angle(t,AB)=\angle(EA,EB)$ in $\omega$. Since $AX$ and $AB$ are the same line, $\angle(t',AB)=\angle(t,AB)$, so $t'=t$.
+
+The two circles pass through $A$ and have the same tangent line there, so they are tangent at $A$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(-0.1736,0.9848);
+pair B=(-0.9659,0.2588);
+pair C=(-0.6428,-0.7660);
+pair D=(0.5000,-0.8660);
+pair Ep=(0.9397,0.3420);
+pair T=(0.0741,0.3042);
+pair Xp=(-0.8301,0.3833);
+pair Y=(0.7956,0.2411);
+pair O2=(-0.0298,0.1689);
+draw(unitcircle); draw(circle(O2,0.8285),blue);
+draw(A--B--C--D--Ep--cycle); draw(B--Ep); draw(A--D); draw(C--Ep);
+draw(Xp--Y,red+linewidth(0.9)); draw(C--D,red+linewidth(0.9));
+label("$\omega$",dir(200),SW);
+dot(A);
+label("$A$",A,N);
+dot(B);
+label("$B$",B,(-0.987,0.158));
+dot(C);
+label("$C$",C,(-0.568,-0.823));
+dot(D);
+label("$D$",D,(0.483,-0.876));
+dot(Ep);
+label("$E$",Ep,(0.973,0.231));
+dot(T);
+label("$T$",T,S);
+dot(Xp);
+label("$X$",Xp,NW);
+dot(Y);
+label("$Y$",Y,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

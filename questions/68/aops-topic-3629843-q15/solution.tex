@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3629843_series_of_three_common_model_in_geometry
+% Stable identity: aops-topic-3629843-q15
+\emph{(a)} $\angle BFC=\angle BEC=90^\circ$: both points lie on the circle with diameter $BC$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair ft(pair P,pair A,pair B){pair d=B-A; return A+dot(P-A,d)/dot(d,d)*d;}
+pair cc(pair A,pair B,pair C){pair m1=(A+B)/2,m2=(A+C)/2; return extension(m1,m1+rotate(90)*(B-A),m2,m2+rotate(90)*(C-A));}
+pair sec(pair P,pair Q,pair O){pair d=Q-P; real t=-2*dot(P-O,d)/dot(d,d); return P+t*d;}
+pair B=(0,0),C=(4,0),A=(1.3,2.9);
+pair D=ft(A,B,C),Ep=ft(B,C,A),F=ft(C,A,B),H=extension(A,D,B,Ep),O=cc(A,B,C); real R=abs(A-O); pair M=(B+C)/2;
+
+pair G=2*O-A;
+draw(circle(O,R),gray); draw(A--B--C--cycle,linewidth(1));draw(A--D,gray); draw(B--Ep,gray); draw(C--F,gray);draw(B--G--C,deepgreen); draw(A--G,gray+dashed); fill(A--Ep--H--cycle,palered); draw(A--Ep--H--cycle,red);
+dot(A); label("$A$",A,N);dot(B); label("$B$",B,W);dot(C); label("$C$",C,E);dot(D); label("$D$",D,S);dot(Ep); label("$E$",Ep,NE);dot(F); label("$F$",F,W);dot(H); label("$H$",H,W);dot(G); label("$G$",G,S);dot(O); label("$O$",O,E);dot(M); label("$I$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{(b)} In right triangles $DBH$ and $DAC$, $\angle DBH=90^\circ-\angle C=\angle DAC$, so they are similar and $\dfrac{DB}{DA}=\dfrac{DH}{DC}$, i.e. $DH\cdot DA=DB\cdot DC$. Since $AG$ is a diameter, $GC\perp AC$ and $GB\perp AB$; also $BH\perp AC$ and $CH\perp AB$. So $BH\parallel GC$ and $CH\parallel GB$, and $BHCG$ is a parallelogram.
+
+\emph{(c)} Write $\alpha=\angle BAC$ (fixed: an inscribed angle on the fixed chord $BC$) and $\gamma=\angle ACB$. Triangle $AEH$ has a right angle at $E$, with $AE=AB\cos\alpha$ and $\angle EAH=\angle CAD=90^\circ-\gamma$, so $EH=AE\cot\gamma$. With $AB=2R\sin\gamma$,
+\[[AEH]=\dfrac{1}{2}AE^2\cot\gamma=\dfrac{1}{2}\left(4R^2\sin^2\gamma\cos^2\alpha\right)\dfrac{\cos\gamma}{\sin\gamma}=R^2\cos^2\alpha\,\sin2\gamma .\]
+This is at most $R^2\cos^2\alpha$, with equality iff $\gamma=45^\circ$. This value is allowed: then $\angle ABC=135^\circ-\alpha<90^\circ$ because $\alpha>45^\circ$, so the triangle is acute. Hence the area is greatest when $\angle ACB=45^\circ$, i.e. when $A$ is the point of the arc with $\angle AOB=90^\circ$ ($AB=R\sqrt2$), and the greatest area is $\boxed{R^2\cos^2\angle BAC}$.
+
+(If $\angle BAC\le45^\circ$, acuteness forces $\gamma>90^\circ-\alpha\ge45^\circ$, the area $R^2\cos^2\alpha\sin2\gamma$ increases as $\gamma$ decreases towards $90^\circ-\alpha$, and no maximum is attained.)

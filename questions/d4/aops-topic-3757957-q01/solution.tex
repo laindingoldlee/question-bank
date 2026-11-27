@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3757957_reflection_problem
+% Stable identity: aops-topic-3757957-q01
+Points inside the ellipse have $QF_1+QF_2<2a$ and points outside have $QF_1+QF_2>2a$. The region $QF_1+QF_2\le2a$ is convex, and the tangent line $t$ at $P$ meets the ellipse only at $P$; every other point $Q$ of $t$ lies outside, so
+\[QF_1+QF_2>2a=PF_1+PF_2\qquad(Q\in t,\ Q\ne P).\]
+Let $F_2'$ be the reflection of $F_2$ in $t$; then $QF_2=QF_2'$ for all $Q\in t$, and $F_1$, $F_2'$ are on opposite sides of $t$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=3,bb=2,c=sqrt(5); pair F1=(-c,0),F2=(c,0);
+draw(ellipse((0,0),a,bb)); real t=55;
+pair P=(a*Cos(t),bb*Sin(t)); pair d=unit((-a*Sin(t),bb*Cos(t)));
+pair G=P+dot(F2-P,d)*d; pair F2r=2*G-F2;
+draw((P-2.5*d)--(P+2.2*d),gray); draw(F1--P--F2,blue); draw(P--F2r,dashed); draw(F2--F2r,dotted);
+dot(F1); dot(F2); dot(P); dot(F2r);
+label("$F_1$",F1,S); label("$F_2$",F2,S); label("$P$",P,NE); label("$F_2'$",F2r,N); label("$t$",P+2.2*d,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $QF_1+QF_2'>PF_1+PF_2'$ for every $Q\ne P$ on $t$: among the points of $t$, $P$ minimises $QF_1+QF_2'$. The minimum of this sum over $Q\in t$ is attained where segment $F_1F_2'$ crosses $t$ (by the triangle inequality), so $P$ lies on segment $F_1F_2'$. Hence the angle between $PF_1$ and $t$ equals the vertical angle between $PF_2'$ and $t$, which by the reflection equals the angle between $PF_2$ and $t$. That is the law of reflection, so the ball travels from $F_1$ via $P$ to $F_2$. $\blacksquare$

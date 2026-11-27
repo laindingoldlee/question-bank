@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3606674_modified_noiph_2017_finals_day_1b
+% Stable identity: aops-topic-3606674-q01
+The condition only compares values, so for any set of $m$ distinct numbers the number of arrangements satisfying it equals $f(m)$.
+
+\emph{Where is $n$?} If $n=P_i$ with $i\ge3$, then $n<\max(P_{i-1},P_{i-2})$ is impossible. So $n$ is in position $1$ or $2$.
+
+\textbf{Case 1: $P_1=n$.} The condition at $i=3$, $P_3<\max(n,P_2)=n$, holds automatically. The conditions for $i\ge4$ involve only $P_2,\ldots,P_n$ and say exactly that $(P_2,P_3,\ldots,P_n)$ satisfies the bitter condition (its third entry is $P_4$, and so on). Conversely, putting $n$ in front of any bitter arrangement of $\{1,\ldots,n-1\}$ gives an $n$-bitter permutation. This case contributes $f(n-1)$.
+
+\textbf{Case 2: $P_2=n$.} Then $P_3<\max(P_1,n)$ and $P_4<\max(n,P_3)$ hold automatically, and $P_1$ appears in no other condition. The conditions for $i\ge5$ say exactly that $(P_3,P_4,\ldots,P_n)$ satisfies the bitter condition. So $P_1$ can be any of the $n-1$ numbers other than $n$, and then $(P_3,\ldots,P_n)$ is any bitter arrangement of the remaining $n-2$ numbers: $f(n-2)$ ways. This case contributes $(n-1)f(n-2)$.
+
+The cases are disjoint, so $f(n)=f(n-1)+(n-1)f(n-2)$ for $n\ge3$. (For example $f(3)=2+2\cdot1=4$: the permutations of $\{1,2,3\}$ not ending in $3$.)

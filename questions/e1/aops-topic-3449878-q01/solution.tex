@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3449878_27th_pmo_12
+% Stable identity: aops-topic-3449878-q01
+Every interior angle is $108^\circ$, so every exterior angle is $72^\circ$. Let $DE=e$, $CD=c$, $BC=b$, and let $\varphi=2\cos36^\circ=\dfrac{\sin72^\circ}{\sin36^\circ}$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=A+dir(0),C=B+dir(72),D=C+1.8668*dir(144);
+pair Ep=extension(D,D+dir(216),A,A+dir(108));
+pair F=extension(C,D,A,Ep),H=extension(C,D,A,B),G=extension(Ep,D,B,C),I=extension(C,Ep,B,D);
+draw(A--B--C--D--Ep--cycle,linewidth(1));
+draw(F--H,gray); draw(A--F,gray+dashed); draw(B--H,gray+dashed); draw(D--G,gray+dashed); draw(C--G,gray+dashed);
+draw(C--Ep,blue); draw(B--D,blue);
+draw(F--G--H,red+linewidth(0.9));
+pair m1=(C+D)/2, m2=(C+G)/2; pair O=extension(m1,m1+rotate(90)*(D-C),m2,m2+rotate(90)*(G-C));
+draw(circle(O,abs(O-C)),deepgreen+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(G);dot(H);dot(I);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,N); label("$E$",Ep,W);
+label("$F$",F,W); label("$H$",H,E); label("$G$",G,N); label("$I$",I,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Three isosceles triangles.} In $\triangle FDE$ the angles at $E$ and $D$ are exterior angles, $72^\circ$ each, so $\angle F=36^\circ$ and, by the law of sines, $FD=e\varphi$. In the same way $\triangle GDC$ has angles $72^\circ,72^\circ,36^\circ$ with $GD=GC=c\varphi$ and $\angle DGC=36^\circ$, and $\triangle HCB$ has $HC=b\varphi$.
+
+\textbf{Two similarities.} $\angle FDG$ and $\angle EDC$ are vertical angles, both $108^\circ$, and $\dfrac{FD}{DG}=\dfrac{e\varphi}{c\varphi}=\dfrac{ED}{DC}$. So $\triangle FDG\sim\triangle EDC$ (SAS), and $\angle DGF=\angle DCE$. Likewise $\angle HCG=\angle BCD=108^\circ$ and $\dfrac{HC}{CG}=\dfrac{BC}{CD}$, so $\triangle HCG\sim\triangle BCD$ and $\angle CGH=\angle CDB$. Hence
+\[\angle FGH=\angle FGD+\angle DGC+\angle CGH=\angle DCE+36^\circ+\angle CDB .\]
+
+\textbf{The circle.} $G$ and $I$ lie on opposite sides of line $CD$, so $CIDG$ cyclic means $\angle CID=180^\circ-\angle CGD=144^\circ$. In $\triangle CID$ this gives $\angle ICD+\angle IDC=36^\circ$, that is, $\angle DCE+\angle CDB=36^\circ$.
+
+Therefore $\angle FGH=36^\circ+36^\circ=\boxed{72^\circ}$. (A numerical check with sides $AB=BC=1$ and $CD\approx1.867$ chosen to make $CDGI$ cyclic gives $72.0000^\circ$.)

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3643051_2024_georgia_tech_hsmc_proof_test__high_school_math_competition
+% Stable identity: aops-topic-3643051-q06
+Put $O=(0,0)$, $M=(-2,0)$, $N=(2,0)$. The chord $AM=2\sqrt3=2\cdot2\sin60^\circ$ subtends a central angle of $120^\circ$, so $\angle AON=60^\circ$; take $A=2(\cos60^\circ,\sin60^\circ)$. Then $B$, the midpoint of arc $AN$, is at angle $30^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),M=(-2,0),Nn=(2,0),A=2*dir(60),Bq=2*dir(30),Bp=2*dir(-30);
+pair P=extension(A,Bp,M,Nn);
+draw(circle(O,2),gray); draw(M--Nn,linewidth(1));
+draw(A--P--Bq,blue+linewidth(1)); draw(P--Bp,dashed); draw(A--M,dashed+gray); draw(Bq--Bp,dotted);
+dot(A);dot(Bq);dot(Bp);dot(P);dot(O);
+label("$M$",M,W); label("$N$",Nn,E); label("$O$",O,S); label("$A$",A,N); label("$B$",Bq,NE); label("$B'$",Bp,SE); label("$P$",P,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Reflect $B$ in line $MN$ to $B'$ at angle $-30^\circ$. For $P$ on $MN$, $PB=PB'$, so $PA+PB=PA+PB'\ge AB'$, with equality where segment $AB'$ crosses $MN$ (between $M$ and $N$). The central angle between $A$ and $B'$ is $90^\circ$, so $AB'=2\cdot2\sin45^\circ=2\sqrt2$. The minimum is $\boxed{2\sqrt2}$.

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3448920_geometry
+% Stable identity: aops-topic-3448920-q01
+Coordinates: $A=(0,0)$, $B=(4,0)$, $C=(3,3\sqrt3)$, so $D=\left(\dfrac{7}{2},\dfrac{3\sqrt3}{2}\right)$, $E=\dfrac{AB\cos60^\circ}{AC}\,C=(1,\sqrt3)$ and $F=(3,0)$.
+
+$\omega$ passes through $A$, $B$, $C$: $x^2+y^2-4x-\dfrac{8}{\sqrt3}y=0$. Substituting the line $AD$, $(x,y)=\lambda\left(\dfrac{7}{2},\dfrac{3\sqrt3}{2}\right)$, gives $19\lambda^2-26\lambda=0$, so $\lambda=\dfrac{26}{19}$ and $X=\left(\dfrac{91}{19},\dfrac{39\sqrt3}{19}\right)$.
+
+The circle through $X,E,F$ is $x^2+y^2-\dfrac{25}{4}x-\dfrac{5\sqrt3}{2}y+\dfrac{39}{4}=0$ (check: at $F$, $9-\dfrac{75}{4}+\dfrac{39}{4}=0$; at $E$, $4-\dfrac{25}{4}-\dfrac{15}{2}+\dfrac{39}{4}=0$; at $X$, using $|X|^2=\dfrac{676}{19}$, it vanishes as well). Subtracting the two equations gives their common chord $XY$:
+\[\dfrac{9}{4}x-\dfrac{\sqrt3}{6}y-\dfrac{39}{4}=0\iff y=\dfrac{27x-117}{2\sqrt3}.\]
+Substituting into $\omega$ and multiplying by $12$:
+\[12x^2+(27x-117)^2-48x-16(27x-117)=0\iff247x^2-2266x+5187=0 .\]
+One root is $x_X=\dfrac{91}{19}$; the product of the roots is $\dfrac{5187}{247}=21$, so $x_Y=\dfrac{57}{13}$ and $y_Y=\dfrac{3\sqrt3}{13}$. On $\omega$, $AY^2=x^2+y^2=4x+\dfrac{8}{\sqrt3}y$, so
+\[AY^2=\dfrac{228}{13}+\dfrac{24}{13}=\dfrac{252}{13}.\]
+Then $m+n=265$, whose last two digits are $\boxed{65}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real t=sqrt(3);
+pair A=(0,0), B=(4,0), C=(3,3t), Dm=(3.5,1.5t), X=(91/19,39t/19), Ep=(1,t), F=(3,0), Y=(57/13,3t/13);
+draw(circle((2,4/t),sqrt(4+16/3)),gray);
+draw(circle((25/8,5t/4),abs(F-(25/8,5t/4))),blue);
+draw(A--B--C--cycle); draw(A--X); draw(B--Ep,dashed); draw(C--F,dashed); draw(A--Y,red);
+dot(Dm);dot(X);dot(Ep);dot(F);dot(Y);
+label("$A$",A,SW); label("$B$",B,S); label("$C$",C,N); label("$D$",Dm,NW); label("$X$",X,NE); label("$E$",Ep,W); label("$F$",F,S); label("$Y$",Y,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

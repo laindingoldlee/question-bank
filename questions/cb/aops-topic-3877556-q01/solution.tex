@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3877556_orang_mock_amc_10_23
+% Stable identity: aops-topic-3877556-q01
+Encode a win as $+1$ and a loss as $-1$. We need the number of sequences of length $25$ all of whose partial sums are $\ge0$, i.e.\ lattice paths that never go below the axis.
+
+\textbf{Counting.} Fix an odd length $n=2m+1$. A nonnegative path of odd length ends at an odd height $h=2k+1$ with $0\le k\le m$; it then has $m-k$ losses. By the reflection principle (reflect the part of the path up to its first visit to $-1$ in the line $y=-1$), the paths from $0$ to $h$ that touch $-1$ correspond bijectively to all paths from $-2$ to $h$, i.e.\ paths with $m-k-1$ losses. So the number of nonnegative paths ending at $h$ is
+\[\binom{n}{m-k}-\binom{n}{m-k-1}.\]
+Summing over $k=0,1,\dots,m$ telescopes to $\binom nm$. With $n=25$, $m=12$:
+\[N=\binom{25}{12}=5\,200\,300.\]
+
+\textbf{Divisors.} $\binom{25}{12}=\dfrac{25\cdot24\cdots14}{12!}$, and cancelling gives $5200300=2^2\cdot5^2\cdot7\cdot17\cdot19\cdot23$. So the number of positive divisors is
+\[(2+1)(2+1)(1+1)^4=\boxed{144}.\]
+(The posted choices do not contain $144$: the choice $96$ is the divisor count of $\binom{24}{12}$, the answer if Brian must have strictly more wins than losses after every game, and $48$ is that of the Catalan number $C_{12}$.)

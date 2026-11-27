@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h1891374_2018_prermo_p29_angle_chasing_candidate_2_incentres_given
+% Stable identity: aops-topic-1891374-q01
+$\angle BI_1E$ is an exterior angle of triangle $ABI_1$, so
+\[\angle BI_1E=\angle I_1AB+\angle I_1BA=\dfrac{\angle BAD+\angle ABD}{2}=\dfrac{180^\circ-\angle ADB}{2}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(10,0),D=(4,0),A=(1.5,2.5*sqrt(3));
+pair inc(pair P,pair Q,pair R){real a=abs(Q-R),b=abs(R-P),c=abs(P-Q); return (a*P+b*Q+c*R)/(a+b+c);}
+pair I1=inc(A,B,D),I2=inc(A,C,D);
+pair Ep=extension(A,I1,B,C),F=extension(A,I2,B,C);
+draw(A--B--C--cycle); draw(A--D);
+draw(A--Ep,blue); draw(A--F,red);
+draw(B--I1,blue); draw(C--I2,red);
+dot(I1);dot(I2);dot(D);dot(Ep);dot(F);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,S);
+label("$E$",Ep,S);label("$F$",F,S);label("$I_1$",I1,W);label("$I_2$",I2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In the same way $\angle CI_2F=\dfrac{180^\circ-\angle ADC}{2}$. Adding, and using $\angle ADB+\angle ADC=180^\circ$,
+\[\angle BI_1E+\angle CI_2F=\dfrac{360^\circ-180^\circ}{2}=90^\circ .\]
+Hence $\angle CI_2F=90^\circ-60^\circ=\boxed{30}$ degrees.

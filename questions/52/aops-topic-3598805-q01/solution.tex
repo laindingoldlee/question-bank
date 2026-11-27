@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3598805_heptagon_collinearity
+% Stable identity: aops-topic-3598805-q01
+Let $\theta=\dfrac{\pi}{7}$ and take the circumradius to be $1$. An inscribed angle on an arc of $k$ sides is $k\theta$, and a chord spanning $k$ sides has length $2\sin k\theta$. Note $\sin5\theta=\sin2\theta$ and $\sin4\theta=\sin3\theta$ because $7\theta=\pi$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; string[] nm={"A","B","C","D","E","F","G"};
+for(int i=0;i<7;++i) V.push(dir(90+360*i/7));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--cycle);
+pair P=extension(V[0],V[1],V[5],V[6]), Q=extension(V[0],V[3],V[1],V[6]);
+draw(V[1]--P,blue); draw(V[5]--P,blue);
+draw(V[0]--V[3],gray); draw(V[1]--V[6],gray);
+draw(V[2]--P,red+dashed);
+for(int i=0;i<7;++i){dot(V[i]); label("$"+nm[i]+"$",V[i],dir(90+360*i/7));}
+dot(P,red); dot(Q,red); label("$P$",P,N); label("$Q$",Q,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Triangle $PBG$.} $P$ lies on ray $BA$ beyond $A$ and on ray $FG$ beyond $G$. We have $\angle PBG=\angle ABG=\theta$, and $\angle PGB=\pi-\angle FGB=\pi-4\theta=3\theta$, so $\angle BPG=3\theta$ and, by the law of sines, $PB=BG=2\sin2\theta$ and $PG=PB\,\dfrac{\sin\theta}{\sin3\theta}$.
+
+\textbf{Where $AD$ meets $BG$.} In triangle $ABG$ (with $AB=AG$), $\angle BAQ=\angle BAD=2\theta$ and $\angle QAG=\angle DAG=3\theta$. Comparing areas of $ABQ$ and $AQG$,
+\[\dfrac{BQ}{QG}=\dfrac{AB\sin2\theta}{AG\sin3\theta}=\dfrac{\sin2\theta}{\sin3\theta}.\]
+
+\textbf{Where $PC$ meets $BG$.} Let line $PC$ meet segment $BG$ at $X$ ($B$ and $G$ are on opposite sides of line $PC$). Triangles $PBC$ and $PGC$ share the side $PC$, so $\dfrac{BX}{XG}=\dfrac{[PBC]}{[PGC]}$. Now $\angle PBC=\angle ABC=5\theta$, $BC=2\sin\theta$, and $\angle PGC=\pi-\angle FGC=\pi-3\theta=4\theta$, $GC=2\sin3\theta$. Hence
+\[\dfrac{BX}{XG}=\dfrac{PB\cdot BC\sin5\theta}{PG\cdot GC\sin4\theta}=\dfrac{\sin3\theta}{\sin\theta}\cdot\dfrac{\sin\theta\,\sin5\theta}{\sin3\theta\,\sin4\theta}=\dfrac{\sin5\theta}{\sin4\theta}=\dfrac{\sin2\theta}{\sin3\theta}.\]
+So $X$ and $Q$ divide $BG$ in the same ratio, $X=Q$, and $P$, $Q$, $C$ are collinear.

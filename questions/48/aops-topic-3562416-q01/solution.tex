@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3562416_parallelogram_in_a_tetrahedron
+% Stable identity: aops-topic-3562416-q01
+\emph{(1)} The plane $ABC$ contains $AC\parallel\mu$, so it meets $\mu$ in a line through $P$ parallel to $AC$; this line meets $BC$ at a point $Q$. Likewise plane $ABD$ meets $\mu$ in the line through $P$ parallel to $BD$, meeting $AD$ at $S$. Plane $BCD$ meets $\mu$ in the line through $Q$ parallel to $BD$, meeting $CD$ at $R$, and plane $ACD$ meets $\mu$ in a line through $S$ parallel to $AC$, which passes through $R$ as well. The section is $PQRS$ with
+\[PQ\parallel AC\parallel SR,\qquad PS\parallel BD\parallel QR,\]
+so it is a parallelogram.
+
+\emph{(2)} $\dfrac{PA}{PB}=\dfrac{3}{4}$ gives $\dfrac{BP}{BA}=\dfrac{4}{7}$ and $\dfrac{AP}{AB}=\dfrac{3}{7}$. In triangle $BAC$, $PQ\parallel AC$, so $PQ=\dfrac{4}{7}AC=8$. In triangle $ABD$, $PS\parallel BD$, so $PS=\dfrac{3}{7}BD=3$. The parallelogram has sides $\boxed{8\text{ and }3}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.5000,3.2000), B=(-1.6000,0.0000), C=(2.8000,-0.6000), D=(1.5000,0.9000), P=(-0.4000,1.8286), Q=(0.2857,-0.2571), R=(2.2429,0.0429), S1=(0.9286,2.2143);
+draw(A--B--C--A); draw(A--D,dashed); draw(B--D,dashed); draw(C--D,dashed);
+fill(P--Q--R--S1--cycle,paleblue+opacity(0.6));
+draw(P--Q,blue); draw(R--S1,blue+dashed); draw(Q--R,red+dashed); draw(S1--P,red+dashed);
+dot(P);dot(Q);dot(R);dot(S1);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$D$",D,NE);
+label("$P$",P,W); label("$Q$",Q,S); label("$R$",R,E); label("$S$",S1,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

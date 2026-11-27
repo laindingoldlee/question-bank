@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3755810_product_of_altitudes_otis_mock_aime_20263
+% Stable identity: aops-topic-3755810-q01
+Let the sides be $a,b,c$, the area $K$ and the circumradius $R$, and let $h_a,h_b,h_c$ be the altitudes to $a,b,c$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(115), B=dir(205), C=dir(335);
+pair fA=B+dot(A-B,C-B)/abs(C-B)^2*(C-B);
+pair fB=C+dot(B-C,A-C)/abs(A-C)^2*(A-C);
+pair fC=A+dot(C-A,B-A)/abs(B-A)^2*(B-A);
+draw(unitcircle,gray);
+draw(A--B--C--cycle);
+draw(A--fA,dashed); draw(B--fB,dashed); draw(C--fC,dashed);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E);
+label("$h_a$",A+0.3*(fA-A),E); label("$h_b$",B+0.3*(fB-B),SE); label("$h_c$",C+0.3*(fC-C),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+From $K=\dfrac{1}{2}ah_a$ we get $h_a=\dfrac{2K}{a}$, and similarly for $h_b,h_c$, so
+\[h_ah_bh_c=\dfrac{8K^3}{abc}.\]
+The circumradius formula $K=\dfrac{abc}{4R}$ gives $abc=4RK$. Therefore
+\[h_ah_bh_c=\dfrac{8K^3}{4RK}=\dfrac{2K^2}{R}=\dfrac{2\cdot8100}{50}=\boxed{324}.\]
+(The figure is schematic; such a triangle is very flat, but it exists, since a triangle inscribed in the circle can have any area between $0$ and the maximum $\dfrac{3\sqrt3}{4}R^2$.)

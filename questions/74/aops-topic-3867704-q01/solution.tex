@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3867704_a_square_an_equilateral_triangle_and_a_rectangle
+% Stable identity: aops-topic-3867704-q01
+Let $s$ be the side of $S$ and $t$ the side of $T$:
+\[s^2=3t,\qquad \dfrac{\sqrt3}{4}t^2=4s .\]
+\emph{1.} From the second equation $s=\dfrac{\sqrt3}{16}t^2$; substituting in the first, $\dfrac{3}{256}t^4=3t$, so $t^3=256$ (as $t>0$). Thus $t=\sqrt[3]{256}=4\sqrt[3]4$ is unique, and then $s=\sqrt{3t}$ is unique.
+
+\emph{2.} Multiply the two equations: $s^2\cdot\dfrac{\sqrt3}{4}t^2=12st$, so $st=\dfrac{48}{\sqrt3}=16\sqrt3$. The rectangle has area $\boxed{16\sqrt3}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real t=256^(1/3), s=sqrt(3*t);
+draw((0,0)--(s,0)--(s,s)--(0,s)--cycle);
+draw((s+1,0)--(s+1+t,0)--(s+1+t/2,t*sqrt(3)/2)--cycle);
+draw((0,-1.2-t)--(s,-1.2-t)--(s,-1.2)--(0,-1.2)--cycle,blue);
+label("$s$",(s/2,0),N); label("$t$",(s+1+t/2,0),N); label("$S$",(s/2,s/2)); label("$T$",(s+1+t/2,t/4));
+label("$s$",(s/2,-1.2-t),S,blue); label("$t$",(s,-1.2-t/2),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3539609_geo_mock_7
+% Stable identity: aops-topic-3539609-q01
+Put $A=(0,0)$, $B=(10,0)$, $C=(0,c)$. The circle with diameter $BD$ has centre $O=(7,0)$ and radius $3$. Let $\angle ACB=2\gamma$ and $\tau=\tan\gamma$, so $\tan2\gamma=\dfrac{10}{c}$.
+
+In the right triangle $ACE$, $\angle ACE=\gamma$, so $AE=c\tan\gamma$ and
+\[AE=\dfrac{10\tan\gamma}{\tan2\gamma}=\dfrac{10\tau(1-\tau^2)}{2\tau}=5(1-\tau^2)<4,\]
+so $E$ lies between $A$ and $D$ and $OE=7-AE=2+5\tau^2$. The bisector $CE$ makes the angle $\angle CEA=90^\circ-\gamma$ with $AB$, so the distance from $O$ to line $CE$ is $OE\sin(90^\circ-\gamma)=OE\cos\gamma$. Tangency means this equals $3$:
+\[\dfrac{2+5\tau^2}{\sqrt{1+\tau^2}}=3\iff(2+5\tau^2)^2=9(1+\tau^2)\iff25\tau^4+11\tau^2-5=0,\]
+so $\tau^2=\dfrac{-11+\sqrt{621}}{50}=\dfrac{-11+3\sqrt{69}}{50}$. Hence
+\[BE=10-AE=5+5\tau^2=\boxed{\dfrac{39+3\sqrt{69}}{10}}\approx6.39 .\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real tau=sqrt((-11+3*sqrt(69))/50); real gam=atan(tau); real c=10/tan(2*gam); real e=5*(1-tau^2);
+pair A=(0,0), B=(10,0), C=(0,c), Ep=(e,0), D=(4,0), O=(7,0);
+draw(A--B--C--cycle,linewidth(0.9)); draw(circle(O,3),blue);
+pair Tp=C+(dot(O-C,unit(Ep-C)))*unit(Ep-C);
+draw(C--(C+1.25*(Ep-C)),red); draw(O--Tp,dashed); dot(Tp); dot(O); dot(D); dot(Ep);
+draw(A--(0.4,0)--(0.4,0.4)--(0,0.4));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,N); label("$E$",Ep,SW); label("$O$",O,S);
+label("$3$",(O+Tp)/2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

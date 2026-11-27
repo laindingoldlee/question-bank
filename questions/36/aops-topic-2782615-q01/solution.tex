@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h2782615_slime_14_similar_triangles_everywhere
+% Stable identity: aops-topic-2782615-q01
+Since $D$ lies on segment $BC$, inside the circle, $P$ is on the other side of $BC$ from $A$, and $PB=PC$ puts $P$ on the perpendicular bisector of $BC$.
+
+Put the midpoint $M$ of $BC$ at the origin with $BC$ on the $x$-axis: $B=\left(-\dfrac {a}{2},0\right)$, $C=\left(\dfrac {a}{2},0\right)$, $A=(u,h)$ with $h>0$. Then $G=\left(\dfrac {u}{3},\dfrac {h}{3}\right)$, so $D=\left(\dfrac {u}{3},0\right)$, and $P=(0,-k)$ for some $k>0$. Let $H=(u,0)$ be the foot of the altitude from $A$. The right triangles $AHD$ and $PMD$ are similar (vertical angles at $D$), with $HD=\dfrac{2|u|}{3}$ and $DM=\dfrac{|u|}{3}$, so $\dfrac{AH}{PM}=2$ and $k=\dfrac {h}{2}$. Now:
+\begin{itemize}
+\item $PB=1$: $\dfrac{a^2}{4}+\dfrac{h^2}{4}=1$, i.e. $a^2+h^2=4$.
+\item $AG=1$: $AG=\dfrac{2}{3}AM$, so $AM=\dfrac{3}{2}$, i.e. $u^2+h^2=\dfrac{9}{4}$.
+\item $A$ lies on the circle through $B$, $C$, $P$. This circle is $x^2+y^2+ey-\dfrac{a^2}{4}=0$, and $P$ on it gives $\dfrac{h^2}{4}-\dfrac{eh}{2}-\dfrac{a^2}{4}=0$, so $eh=\dfrac{h^2-a^2}{2}$. Then $A$ on it gives $u^2+h^2+\dfrac{h^2-a^2}{2}-\dfrac{a^2}{4}=0$, i.e. $u^2+\dfrac{3}{2}h^2-\dfrac{3}{4}a^2=0$.
+\end{itemize}
+Substituting $a^2=4-h^2$ and $u^2=\dfrac{9}{4}-h^2$ into the last equation gives $\dfrac{9}{4}-3+\dfrac{5}{4}h^2=0$, so $h^2=\dfrac{3}{5}$, $a^2=\dfrac{17}{5}$ and $u^2=\dfrac{33}{20}\ne0$ (so the triangle is not isosceles with $AB=AC$; its sides are about $0.86$, $1.84$, $2.34$, so it is scalene). The area is
+\[\dfrac{ah}{2}=\dfrac{1}{2}\sqrt{\dfrac{17}{5}\cdot\dfrac{3}{5}}=\dfrac{\sqrt{51}}{10},\]
+so $m+n=51+10=\boxed{61}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real a=sqrt(17/5), h=sqrt(3/5), u=sqrt(33/20);
+pair B=(-a/2,0), C=(a/2,0), A=(u,h), M=(0,0), G=A/3, D=(u/3,0), P=(0,-h/2), H=(u,0);
+real e=(h^2-a^2)/(2*h); pair O=(0,-e/2); real R=abs(B-O);
+draw(circle(O,R),gray);
+draw(A--B--C--cycle);
+draw(A--P,blue); draw(A--M,dashed); draw(G--D,red); draw(M--P,dotted); draw(A--H,dotted); draw(C--H,dotted);
+draw(P--B,green); draw(P--C,green);
+dot(A);dot(B);dot(C);dot(G);dot(D);dot(P);dot(M);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$G$",G,NW); label("$D$",D,S); label("$P$",P,S); label("$M$",M,NW); label("$H$",H,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3598758_parallelogram_inequality
+% Stable identity: aops-topic-3598758-q01
+Since $AB=CD$ and $BC=DA$, the right side equals $AB\cdot BC$.
+
+Translate the plane by the vector $\vec{AB}$ (which equals $\vec{DC}$), and let $M'$ be the image of $M$. The translation takes $A\mapsto B$ and $D\mapsto C$, so $BM'=AM$, $CM'=DM$ and $MM'=AB$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), D=(1.2,2.4), C=B+D, M=(1.9,1.0), M2=M+B;
+draw(A--B--C--D--cycle,linewidth(1));
+draw(A--M--C,blue); draw(B--M--D,red);
+draw(B--M2--C,dashed); draw(M--M2,deepgreen);
+dot(M); dot(M2);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$M$",M,W); label("$M'$",M2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Apply Ptolemy's inequality to the four points $M,B,M',C$ (with ``diagonals'' $MM'$ and $BC$):
+\[MM'\cdot BC\le MB\cdot M'C+BM'\cdot CM .\]
+Substituting, $AB\cdot BC\le BM\cdot DM+AM\cdot CM$, which is the claim.
+
+(Ptolemy's inequality $XZ\cdot YW\le XY\cdot ZW+YZ\cdot WX$ for any four points follows, for instance, from the triangle inequality applied to the identity $(x-z)(y-w)=(x-y)(z-w)+(y-z)(x-w)$ for complex numbers.)

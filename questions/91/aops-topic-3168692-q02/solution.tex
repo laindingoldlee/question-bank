@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3168692_2021_hmi_continuous_round__harvest_math_invitational
+% Stable identity: aops-topic-3168692-q02
+The height of the trapezoid is $\sqrt{13^2-5^2}=12$. Put $D=(-15,0)$, $C=(15,0)$, $A=(-10,12)$, $B=(10,12)$. In parallelogram $AXBY$ the diagonals $AB$ and $XY$ bisect each other, so the midpoint of $XY$ is $M=(0,12)$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair Dp=(-15,0),C=(15,0),A=(-10,12),B=(10,12),X=(-5,0),Y=(5,24);
+draw(Dp--C--B--A--cycle,linewidth(0.9)); draw(C--Y,dashed+gray);
+draw(A--X--B--Y--cycle,blue); draw(A--B,gray); draw(X--Y,gray+dashed);
+dot(A);dot(B);dot(C);dot(Dp);dot(X);dot(Y); dot((0,12),red);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,SE); label("$D$",Dp,SW); label("$X$",X,S); label("$Y$",Y,N); label("$M$",(0,12),SE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Write $X=(x,0)$ on line $DC$; then $Y=2M-X=(-x,24)$. Line $BC$ goes from $C=(15,0)$ by steps of $(-5,12)$, so it reaches height $24$ at $(5,24)$; hence $Y=(5,24)$ and $X=(-5,0)$. Then
+\[AX=\sqrt{5^2+12^2}=13,\qquad XB=\sqrt{15^2+12^2}=\sqrt{369}=3\sqrt{41},\]
+and the perimeter is $2(13+3\sqrt{41})=26+6\sqrt{41}$. So $a+b+c=26+6+41=\boxed{73}$.

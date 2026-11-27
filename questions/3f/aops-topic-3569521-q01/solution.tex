@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3569521_if_acos_absin_am_and_asin_abcos_an_then_find_the_value_of_a2_b
+% Stable identity: aops-topic-3569521-q01
+Square both equations and add:
+\[m^2+n^2=a^2\cos^2A+2ab\sin A\cos A+b^2\sin^2A+a^2\sin^2A-2ab\sin A\cos A+b^2\cos^2A .\]
+The cross terms cancel and $\sin^2A+\cos^2A=1$, so
+\[a^2+b^2=\boxed{m^2+n^2}.\]
+Geometrically, $(m,-n)=(a\cos A+b\sin A,\,-a\sin A+b\cos A)$ is the vector $(a,b)$ rotated clockwise through the angle $A$, and a rotation preserves length.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),P=(2,1.2);real A=40;pair Q=rotate(-A)*P;real aP=degrees(P);
+draw(circle(O,abs(P)),gray+dashed);
+draw((-2.6,0)--(2.8,0),gray);draw((0,-2.6)--(0,2.6),gray);
+draw(O--P,blue,Arrow);draw(O--Q,red,Arrow);
+draw(arc(O,0.9,aP,aP-A),Arrow);
+label("$A$",0.9*dir(aP-A/2),E);
+label("$(a,b)$",P,NE,blue);label("$(m,-n)$",Q,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

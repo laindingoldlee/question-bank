@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3643073_2024_dmi_team_round__downtown_mathematics_invitational
+% Stable identity: aops-topic-3643073-q03
+Coordinates: $D=(0,0)$, $C=(4,0)$, $B=(4,3)$, $A=(0,3)$. On line $BC$ ($x=4$), $CE=2$ and $BE>CE$ give $E=(4,-2)$.
+Since $\angle DEF=90^\circ$, $F=E+t(1,2)$ for some real $t$ (the direction $(1,2)$ is perpendicular to $\overrightarrow{DE}=(4,-2)$). The condition $\angle BDF=90^\circ$ gives
+\[\overrightarrow{DB}\cdot\overrightarrow{DF}=(4,3)\cdot(4+t,\,-2+2t)=16+4t-6+6t=0\ \Rightarrow\ t=-1,\]
+so $F=(3,-4)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair D=(0,0),C=(4,0),B=(4,3),A=(0,3),Ep=(4,-2),F=(3,-4),G=F-(Ep-D);
+draw(A--B--C--D--cycle,linewidth(1)); draw(D--Ep--F--G--cycle,blue+linewidth(1));
+draw(B--Ep,dashed); draw(D--B,red); draw(D--F,red);
+pair u=unit(B-D),v=unit(F-D); draw(0.3*u--0.3*u+0.3*v--0.3*v,red);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,E); label("$D$",D,W); label("$E$",Ep,E); label("$F$",F,S); label("$G$",G,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $DE=\sqrt{20}$ and $EF=|t|\sqrt5=\sqrt5$, so the area is $\sqrt{20}\cdot\sqrt5=\boxed{10}$.

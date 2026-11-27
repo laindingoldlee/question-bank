@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h1893429_geometry_angle_bisectors_problem
+% Stable identity: aops-topic-1893429-q01
+\textbf{Angles of $A_1B_1C_1$.} Using inscribed angles on the arcs $AB_1$ and $AC_1$,
+\[\angle B_1A_1C_1=\angle B_1A_1A+\angle AA_1C_1=\angle B_1BA+\angle ACC_1=\dfrac {B}{2}+\dfrac {C}{2}=90^\circ-\dfrac {A}{2},\]
+and similarly at $B_1$ and $C_1$. So if a triangle has angles $\alpha,\beta,\gamma$, the triangle formed by the second intersections of its angle bisectors with the circumcircle has angles $90^\circ-\dfrac{\alpha}{2}$, $90^\circ-\dfrac{\beta}{2}$, $90^\circ-\dfrac{\gamma}{2}$ at the corresponding vertices.
+
+\textbf{Apply twice.} The angle of $A_2B_2C_2$ at $A_2$ is
+\[90^\circ-\dfrac{1}{2}\left(90^\circ-\dfrac {A}{2}\right)=45^\circ+\dfrac {A}{4},\]
+an increasing function of $A$. So the smallest angle of $A_2B_2C_2$ comes from the smallest angle $40^\circ$ of $ABC$ and equals $45^\circ+10^\circ=\boxed{55}$ degrees.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(90), B=dir(250), C=dir(330), A1=dir(290), B1=dir(30), C1=dir(170), A2=dir(100), B2=dir(230), C2=dir(340);
+draw(unitcircle);
+draw(A--B--C--cycle); draw(A1--B1--C1--cycle,blue); draw(A2--B2--C2--cycle,red);
+draw(A--A1,dashed+gray); draw(B--B1,dashed+gray); draw(C--C1,dashed+gray);
+label("$A$",A,dir(80)); label("$B$",B,dir(250)); label("$C$",C,dir(330));
+label("$A_1$",A1,dir(290),blue); label("$B_1$",B1,dir(30),blue); label("$C_1$",C1,dir(170),blue);
+label("$A_2$",A2,dir(110),red); label("$B_2$",B2,dir(230),red); label("$C_2$",C2,dir(345),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

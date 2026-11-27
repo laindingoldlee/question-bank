@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c3h3306731_euclids_elements_error
+% Stable identity: aops-topic-3306731-q01
+\textbf{(a)} Proposition I.42 produces \emph{some} parallelogram $P$ equal to $C$ with an angle equal to $D$; say its sides at that angle are $x$ and $y$. Now copy it to the required place: extend $AB$ beyond $B$ and cut off $BE=x$ (I.3), construct at $B$ an angle $EBG$ equal to $D$ (I.23) with $BG=y$, and complete $BEFG$ by drawing parallels through $E$ and $G$ (I.31). The parallelogram $BEFG$ has the same two sides and the same included angle as $P$, so it splits by a diagonal into two triangles congruent to the two halves of $P$ (SAS, I.4); hence $BEFG$ has the same area as $P$, which equals $C$. So nothing in I.42 needs changing: Euclid's ``let it be placed so that'' silently uses this copying step (equivalently, one may apply I.42 to a triangle equal to $C$ that has first been moved so that one of its vertices is at $B$).
+
+\textbf{(b)} By construction $HF\parallel LK$ and $HL\parallel FK$ (both pairs of lines are parallel to $AE$ and to $BG$), so $HFKL$ is a parallelogram with diagonal $HK$ passing through $B$. The lines $AE$ and $GM$ through $B$ are parallel to its sides and cut it into four parallelograms:
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),Ep=(6.5,0),u=(0.8,1.6);
+pair G=B+u,F=Ep+u,H=A+u;
+pair K=extension(H,B,F,Ep); pair L=extension(H,A,K,K+(1,0)); pair M=extension(G,B,K,K+(1,0));
+fill(G--F--Ep--B--cycle,rgb(0.85,0.9,1)); fill(A--B--M--L--cycle,rgb(1,0.88,0.85));
+draw(H--F--K--L--cycle,linewidth(1)); draw(A--Ep); draw(G--M); draw(H--K,dashed);
+dot(A);dot(B);dot(Ep);dot(G);dot(F);dot(H);dot(K);dot(L);dot(M);
+label("$A$",A,NW); label("$B$",B,NE); label("$E$",Ep,E); label("$G$",G,N); label("$F$",F,NE);
+label("$H$",H,NW); label("$K$",K,SE); label("$L$",L,SW); label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$HGBA$ and $BEKM$ lie along the diagonal, and $GFEB$ and $ABML$ are the two ``complements''.
+
+\emph{Complements are equal (I.43).} A diagonal halves a parallelogram, so
+\[[HFK]=[HLK],\qquad [HGB]=[HAB],\qquad [BEK]=[BMK] .\]
+Triangle $HFK$ is made of triangle $HGB$, parallelogram $GFEB$ and triangle $BEK$; triangle $HLK$ is made of triangle $HAB$, parallelogram $ABML$ and triangle $BMK$. Subtracting the equal pieces gives $[GFEB]=[ABML]$.
+
+Finally, $ABML$ has side $AB$, and its angle at $B$, namely $\angle ABM$, is vertically opposite to $\angle EBG=\angle D$, so it is equal to $\angle D$. Hence $ABML$ is a parallelogram applied to $AB$ in the angle $D$ with area $[BEFG]=[C]$, as required.

@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3405725_da__ae__kc_cm__abbcca___allrussian_mo_1997_regional_r4_83
+% Stable identity: aops-topic-3405725-q01
+Let the side be $1$. Then $AE=1-AD$, so $EC=1-AE=AD$; similarly $CM=1-CK$, so $AM=1-CM=CK$. Thus
+\[CE=AD\qquad\text{and}\qquad CK=AM .\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),C=(4,0),B=(2,2*sqrt(3));
+pair Dp=A+2.5*unit(B-A),Ep=(1.5,0),K=C+3*unit(B-C),M=(3,0);
+pair X=extension(Dp,M,K,Ep);
+draw(A--B--C--cycle);
+draw(Dp--M,blue+linewidth(1));draw(K--Ep,red+linewidth(1));
+draw(arc(X,0.3,degrees(M-X),degrees(Ep-X)),heavygreen);
+dot(A);dot(B);dot(C);dot(Dp);dot(Ep);dot(K);dot(M);dot(X);
+label("$A$",A,SW);label("$B$",B,N);label("$C$",C,SE);
+label("$D$",Dp,NW);label("$E$",Ep,S);label("$K$",K,NE);label("$M$",M,S);
+label("$60^\circ$",X+0.62*unit(unit(M-X)+unit(Ep-X)),heavygreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let $\rho$ be the rotation by $120^\circ$ about the centre of the triangle with $\rho(A)=C$, $\rho(B)=A$, $\rho(C)=B$ (a rotation, since it permutes the vertices cyclically). It maps the side $AB$ onto $CA$ (with $A\mapsto C$) and the side $AC$ onto $CB$ (with $A\mapsto C$). Distances are preserved, so
+\begin{itemize}
+\item $D\in AB$ with $AD=d$ goes to the point of $CA$ at distance $d$ from $C$, which is $E$ (as $CE=AD$);
+\item $M\in AC$ with $AM=m$ goes to the point of $CB$ at distance $m$ from $C$, which is $K$ (as $CK=AM$).
+\end{itemize}
+Hence $\rho$ maps the line $DM$ onto the line $EK$. A rotation by $120^\circ$ turns every line through $120^\circ$, so the lines $DM$ and $KE$ form angles of $120^\circ$ and $60^\circ$; the angle between them is $60^\circ$. $\blacksquare$

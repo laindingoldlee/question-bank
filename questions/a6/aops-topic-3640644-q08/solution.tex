@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3640644_5th_cabri_clubs_1997_round_1_level_2_5_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640644-q08
+Analysis. Suppose $ABCD$ exists. Through $C$ draw the line parallel to $DA$, meeting $AB$ at $X$. Then $AXCD$ is a parallelogram, so $AX=DC=c$, $XC=AD=d$ and $XB=a-c$. So triangle $XBC$ has sides $a-c$, $b$, $d$.
+
+Construction. Construct triangle $XBC$ with $XB=a-c$, $BC=b$, $CX=d$. Extend $BX$ beyond $X$ to $A$ with $XA=c$. Through $C$ draw the line parallel to $AB$ (on the side away from $B$) and mark $D$ on it with $CD=c$ and $D$ on the same side of line $CX$ as $A$, so that $AXCD$ is a parallelogram. Then $AB=a$, $BC=b$, $CD=c$, $DA=XC=d$ and $AB\parallel CD$.
+
+Existence. The construction works exactly when the triangle $XBC$ exists, i.e. when $a-c$, $b$, $d$ satisfy the strict triangle inequalities:
+\[\boxed{|b-d|<a-c<b+d}.\]
+(The trapezoid is then unique up to congruence. If $a=c$ the figure would be a parallelogram, which is not determined by its sides.)
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(7,0),D=(1.5,2.5),C=(4.5,2.5);
+pair X=A+(C-D);
+draw(A--B--C--D--cycle); draw(C--X,blue);
+fill(X--B--C--cycle,paleblue); draw(X--B--C--cycle,blue);
+draw(A--B--C--D--cycle);
+dot(X);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$X$",X,S);
+label("$c$",(D+C)/2,N);label("$c$",(A+X)/2,S);label("$a-c$",(X+B)/2,S);label("$d$",(A+D)/2,W);label("$d$",(X+C)/2,W,blue);label("$b$",(B+C)/2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3762453_cmm_2026_team_round
+% Stable identity: aops-topic-3762453-q06
+Let $K$ be the symmedian point and $\ell$ its polar with respect to $\Omega$ (the Lemoine axis). The polar of $A'$ passes through $A$ (as $A'A$ is tangent) and through the pole of $BC$ (as $A'\in BC$), so it is the $A$-symmedian $AK$; hence $A'$ lies on the polar of $K$, i.e.\ $A'\in\ell$, and $A'$ is the pole of $AK$. Likewise $B'$, $C'\in\ell$ are the poles of $BK$, $CK$. Write $t_B$ for the tangent at $B$ and $U_B=t_B\cap\ell$; it is the pole of $BK$, so $U_B=B'$. Similarly $t_C\cap\ell=C'$ and $t_A\cap\ell=A'$.
+
+\emph{The second intersection of $\Omega_A$ with $\ell$.} $\Omega_A$ and $\Omega$ are tangent at $B$, so $t_B$ is tangent to $\Omega_A$ too, and the power of $U_B=B'$ with respect to $\Omega_A$ is $B'B^2=\operatorname{pow}_\Omega(B')$. Since $\ell$ meets $\Omega_A$ at $A'$ and a second point $X_A$, we get $\overline{B'A'}\cdot\overline{B'X_A}=\operatorname{pow}_\Omega(B')$. Put a coordinate on $\ell$ with origin at the foot $Y_0$ of the perpendicular from the centre, so $\operatorname{pow}_\Omega(y)=y^2+c$ with $c=\operatorname{pow}_\Omega(Y_0)$. With $A'=\alpha$, $B'=\beta$, $X_A=x$: $(\alpha-\beta)(x-\beta)=\beta^2+c$, i.e.
+\[x(\beta-\alpha)+\alpha\beta+c=0. \tag{1}\]
+Cyclically, $X_B$ and $X_C$ satisfy (1) for the pairs $(\beta,\gamma)$ and $(\gamma,\alpha)$, where $C'=\gamma$.
+
+\emph{The map $\varphi:\alpha\mapsto\beta\mapsto\gamma\mapsto\alpha$.} Transfer to the pencil of lines through $K$ via poles: $\alpha,\beta,\gamma$ correspond to $KA,KB,KC$. Let $\varphi$ be the projectivity of the pencil with $KA\mapsto KB\mapsto KC\mapsto KA$ (it exists, and $\varphi^3$ fixes three lines, so $\varphi^3=\mathrm{id}$). Let $\sigma$ be the involution of conjugate lines through $K$; on $\ell$ it is $y\mapsto-\dfrac{c}{y}$, and $\sigma(KA)=KA'$. Cutting by $BC$, the cross-ratio $(KA,KB;KC,KA')$ equals $(D_A,B;C,A')$ where $D_A=AK\cap BC$; since $(B,C;D_A,A')=-1$ (the symmedian foot and $A'$ divide $BC$ internally and externally in the ratio $c^2:b^2$), this cross-ratio is $\dfrac{1}{2}$. In the same way $(KB,KC;KA,KB')=\dfrac{1}{2}$. Hence $\varphi(KA')=KB'$, i.e.\ $\varphi\sigma=\sigma\varphi$ on $KA$, and similarly on $KB$, $KC$; two projectivities agreeing on three lines are equal, so $\varphi$ commutes with $\sigma$.
+
+\emph{Conclusion.} On $\ell$, a projectivity commuting with $y\mapsto-\dfrac {c}{y}$ has the form $y\mapsto\dfrac{py-c}{y+p}$ (it is not the identity). So $\beta(\alpha+p)=p\alpha-c$, which is (1) with $x=p$; the same holds for $(\beta,\gamma)$ and $(\gamma,\alpha)$. Therefore $X_A=X_B=X_C$ is the point of $\ell$ with coordinate $p$, and it lies on all three circles. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(1.0000,0.0000), B=(0.1700,0.9854), C=(-0.3073,-0.9516), Ap=(1.0000,4.3540), Bp=(1.9355,0.6809);
+draw(unitcircle,black+linewidth(0.8)); draw(A--B--C--cycle);
+draw(circle((0.4655,2.6992),1.7390),blue); draw(circle((0.2199,0.6809),1.7156),red); draw(circle((2.9151,0.0000),1.9151),deepgreen);
+draw(Ap--Bp,gray+dashed); draw(A--Ap,gray); draw(B--Bp,gray);
+dot(A); dot(B); dot(C); dot(Ap); dot(Bp); dot((1.7265,1.5016),red);
+label("$A$",A,E); label("$B$",B,NW); label("$C$",C,S); label("$A'$",Ap,NE); label("$B'$",Bp,E);
+label("$X$",(1.7265,1.5016),NE,red); label("$\Omega$",dir(-60),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

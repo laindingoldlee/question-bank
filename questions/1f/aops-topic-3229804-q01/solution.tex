@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3229804_2021_pogime_sample_3__possible__14__2n__n__1_is_divisible_by_pq
+% Stable identity: aops-topic-3229804-q01
+Since $p,q<2n$, both divide $(2n)!$. So the condition is $n!\equiv-1$ modulo $p$ and modulo $q$.
+
+\emph{Reformulation.} For a prime $\ell>n$ write $k=\ell-1-n\ge0$. By Wilson's theorem $-1\equiv(\ell-1)!=n!\cdot(n+1)\cdots(\ell-1)$, and $(n+1)\cdots(\ell-1)\equiv(-k)(-k+1)\cdots(-1)=(-1)^kk!\pmod\ell$. Hence
+\[n!\equiv-1\pmod\ell\iff(-1)^kk!\equiv1\pmod\ell\iff\ell\mid k!-(-1)^k .\]
+For $k=0$ this always holds ($\ell=n+1$, Wilson). For the larger prime $q$ we have $k=q-1-n\ge1$, and $q<2n$ gives $k\le\dfrac{q-3}{2}$.
+
+\emph{Values of $k!-(-1)^k$:} $k=1:2$; $k=2:1$; $k=3:7$; $k=4:23$; $k=5:121=11^2$; $k=6:719$; $k=7:5041=71^2$; $k=8:40319=23\cdot1753$.
+
+\emph{Bound.} Suppose $pq<437$. Since $p,q>n$, $n^2<pq<437$ forces $n\le20$, so $q<2n\le40$ and $k\le\dfrac{q-3}{2}\le18$; also $q$ is a prime factor of $k!-(-1)^k$ with $q>k$. For $k\le8$ the list gives the candidates $(k,q)=(3,7)$, $(4,23)$, $(5,11)$, $(8,23)$; for $k\ge9$ we need $q\ge2k+3\ge21$, so $q\in\{23,29,31,37\}$, $n=q-1-k\ge\dfrac{q+1}{2}$ and $n<p\le\dfrac{436}{q}$. For $q=29,31,37$ this gives $p\le15,14,11$ but $n\ge15,16,19$, impossible. For $q=23$ we need $k\le10$, so $k\in\{9,10\}$; but $9!+1\equiv10$ and $10!-1\equiv20\pmod{23}$, so $23$ divides neither. Checking the candidates with $k\le8$:
+\begin{itemize}
+\item $(3,7)$: $n=3$, and we need a prime $p$ with $3<p<7$, i.e. $p=5$, where $k=1$ fails.
+\item $(5,11)$: $n=5$, but $q<2n=10$ fails.
+\item $(8,23)$: $n=14$, $p\in\{17,19\}$ with $k=2$ or $4$; $k=2$ fails and $k=4$ needs $p\mid23$. Fails.
+\item $(4,23)$: $n=18$, and $p=19=n+1$ works by Wilson.
+\end{itemize}
+So the smallest value is $pq=19\cdot23=\boxed{437}$, with $n=18$. (Check: $18!\equiv-1\pmod{19}$, and modulo $23$, $22!=18!\cdot19\cdot20\cdot21\cdot22\equiv18!\cdot(-4)(-3)(-2)(-1)=24\cdot18!\equiv18!$, so $18!\equiv-1\pmod{23}$ as well.)

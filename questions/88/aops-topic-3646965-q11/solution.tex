@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3646965_2024_smt_guts_round_4_9__stanford_math_tournament
+% Stable identity: aops-topic-3646965-q11
+The smallest and largest primes below $100$ are $2$ and $97$, so every vertex lies in the square $Q=[2,97]^2$ of side $95$. A triangle inside a square of side $s$ has area at most $\dfrac{s^2}{2}$: the horizontal line through the middle vertex (by height) cuts the triangle into two triangles with a common horizontal base of length at most $s$ and heights adding up to at most $s$. So the largest possible area is $\dfrac{95^2}{2}$, and it is attained, for example by $(2,2)$, $(97,2)$, $(2,97)$.
+
+By Pick's theorem the number of lattice points in or on such a triangle is
+\[I+B=\left(\text{Area}-\dfrac {B}{2}+1\right)+B=\dfrac{95^2}{2}+\dfrac {B}{2}+1,\]
+where $B$ is the number of lattice points on the boundary. The number of lattice points on a segment between lattice points, not counting one endpoint, is the gcd of the coordinate differences. Each edge of such a triangle has coordinate differences of absolute value at most $95$, so each edge contributes at most $95$ and $B\le3\cdot95=285$. Equality holds for the right triangle $(2,2),(97,2),(2,97)$, whose three edges have differences $(95,0)$, $(0,95)$, $(95,-95)$. Since the area is the same for all these triangles, the most lattice points occur when $B=285$. Then the count is
+\[\dfrac{9025}{2}+\dfrac{285}{2}+1=4655+1=\boxed{4656}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw((2,2)--(97,2)--(97,97)--(2,97)--cycle,gray+dashed);
+filldraw((2,2)--(97,2)--(2,97)--cycle,lightblue,blue);
+dot((2,2)); dot((97,2)); dot((2,97));
+label("$(2,2)$",(2,2),SW); label("$(97,2)$",(97,2),SE); label("$(2,97)$",(2,97),NW);
+label("$95$",(49.5,2),S); label("$95$",(2,49.5),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3729222_2025_stanford_math_tournament_guts_rounds_15
+% Stable identity: aops-topic-3729222-q19
+In each layer the centres form an equilateral triangle of side $2$, with circumradius $\rho=\dfrac{2}{\sqrt3}$, centred on the cylinder's axis (the wall is tangent to all three spheres). Seen from above, the top triangle must be the bottom one rotated by $60^\circ$, so that each top centre lies above the midpoint direction between two bottom centres.
+
+Two centres in different layers that are $60^\circ$ apart around the axis are at horizontal distance $2\rho\sin30^\circ=\rho=\dfrac{2}{\sqrt3}$. Tangent spheres have centres $2$ apart, so the vertical distance $h$ between the layers satisfies
+\[h^2+\dfrac{4}{3}=4\quad\Longrightarrow\quad h=\sqrt{\dfrac{8}{3}}=\dfrac{2\sqrt6}{3}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=2/sqrt(3)+1; real h=2*sqrt(6)/3;
+draw(ellipse((0,0),R,0.35*R)); draw(ellipse((0,2+h),R,0.35*R));
+draw((-R,0)--(-R,2+h)); draw((R,0)--(R,2+h));
+real rho=2/sqrt(3);
+for(int i=0;i<3;++i){pair c=(rho*Cos(90+120*i),0.35*rho*Sin(90+120*i)+1); draw(circle(c,1),gray);}
+for(int i=0;i<3;++i){pair c=(rho*Cos(30+120*i),0.35*rho*Sin(30+120*i)+1+h); draw(circle(c,1),blue);}
+draw((R+0.4,0)--(R+0.4,2+h),Arrows); label("$2+\dfrac{2\sqrt6}{3}$",(R+0.4,1+h/2),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The bases are tangent to the layers, so they lie $1$ below the bottom centres and $1$ above the top centres. The height is $\boxed{2+\dfrac{2\sqrt6}{3}}$.

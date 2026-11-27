@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3516926_what_is_the_length_of_the_trajectory_of_this_moving_point_q
+% Stable identity: aops-topic-3516926-q01
+$O$ is the centre of the octahedron. Place it at the origin with vertices $(\pm\sqrt2,0,0)$, $(0,\pm\sqrt2,0)$, $(0,0,\pm\sqrt2)$ (edge $2$). The face with vertices $(\sqrt2,0,0)$, $(0,\sqrt2,0)$, $(0,0,\sqrt2)$ lies in the plane $x+y+z=\sqrt2$, at distance $\dfrac{\sqrt2}{\sqrt3}=\sqrt{\dfrac{2}{3}}$ from $O$, with foot $G$ the centroid of the face.
+
+The points $Q$ of this plane with $OQ=1$ form the circle with centre $G$ and radius $\sqrt{1-\dfrac{2}{3}}=\dfrac{1}{\sqrt3}$. The inradius of an equilateral triangle of side $2$ is $\dfrac{2}{2\sqrt3}=\dfrac{1}{\sqrt3}$, so this circle is exactly the incircle of the face; it lies in the face and touches the three edges at their midpoints (which are at distance $1$ from $O$). So on each of the $8$ faces the locus is the incircle, of length $\dfrac{2\pi}{\sqrt3}$, and the whole path has length
+\[8\cdot\dfrac{2\pi}{\sqrt3}=\boxed{\dfrac{16\sqrt3\,\pi}{3}}.\]
+The figure shows one face with its incircle, which touches the edges at their midpoints. (The curve is the intersection of the surface with the sphere of radius $1$ about $O$, which touches all $12$ edges at their midpoints: eight circles, each two on adjacent faces touching at an edge midpoint.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real sd=2; pair A=(0,0), B=(sd,0), C=sd*dir(60);
+pair G=(A+B+C)/3; real r=1/sqrt(3);
+draw(A--B--C--cycle); draw(circle(G,r),blue);
+dot(G); dot((A+B)/2); dot((B+C)/2); dot((C+A)/2);
+label("$G$",G,SW); label("$2$",(A+B)/2,S);
+label("$r=\dfrac{1}{\sqrt3}$",G+(0,0.32));
+label("one face",C,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

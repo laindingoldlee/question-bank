@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3892051_geometry_angles
+% Stable identity: aops-topic-3892051-q01
+Here $\angle B=33^\circ$, $\angle C=57^\circ$, $\angle AEB=90^\circ-15^\circ=75^\circ$, so $\angle AEJ=75^\circ-21^\circ=54^\circ$. Let $C'$ be the reflection of $C$ in line $AB$; it lies on line $CA$ beyond $A$, with $AC'=AC$, and $\angle AC'D=\angle ACD=24^\circ$, so $\angle ADC'=\angle ADC=66^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7.5cm);
+defaultpen(fontsize(10pt));
+real u=10; pair A=(0,0),B=(u,0),C=(0,u*Tan(33)),Ep=(0,u*Tan(15)),D=(C.y*Tan(24),0),Cp=(0,-C.y);
+real r=abs(C-Ep); pair J=Ep+r*dir(degrees(B-Ep)-21);
+draw(A--B--C--cycle,linewidth(1)); draw(B--Ep); draw(C--D); draw(arc(Ep,r,-80,95),gray+dashed);
+draw(A--Cp,dotted); draw(Cp--J,red+dashed); draw(Ep--J,blue); draw(D--J,red);
+dot(J); dot(Cp);
+label("$A$",A,W); label("$B$",B,SE); label("$C$",C,N); label("$E$",Ep,W); label("$D$",D,S); label("$J$",J,N); label("$C'$",Cp,W);
+label("$15^\circ$",B,(-3.2,0.6),fontsize(7pt)); label("$24^\circ$",C,(0.6,-3.4),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Take $AB=1$, so $AE=\tan15^\circ$ and $AC=\tan33^\circ$. Then
+\[\dfrac{EC}{EC'}=\dfrac{\tan33^\circ-\tan15^\circ}{\tan33^\circ+\tan15^\circ}=\dfrac{\sin18^\circ}{\sin48^\circ},\]
+using $\tan x\pm\tan y=\dfrac{\sin(x\pm y)}{\cos x\cos y}$.
+
+Let the ray from $C'$ through $D$ meet the ray from $E$ with $\angle AEX=54^\circ$ (towards $B$) at $X$. In triangle $EC'X$ the angles are $54^\circ$ at $E$, $24^\circ$ at $C'$ and $102^\circ$ at $X$, so by the law of sines
+\[\dfrac{EX}{EC'}=\dfrac{\sin24^\circ}{\sin102^\circ}=\dfrac{\sin24^\circ}{\cos12^\circ}.\]
+These two ratios are equal: $\sin18^\circ\cos12^\circ=\sin24^\circ\sin48^\circ$ is equivalent to $\dfrac{\sin30^\circ+\sin6^\circ}{2}=\dfrac{\cos24^\circ-\cos72^\circ}{2}$, i.e. $\cos24^\circ-\cos84^\circ-\cos72^\circ=\dfrac{1}{2}$; and indeed $\cos24^\circ-\cos84^\circ=2\sin54^\circ\sin30^\circ=\cos36^\circ$, while $\cos36^\circ-\cos72^\circ=\dfrac{1}{2}$.
+
+Hence $EX=EC$, so $X$ is the point of the circle with $\angle XEB=21^\circ$ inside triangle $ABE$, i.e. $X=J$. Therefore $J$ lies on line $C'D$, beyond $D$, and
+\[\angle JDB=\angle ADC'=\boxed{66^\circ}.\]

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h1891358_2018_prermo_p17_ad_abde17_bcef10acdf12_ac__df_
+% Stable identity: aops-topic-1891358-q01
+Place the two triangles on top of each other with $A=D$, $B=E$ and the sides $AC$, $DF$ along the same ray. Then $C$ and $F$ are the two points of that ray at distance $10$ from $B$ (they differ because $AC\ne DF$): this is the ambiguous case of SSA.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(15,8),C=(21,0),Cp=(9,0);
+draw(A--B--C--cycle); draw(B--Cp,red);
+draw(arc(A,2.2,0,degrees(B)));
+dot(A);dot(B);dot(C);dot(Cp,red);
+label("$A=D$",A,SW); label("$B=E$",B,N); label("$C$",C,SE); label("$F$",Cp,S,red);
+label("$17$",(A+B)/2,NW); label("$10$",(B+C)/2,NE); label("$10$",(B+Cp)/2,W,red);
+label("$9$",(A+Cp)/2,S); label("$12$",(Cp+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the law of cosines in triangle $ABX$ with $BX=10$ and $AX=x$,
+\[10^2=17^2+x^2-2\cdot17\,x\cos A\iff x^2-34\cos A\,x+189=0 .\]
+So $AC$ and $DF$ are the two roots of this quadratic, and by Vieta's formulas $AC\cdot DF=189$. Therefore
+\[(AC+DF)^2=(AC-DF)^2+4\,AC\cdot DF=144+756=900,\qquad AC+DF=\boxed{30}.\]
+(So $AC=21$, $DF=9$ and $\cos A=\dfrac{30}{34}=\dfrac{15}{17}$; for example $A=(0,0)$, $B=(15,8)$, $C=(21,0)$, $F=(9,0)$.)

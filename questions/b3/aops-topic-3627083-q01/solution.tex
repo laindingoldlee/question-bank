@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3627083_iimc_2021_ks3_a9
+% Stable identity: aops-topic-3627083-q01
+Let $x=\angle FAE$ and $AC=1$. Triangle $ACF$ is isosceles ($CA=CF$), so $\angle CFA=x$ and the exterior angle $\angle FCE=2x$. Triangle $CFE$ is isosceles ($FC=FE$), so $\angle FEC=2x$ and $CE=2\cos2x$. Also $\angle BAC=\angle BAF+\angle FAC=4x$, so $\angle BCA=4x$ and $\angle ABC=180^\circ-8x$, which needs $x<22.5^\circ$.
+
+In triangle $ABE$ the angles at $A$ and $E$ are $4x$ and $2x$, so by the law of sines, with $AE=1+2\cos2x$ and $\sin6x=\sin2x\,(3-4\sin^22x)=\sin2x\,(1+2\cos4x)$,
+\[AB=\dfrac{AE\sin2x}{\sin6x}=\dfrac{1+2\cos2x}{1+2\cos4x}.\]
+In the isosceles triangle $ABC$, $AB=\dfrac{1}{2\cos4x}$. Equating,
+\[2\cos4x\,(1+2\cos2x)=1+2\cos4x\iff4\cos4x\cos2x=1\iff\cos6x+\cos2x=\dfrac{1}{2} .\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real x=18;
+pair A=(0,0), C=(1,0), F=(1+Cos(2x),Sin(2x)), Ep=(1+2*Cos(2x),0), B=(0.5,0.5*Tan(4x));
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--Ep,linewidth(0.9)); draw(B--Ep,linewidth(0.9));
+draw(A--F,blue); draw(C--F,blue);
+dot(A);dot(B);dot(C);dot(F);dot(Ep);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,S); label("$F$",F,NE); label("$E$",Ep,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For $x=18^\circ$: $\cos108^\circ+\cos36^\circ=\cos36^\circ-\cos72^\circ=\dfrac{1+\sqrt5}{4}-\dfrac{\sqrt5-1}{4}=\dfrac{1}{2}$. The function $\cos6x+\cos2x$ is strictly decreasing on $0<x<22.5^\circ$ (its derivative $-6\sin6x-2\sin2x$ is negative there), so this is the only solution: $\angle FAE=\boxed{18^\circ}$.

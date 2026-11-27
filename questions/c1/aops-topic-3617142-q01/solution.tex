@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3617142_angle_bisector_medians
+% Stable identity: aops-topic-3617142-q01
+Put $A$ at the origin with the bisector $AN$ along the positive $x$-axis, and let $\angle BAN=\angle NAC=\theta$, $AB=c$, $AC=b$:
+\[B=c(\cos\theta,\sin\theta),\quad C=b(\cos\theta,-\sin\theta),\quad K=(3,0),\quad H=(c\cos\theta,0).\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real u=10, v=sqrt(7); real b=u+v, c=u-v; real cs=6*u/(u*u-v*v); real th=aCos(cs);
+pair A=(0,0), B=c*dir(th), C=b*dir(-th), Np=(6,0), K=(3,0), H=(c*cs,0), M=(B+C)/2;
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--Np,blue); draw(A--M,gray); draw(B--K,deepgreen); draw(B--H,dashed);
+draw(M--K,red); draw(M--H,red+linewidth(1));
+dot(K); dot(H); dot(M); dot(Np);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,S); label("$N$",Np,NE); label("$K$",K,S); label("$H$",H,NW); label("$M$",M,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Write $u=\dfrac{b+c}{2}$, $v=\dfrac{b-c}{2}$, so $bc=u^2-v^2$ and $M=\dfrac{B+C}{2}=(u\cos\theta,\,-v\sin\theta)$. The length of the bisector is $AN=\dfrac{2bc\cos\theta}{b+c}$, so $AN=6$ gives $(u^2-v^2)\cos\theta=6u$.
+
+Now
+\[MH^2=(u\cos\theta-c\cos\theta)^2+v^2\sin^2\theta=v^2\cos^2\theta+v^2\sin^2\theta=v^2,\]
+and
+\[MK^2=(u\cos\theta-3)^2+v^2\sin^2\theta=(u^2-v^2)\cos^2\theta-6u\cos\theta+9+v^2=9+v^2,\]
+using $(u^2-v^2)\cos^2\theta=6u\cos\theta$. Hence $MK^2=\left(\dfrac{AN}{2}\right)^2+MH^2$, so $16=9+MH^2$ and $MH=\boxed{\sqrt7}$.
+
+(Geometrically, $MH=\dfrac{|AC-AB|}{2}$: reflecting $B$ in $AN$ gives a point $B'$ on $AC$ with $H$ the midpoint of $BB'$, and $MH$ is a midline of triangle $BB'C$.)

@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3641240_2024_pvmt_geometry_round__poolesville_math_tournament
+% Stable identity: aops-topic-3641240-q06
+Put $D=(0,0)$, line $AC$ as the $x$-axis and $B=(0,h)$ with $h>0$. Then $AC=2h$. Write $A=(2\cos\varphi,0)$ with $h=2\sin\varphi$, $0<\varphi<\pi$ (since $AB=2$). Then $C=(2\cos\varphi\pm4\sin\varphi,0)$, and the smaller value of $BC$ comes from the minus sign (with $\varphi<\dfrac{\pi}{2}$; the other case is symmetric):
+\[BC^2=(2\cos\varphi-4\sin\varphi)^2+4\sin^2\varphi=4+16\sin^2\varphi-16\sin\varphi\cos\varphi=12-8(\cos2\varphi+\sin2\varphi).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real ph=22.5*pi/180; pair D=(0,0),B=(0,2*sin(ph)),A=(2*cos(ph),0),C=(2*cos(ph)-4*sin(ph),0);
+draw(A--B--C--cycle); draw(B--D,blue); draw(D--C,dashed);
+draw((0.08,0)--(0.08,0.08)--(0,0.08));
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,SE);label("$B$",B,N);label("$C$",C,S);label("$D$",D,SW);label("$2$",(A+B)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\cos2\varphi+\sin2\varphi\le\sqrt2$, with equality at $\varphi=\dfrac{\pi}{8}$,
+\[BC^2\ge12-8\sqrt2=\left(2\sqrt2-2\right)^2 ,\qquad BC\ge2\sqrt2-2 .\]
+So $a=2$, $b=2$, $c=2$ and $100abc=\boxed{800}$. (At the minimum the angle at $C$ is obtuse and $D$ lies on the extension of $AC$ beyond $C$; "altitude to $AC$" must be read as the perpendicular to the line $AC$.)

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3717558_ab2c__gi__ab__2018_german_lwm_22
+% Stable identity: aops-topic-3717558-q01
+Both $G$ and $I$ lie inside the triangle, on the same side of $AB$. Since $G\ne I$, the line $GI$ is parallel to $AB$ exactly when $G$ and $I$ have the same distance from $AB$.
+
+Let $K$ be the area and $h_c$ the altitude from $C$. The incentre is at distance $r=\dfrac{2K}{a+b+c}$ from $AB$. The centroid divides the median from $C$ in the ratio $2:1$, so its distance from $AB$ is $\dfrac{h_c}{3}=\dfrac{2K}{3c}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(3+6*Cos(100),sqrt(27)*Sin(100));
+real a=abs(B-C),bb=abs(C-A),c=abs(A-B);
+pair I=(a*A+bb*B+c*C)/(a+bb+c),G=(A+B+C)/3;
+real r=I.y;
+draw(A--B--C--cycle,linewidth(1)); draw(circle(I,r),blue);
+draw(G--I,red); draw((G.x,0)--G,dotted); draw((I.x,0)--I,dotted); draw(C--(C.x,0),dashed);
+dot(G); dot(I);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$G$",G,NE); label("$I$",I,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Therefore
+\[GI\parallel AB\iff\dfrac{2K}{a+b+c}=\dfrac{2K}{3c}\iff a+b+c=3c\iff a+b=2c .\]
+$\blacksquare$

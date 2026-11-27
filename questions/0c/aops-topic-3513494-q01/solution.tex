@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3513494_pmo25_areas_i14_length_of_an_ax
+% Stable identity: aops-topic-3513494-q01
+Use coordinates $B=(0,0)$, $C=(21,0)$. From $x^2+y^2=169$ and $(x-21)^2+y^2=400$ we get $A=(5,12)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(21,0),A=(5,12),H=(5,20/3);
+pair P=(209/18,0);
+pair Q=extension(P,H,A,B);
+pair dir1=rotate(90)*(H-P);
+pair X=extension(Q,Q+dir1,A,(5,0));
+draw(A--B--C--cycle);
+draw(A--(5,0),gray); draw(C--H,gray);
+draw(P--Q,blue); draw(Q--X,red); draw(P--H,blue);
+draw(((C+H)/2)--P,dashed);
+dot(H);dot(P);dot(Q);dot(X);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$H$",H,E);
+label("$P$",P,S);label("$Q$",Q,W);label("$X$",X,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The orthocentre.} The altitude from $A$ is $x=5$. The altitude from $B$ is perpendicular to $\overrightarrow{AC}=(16,-12)$, i.e. the line $4x=3y$, so $H=\left(5,\dfrac{20}{3}\right)$.
+
+\textbf{The point $P$.} $P=(p,0)$ is equidistant from $C$ and $H$:
+\[(p-21)^2=(p-5)^2+\dfrac{400}{9}\iff -32p=-416+\dfrac{400}{9}\iff p=13-\dfrac{25}{18}=\dfrac{209}{18}.\]
+\textbf{The point $Q$.} $H-P=\left(-\dfrac{119}{18},\dfrac{120}{18}\right)$, so line $PH$ has direction $(-119,120)$ and its points are $\left(\dfrac{209}{18}-119\sigma,\ 120\sigma\right)$. Line $AB$ is $y=\dfrac{12}{5}x$, so $600\sigma=\dfrac{12\cdot209}{18}-1428\sigma$, giving $\sigma=\dfrac{209}{3042}$ and
+\[Q=\left(\dfrac{209\cdot50}{3042},\ \dfrac{120\cdot209}{3042}\right)=\left(\dfrac{5225}{1521},\ \dfrac{4180}{507}\right).\]
+\textbf{The point $X$.} The line through $Q$ perpendicular to $PQ$ has direction $(120,119)$. It meets $x=5$ when $120w=5-\dfrac{5225}{1521}=\dfrac{2380}{1521}$, i.e. $w=\dfrac{119}{9126}$, so
+\[X_y=\dfrac{4180}{507}+\dfrac{119^2}{9126}=\dfrac{75240+14161}{9126}=\dfrac{89401}{9126}=\dfrac{529}{54}.\]
+Therefore $AX=12-\dfrac{529}{54}=\dfrac{119}{54}$, with $\gcd(119,54)=1$, and $p+q=\boxed{173}$.

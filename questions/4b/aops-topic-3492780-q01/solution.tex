@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3492780_maths_problem
+% Stable identity: aops-topic-3492780-q01
+Write $S=\sum a_i$; then $p=S^2$, so we must find the possible $S$ (call them \emph{good}); since $p=S^2$ increases with $S$, $p_{2025}=S_{2025}^2$ where $S_{2025}$ is the $2025$th good number.
+
+\textbf{Reformulation.} Since $a^3-a=6\dbinom{a+1}{3}$ and ones contribute nothing to it, $S$ is good iff there are integers $a_i\ge2$ with
+\[\sum\dbinom{a_i+1}{3}=N:=\dfrac{S(S-1)}{6}\qquad\text{and}\qquad\sum a_i\le S\]
+(then pad with $S-\sum a_i$ ones). Call $\sum a_i$ the \emph{cost}; the available values $\dbinom{a+1}{3}$ are $1,4,10,20,35,\ldots$ for $a=2,3,4,5,6,\ldots$
+
+\textbf{Necessary conditions.} $N$ must be an integer, i.e. $6\mid S(S-1)$, i.e. $S\not\equiv2\pmod3$. Also $S=7$ fails: $N=7$ must be written with parts $1$ and $4$ ($10>7$), i.e. $4+1+1+1$ (cost $9$) or seven $1$s (cost $14$), both exceeding $7$.
+
+\textbf{Greedy representation.} For $M\ge0$ let $g(M)$ be the cost of the greedy representation (repeatedly subtract the largest $\dbinom{a+1}{3}\le M$). If $a$ is the first choice, the remainder is $r<\dbinom{a+2}{3}-\dbinom{a+1}{3}=\dbinom{a+1}{2}$, so $r\le\dfrac{a(a+1)}{2}-1$ and $g(M)=a+g(r)$.
+
+\emph{Claim: $g(M)\le2\sqrt{3M}$.} For $M\le9$ check: $g=0,2,4,6,3,5,7,9,6,8$ for $M=0,\ldots,9$, all $\le2\sqrt{3M}$. For $M\ge10$ the first choice has $a\ge4$; with $u=2\sqrt{3r}$ (induction gives $g(r)\le u$) we need $(a+u)^2\le12M=2(a^3-a)+u^2$, i.e. $u\le a^2-1-\dfrac {a}{2}$, which follows from $u^2=12r\le6a^2+6a-12\le\left(a^2-1-\dfrac {a}{2}\right)^2$ for $a\ge4$.
+
+\emph{Large $S$.} Let $S\ge48$, $S\not\equiv2\pmod 3$. Then $N\ge\dfrac{48\cdot47}{6}=376\ge\dbinom{14}{3}=364$, so the first greedy part has $a\ge13$. By the claim,
+\[g(N)\le a+\sqrt{6a^2+6a-12}<a+\sqrt6\left(a+\dfrac{1}{2}\right)=:X .\]
+For $a\ge13$ one checks $X^2<11.91a^2+8.49a+1.52\le a^3-a$ (true at $a=13$, where $2124.7<2184$, and the gap grows). Since $\dbinom{a+1}{3}\le N$ means $a^3-a\le S^2-S$, we get $X(X-1)<X^2\le S(S-1)$, hence $g(N)<X<S$. So every such $S$ is good.
+
+\emph{Small $S$.} $S=1,3,4,6$ use $\{1\}$, $\{1,2\}$, $\{2,2\}$, $\{1,2,3\}$. For $9\le S\le46$, $S\not\equiv2\pmod3$, the greedy parts (cost $\le S$) are:
+$9$: $4,2,2$; $10$: $4,3,2$; $12$: $5,2,2$; $13$: $5,3,2,2$; $15$: $6$; $16$: $6,3,2$; $18$: $6,4,3,2,2$; $19$: $7,2$; $21$: $7,4,3$; $22$: $7,5,2$; $24$: $8,3,3$; $25$: $8,4,3,2,2$; $27$: $8,5,4,2,2,2$; $28$: $9,3,2,2$; $30$: $9,5,3,2$; $31$: $9,6$; $33$: $10,4,2$; $34$: $10,5,2,2$; $36$: $10,6,4$; $37$: $11,2,2$; $39$: $11,5,3,2,2,2$; $40$: $11,6,3,2$; $42$: $12,2$; $43$: $12,4,3,2$; $45$: $12,6,3,3,2$; $46$: $12,7,2,2,2$.
+(For instance $S=9$: $\dbinom53+1+1=12=\dfrac{9\cdot8}{6}$, cost $8\le9$, giving $1,2,2,4$: sum $9$, cubes $1+8+8+64=81$.)
+
+\textbf{Conclusion.} $S$ is good iff $S\not\equiv2\pmod3$ and $S\neq7$. Up to $3039$ there are $1013$ multiples of $3$ and $1013$ numbers $\equiv1\pmod3$; removing $7$ leaves $2025$ good numbers, the largest being $3039$. Hence
+\[p_{2025}=3039^2=\boxed{9235521}.\]

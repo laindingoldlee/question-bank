@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3804920_graphing_inequalities_to_maximize_a_linear_expression
+% Stable identity: aops-topic-3804920-q01
+(a) The region is the quadrilateral with corners $(0,0)$, $(4,0)$, $(3,1)$, $(0,2)$ (the lines $x+y=4$ and $x+3y=6$ meet at $(3,1)$):
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph; pair O=(0,0),A=(4,0),B=(3,1),C=(0,2);
+fill(O--A--B--C--cycle,paleblue); draw(O--A--B--C--cycle,blue+linewidth(1)); draw((-0.2,0)--(5,0),Arrow); draw((0,-0.2)--(0,3),Arrow);
+draw((5,0)--(-0.6,2.8),red+dashed); dot(B,red); label("$(3,1)$",B,NE); label("$(4,0)$",A,S); label("$(0,2)$",C,W); label("$x+2y=5$",(4.2,0.4),NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+At the corners $P=0,4,5,4$. The level lines $x+2y=k$ are parallel; moving them outward, the last one touching the region is $x+2y=5$ through $(3,1)$. So the maximum is $\boxed{5}$, at $(3,1)$.
+
+(b) On a segment from $U$ to $V$, the points are $U+t(V-U)$, $0\le t\le1$, and $f=px+qy$ takes the values $f(U)+t\,(f(V)-f(U))$, a linear function of $t$; so the maximum of $f$ on the segment is at an endpoint. Now take any point $X$ of the polygon and draw any line through it; it meets the boundary at two points $U,V$ on edges, with $X$ between them, so $f(X)\le\max(f(U),f(V))$. Each of $U$, $V$ lies on an edge, whose endpoints are corners, so $f(U)$ and $f(V)$ are at most the value at some corner. Hence no point beats the best corner. (The same argument gives the minimum at a corner.)

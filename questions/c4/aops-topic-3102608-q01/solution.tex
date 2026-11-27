@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3102608_help_meeeeeeeeeeeeee
+% Stable identity: aops-topic-3102608-q01
+Use coordinates with the midpoint of $BC$ at the origin: $B=(-1,0)$, $C=(1,0)$, $A=(u,v)$ with $v\neq0$, $D=(d,0)$, $-1<d<1$; the condition on the angles $B,C$ means $u\neq\pm1$. The circumcentre is $O=(0,k)$ with $k=\dfrac{u^2+v^2-1}{2v}$ (from $OA=OB$).
+
+The perpendicular bisector of $BD$ is $x=\dfrac{d-1}{2}$, and line $AB$ is $y=\dfrac{v(x+1)}{u+1}$, so $I=\left(\dfrac{d-1}{2},\ \dfrac{v(d+1)}{2(u+1)}\right)$. Similarly $J=\left(\dfrac{d+1}{2},\ \dfrac{v(d-1)}{2(u-1)}\right)$.
+
+For lines with direction vectors $\mathbf a,\mathbf b$, the tangent of the directed angle from the first to the second is $\dfrac{\mathbf a\times\mathbf b}{\mathbf a\cdot\mathbf b}$. Line $IA$ has direction $\mathbf a=(u+1,v)$, and $\overrightarrow{IO}=\left(-\dfrac{d-1}{2},\ k-\dfrac{v(d+1)}{2(u+1)}\right)$. Then
+\[\mathbf a\times\overrightarrow{IO}=(u+1)k-\dfrac{v(d+1)}{2}+\dfrac{v(d-1)}{2}=(u+1)k-v=\dfrac{(u-1)\left((u+1)^2+v^2\right)}{2v},\]
+using $2vk(u+1)-2v^2=(u+1)(u^2-1)+v^2(u-1)=(u-1)\left((u+1)^2+v^2\right)$, and
+\[\mathbf a\cdot\overrightarrow{IO}=\dfrac{-(d-1)(u+1)^2+(u+1)(u^2+v^2-1)-v^2(d+1)}{2(u+1)}=\dfrac{(u-d)\left((u+1)^2+v^2\right)}{2(u+1)}.\]
+Hence
+\[\tan\angle(IA,IO)=\dfrac{(u-1)(u+1)}{v(u-d)}=\dfrac{u^2-1}{v(u-d)}\]
+(when $u=d$ the angle is $90^\circ$). The same computation with $C$ in place of $B$ (direction $(u-1,v)$ for $AC$, and $J$, which is obtained by replacing $(u+1,d-1,d+1)$ with $(u-1,d+1,d-1)$) gives
+\[\tan\angle(JA,JO)=\dfrac{(u+1)(u-1)}{v(u-d)}=\dfrac{u^2-1}{v(u-d)}.\]
+So the directed angles $\angle(IA,IO)$ and $\angle(JA,JO)$ are equal modulo $180^\circ$, which is exactly the condition for $A,O,I,J$ to be concyclic (the four points are not collinear, as $I\in AB$ and $J\in AC$ are distinct from $A$ in general; if $I$ or $J$ coincides with $A$ the statement is trivial).
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(-1,0), C=(1,0), A=(-0.25,1.45), D=(0.3,0);
+real k=(A.x^2+A.y^2-1)/(2*A.y); pair O=(0,k);
+pair Ip=extension(A,B,((D.x-1)/2,0),((D.x-1)/2,1));
+pair Jp=extension(A,C,((D.x+1)/2,0),((D.x+1)/2,1));
+draw(circle(O,abs(A-O)),gray);
+draw(A--B--C--cycle);
+draw(((D.x-1)/2,0)--Ip,dashed); draw(((D.x+1)/2,0)--Jp,dashed);
+draw(Ip--D--Jp,gray);
+pair ctr=extension((A+Ip)/2,(A+Ip)/2+rotate(90)*(Ip-A),(A+Jp)/2,(A+Jp)/2+rotate(90)*(Jp-A));
+draw(circle(ctr,abs(A-ctr)),blue);
+dot(O); dot(Ip); dot(Jp); dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S);
+label("$O$",O,NE); label("$I$",Ip,W); label("$J$",Jp,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3627808_saimc_2019_ks3_a11
+% Stable identity: aops-topic-3627808-q01
+Let $AD=t$, so $DC=60$, $\angle ADB=60^\circ$ and $\angle ADC=120^\circ$. By the law of cosines,
+\[AB^2=196+t^2-14t,\qquad AC^2=3600+t^2+60t .\]
+The area of $ABC$ equals the area of $ABD$ plus $ADC$, i.e. $\dfrac{1}{2}\cdot74\cdot t\sin60^\circ=\dfrac{37\sqrt3}{2}t$; it also equals $\dfrac{1}{2}AB\cdot AC\sin150^\circ=\dfrac{AB\cdot AC}{4}$. So $AB\cdot AC=74\sqrt3\,t$. The law of cosines at $A$ now gives
+\[74^2=AB^2+AC^2-2AB\cdot AC\cos150^\circ=AB^2+AC^2+\sqrt3\cdot74\sqrt3\,t,\]
+\[5476=3796+2t^2+46t+222t\iff t^2+134t-840=0\iff(t-6)(t+140)=0 .\]
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+real k=0.07;
+pair D=(0,0), B=(-14*k,0), C=(60*k,0), A=(-3*k,3*sqrt(3)*k);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D,blue);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S);
+label("$14$",(B+D)/2,S); label("$60$",(D+C)/2,S); label("$\scriptstyle 60^\circ$",D,dir(150));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $t=6$. Check: then $AB^2=148$, $AC^2=3996$ and $AB\cdot AC=\sqrt{591408}=444\sqrt3=74\sqrt3\cdot6$, consistent. The area is
+\[\dfrac{37\sqrt3}{2}\cdot6=\boxed{111\sqrt3}.\]

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3476542_circle_geometry_2
+% Stable identity: aops-topic-3476542-q01
+A circle of radius $13$ touching the $x$-axis has centre $(h,\pm13)$. It passes through $(0,8)$, which lies above the axis, so the circle lies above the axis and the centre is $(h,13)$. The condition is
+\[h^2+(13-8)^2=13^2\iff h^2=144\iff h=\pm12 .\]
+So there are exactly two such circles, with centres $(12,13)$ and $(-12,13)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O1=(12,13),O2=(-12,13),Pp=(0,8),Qp=(0,18);
+draw((-27,0)--(27,0),Arrow); draw((0,-2)--(0,30),Arrow);
+draw(circle(O1,13),blue); draw(circle(O2,13),blue);
+draw(Pp--Qp,red+1);
+draw(O1--Pp,gray+dashed); draw(O1--(12,0),gray+dashed);
+dot(O1);dot(O2);dot(Pp);dot(Qp);
+label("$(12,13)$",O1,E); label("$(-12,13)$",O2,W); label("$(0,8)$",Pp,SE); label("$(0,18)$",Qp,NE);
+label("$x$",(27,0),S); label("$y$",(0,30),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The circles are reflections of each other in the $y$-axis, so their common chord lies on the $y$-axis. Putting $x=0$ in $(x-12)^2+(y-13)^2=169$ gives $(y-13)^2=25$, so $y=8$ or $y=18$. The common chord joins $(0,8)$ and $(0,18)$ and has length $\boxed{10}$.

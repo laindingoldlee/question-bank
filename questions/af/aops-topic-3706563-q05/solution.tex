@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3706563_variety_geometry
+% Stable identity: aops-topic-3706563-q05
+Let $\angle ABC=\beta$ and $\angle ACB=\gamma$, so $\beta-\gamma=45^\circ$ and $\angle BAC=180^\circ-\beta-\gamma$. (Since $\beta>\gamma$ we have $AC>AB=AD$, so $D$ is indeed on segment $AC$.)
+
+Triangle $ABD$ is isosceles with $AB=AD$, so
+\[\angle ADB=\dfrac{180^\circ-\angle BAC}{2}=\dfrac{\beta+\gamma}{2}.\]
+Angle $ADB$ is an exterior angle of triangle $BDC$, so $\angle ADB=\angle DCB+\angle CBD=\gamma+\angle CBD$. Therefore
+\[\angle CBD=\dfrac{\beta+\gamma}{2}-\gamma=\dfrac{\beta-\gamma}{2}=\boxed{22.5^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real Bang=80, Cang=35;
+pair B=(0,0), C=(6,0);
+pair A=extension(B,B+dir(Bang),C,C+dir(180-Cang));
+pair D=A+length(B-A)*unit(C-A);
+draw(A--B--C--cycle); draw(B--D,blue);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE);
+label("$\beta$",B+(0.55,0.2)); label("$\gamma$",C+(-0.85,0.17));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

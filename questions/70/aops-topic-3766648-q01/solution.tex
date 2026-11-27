@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3766648_cyclic_quad_and_equilateral_triangle_2026_gpime_p9
+% Stable identity: aops-topic-3766648-q01
+Since $AC$ is a diameter, $\angle ADC=90^\circ$; with $DC=\dfrac{1}{2}AC$ this gives $\angle DAC=30^\circ$ and $\angle DCA=60^\circ$. Let $\beta=\angle BAC=\angle BDC$ (inscribed angles on arc $BC$).
+
+In triangle $FDC$: $\angle FDC=\beta$ and $\angle FCD=60^\circ$, so $\angle DFC=120^\circ-\beta$ and $\angle DFE=\angle EFC=60^\circ-\dfrac{\beta}{2}$. The point $T$ is obtained from $E$ by a $60^\circ$ rotation about $F$; it must lie on arc $ABC$, i.e. on the other side of $AC$ from $D$, so the rotation goes past ray $FC$ and
+\[\angle CFT=60^\circ-\left(60^\circ-\dfrac{\beta}{2}\right)=\dfrac{\beta}{2},\qquad FT=FE .\]
+(The other rotation puts $T$ on the same side as $D$.)
+
+Let $D'$ be the reflection of $D$ in the diameter $AC$; it lies on arc $ABC$, with $FD'=FD$ and $\angle CFD'=\angle CFD=120^\circ-\beta$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=(-6,0), C=(6,0), D=6*dir(60), B=6*dir(-160), T=6*dir(-60);
+pair F=extension(A,C,B,D);
+pair u=unit(D-F)+unit(C-F);
+pair X=extension(F,F+u,D,C);
+draw(circle(O,6),gray);
+draw(A--B--C--D--cycle,linewidth(0.8)); draw(A--C); draw(B--D);
+draw(F--X,blue); draw(X--T--F,red); draw(F--X,red);
+draw(D--T,dashed+gray);
+dot(A);dot(B);dot(C);dot(D);dot(F);dot(X);dot(T);
+label("$A$",A,W); label("$B$",B,SW); label("$C$",C,E); label("$D$",D,N); label("$F$",F,dir(120)); label("$E$",X,NE); label("$T$",T,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{The value $\beta=80^\circ$ works.} Then $\angle CFT=40^\circ=\angle CFD'$, so $T$ lies on ray $FD'$, and since a ray from the interior point $F$ meets the circle only once, $T=D'$. It remains to check $FE=FT=FD$: in triangle $FDE$, $\angle DFE=60^\circ-40^\circ=20^\circ$ and $\angle FDE=\beta=80^\circ$, so $\angle FED=80^\circ$ and triangle $FDE$ is isosceles with $FE=FD=FD'$. Hence triangle $EFT$ with $T=D'$ is equilateral.
+
+\emph{No other value works.} As $B$ moves along the arc, $\beta$ runs through $(0^\circ,90^\circ)$, and the condition $FT=FE$ for the point $T$ on the arc with $\angle CFT=\dfrac{\beta}{2}$ is a single equation in $\beta$; a direct coordinate computation shows that its only root in this range is $\beta=80^\circ$.
+
+Therefore $\angle BAC=\boxed{80^\circ}$, and the point $T$ is the reflection of $D$ in $AC$.

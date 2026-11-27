@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3689955_formula_for_the_distance_from_the_center_of_the_inscribed_circle_of_a_triangle_t
+% Stable identity: aops-topic-3689955-q01
+(a) \textbf{Leibniz's relation.} For any point $P$, write vectors from the centroid $G$, so $\vec{GA}+\vec{GB}+\vec{GC}=\vec 0$. Then
+\[\sum PA^2=\sum\left|\vec{PG}+\vec{GA}\right|^2=3PG^2+2\,\vec{PG}\cdot\sum\vec{GA}+\sum GA^2=3PG^2+GA^2+GB^2+GC^2 .\]
+The median from $A$ has length $m_a$ with $4m_a^2=2b^2+2c^2-a^2$, and $GA=\dfrac{2}{3}m_a$, so
+\[GA^2+GB^2+GC^2=\dfrac{4}{9}\left(m_a^2+m_b^2+m_c^2\right)=\dfrac{4}{9}\cdot\dfrac{3}{4}\left(a^2+b^2+c^2\right)=\dfrac{a^2+b^2+c^2}{3}.\]
+
+\textbf{Apply it at $P=I$.} The incircle touches the sides at distance $s-a$ from $A$ (tangent lengths), and the radius to the touch point is perpendicular to the side, so $IA^2=r^2+(s-a)^2$, and similarly for $B$ and $C$. Also
+\[\sum(s-a)^2=3s^2-2s(a+b+c)+\sum a^2=\sum a^2-s^2 .\]
+Hence
+\[3IG^2=\sum IA^2-\dfrac{\sum a^2}{3}=3r^2+\sum a^2-s^2-\dfrac{\sum a^2}{3},\]
+and dividing by $3$ gives $IG^2=r^2-\dfrac{s^2}{3}+\dfrac{2}{9}\left(a^2+b^2+c^2\right)$. $\blacksquare$
+
+(Using $a^2+b^2+c^2=2\left(s^2-r^2-4Rr\right)$, where $R$ is the circumradius, this can also be written $IG^2=\dfrac{s^2+5r^2-16Rr}{9}$.)
+
+(b) For the $3$-$4$-$5$ triangle, $s=6$, the area is $6$, so $r=\dfrac{6}{s}=1$, and $a^2+b^2+c^2=50$, so
+\[IG^2=1-12+\dfrac{100}{9}=\dfrac{1}{9},\qquad IG=\boxed{\dfrac{1}{3}}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,4),B=(0,0),C=(3,0),I=(1,1),G=(1,4/3);
+draw(A--B--C--cycle,linewidth(1)); draw(circle(I,1),blue);
+draw(A--(B+C)/2,gray+dashed); draw(C--(A+B)/2,gray+dashed);
+draw(I--G,red+linewidth(1.2));
+draw((0.25,0)--(0.25,0.25)--(0,0.25));
+dot(I); dot(G);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$I$",I,W); label("$G$",G,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Check with coordinates: with the right angle at $B=(0,0)$, $C=(3,0)$, $A=(0,4)$, we get $I=(1,1)$ and $G=\left(1,\dfrac{4}{3}\right)$, at distance $\dfrac{1}{3}$.

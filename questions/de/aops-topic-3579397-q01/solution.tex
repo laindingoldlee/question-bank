@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3579397_challenge_problem_in_similar_triangles
+% Stable identity: aops-topic-3579397-q01
+By the Pythagorean theorem $BC=\sqrt{15^2-9^2}=12$. Also $BD=9-2=7$ and $CE=15-\dfrac{12}{5}=\dfrac{63}{5}$.
+
+It remains to find $DE$. Let $F$ be the foot of the perpendicular from $D$ to $AC$. Triangles $AFD$ and $ABC$ are similar (common angle $A$, right angles at $F$ and $B$), so
+\[AF=AD\cdot\dfrac{AB}{AC}=2\cdot\dfrac{3}{5}=\dfrac{6}{5} .\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,9),C=(12,0);
+pair D=(0,7),Ep=A+(12/5)/15*(C-A);
+draw(A--B--C--cycle);
+fill(B--C--Ep--D--cycle,lightblue+opacity(0.4));
+draw(B--C--Ep--D--cycle,blue+1);
+draw((0,0.7)--(0.7,0.7)--(0.7,0));
+pair Fp=A+(6/5)/15*(C-A); draw(D--Fp,dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(Fp);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,W);label("$E$",Ep,NE);label("$F$",Fp,NE);
+label("$2$",(A+D)/2,W);label("$7$",(D+B)/2,W);label("$12$",(B+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $FE=AE-AF=\dfrac{12}{5}-\dfrac{6}{5}=\dfrac{6}{5}=AF$, so $DF$ is the perpendicular bisector of $AE$ and $DE=DA=2$. (Equivalently, by the law of cosines with $\cos A=\dfrac{3}{5}$: $DE^2=4+\dfrac{144}{25}-2\cdot2\cdot\dfrac{12}{5}\cdot\dfrac{3}{5}=4$.)
+
+The perimeter is
+\[BC+CE+ED+DB=12+\dfrac{63}{5}+2+7=\boxed{\dfrac{168}{5}} .\]

@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3552444_geometry
+% Stable identity: aops-topic-3552444-q01
+Since $OA=OB$, triangle $AOB$ is isosceles and $\angle OAB=\angle OBA=\dfrac{180^\circ-37^\circ}{2}=71.5^\circ$.
+
+In the trapezium $OABC$ the parallel sides are $AB$ and $OC$, with $C$ on the same side of $OA$ as $B$. Alternate angles give $\angle BOC=\angle OBA=71.5^\circ$, so $\angle AOC=37^\circ+71.5^\circ=108.5^\circ$. Triangle $AOC$ is isosceles ($OA=OC$), so
+\[\angle OAC=\angle OCA=\dfrac{180^\circ-108.5^\circ}{2}=35.75^\circ.\]
+
+$D$ is on the perpendicular bisector of $OC$, so $DO=DC$ and $\angle DOC=\angle DCO=35.75^\circ$. Then $\angle AOD=108.5^\circ-35.75^\circ=72.75^\circ$ and, in triangle $AOD$,
+\[\angle ODA=180^\circ-72.75^\circ-35.75^\circ=71.5^\circ=\angle OBA.\]
+The segment $OA$ subtends equal angles at $D$ and $B$, which lie on the same side of $OA$, so $A$, $O$, $D$, $B$ are concyclic. In this circle $\angle OBD=\angle OAD=35.75^\circ$ (both subtend $OD$), hence
+\[\angle ABD=\angle ABO+\angle OBD=71.5^\circ+35.75^\circ=\boxed{107.25^\circ}.\]
+(The posted version asked for the last two digits of $100x$ where $x=\angle ABD$: $100x=10725$, giving $25$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=dir(108.5), B=dir(71.5), C=dir(0);
+pair D=extension(A,C,(0.5,-1),(0.5,1));
+draw(unitcircle,gray);
+draw(O--A--B--C--cycle);
+draw(A--C,blue); draw(B--D,red); draw(O--D,dashed); draw(O--B,gray);
+draw((0.5,-0.15)--(0.5,0.75),deepgreen+dashed);
+dot(O);dot(A);dot(B);dot(C);dot(D);
+label("$O$",O,SW); label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,E); label("$D$",D,(1,0.45));
+label("$37^\circ$",0.3*dir(90),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

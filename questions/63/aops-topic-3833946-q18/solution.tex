@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c3h3833946_2026_abmc_team_round
+% Stable identity: aops-topic-3833946-q18
+Rotate by $90^\circ$ about $A$, taking $B$ to $C$ and $X$ to $X'$. Then $AX'=6$, $CX'=BX=4$, $\angle AX'C=135^\circ$, and triangle $AXX'$ is right isosceles, so $XX'=6\sqrt2$ and $\angle AX'X=45^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real L=sqrt(52+24*sqrt(2)); pair A=(0,0),B=(L,0),C=(0,L); real an=acos((L^2+36-16)/(12*L)); pair X=6*dir(degrees(an)); pair Xp=rotate(90,A)*X;
+draw(A--B--C--cycle,linewidth(1)); draw(A--X--B,blue); draw(A--Xp--C,red); draw(X--Xp,dashed); draw(X--C,gray);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$X$",X,NE);label("$X'$",Xp,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $\angle XX'C=135^\circ-45^\circ=90^\circ$ and $CX^2=XX'^2+X'C^2=72+16=\boxed{88}$.

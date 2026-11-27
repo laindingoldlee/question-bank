@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3646971_2024_smt_guts_round_5_9__stanford_math_tournament
+% Stable identity: aops-topic-3646971-q14
+Put the base centre at the origin and the apex at height $12$. The base vertices are at distance $5\sqrt2$ from the axis, so the circumradius $R$ satisfies $R^2=50+(12-R)^2$, giving $R=\dfrac{194}{24}=\dfrac{97}{12}$; the centre $O$ is at height $12-R=\dfrac{47}{12}$.
+
+Take the cross-section through the axis perpendicular to one face. The face appears as the line through the apex $(0,12)$ and the midpoint $(5,0)$ of a base edge, $12x+5y=60$. The distance from $O=\left(0,\dfrac{47}{12}\right)$ to it is
+\[d=\dfrac{\left|60-5\cdot\dfrac{47}{12}\right|}{13}=\dfrac{485}{156}.\]
+The plane of the face cuts off from the ball $S$ a cap of height $R-d$, lying outside the pyramid. The largest ball inside this cap that touches the plane has the cap height as its diameter: its centre lies on the perpendicular from $O$ to the plane, and a ball of radius $\rho$ there that touches the plane fits in $S$ iff $d+2\rho\le R$. Its point of contact is the foot of the perpendicular from $O$, which lies inside the face. So the largest radius is
+\[\rho=\dfrac{R-d}{2}=\dfrac{1}{2}\left(\dfrac{1261}{156}-\dfrac{485}{156}\right)=\dfrac{776}{312}=\boxed{\dfrac{97}{39}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real R=97/12; pair O=(0,47/12);
+pair T=(0,12), L=(-5,0), Rr=(5,0);
+draw(circle(O,R),gray);
+draw(T--L--Rr--cycle);
+pair n=(12,5)/13; real d=485/156; real rho=(R-d)/2;
+pair c=O+(d+rho)*n;
+filldraw(circle(c,rho),lightblue,blue);
+draw(O--O+d*n,dashed); dot(O); label("$O$",O,W);
+label("$12$",(0,6),W); draw((0,0)--T,gray+dashed);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

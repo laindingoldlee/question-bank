@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c3h3647482_2025_emcc_speed_accuracy_test__exeter_math_club_competition
+% Stable identity: aops-topic-3647482-q19
+Let $R$ be the radius. The perpendicular from $O$ to a chord at distance $d$ bisects it, so the chord subtends a central angle $2\alpha$ with $\cos\alpha=\dfrac {d}{R}$, and the triangle formed by $O$ and the chord has area $d\sqrt{R^2-d^2}$. Since $O$ is inside, the four central angles add up to $360^\circ$:
+\[\alpha_1+\alpha_2+\alpha_3+\alpha_4=180^\circ,\qquad \cos\alpha_1=\dfrac{5}{R},\ \cos\alpha_2=\cos\alpha_4=\dfrac{4}{R},\ \cos\alpha_3=\dfrac{3}{R} .\]
+So $\alpha_1+\alpha_3=180^\circ-2\alpha_2$ and $\cos(\alpha_1+\alpha_3)=-\cos2\alpha_2=1-\dfrac{32}{R^2}$. Expanding the left side,
+\[\dfrac{15-\sqrt{(R^2-25)(R^2-9)}}{R^2}=\dfrac{R^2-32}{R^2}\quad\Longrightarrow\quad\sqrt{(R^2-25)(R^2-9)}=47-R^2 .\]
+Squaring: $R^4-34R^2+225=R^4-94R^2+2209$, so $60R^2=1984$ and $R^2=\dfrac{496}{15}$ (and $47-R^2=\dfrac{209}{15}>0$, so the squaring added nothing). Then
+\[R^2-25=\dfrac{121}{15},\quad R^2-16=\dfrac{256}{15},\quad R^2-9=\dfrac{361}{15},\]
+and the area is
+\[5\cdot\dfrac{11}{\sqrt{15}}+2\cdot4\cdot\dfrac{16}{\sqrt{15}}+3\cdot\dfrac{19}{\sqrt{15}}=\dfrac{55+128+57}{\sqrt{15}}=\dfrac{240}{\sqrt{15}}=\boxed{16\sqrt{15}} .\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=sqrt(496/15);
+real[] d={5,4,3,4};
+pair O=(0,0);
+real t=90; pair[] V;
+for(int i=0;i<4;++i){ V.push(R*dir(t)); t-=2*aCos(d[i]/R); }
+draw(circle(O,R),gray);
+draw(V[0]--V[1]--V[2]--V[3]--cycle,linewidth(1));
+string[] nm={"$A$","$B$","$C$","$D$"};
+for(int i=0;i<4;++i){ pair M=(V[i]+V[(i+1)%4])/2; draw(O--M,dashed+blue); label("$"+string(d[i])+"$",0.55*M,(i==0?E:(i==2?W:N)),blue); label(nm[i],V[i],unit(V[i])); }
+dot(O); label("$O$",O,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

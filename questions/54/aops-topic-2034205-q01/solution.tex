@@ -1,0 +1,39 @@
+% Source: https://artofproblemsolving.com/community/c4h2034205_collinearity_circumcenter_and_circumircle_related__kharkiv_city_x_2016__ukr
+% Stable identity: aops-topic-2034205-q01
+We use directed angles between lines modulo $180^\circ$; it suffices to prove $\angle(AB,AE)=\angle(AB,AO)$.
+
+\emph{The line $AO$.} In the acute triangle, $O$ lies inside the angle $BAC$ and $\angle OAB=90^\circ-\angle C$ (triangle $AOB$ is isosceles with apex angle $2\angle C$). In directed form this is the standard relation $\angle(AB,AO)=90^\circ+\angle(CB,CA)$.
+
+\emph{The line $AE$.} Since $A,B,D,E$ are concyclic, $\angle(EB,EA)=\angle(DB,DA)=\angle(BC,AD)$, and $EB\perp AD$. Hence
+\[\angle(AD,AE)=\angle(AD,EB)+\angle(EB,EA)=90^\circ+\angle(BC,AD).\]
+Since $AD$ bisects angle $A$, $\angle(AB,AD)=\angle(AD,AC)$. Therefore
+\[\angle(AB,AE)=\angle(AB,AD)+\angle(AD,AE)=\angle(AD,AC)+90^\circ+\angle(BC,AD)=90^\circ+\angle(BC,AC)=90^\circ+\angle(CB,CA).\]
+So $\angle(AB,AE)=\angle(AB,AO)$: the lines $AE$ and $AO$ coincide, and $A,O,E$ are collinear. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2000,4.5000);
+pair B=(0.0000,0.0000);
+pair C=(6.0000,0.0000);
+pair D=(2.4868,0.0000);
+pair Ep=(3.3976,0.9716);
+pair O=(3.0000,1.6100);
+draw(circle((1.2434,2.0784),2.4220),blue); draw(circle((3.0000,1.6100),3.4047),gray+dashed);
+draw(A--B--C--cycle); draw(A--D); draw(B--Ep,heavygreen);
+draw(A--Ep,red+linewidth(0.9));
+dot(A);
+label("$A$",A,N);
+dot(B);
+label("$B$",B,W);
+dot(C);
+label("$C$",C,E);
+dot(D);
+label("$D$",D,S);
+dot(Ep);
+label("$E$",Ep,S);
+dot(O);
+label("$O$",O,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

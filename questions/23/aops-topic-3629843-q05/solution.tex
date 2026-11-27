@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3629843_series_of_three_common_model_in_geometry
+% Stable identity: aops-topic-3629843-q05
+\emph{(a)} $\angle BEC=\angle BFC=90^\circ$, so $B,C,E,F$ lie on the circle with diameter $BC$, and $\angle AEF=180^\circ-\angle FEC=\angle ABC$. With the common angle $A$, triangles $AEF$ and $ABC$ are similar.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair ft(pair P,pair A,pair B){pair d=B-A; return A+dot(P-A,d)/dot(d,d)*d;}
+pair cc(pair A,pair B,pair C){pair m1=(A+B)/2,m2=(A+C)/2; return extension(m1,m1+rotate(90)*(B-A),m2,m2+rotate(90)*(C-A));}
+pair sec(pair P,pair Q,pair O){pair d=Q-P; real t=-2*dot(P-O,d)/dot(d,d); return P+t*d;}
+pair B=(0,0),C=(4,0),A=(1.3,2.9);
+pair D=ft(A,B,C),Ep=ft(B,C,A),F=ft(C,A,B),H=extension(A,D,B,Ep),O=cc(A,B,C); real R=abs(A-O); pair M=(B+C)/2;
+
+pair Ip=extension(Ep,F,A,H); pair P=extension(Ip,Ip+(1,0),A,B), Q=extension(Ip,Ip+(1,0),B,Ep); pair M2=(A+H)/2;
+draw(A--B--C--cycle,linewidth(1));draw(A--D,gray); draw(B--Ep,gray); draw(C--F,gray);draw(Ep--F,blue); draw(P--Q,red); draw(B--M2,deepgreen+dashed); draw(C--M2,deepgreen+dashed);
+dot(A); label("$A$",A,N);dot(B); label("$B$",B,SW);dot(C); label("$C$",C,SE);dot(D); label("$D$",D,S);dot(Ep); label("$E$",Ep,NE);dot(F); label("$F$",F,W);dot(H); label("$H$",H,E);dot(Ip); label("$I$",Ip,NE);dot(P); label("$P$",P,W);dot(Q); label("$Q$",Q,E);dot(M2); label("$M$",M2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Place $D$ at the origin with $BC$ on the $x$-axis: $B=(-b,0)$, $C=(c,0)$, $A=(0,a)$ with $a,b,c>0$; the triangle is acute, so $a^2>bc$, and $AB<AC$ means $b<c$. The orthocentre is $H=(0,h)$ with $h=\dfrac{bc}{a}$ (indeed $(b,h)\cdot(c,-a)=bc-ah=0$, so $BH\perp AC$), and $0<h<a$. Put $m=\dfrac{c-b}{2}$, so $M=(m,0)$ is the midpoint of $BC$; the circumcentre is $O=(m,k)$ with $k=\dfrac{a-h}{2}$ (it is equidistant from $B$, $C$ and $A$: $(m+b)^2+k^2=m^2+(k-a)^2$ reduces to $bc=ah$). The points $E$, $F$ lie on the circle with diameter $BC$, $x^2+y^2-2mx-bc=0$, and on the circle with diameter $AH$, $x^2+(y-a)(y-h)=0$; subtracting, line $EF$ is
+\[(a+h)y-2mx=2bc .\]
+
+\emph{(b)} Putting $x=0$ in the equation of $EF$ gives $I=(0,i)$ with $i=\dfrac{2bc}{a+h}=\dfrac{2ah}{a+h}$, so $h<i<a$. The line $y=i$ meets $AB$ (the line $x=-b\left(1-\dfrac {y}{a}\right)$) at $P$ with $x_P=-\dfrac{b(a-i)}{a}=-\dfrac{b(a-h)}{a+h}$, and meets $BE$ (the line $BH$, $x=-b\left(1-\dfrac {y}{h}\right)$) at $Q$ with $x_Q=\dfrac{b(i-h)}{h}=\dfrac{b(a-h)}{a+h}$. So $IP=IQ=\dfrac{b(a-h)}{a+h}$.
+
+\emph{(c)} $M=\left(0,\dfrac{a+h}{2}\right)$ lies on $AD$, so $MI$ is the line $AD\perp BC$. Also $(I-B)\cdot(C-M)=(b,i)\cdot\left(c,-\dfrac{a+h}{2}\right)=bc-ah=0$, so $BI\perp MC$. Thus $I$ lies on two altitudes of triangle $BMC$ and is its orthocentre.

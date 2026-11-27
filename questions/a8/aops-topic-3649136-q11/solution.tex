@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3649136_2024_gmc__gunn_math_competition_team_divisions_a_adv_b_starters
+% Stable identity: aops-topic-3649136-q11
+Put $O=(0,0)$ and the square $[-3,3]^2$ with $CD$ on $y=-3$, so $E=(0,-3)$. The condition $OX^2=4EX^2$ is
+\[x^2+y^2=4\left(x^2+(y+3)^2\right)\iff x^2+y^2+8y+12=0\iff x^2+(y+4)^2=4,\]
+a circle with centre $K=(0,-4)$ and radius $2$ (an Apollonius circle). Inside the square ($y\ge-3$) lies only the cap of this circle above the chord $y=-3$, at distance $1$ from $K$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw((-3,-3)--(3,-3)--(3,3)--(-3,3)--cycle,linewidth(1));
+pair O=(0,0),Ep=(0,-3),K=(0,-4); real x0=sqrt(3);
+fill(arc(K,2,30,150)--cycle,lightblue);
+draw(circle(K,2),blue+dashed); dot(O); dot(Ep); dot(K);
+label("$O$",O,N); label("$E$",Ep,SW); label("$K$",K,S); label("$D$",(-3,-3),SW); label("$C$",(3,-3),SE); label("$A$",(-3,3),NW); label("$B$",(3,3),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The chord subtends a central angle of $2\arccos\dfrac{1}{2}=120^\circ$, so the cap has area
+\[\dfrac{120}{360}\pi\cdot2^2-\dfrac{1}{2}\cdot2^2\sin120^\circ=\dfrac{4\pi}{3}-\sqrt3\approx2.46,\]
+which is the smaller region. The answer is $\boxed{\dfrac{4\pi}{3}-\sqrt3}$.

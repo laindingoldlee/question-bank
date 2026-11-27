@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2750329_computational_geo_acb30o_abp_equilateral_2017_bmt_team_15
+% Stable identity: aops-topic-2750329-q01
+Rotate the plane about $B$ by $60^\circ$ so that $A$ goes to $P$ (the direction that carries $A$ away from $C$), and let $C'$ be the image of $C$. Then $PC'=AC=5$, $BC'=BC=4$, and triangle $BCC'$ is equilateral, so $CC'=4$ and $\angle BC'C=60^\circ$. The rotation preserves angles, so $\angle PC'B=\angle ACB=30^\circ$, and with the configuration on the correct side,
+\[\angle PC'C=\angle PC'B+\angle BC'C=30^\circ+60^\circ=90^\circ .\]
+Hence $CP=\sqrt{PC'^2+CC'^2}=\sqrt{25+16}=\boxed{\sqrt{41}}$.
+
+Check with coordinates: $C=(0,0)$, $B=(4,0)$, $A=\left(\dfrac{5\sqrt3}{2},\dfrac{5}{2}\right)$; rotating $B$ about $A$ by $60^\circ$ gives $P=\left(2+\dfrac{5\sqrt3}{2},\dfrac{5-2\sqrt3}{2}\right)$ on the far side of $AB$, and $CP^2=41$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(4,0),A=5*dir(30);
+pair P=A+rotate(60)*(B-A);
+draw(A--B--C--cycle,linewidth(1)); draw(A--P--B,blue+linewidth(1)); draw(C--P,red+dashed);
+label("$C$",C,SW); label("$B$",B,S); label("$A$",A,N); label("$P$",P,E);
+label("$4$",(2,0),S); label("$5$",A/2,NW); label("$30^\circ$",C+1.6*dir(19),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

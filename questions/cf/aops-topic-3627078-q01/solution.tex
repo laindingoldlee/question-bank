@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3627078_geometric_inequality
+% Stable identity: aops-topic-3627078-q01
+By Heron's formula ($s=21$) the area is $\sqrt{21\cdot8\cdot7\cdot6}=84$. Splitting the triangle into $PAB$, $PBC$, $PCA$:
+\[13d_1+14d_2+15d_3=2\cdot84=168 .\]
+By AM-GM,
+\[(13d_1)(14d_2)(15d_3)\le\left(\dfrac{168}{3}\right)^3=56^3,\]
+so
+\[d_1d_2d_3\le\dfrac{56^3}{13\cdot14\cdot15}=\dfrac{175616}{2730}=\boxed{\dfrac{87808}{1365}}\approx64.33 .\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(14,0), A=(5,12);
+pair ft(pair P, pair U, pair V){ return U+dot(P-U,V-U)/dot(V-U,V-U)*(V-U); }
+draw(A--B--C--cycle,linewidth(0.9));
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$13$",(A+B)/2,W); label("$14$",(B+C)/2,S); label("$15$",(A+C)/2,NE);
+
+pair G=(A+B+C)/3;
+draw(G--ft(G,A,B),blue); draw(G--ft(G,B,C),blue); draw(G--ft(G,C,A),blue);
+draw(A--G,gray+dashed); draw(B--G,gray+dashed); draw(C--G,gray+dashed);
+dot(G,red); label("$G$",G,dir(70));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Equality requires $13d_1=14d_2=15d_3=56$, i.e. the three triangles $PAB,PBC,PCA$ all have area $28$, one third of the total. That happens exactly when $P$ is the centroid $G$. So the maximum is attained at the centroid.

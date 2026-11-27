@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h126063_right_triangle_and_circle
+% Stable identity: aops-topic-126063-q01
+Since $OA\perp AM$ and the circle is tangent to $AM$, it touches $AM$ at $A$, so $OA=19$. Let it touch $PM$ at $T$; then $MT=MA$ (equal tangents) and $OT\perp PM$.
+
+Triangles $PTO$ and $PAM$ are similar (right angles at $T$ and $A$, common angle at $P$). Write $AM=19k$ and $OP=u$, so $AP=u+19$. From the similarity, $\dfrac{OT}{AM}=\dfrac{OP}{PM}=\dfrac{PT}{PA}=\dfrac{1}{k}$, so
+\[PM=ku,\qquad PT=\dfrac{u+19}{k}.\]
+Since $PM=PT+TM=PT+19k$, we get $ku=\dfrac{u+19}{k}+19k$, i.e. $u\left(k^2-1\right)=19\left(k^2+1\right)$, so $u+19=\dfrac{38k^2}{k^2-1}$. The perimeter is
+\[(u+19)+ku+19k=(u+19)(1+k)=152 .\]
+Thus $\dfrac{38k^2(1+k)}{k^2-1}=152$, i.e. $38k^2=152(k-1)$, $k^2-4k+4=0$, $k=2$. Then $u+19=\dfrac{152}{3}$ and $OP=u=\dfrac{95}{3}$, so $m+n=\boxed{98}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real u=95/3; pair A=(0,0), M=(38,0), P=(0,u+19), O=(0,19);
+pair T=M+38*unit(P-M);
+draw(A--M--P--cycle); draw(circle(O,19),blue); draw(O--T,dashed);
+draw((0,2.5)--(2.5,2.5)--(2.5,0));
+dot(O);dot(T);
+label("$A$",A,SW);label("$M$",M,SE);label("$P$",P,N);label("$O$",O,W);label("$T$",T,NE);label("$19$",(O+T)/2,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

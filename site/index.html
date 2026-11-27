@@ -420,6 +420,7 @@ class ClaudeStore {
   setFlag(id, data) { S.flags[id] = data; return this.db.doc("flags/" + id).set(data); }
   clearFlag(id) { delete S.flags[id]; return this.db.doc("flags/" + id).delete(); }
   putImported(id, data) { return this.db.doc("imported/" + id).set(data); }
+  deleteImported(id) { return this.db.doc("imported/" + id).delete(); }
   saveJob(id, data) { return this.db.doc("imports/" + id).set(data); }
   deleteJob(id) { return this.db.doc("imports/" + id).delete(); }
 }
@@ -445,6 +446,7 @@ class LocalStore { // standalone mode: overlay from data/base_state.json + brows
   async setFlag(id, d) { S.flags[id] = d; this.persist(); }
   async clearFlag(id) { delete S.flags[id]; this.persist(); }
   async putImported(id, d) { S.imported[id] = d; this.persist(); syncImported(); }
+  async deleteImported(id) { delete S.imported[id]; this.persist(); }
   async saveJob(id, d) { S.jobs[id] = d; renderTray(); }
   async deleteJob(id) { delete S.jobs[id]; renderTray(); }
 }
@@ -460,7 +462,38 @@ async function syncImported() {
                 qn: src.question_number, ndiag: (m.diagram_previews || []).length, h: (await sha1hex(id))[0], imported: true };
     D.qs.push(q); D.byId.set(id, q);
   }
-  if (ready) { buildStatic(); refreshSoon(); }
+  if (ready) { buildStatic(); refreshSoon(); maybeCleanup(); }
+}
+/* Once Claude folds imported questions into the main data, the page's own copies
+   are redundant: the main data wins. This removes them (owner only) to free the
+   page's database, showing progress in the import tray. Runs once per visit. */
+let cleanupStarted = false;
+function maybeCleanup() {
+  if (cleanupStarted || !ready || !store || !store.deleteImported) return;
+  const ids = Object.keys(S.imported).filter(id => { const q = D.byId.get(id); return q && !q.imported; });
+  if (!ids.length) return;
+  cleanupStarted = true; runCleanup(ids);
+}
+async function runCleanup(ids) {
+  const j = { id: "cleanup", kind: "cleanup", file: "Tidying up old imported copies", total: ids.length, done: 0, added: 0, skipped: 0,
+              failed: [], status: "uploading", started: new Date().toISOString(), cancel: false };
+  JOBS[j.id] = j; renderTray(); updateImportButton();
+  let next = 0; const inflight = new Set();
+  for (;;) {
+    while (!j.cancel && next < ids.length && inflight.size < 96) {
+      const id = ids[next++];
+      const p = writeWithRetry(() => store.deleteImported(id)).then(() => { j.added++; })
+        .catch(e => { j.failed.push(id); if (e && e.code === "invalid_argument") { j.cancel = true; j.message = "Only the site's owner can tidy up. Nothing was lost: the main data already has these questions."; } })
+        .finally(() => { j.done++; inflight.delete(p); renderJobSoon(j); });
+      inflight.add(p);
+    }
+    if (!inflight.size) break;
+    await Promise.race(inflight);
+  }
+  j.status = j.message ? "failed" : j.cancel ? "stopped" : "done";
+  if (j.status === "stopped") j.message = `Stopped after removing ${j.added.toLocaleString()}. The rest are removed next time you open the site.`;
+  LOCALJOBS[j.id] = { ...jobRecord(j), kind: "cleanup" };
+  delete JOBS[j.id]; renderTray(); updateImportButton();
 }
 let refreshTimer = null;
 function refreshSoon() { // many snapshots arrive during an import; redraw at most every 1.5 s
@@ -732,7 +765,9 @@ function texToHtml(src, assets, meta, file, skipDiagrams) {
   // math (kept verbatim for MathJax). An escaped \$ is a literal dollar sign, never a delimiter;
   // MathJax (processEscapes) shows it as "$" in text, and TeX handles it inside math.
   const mathRe = /(?<!\\)\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?<!\\)\$(?:\\.|[^$\\])+?\$|\\begin\{(equation|align|gather|multline|eqnarray|alignat)(\*?)\}[\s\S]*?\\end\{\1\2\}/g;
-  s = s.replace(mathRe, m => put(esc(m)));
+  // MathJax has no \multicolumn: show its content in the first column and pad the rest
+  const fixMath = m => m.replace(/\\multicolumn\{(\d+)\}\{[^{}]*\}\{((?:[^{}]|\{[^{}]*\})*)\}/g, (_, n, x) => x + "&".repeat(Math.max(0, +n - 1)));
+  s = s.replace(mathRe, m => put(esc(fixMath(m))));
   // \boxed{...} written in text mode: LaTeX typesets it as math, so do the same
   s = boxedToMath(s, put);
   s = s.replace(/\\\$/g, () => put("\\$"));
@@ -799,7 +834,7 @@ function parseChoices(par, assets, meta) {
     inMath[i] = m;
   }
   if (m) return null;
-  const MK = /\\(?:textbf|mathrm|mathbf|text)\s*\{\s*\(([A-H])\)\s*\}|\(([A-H])\)/g;
+  const MK = /\\(?:textbf|mathrm|mathbf|text)\s*\{\s*\(([A-H])\)\s*\}|(?<![A-Za-z0-9_^\\)])\(([A-H])\)/g; // plain "(A)" but not P(A) or f(A)
   const marks = []; let mm;
   while ((mm = MK.exec(par))) marks.push({ L: mm[1] || mm[2], s: mm.index, e: mm.index + mm[0].length });
   const a = marks.findIndex(x => x.L === "A"); if (a < 0) return null;
@@ -816,10 +851,13 @@ function parseChoices(par, assets, meta) {
     return st ? out + "$" : out;
   };
   const SEP = String.raw`(?:\s|\\qquad|\\quad|\\hfill|\\[,;: ]|\\\\|~|,|;|\.)`;
+  // trim separators (\qquad, commas, "and", ...) only at the two ends of a piece, including just inside a math group there
   const tidy = x => {
+    const S = SEP + "+";
     for (let k = 0; k < 6; k++) {
-      x = x.replace(new RegExp(String.raw`\$` + SEP + "+", "g"), "$").replace(new RegExp(SEP + String.raw`+\$`, "g"), "$")
-           .replace(/\$\s*\$/g, "").replace(new RegExp("^" + SEP + "+|" + SEP + "+$", "g"), "")
+      x = x.replace(new RegExp("^" + S), "").replace(new RegExp(S + "$"), "")
+           .replace(new RegExp("^\\$" + S), "$").replace(new RegExp(S + "\\$$"), "$")
+           .replace(/^\$\s*\$/, "").replace(/(^|[^\\])\$\s*\$$/, "$1")
            .replace(/^(?:and|or)\s+|\s+(?:and|or)$/g, "");
     }
     return x;
@@ -828,7 +866,9 @@ function parseChoices(par, assets, meta) {
   if (items.some(x => !x.c || (x.c.replace(/\\\$/g, "").match(/\$/g) || []).length % 2)) return null;
   // trailing text after the last choice on a new line stays outside the list
   const html = `<ol class="choices">${items.map(x => `<li><span class="lab">(${x.L})</span><span class="ct">${texToHtml(x.c, assets, meta, "choice")}</span></li>`).join("")}</ol>`;
-  return { prefix: tidy(rebuild(0, run[0].s)), html };
+  // text before (A): drop only an empty math group or separators left at its very end
+  const prefix = rebuild(0, run[0].s).replace(/(?:\s|\\par\b|\\qquad|\\quad|\\\\|~)+$/, "").replace(/(^|[^\\])\$\s*\$$/, "$1");
+  return { prefix, html };
 }
 function textCleanup(s) { // text-mode macros, applied to paragraphs and to list items
   return s.replace(/\\underline\{\\hspace\{[^}]*\}\}|\\rule\{[^}]*\}\{[^}]*\}/g, "______")
@@ -836,6 +876,7 @@ function textCleanup(s) { // text-mode macros, applied to paragraphs and to list
     .replace(/\\(?:noindent|medskip|bigskip|smallskip|centering|par(?![a-z])|newline|hfill|vfill|qquad|quad)(?![a-zA-Z])/g, m => /par|newline/.test(m) ? "\n\n" : " ")
     .replace(/\\\\(\[[^\]]*\])?/g, "<br>").replace(/~/g, "&nbsp;").replace(/---/g, "—").replace(/--/g, "–")
     .replace(/``/g, "“").replace(/''/g, "”").replace(/\\(?:ldots|dots)(?![a-zA-Z])(\{\})?/g, "…")
+    .replace(/\\(?:tiny|scriptsize|footnotesize|small|normalsize|large|Large|LARGE|huge|Huge)(?![a-zA-Z])\s*/g, "")
     .replace(/\\checkmark(?![a-zA-Z])/g, "✓").replace(/\\texttimes(?![a-zA-Z])/g, "×").replace(/\\textasciicircum(?![a-zA-Z])/g, "^")
     .replace(/\\LaTeX(?![a-zA-Z])\\?/g, "LaTeX").replace(/\\TeX(?![a-zA-Z])\\?/g, "TeX")
     .replace(/\\H\{o\}/g, "ő").replace(/\\H\{u\}/g, "ű").replace(/\\"\{?([aouAOU])\}?/g, (_, c) => ({a:"ä",o:"ö",u:"ü",A:"Ä",O:"Ö",U:"Ü"})[c])
@@ -1023,6 +1064,7 @@ function readTexOpts(f) { return { title: $("#tx-title", f).value, order: $("#tx
    Progress shows in the tray and is saved to the database (imports/<job>), so it
    is still visible after closing and reopening the page. */
 const JOBS = {};             // running in this tab: id -> job
+const LOCALJOBS = {};        // finished jobs shown only in this tab (the clean-up)
 const POOL = { active: 0, max: 4, floor: 1, ceiling: 64, ok: 0, lastCut: 0, pauseUntil: 0, pumpTimer: null, waiting: [] };
 function poolPump() {
   const wait = POOL.pauseUntil - Date.now();
@@ -1109,7 +1151,7 @@ async function importZip(file) {
 }
 function jobView(id) { // running jobs in this tab win over the saved copy
   if (JOBS[id]) return { ...JOBS[id], live: true };
-  const r = S.jobs[id]; if (!r) return null;
+  const r = LOCALJOBS[id] || S.jobs[id]; if (!r) return null;
   const stale = (r.status === "uploading" || r.status === "reading") && Date.now() - Date.parse(r.updated || r.started) > 90000;
   return { ...r, id, live: false, status: stale ? "interrupted" : r.status };
 }
@@ -1117,6 +1159,17 @@ function jobHtml(v) {
   const pct = v.total ? Math.round(100 * v.done / v.total) : 0;
   const nf = v.live ? v.failed.length : (v.nfailed || 0);
   const counts = `${(v.added || 0).toLocaleString()} added · ${(v.skipped || 0).toLocaleString()} already in the bank${nf ? ` · ${nf.toLocaleString()} failed` : ""}`;
+  if (v.kind === "cleanup") {
+    const st = v.live || v.status === "uploading" ? ["", `Removing ${(v.done || 0).toLocaleString()} of ${(v.total || 0).toLocaleString()} (${pct}%) · ${Math.floor(POOL.max)} at a time`]
+      : v.status === "done" ? ["ok", `Removed ${(v.added || 0).toLocaleString()} old copies. These questions now load from the main data.`]
+      : [v.status === "failed" ? "bad" : "warn", v.message || v.status];
+    return `<div class="job ${v.status === "done" ? "done" : ""}" data-job="${esc(v.id)}">
+      <div class="jname"><span>${esc(v.file)}</span><span>${pct}%</span></div>
+      <div class="bar-o" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div class="bar-i" style="width:${pct}%"></div></div>
+      <div class="jstate ${st[0]}">${esc(st[1])}</div>
+      <div class="jacts">${v.live ? `<button type="button" class="linkbtn" data-jact="stop">Stop</button>` : `<button type="button" class="linkbtn" data-jact="dismiss">Dismiss</button>`}</div>
+    </div>`;
+  }
   const state = {
     reading: ["", "Reading the ZIP…"],
     uploading: ["", `Uploading ${v.done.toLocaleString()} of ${v.total.toLocaleString()} (${pct}%)${v.live ? ` · ${Math.floor(POOL.max)} at a time` : " in another tab"}`],
@@ -1136,7 +1189,7 @@ function jobHtml(v) {
   </div>`;
 }
 function renderTray() {
-  const ids = [...new Set([...Object.keys(JOBS), ...Object.keys(S.jobs || {})])];
+  const ids = [...new Set([...Object.keys(JOBS), ...Object.keys(LOCALJOBS), ...Object.keys(S.jobs || {})])];
   const views = ids.map(jobView).filter(Boolean).sort((a, b) => String(b.started).localeCompare(String(a.started)));
   $("#tray").hidden = !views.length;
   if (!views.length) return;
@@ -1152,7 +1205,7 @@ function renderJob(j) {
   updateImportButton();
 }
 function updateImportButton() {
-  const live = Object.values(JOBS);
+  const live = Object.values(JOBS).filter(j => j.kind !== "cleanup");
   if (!live.length) { $("#importbtn").textContent = "Import ZIP"; return; }
   const done = live.reduce((s, j) => s + j.done, 0), total = live.reduce((s, j) => s + j.total, 0);
   $("#importbtn").innerHTML = `<span class="spin" aria-hidden="true"></span>Importing${total ? ` ${Math.round(100 * done / total)}%` : "…"}`;
@@ -1161,7 +1214,7 @@ $("#tray").addEventListener("click", e => {
   if (e.target.id === "tray-toggle") { const m = $("#tray").classList.toggle("min"); e.target.textContent = m ? "Show" : "Hide"; return; }
   const b = e.target.closest("[data-jact]"); if (!b) return; const id = b.closest("[data-job]").dataset.job;
   if (b.dataset.jact === "stop" && JOBS[id]) { JOBS[id].cancel = true; b.textContent = "Stopping…"; b.disabled = true; }
-  if (b.dataset.jact === "dismiss") { delete S.jobs[id]; renderTray(); store.deleteJob(id).catch(() => {}); }
+  if (b.dataset.jact === "dismiss") { if (LOCALJOBS[id]) { delete LOCALJOBS[id]; renderTray(); return; } delete S.jobs[id]; renderTray(); store.deleteJob(id).catch(() => {}); }
 });
 window.addEventListener("beforeunload", e => { if (Object.keys(JOBS).length) { e.preventDefault(); e.returnValue = ""; } });
 setInterval(() => { if (!Object.keys(JOBS).length && Object.keys(S.jobs || {}).length) renderTray(); }, 30000); // turns stale "uploading" into "interrupted"
@@ -1260,7 +1313,7 @@ $("#importfile").onchange = e => { const fs = [...e.target.files]; e.target.valu
   let first = true;
   const loadTimer = setTimeout(() => { if (first) toast("Your folders and flags can't be reached yet; showing questions without them."); }, 10000);
   await store.start(() => { if (first) { first = false; clearTimeout(loadTimer); refresh(true); } else refreshSoon(); });
-  ready = true; refresh();
+  ready = true; refresh(); maybeCleanup();
   updateSearchHint();
   loadAllTextInBackground();
 })();

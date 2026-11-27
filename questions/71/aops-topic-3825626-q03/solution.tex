@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3825626_excellent_exercises_on_combinations
+% Stable identity: aops-topic-3825626-q03
+The $5$th jump covers $4m\le x\le5m$, with height $0$ at both ends. To pass through $(30,4)$ (height $4>0$) we need $4m<30<5m$, i.e. $6<m<7.5$, so $m=7$.
+
+With $m=7$ the $k$-th jump is $y=a\,(x-7(k-1))(x-7k)$ with the same $a<0$ for every jump (same shape and height). The $5$th jump is $y=a(x-28)(x-35)$; at $x=30$: $a\cdot2\cdot(-5)=4$, so $a=-\dfrac{2}{5}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f1(real x){return -0.4*x*(x-7);}
+draw((-1,0)--(37,0),Arrow(4)); draw((0,-0.5)--(0,6),Arrow(4));
+for(int k=0;k<5;++k){ draw(shift(7k,0)*graph(f1,0,7),blue); }
+pair Ap=(30,4); dot(Ap,red); label("$(30,4)$",Ap,SE,red);
+for(int k=1;k<=5;++k){ dot((7k,0)); label("$"+string(7k)+"$",(7k,0),S); }
+label("$O$",(0,0),SW); label("$x$",(37,0),S); label("$y$",(0,6),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The first jump is therefore
+\[\boxed{y=-\dfrac{2}{5}x(x-7)=-\dfrac{2}{5}x^2+\dfrac{14}{5}x,\quad 0\le x\le7}\]
+(maximum height $\dfrac{49}{10}$), and $m=7$ is the only possible value.

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2899291_new_slime_11_synthetic_conics_are_back
+% Stable identity: aops-topic-2899291-q01
+Use coordinates with $\mathcal P:\ x^2=4fy$, so $F=(0,f)$, $\ell:\ y=-f$ and $D=(0,-f)$. A line through $D$ with slope $\lambda$ is $y=\lambda x-f$, and it meets the parabola where
+\[x^2-4f\lambda x+4f^2=0 .\]
+Let the roots be $x_B$ and $x_A$. Distances from $D$ along the line are proportional to $|x|$ (since $D$ has $x=0$), and $DA=4$, $DB=1$, so $x_A=4x_B$ (taking $x>0$). By Vieta's formulas $x_Ax_B=4x_B^2=4f^2$, so $x_B=f$, $x_A=4f$, and $x_A+x_B=5f=4f\lambda$ gives $\lambda=\dfrac{5}{4}$. Then
+\[DB=x_B\sqrt{1+\lambda^2}=f\cdot\dfrac{\sqrt{41}}{4}=1\implies f=\dfrac{4}{\sqrt{41}} .\]
+By the focus-directrix property, $AF$ equals the distance from $A$ to $\ell$: $y_A=\dfrac{x_A^2}{4f}=4f$, so $AF=4f+f=5f=\dfrac{20}{\sqrt{41}}$ and
+\[AF^2=\dfrac{400}{41},\qquad m+n=\boxed{441}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f=4/sqrt(41);
+real par(real x){return x^2/(4*f);}
+draw(graph(par,-1.2,3.0),blue);
+draw((-1.3,-f)--(3.1,-f),gray); label("$\ell$",(3.1,-f),E,gray);
+draw((0,-f-0.3)--(0,2.6),dotted);
+pair D=(0,-f), Bp=(f,f/4), Ap=(4*f,4*f), F=(0,f), V=(0,0);
+draw(D--Ap,red); draw(Ap--F,dashed); draw(Ap--(4*f,-f),dotted);
+dot(D);dot(Bp);dot(Ap);dot(F);dot(V);
+label("$D$",D,SW); label("$B$",Bp,SE); label("$A$",Ap,E); label("$F$",F,W); label("$V$",V,W);
+label("$1$",(D+Bp)/2,SE); label("$3$",(Bp+Ap)/2,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

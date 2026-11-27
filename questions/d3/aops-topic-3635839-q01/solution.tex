@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3635839_partition_of_a_square_into_3_rectangles_2013_germany_r2_91
+% Stable identity: aops-topic-3635839-q01
+From $F_1+F_2+F_3=1$ and $F_1:F_2:F_3=4:2:1$ we get $F_1=\dfrac{4}{7}$, $F_2=\dfrac{2}{7}$, $F_3=\dfrac{1}{7}$.
+
+\textbf{Shape of a division into three rectangles.} Each of the four corners of the square lies in some rectangle, and a rectangle inside the square containing a corner has that corner as one of its own vertices. With four corners and three rectangles, some rectangle contains two corners, hence a whole side of the square: it is a strip of width $1$ along that side. The rest of the square is a rectangle divided into two rectangles, which can only be done by one straight cut, parallel or perpendicular to the strip. So up to rotation and reflection there are two types: three parallel strips, or one full strip and the remaining rectangle cut perpendicularly into two.
+
+\textbf{Three strips.} The strips are $1\times\dfrac{4}{7}$, $1\times\dfrac{2}{7}$ and $1\times\dfrac{1}{7}$. A reflection reverses the order of the strips, so up to the symmetries a division of this type is fixed by which strip is in the middle. This gives three divisions (middle strip of area $\dfrac{2}{7}$, $\dfrac{4}{7}$ or $\dfrac{1}{7}$), all with the same three rectangles.
+
+\textbf{One strip plus a cut remainder.} If the full strip has area $F$ and height $F$, the remainder has height $1-F$ and is cut into widths proportional to the other two areas:
+\begin{itemize}
+\item strip $\dfrac{4}{7}$: $1\times\dfrac{4}{7}$; remainder $1\times\dfrac{3}{7}$ cut into $\dfrac{2}{3}\times\dfrac{3}{7}$ (area $\dfrac{2}{7}$) and $\dfrac{1}{3}\times\dfrac{3}{7}$ (area $\dfrac{1}{7}$);
+\item strip $\dfrac{2}{7}$: $1\times\dfrac{2}{7}$; remainder $1\times\dfrac{5}{7}$ cut into $\dfrac{4}{5}\times\dfrac{5}{7}$ (area $\dfrac{4}{7}$) and $\dfrac{1}{5}\times\dfrac{5}{7}$ (area $\dfrac{1}{7}$);
+\item strip $\dfrac{1}{7}$: $1\times\dfrac{1}{7}$; remainder $1\times\dfrac{6}{7}$ cut into $\dfrac{2}{3}\times\dfrac{6}{7}$ (area $\dfrac{4}{7}$) and $\dfrac{1}{3}\times\dfrac{6}{7}$ (area $\dfrac{2}{7}$).
+\end{itemize}
+Swapping the two pieces of the remainder is a reflection, so each case gives one division.
+
+Altogether there are $\boxed{6}$ divisions: three with parallel strips $1\times\dfrac{4}{7}$, $1\times\dfrac{2}{7}$, $1\times\dfrac{1}{7}$ (with the $\dfrac{2}{7}$, the $\dfrac{4}{7}$ or the $\dfrac{1}{7}$ strip in the middle), and the three divisions listed above.
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+void sq(pair o){draw(shift(o)*((0,0)--(1,0)--(1,1)--(0,1)--cycle));}
+sq((0,0)); draw((0,4/7)--(1,4/7)); draw((0,6/7)--(1,6/7));
+sq((1.4,0)); draw((1.4,2/7)--(2.4,2/7)); draw((1.4,6/7)--(2.4,6/7));
+sq((2.8,0)); draw((2.8,4/7)--(3.8,4/7)); draw((2.8,5/7)--(3.8,5/7));
+sq((0,-1.4)); draw((0,-1.4+4/7)--(1,-1.4+4/7)); draw((2/3,-1.4+4/7)--(2/3,-0.4));
+sq((1.4,-1.4)); draw((1.4,-1.4+2/7)--(2.4,-1.4+2/7)); draw((1.4+4/5,-1.4+2/7)--(1.4+4/5,-0.4));
+sq((2.8,-1.4)); draw((2.8,-1.4+1/7)--(3.8,-1.4+1/7)); draw((2.8+2/3,-1.4+1/7)--(2.8+2/3,-0.4));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

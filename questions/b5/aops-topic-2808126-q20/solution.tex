@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2808126_2001_tamu__best_student_exam__texas_am_university_hs_mathematics_contest
+% Stable identity: aops-topic-2808126-q20
+Write $\sin2x=\cos\left(\dfrac{\pi}{2}-2x\right)$. Then $\cos3x=\cos\left(\dfrac{\pi}{2}-2x\right)$ means
+\[3x=\dfrac{\pi}{2}-2x+2k\pi\quad\text{or}\quad3x=-\dfrac{\pi}{2}+2x+2k\pi,\]
+i.e.\ $x=\dfrac{\pi}{10}+\dfrac{2k\pi}{5}$ or $x=-\dfrac{\pi}{2}+2k\pi$. The second family gives $\cos x=0$. The first gives, modulo $2\pi$, $x=\dfrac{\pi}{10},\dfrac{\pi}{2},\dfrac{9\pi}{10},\dfrac{13\pi}{10},\dfrac{17\pi}{10}$, with cosines $\cos18^\circ,0,-\cos18^\circ,-\cos54^\circ,\cos54^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.15,0)--(1.15,0),gray); draw((0,-1.15)--(0,1.15),gray);
+real[] t={18,90,162,234,306};
+for(real a:t){ dot(dir(a),blue); }
+draw((0,0)--dir(162),red); dot(dir(162),red);
+draw(dir(162)--(cos(radians(162)),0),red+dashed);
+label("$x=9\pi/10$",dir(162),NW,red);
+label("$\pi/10$",dir(18),NE,blue);label("$\pi/2$",dir(90),NE,blue);
+label("$13\pi/10$",dir(234),SW,blue);label("$17\pi/10$",dir(306),SE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The smallest is $-\cos18^\circ=-\cos\dfrac{\pi}{10}=\boxed{-\dfrac{\sqrt{10+2\sqrt5}}{4}}$, at $x=\dfrac{9\pi}{10}$ (check: $\sin\dfrac{9\pi}{5}=-\sin36^\circ=\cos\dfrac{27\pi}{10}$). Here $\cos18^\circ=\dfrac{\sqrt{10+2\sqrt5}}{4}$ follows from $\sin18^\circ=\dfrac{\sqrt5-1}{4}$.

@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3643873_2024_cubrmc_team_4_geo__probability
+% Stable identity: aops-topic-3643873-q01
+The points equidistant from lines $AB$ and $AC$ inside the triangle lie on the bisector of $\angle A$, and similarly for the other angles. So $P$ is closer to $AB$ than to $AC$ exactly when it lies on the $AB$ side of the bisector from $A$, and closer to $AB$ than to $BC$ exactly when it lies on the $AB$ side of the bisector from $B$. Hence the region where $AB$ is the closest side is triangle $ABI$, where $I$ is the incentre.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real a=2024,b=2025,c=2023;
+pair B=(0,0),C=(a,0); real x=(a^2+c^2-b^2)/(2a); pair A=(x,sqrt(c^2-x^2));
+pair I=(a*A+b*B+c*C)/(a+b+c);
+filldraw(A--B--I--cycle,palegray);
+draw(A--B--C--cycle,linewidth(1)); draw(I--C,dashed); draw(A--I,dashed); draw(B--I,dashed);
+dot(I); label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+With inradius $r$, $[ABI]=\dfrac{1}{2}\cdot AB\cdot r$ and $[ABC]=\dfrac{1}{2}(AB+BC+CA)\,r$. The probability is
+\[\dfrac{AB}{AB+BC+CA}=\dfrac{2023}{6072}.\]
+(Here $\gcd(2023,6072)=1$ since $2023=7\cdot17^2$ and $6072=2^3\cdot3\cdot11\cdot23$.) The answer is $\boxed{\dfrac{2023}{6072}}$.

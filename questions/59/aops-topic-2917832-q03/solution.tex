@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h2917832_2022_chile_classification__qualifying_nmo_seniors_xxxiv
+% Stable identity: aops-topic-2917832-q03
+Place $C=(0,0)$, $A=(b,0)$, $B=(0,a)$ with $a,b>0$, and $P=(x,y)$ with $x^2+y^2=1$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real x0=0.45, y0=sqrt(1-x0^2);
+real bb=x0+sqrt(x0^2+15), aa=y0+sqrt(y0^2+48);
+pair C=(0,0), A=(bb,0), B=(0,aa), P=(x0,y0);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(circle(C,1),gray+dotted);
+draw(P--A,blue); draw(P--B,red); draw(P--C,dashed);
+draw((0.3,0)--(0.3,0.3)--(0,0.3));
+dot(P);dot(A);dot(B);dot(C);
+label("$C$",C,SW); label("$A$",A,SE); label("$B$",B,N); label("$P$",P,NE);
+label("$4$",interp(P,A,0.55),N,blue); label("$7$",interp(P,B,0.5),E,red); label("$1$",interp(C,P,0.5),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+From $PA^2=16$: $(x-b)^2+y^2=16$, i.e. $b^2-2bx-15=0$, so $b=x+\sqrt{x^2+15}$ (the positive root). From $PB^2=49$: $a^2-2ay-48=0$, so $a=y+\sqrt{y^2+48}>0$, which always exists. So for every point $P$ on the unit circle around $C$ there is exactly one such triangle, with
+\[AC=b=x+\sqrt{x^2+15},\qquad -1\le x\le1 .\]
+This is an increasing function of $x$ (both terms increase for $x\ge0$, and for $x<0$, $b=\dfrac{15}{\sqrt{x^2+15}-x}$ with a decreasing denominator). Hence $AC$ ranges over $[3,5]$:
+\begin{itemize}
+\item smallest $AC=-1+4=\boxed{3}$ at $P=(-1,0)$ (then $a=4\sqrt3$);
+\item largest $AC=1+4=\boxed{5}$ at $P=(1,0)$ (again $a=4\sqrt3$).
+\end{itemize}
+In both extreme cases $P$ lies on line $AC$ (outside the triangle or on the side).

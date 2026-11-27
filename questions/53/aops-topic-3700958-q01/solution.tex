@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3700958_perpendicular_to_hypotenuse
+% Stable identity: aops-topic-3700958-q01
+We use directed angles between lines, taken modulo $180^\circ$, written $\angle(\ell,m)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(0,4),D=(2.7,0),Ep=(0,1.8);
+pair Sx=(1.86207,1.24138),T=(2.67692,4.01538),O1=(4.35,2.01724),O2=(1.34483,2.9);
+draw(circle(O1,2.60610),gray(0.6)); draw(circle(O2,1.73740),gray(0.6));
+draw(A--B--C--cycle,linewidth(1)); draw(D--Ep); draw(B--Ep); draw(C--D); draw(A--T,blue+linewidth(1));
+dot(Sx); dot(T);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,W); label("$D$",D,S); label("$E$",Ep,W); label("$S$",Sx,S); label("$T$",T,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{$T$ lies on the circles $(ABE)$ and $(ACD)$.} Since $T,D,S,B$ are concyclic and $T,S,E,C$ are concyclic,
+\[\angle(TB,TE)=\angle(TB,TS)+\angle(TS,TE)=\angle(DB,DS)+\angle(CS,CE)=\angle(AB,DC)+\angle(DC,AC)=\angle(AB,AC),\]
+since as lines $DB=AB$, $DS=DC$, $CS=CD$ and $CE=AC$. Hence $A,B,E,T$ are concyclic. In the same way $A,C,D,T$ are concyclic. (This is Miquel's theorem for the four lines $AB$, $AC$, $BE$, $CD$.)
+
+\emph{Circles with diameters.} Since $\angle BAE=90^\circ$, the circle $(ABE)$ has diameter $BE$; since $\angle CAD=90^\circ$, the circle $(ACD)$ has diameter $CD$. Both circles pass through $A$ and $T$, so $AT$ is their common chord (radical axis), which is perpendicular to the line through their centres, the midpoints $M_1$ of $BE$ and $M_2$ of $CD$.
+
+\emph{The line of centres is parallel to $BC$.} As vectors,
+\[\overrightarrow{M_2M_1}=\dfrac{B+E-C-D}{2}=\dfrac{(B-C)+(E-D)}{2}.\]
+Because $DE\parallel BC$, $E-D$ is a multiple of $C-B$, so $\overrightarrow{M_2M_1}\parallel BC$ (it is nonzero since $DE\ne BC$). Therefore $AT\perp M_1M_2\parallel BC$, i.e. $AT\perp BC$. $\blacksquare$

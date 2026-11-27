@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c3h3800759_onmaps_2014_p8
+% Stable identity: aops-topic-3800759-q01
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=dir(-30),D=dir(30); pair Z=(A+B+D)/3; real R=length(Z); pair C=Z+R*dir(20); pair Cp=rotate(60,A)*C;
+draw(circle(Z,R),gray); draw(A--B--C--D--cycle,linewidth(1)); draw(A--Cp--D,blue); draw(C--Cp,red+dashed); draw(A--C,red);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,E); label("$D=B'$",D,(-1.5,1.2)); label("$C'$",Cp,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The rotation gives $AC'=AC$, $DC'=BC$ and $\angle ADC'=\angle ABC=180^\circ-\angle ADC$. Hence $\angle ADC+\angle ADC'=180^\circ$, so $C$, $D$, $C'$ are collinear with $D$ between them, and
+\[CC'=CD+DC'=CD+BC=AC .\]
+So triangle $ACC'$ has $AC=AC'=CC'$: it is equilateral, and $\angle ACC'=\boxed{60^\circ}$. (In particular the rotation angle $\angle BAD$ equals $60^\circ$.)

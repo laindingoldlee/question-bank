@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3640651_5th_cabri_clubs_1997_finals_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640651-q05
+\textbf{(i)} In a rhombus $ABCD$ the diagonals $AC$ and $BD$ are perpendicular and bisect each other. Since $B$ and $D$ lie on $\mathcal C$, the perpendicular bisector of the chord $BD$ passes through $O$; this perpendicular bisector is the line $AC$. So $C$ is a point of $\mathcal C$ on the line $OA$: one of the two ends $C_1$, $C_2$ of the diameter through $A$, with $C_1$ on ray $OA$.
+
+Conversely, for $C\in\{C_1,C_2\}$ let $M$ be the midpoint of $AC$, which lies inside $\mathcal C$, and let $BD$ be the chord through $M$ perpendicular to $OA$. Then $M$ is the midpoint of both $AC$ and $BD$ and the diagonals are perpendicular, so $ABCD$ is a rhombus with $B,C,D$ on $\mathcal C$. Hence there are exactly two rhombuses, one for each end of the diameter through $A$. Construction: draw line $OA$, mark $C_1,C_2$, take the midpoints $M_1,M_2$ of $AC_1$, $AC_2$, and draw the chords through $M_1$, $M_2$ perpendicular to $OA$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r=2,d=0.8; pair O=(0,0),A=(d,0),C1=(r,0),C2=(-r,0);
+draw(circle(O,r)); draw(C2--C1,gray+dashed);
+pair M1=(A+C1)/2, M2=(A+C2)/2; real h1=sqrt(r^2-M1.x^2), h2=sqrt(r^2-M2.x^2);
+pair B1=(M1.x,h1),D1=(M1.x,-h1),B2=(M2.x,h2),D2=(M2.x,-h2);
+draw(A--B1--C1--D1--cycle,blue); draw(A--B2--C2--D2--cycle,red);
+dot(O);dot(A);dot(C1);dot(C2);dot(B1);dot(D1);dot(B2);dot(D2);
+label("$O$",O,S);label("$A$",A,SE);label("$C_1$",C1,E);label("$C_2$",C2,W);
+label("$B_1$",B1,NE);label("$D_1$",D1,SE);label("$B_2$",B2,NW);label("$D_2$",D2,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{(ii)} Put $O$ at the origin and $A=(d,0)$.
+
+For $C_1=(r,0)$: $AC_1=r-d$ and $M_1=\left(\dfrac{r+d}{2},0\right)$, so the half-chord is $\sqrt{r^2-\dfrac{(r+d)^2}{4}}$ and the side is
+\[\sqrt{r^2-\dfrac{(r+d)^2}{4}+\dfrac{(r-d)^2}{4}}=\sqrt{r^2-rd}.\]
+For $C_2=(-r,0)$: $AC_2=r+d$ and $M_2=\left(\dfrac{d-r}{2},0\right)$, and the side is $\sqrt{r^2-\dfrac{(r-d)^2}{4}+\dfrac{(r+d)^2}{4}}=\sqrt{r^2+rd}$.
+
+So the sum of the perimeters is
+\[S(d)=4\left(\sqrt{r^2-rd}+\sqrt{r^2+rd}\right),\qquad0<d<r .\]
+Squaring, $\left(\sqrt{r^2-rd}+\sqrt{r^2+rd}\right)^2=2r^2+2\sqrt{r^4-r^2d^2}<4r^2$ for $d>0$, so $S(d)<8r$; this quantity decreases as $d$ grows and tends to $4r^2$ as $d\to0$, so $S(d)\to8r$. Thus the sum is largest for points $A$ close to $O$, but no point $A\ne O$ attains the value $8r$.
+
+When $A=O$ every point $C$ of $\mathcal C$ works (the chord $BD$ is the perpendicular bisector of $OC$, and $OBCD$ is a rhombus of side $r$ made of two equilateral triangles), so there are infinitely many rhombuses, each of perimeter $4r$, and the "sum" is not defined.

@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3470500_a_diophantine_question
+% Stable identity: aops-topic-3470500-q01
+The only solution is $(x,y,z)=(0,1,4)$: $1+63=64$.
+
+\textbf{Case $y=0$:} $2^x+9=z^3$. For $x=0,1,2$ we get $10,11,13$, not cubes. For $x\ge3$, cubes modulo $9$ are $0,\pm1$, and $2^x\bmod9$ runs through $2,4,8,7,5,1$; so $2^x\equiv\pm1\pmod9$ forces $3\mid x$. Write $x=3k$ and $u=2^k$; then $(z-u)\left(z^2+zu+u^2\right)=9$ with $z>u\ge2$, but $z^2+zu+u^2\ge3u^2+3u+1>9$. No solutions.
+
+\textbf{Case $y\ge1$.} Modulo $7$ cubes are $0,\pm1$ and $2^x\equiv1,2,4$; as $7\nmid z$, $z^3\equiv2^x$ forces $2^x\equiv1$, i.e. $3\mid x$. Put $x=3k$, $u=2^k$:
+\[(z-u)\left(z^2+zu+u^2\right)=9\cdot7^y,\qquad A=z-u\ge1,\quad B=z^2+zu+u^2=A^2+3zu>A .\]
+$z$ and $u$ are coprime (a common factor $2$ would divide $9\cdot7^y$), so $\gcd(A,B)$ divides $B-A^2=3zu$ and is coprime to $z$ and $u$, hence divides $3$. Thus $7^y$ divides one of $A,B$ entirely. Also $3\mid A$ implies $3\mid B$.
+\begin{itemize}
+\item $3\nmid A$: then $9\mid B$ and $A\in\{1,7^y\}$. If $A=1$, $B=3u^2+3u+1\equiv1\pmod3$, contradicting $9\mid B$. If $A=7^y$, $B=9>A^2\ge49$ is impossible.
+\item $3\mid A$: then $3\| A$ and $3\| B$ (as $9\cdot7^y$ has only two factors $3$). Since $B>A$ and $B\ge A^2+3$, the option $A=3\cdot7^y$, $B=3$ is impossible, so $A=3$, $B=3\cdot7^y$. Then $z=u+3$ and
+\[3u^2+9u+9=3\cdot7^y\iff u^2+3u+3=7^y .\]
+For $u\ge8$ (a multiple of $8$) the left side is $\equiv3\pmod8$, while $7^y\equiv\pm1\pmod8$: impossible. For $u=1,2,4$ the left side is $7,13,31$; only $u=1$ works, with $y=1$.
+\end{itemize}
+So $k=0$, $x=0$, $u=1$, $z=4$, $y=1$, and the unique solution is $\boxed{(x,y,z)=(0,1,4)}$.

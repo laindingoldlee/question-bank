@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h1875308_perpencularities_on_trapezoid_with_right_angles_greece_junior_2016
+% Stable identity: aops-topic-1875308-q01
+Use coordinates with $B=(0,0)$, $C=(c,0)$, $A=(0,h)$ and $D=(d,h)$, where $0<d<c$ and $h>0$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real c=4,h=sqrt(4*1.5),d=1.5; real e=h*c/(c-d);
+pair B=(0,0),C=(c,0),A=(0,h),D=(d,h),Ep=(0,e),Z=(0,-h),M=(0,(e-h)/2);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--Ep--D,dashed); draw(B--Z,dashed);
+draw(C--M,blue); draw(D--Z,blue); draw(Z--C,red); draw(Ep--C,red);
+dot(Ep);dot(Z);dot(M);
+label("$A$",A,W);label("$B$",B,W);label("$C$",C,SE);label("$D$",D,NE);label("$E$",Ep,N);label("$Z$",Z,S);label("$M$",M,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The line $CD$ meets the $y$-axis (line $AB$) at $E=(0,e)$ with $e=\dfrac{hc}{c-d}$, so $e-h=\dfrac{hd}{c-d}$. Also $Z=(0,-h)$ and $M=\left(0,\dfrac{e-h}{2}\right)$.
+
+\emph{The hypothesis.} $\overrightarrow{CM}=\left(-c,\dfrac{e-h}{2}\right)$ and $\overrightarrow{ZD}=(d,2h)$, so $CM\perp DZ$ means
+\[-cd+h(e-h)=0,\qquad\text{i.e.}\qquad cd=\dfrac{h^2d}{c-d}.\]
+Since $d>0$ this gives $c(c-d)=h^2$.
+
+\emph{The claim.} $\overrightarrow{CZ}=(-c,-h)$ and $\overrightarrow{CE}=(-c,e)$, so $ZC\perp EC$ means $c^2-he=0$. Indeed
+\[he=\dfrac{h^2c}{c-d}=\dfrac{c(c-d)\,c}{c-d}=c^2 .\]
+Hence $ZC\perp EC$.

@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c3h1628426_2018_state_sprint_30
+% Stable identity: aops-topic-1628426-q01
+Let $O$ be the centre of the square. The plane meets the segment $PO$ at the point $X$ where $B'D'$ crosses $PO$, and $X$ also lies on $AC'$ (both lines lie in the plane and in the plane $PAC$, respectively $PBD$). Use the ratios $u=\dfrac{PB'}{PB}=\dfrac{3}{4}$, $w=\dfrac{PD'}{PD}=\dfrac{4}{5}$, $v=\dfrac{PC'}{PC}$ and $\xi=\dfrac{PX}{PO}$.
+
+\textbf{Triangle $PBD$.} With $P$ as origin, $O=\dfrac{B+D}{2}$. The point $X=\xi O=\dfrac{\xi}{2}B+\dfrac{\xi}{2}D$ lies on line $B'D'$, where $B'=uB$ and $D'=wD$; writing $X=\dfrac{\xi}{2u}B'+\dfrac{\xi}{2w}D'$, collinearity means the coefficients add to $1$:
+\[\dfrac{1}{\xi}=\dfrac{1}{2}\left(\dfrac{1}{u}+\dfrac{1}{w}\right)=\dfrac{1}{2}\left(\dfrac{4}{3}+\dfrac{5}{4}\right)=\dfrac{31}{24}.\]
+\textbf{Triangle $PAC$.} In the same way $X=\xi O$ with $O=\dfrac{A+C}{2}$ lies on line $AC'$ with $C'=vC$, so
+\[\dfrac{1}{\xi}=\dfrac{1}{2}\left(1+\dfrac{1}{v}\right)\implies\dfrac{1}{v}=\dfrac{31}{12}-1=\dfrac{19}{12},\qquad v=\dfrac{12}{19}.\]
+Therefore $\dfrac{C'C}{PC}=1-\dfrac{12}{19}=\boxed{\dfrac{7}{19}}$.
+
+\textbf{Where $\dfrac{7}{31}$ comes from.} The value $\dfrac{24}{31}$ found in triangle $PBD$ is $\dfrac{PX}{PO}$, so $\dfrac{XO}{PO}=\dfrac{7}{31}$. Mass points in triangle $PBD$ alone can only give this ratio on the axis $PO$; the point $C'$ does not lie in the plane $PBD$, so a second step in triangle $PAC$ (through $X$) is needed. (A coordinate check with $P=(0,0,1)$, $A=(1,-1,0)$, $B=(1,1,0)$, $C=(-1,1,0)$, $D=(-1,-1,0)$ confirms $\dfrac{C'C}{PC}=\dfrac{7}{19}$.) Note that the height $1$ and the side $2$ are not needed.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (y-0.55*x,1.5*z-0.3*x);}
+pair A=pr(1,-1,0),B=pr(1,1,0),C=pr(-1,1,0),D=pr(-1,-1,0),P=pr(0,0,1),O=pr(0,0,0);
+pair Bp=pr(0.75,0.75,0.25),Dp=pr(-0.8,-0.8,0.2),Cp=pr(-12/19,12/19,7/19),X=pr(0,0,7/31);
+fill(A--Bp--Cp--Dp--cycle,rgb(0.75,0.85,1)+opacity(0.6));
+draw(A--B--C);draw(A--P);draw(B--P);draw(C--P);
+draw(A--D--C,dashed);draw(D--P,dashed);draw(P--O,dotted);draw(B--D,dotted);draw(A--C,dotted);
+draw(A--Bp--Cp,blue);draw(Cp--Dp--A,blue+dashed);draw(Bp--Dp,dotted);draw(A--Cp,dotted);
+dot(A);dot(B);dot(C);dot(D);dot(P);dot(Bp);dot(Cp);dot(Dp);dot(O);dot(X,red);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,E);label("$D$",D,SW);label("$P$",P,N);
+label("$B'$",Bp,E);label("$C'$",Cp,NE);label("$D'$",Dp,NW);label("$O$",O,S);label("$X$",X,NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

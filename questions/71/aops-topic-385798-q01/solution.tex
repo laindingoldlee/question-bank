@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h385798_2011_japan_mathematical_olympiad_preliminary_problem_6
+% Stable identity: aops-topic-385798-q01
+Place $B=(0,0)$, $C=(a,0)$, $A=(0,c)$ and let $b=AC=\sqrt{a^2+c^2}$. Then $Q=\left(\dfrac{2a}{3},\dfrac {c}{3}\right)$, $AQ=\dfrac{2b}{3}$, and $R=\left(0,c-\dfrac{2b}{3}\right)$, so
+\[\overrightarrow{QR}=\left(-\dfrac{2a}{3},\ \dfrac{2c}{3}-\dfrac{2b}{3}\right).\]
+$P$ is obtained by rotating $R$ about $Q$ through $90^\circ$. The rotation in one direction gives $P$ with $y$-coordinate $\dfrac {c}{3}+\dfrac{2a}{3}>0$ and a point on line $BC$ is impossible; the other direction gives
+\[P=Q+\left(\dfrac{2b}{3}-\dfrac{2c}{3},\ -\dfrac{2a}{3}\right)=\left(\dfrac{2a+2b-2c}{3},\ \dfrac{c-2a}{3}\right).\]
+$P$ is on $BC$ (the $x$-axis) iff $c=2a$. Then $b=\sqrt5\,a$, $P=\left(\dfrac{(2\sqrt5-2)a}{3},0\right)$, which is indeed between $B$ and $C$, and
+\[CP=a-\dfrac{(2\sqrt5-2)a}{3}=\dfrac{(5-2\sqrt5)a}{3}=1\implies a=\dfrac{3}{5-2\sqrt5}=\dfrac{3(5+2\sqrt5)}{5}.\]
+Hence
+\[AR=AQ=\dfrac{2b}{3}=\dfrac{2\sqrt5\,a}{3}=\dfrac{2\sqrt5(5+2\sqrt5)}{5}=\boxed{4+2\sqrt5}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=3*(5+2*sqrt(5))/5;
+pair B=(0,0),C=(a,0),A=(0,2a);
+pair Q=A+2/3*(C-A); real aq=abs(Q-A);
+pair R=(0,2a-aq); pair P=(a-1,0);
+draw(A--B--C--cycle);
+draw(Q--R--A,gray); draw(Q--P,blue); draw(Q--R,blue);
+draw(B--(0.25,0)--(0.25,0.25)--(0,0.25));
+pair u=unit(R-Q),v=unit(P-Q); draw(Q+0.3u--Q+0.3u+0.3v--Q+0.3v);
+dot(P);dot(Q);dot(R);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$P$",P,SW);label("$Q$",Q,NE);label("$R$",R,W);
+label("$1$",(P+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

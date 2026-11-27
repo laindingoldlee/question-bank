@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3641185_weird_cyclotomic_identity
+% Stable identity: aops-topic-3641185-q01
+We use two facts, for a prime $p$ and a positive integer $n$:
+\[\text{(i) if }p\mid n\text{ then }\Phi_n\left(x^p\right)=\Phi_{np}(x);\qquad \text{(ii) if }p\nmid n\text{ then }\Phi_n\left(x^p\right)=\Phi_{np}(x)\Phi_n(x).\]
+Proof of the facts. A complex number $z$ is a root of $\Phi_n\left(x^p\right)$ exactly when $z^p$ is a primitive $n$-th root of unity. Each primitive $n$-th root $w$ has exactly $p$ distinct $p$-th roots, so $\Phi_n\left(x^p\right)$ (of degree $p\varphi(n)$) has $p\varphi(n)$ distinct roots and is the product of $x-z$ over them. Let $z$ have order $m$; then $z^p$ has order $m$ if $p\nmid m$ and $\dfrac {m}{p}$ if $p\mid m$.
+
+If $p\mid n$: $m=n$ with $p\nmid m$ is impossible, so $z^p$ has order $n$ exactly when $m=np$. The roots are the primitive $np$-th roots of unity, and both sides of (i) are monic with these $\varphi(np)=p\varphi(n)$ simple roots.
+
+If $p\nmid n$: $z^p$ has order $n$ exactly when $m=n$ or $m=np$, so the roots are the primitive $n$-th and the primitive $np$-th roots of unity, $\varphi(n)+\varphi(np)=\varphi(n)+(p-1)\varphi(n)=p\varphi(n)$ of them, which proves (ii).
+
+The identity. Since $r$ is squarefree, $g=p_1p_2\cdots p_k$ and $s=\dfrac {r}{g}=q_1q_2\cdots q_l$ are products of distinct primes, every $p_i$ divides $y$, and no $q_j$ divides $y$ or $g$.
+
+Applying (i) repeatedly (each $p_i$ divides the current index $yp_1\cdots p_{i-1}$) gives $\Phi_y\left(x^{g}\right)=\Phi_{yg}(x)$, and replacing $x$ by $x^s$,
+\[\Phi_y\left(x^r\right)=\Phi_{yg}\left(x^s\right).\]
+Now let $N$ be coprime to $s$; we show by induction on $l$ that $\Phi_N\left(x^s\right)=\prod_{d\mid s}\Phi_{Nd}(x)$. For $l=0$ it is trivial. Write $s=qt$ with $q=q_1$ and $t=q_2\cdots q_l$. By (ii) with $x^t$ in place of $x$,
+\[\Phi_N\left(x^{qt}\right)=\Phi_{Nq}\left(x^t\right)\Phi_N\left(x^t\right)=\prod_{d\mid t}\Phi_{Nqd}(x)\cdot\prod_{d\mid t}\Phi_{Nd}(x)=\prod_{d\mid s}\Phi_{Nd}(x),\]
+using the induction hypothesis for $Nq$ and for $N$ (both coprime to $t$); the divisors of $s$ are exactly the $d$ and $qd$ with $d\mid t$. With $N=yg$ this is the required identity. $\blacksquare$

@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c3h3763400_2025_kazakhstan_junior_district_olympiad_8_grade_q2630
+% Stable identity: aops-topic-3763400-q30
+The line $AK$ is perpendicular to $BC$ and the line $BM$ is perpendicular to $AC$. Rotating both lines by $90^\circ$ does not change the angle between them, so the angle between $AK$ and $BM$ equals the angle between the lines $BC$ and $AC$, which is $58^\circ$ (the angle $C$ is acute).
+
+In the acute case one also sees it directly: in the quadrilateral $CKHM$ ($H$ the orthocentre) the angles at $K$ and $M$ are right, so $\angle KHM=180^\circ-58^\circ=122^\circ$, and the acute angle between the lines is $180^\circ-122^\circ=\boxed{58^\circ}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(7,0);
+real c=58;
+pair C=extension(A,A+dir(70),B,B+dir(180-52));
+pair ft(pair X, pair U, pair V){ return U+dot(X-U,V-U)/dot(V-U,V-U)*(V-U); }
+pair K=ft(A,B,C), M=ft(B,A,C);
+pair H=extension(A,K,B,M);
+draw(A--B--C--cycle);
+draw(A--K,blue); draw(B--M,blue);
+dot(H);
+real s=0.35;
+draw(K+s*unit(C-K)--K+s*unit(C-K)+s*unit(A-K)--K+s*unit(A-K));
+draw(M+s*unit(C-M)--M+s*unit(C-M)+s*unit(B-M)--M+s*unit(B-M));
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$K$",K,NE);label("$M$",M,NW);label("$H$",H,S);
+label("$58^\circ$",C+0.9*dir(-90+(70-52)/2+3),fontsize(8pt));
+draw(arc(H,0.45,degrees(M-H),degrees(A-H)),blue);
+label("$58^\circ$",H+0.75*dir(180),blue+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

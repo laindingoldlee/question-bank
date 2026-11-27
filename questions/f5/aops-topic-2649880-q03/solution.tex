@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h2649880_pinkpigs_problem_collection__signup
+% Stable identity: aops-topic-2649880-q03
+Let $P_n=\prod_{k=0}^{n}\left(10^{2^k}-1\right)$ and let $s(m)$ denote the digit sum of $m$. We prove $s(P_n)=9\cdot2^n$.
+
+For $n=0$, $P_0=9$. For $n\ge1$ put $m=P_{n-1}$ and $K=2^n$. Since each factor is less than $10^{2^k}$,
+\[m<10^{1+2+\dots+2^{n-1}}=10^{2^n-1}<10^K .\]
+Also $m$ is a product of numbers ending in $9$, so its last digit is $1$ or $9$, not $0$. Now
+\[P_n=m\cdot10^K-m=(m-1)\cdot10^K+\left(10^K-m\right),\]
+and $0<10^K-m<10^K$, so the digits of $P_n$ are the digits of $m-1$ followed by the $K$ digits (with leading zeros) of $10^K-m$. Because the last digit of $m$ is nonzero, $s(m-1)=s(m)-1$. And $10^K-m=\left(10^K-1\right)-(m-1)$ is obtained from the $K$-digit string $99\ldots9$ by subtracting $m-1<10^K$ digit by digit with no borrowing, so $s\left(10^K-m\right)=9K-s(m-1)$. Hence
+\[s(P_n)=s(m-1)+9K-s(m-1)=9K=9\cdot2^n .\]
+For $n=100$ the digit sum is $\boxed{9\cdot2^{100}}$.

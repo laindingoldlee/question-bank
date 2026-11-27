@@ -1,0 +1,37 @@
+% Source: https://artofproblemsolving.com/community/c4h3680640_simple_geometry
+% Stable identity: aops-topic-3680640-q01
+\textbf{Structure.} Triangles $AXY$ and $YBA$ have $AX=YB$, $XY=BA$ and the common side $AY$, so they are congruent with $A\leftrightarrow Y$, $X\leftrightarrow B$. An isometry exchanging $A$ and $Y$ and sending $X$ to $B$ is either the half-turn about the midpoint of $AY$ or the reflection $\sigma$ in the perpendicular bisector of $AY$. The half-turn would make $AXYB$ a parallelogram with $XA\parallel YB$, which is excluded. So $\sigma$ swaps $A\leftrightarrow Y$ and $X\leftrightarrow B$; it maps line $XA$ to line $BY$, hence fixes their intersection $P$, and
+\[PA=PY,\qquad PX=PB .\]
+
+\textbf{The locus.} On line $XA$ the points $P$, $A$, $X$ with $AX=l$ are in one of three orders.
+\begin{itemize}
+\item $P$ between $A$ and $X$: $PA+PX=l$, i.e. $PA+PB=l$.
+\item $A$ between $P$ and $X$: $PX=PA+l$, i.e. $PB-PA=l$.
+\item $X$ between $P$ and $A$: $PA=PX+l$, i.e. $PA-PB=l$.
+\end{itemize}
+Also $P$ is not on line $AB$ (otherwise both lines $XA$ and $YB$ would coincide with line $AB$, i.e. they would be equal, not meeting in one point).
+
+\textbf{Conversely}, take $P$ off line $AB$. If $PB-PA=l$, put $X$ on ray $PA$ beyond $A$ with $AX=l$ (so $PX=PB$) and $Y$ on segment $PB$ with $PY=PA$ (so $YB=l$); triangles $PXY$ and $PBA$ are congruent (SAS), so $XY=AB$, and the lines $XA$, $YB$ meet at $P$. The case $PA-PB=l$ is symmetric. If $PA+PB=l$, put $X$ on the ray from $P$ opposite to $A$ with $PX=PB$ and $Y$ on the ray opposite to $B$ with $PY=PA$; again $AX=YB=l$ and $XY=AB$ by SAS.
+
+\textbf{Answer.} $P$ lies on the conic with foci $A,B$ given by $PA+PB=l$ or $|PA-PB|=l$, with the points on line $AB$ removed:
+\begin{itemize}
+\item if $l>AB$: the ellipse $PA+PB=l$ without its two vertices on line $AB$ (the hyperbola condition is impossible because $|PA-PB|\le AB$);
+\item if $l<AB$: the hyperbola $|PA-PB|=l$ (both branches) without its two vertices;
+\item if $l=AB$: no position at all (both conditions force $P$ onto line $AB$).
+\end{itemize}
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(-1,0), B=(1,0);
+real aa=1.5, bb=sqrt(1.25);
+path el=scale(aa,bb)*unitcircle;
+draw(el,gray+dashed);
+pair P=(aa*Cos(115),bb*Sin(115));
+real pa=abs(P-A), pb=abs(P-B);
+pair X=P+pb*unit(P-A), Y=P+pa*unit(P-B);
+draw(A--X,blue); draw(B--Y,red); draw(A--B); draw(X--Y,green);
+dot(A);dot(B);dot(P);dot(X);dot(Y);
+label("$A$",A,S);label("$B$",B,S);label("$P$",P,N);label("$X$",X,W);label("$Y$",Y,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

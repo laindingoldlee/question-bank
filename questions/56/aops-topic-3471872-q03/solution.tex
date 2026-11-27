@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3471872_incenterexcenter_configuration
+% Stable identity: aops-topic-3471872-q03
+Let $a,b,c$ be the side lengths. The excentres $I_B$ and $I_C$ both lie on the external bisector of angle $A$, so line $I_BI_C$ is this external bisector. Since $b\ne c$, it meets line $BC$ at a point $Q$ outside segment $BC$ with $\dfrac{QB}{QC}=\dfrac {c}{b}$ (external bisector theorem).
+
+By the angle bisector theorem, $\dfrac{CY}{YA}=\dfrac {a}{b}$ and $\dfrac{AZ}{ZB}=\dfrac {b}{a}$. If line $YZ$ meets $BC$ at $Q'$, Menelaus' theorem for triangle $ABC$ and the transversal $Y,Z,Q'$ gives
+\[\dfrac{BQ'}{Q'C}\cdot\dfrac{CY}{YA}\cdot\dfrac{AZ}{ZB}=1\quad\Rightarrow\quad\dfrac{BQ'}{Q'C}=\dfrac {c}{b} ,\]
+with $Q'$ outside segment $BC$ (a line crossing two sides internally crosses the third externally). $YZ$ is not parallel to $BC$ because $\dfrac{AZ}{AB}=\dfrac{b}{a+b}\ne\dfrac{c}{a+c}=\dfrac{AY}{AC}$ when $b\ne c$. There is exactly one point outside $BC$ dividing it externally in the ratio $c:b$, so $Q'=Q$, and the three lines pass through $Q$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0.8,2.6),B=(0,0),C=(4,0);
+real a=abs(B-C),b=abs(C-A),c=abs(A-B);
+pair Y=A+(c/(a+c))*(C-A), Z=A+(b/(a+b))*(B-A);
+pair IB=(a*A-b*B+c*C)/(a-b+c), IC=(a*A+b*B-c*C)/(a+b-c);
+pair Q=extension(Y,Z,B,C);
+draw(A--B--C--cycle); draw(B--Y,gray); draw(C--Z,gray);
+draw(IB--IC,red); draw(IC--Q,red+dashed); draw(Y--Q,blue); draw(Q--C);
+dot(Q); dot(IB,red); dot(IC,red);
+label("$A$",A,N); label("$B$",B,S); label("$C$",C,SE); label("$Y$",Y,NE); label("$Z$",Z,NW); label("$Q$",Q,S);
+label("$I_B$",IB,E,red); label("$I_C$",IC,N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

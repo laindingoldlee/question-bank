@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c3h3798432_2024_test_round_of_city_zhautykov_olympiad_8_grade
+% Stable identity: aops-topic-3798432-q16
+Let the three overlap triangles have areas $t_1$ ($A$ and $B$), $t_2$ ($B$ and $C$), $t_3$ ($C$ and $D$). No point is covered by three napkins (no other pairs overlap), so
+\[S(A)=144-t_1,\quad S(B)=81-t_1-t_2,\quad S(C)=49-t_2-t_3,\quad S(D)=16-t_3 .\]
+Then
+\[S(A)-S(B)+S(C)-S(D)=144-81+49-16+(-t_1+t_1)+(t_2-t_2)+(-t_3+t_3)=\boxed{96}.\]
+The overlaps cancel, so the perimeters $5,4,3$ are not needed. One possible arrangement:
+
+\begin{asy}
+usepackage("amsmath");
+size(11cm);
+defaultpen(fontsize(10pt));
+pen pa=rgb(0.75,0.85,1), pb=rgb(0.8,1,0.8), pc=rgb(1,0.95,0.7), pd=rgb(1,0.8,0.85);
+path A=box((0,0),(12,12));
+path B=shift(17.3284,6)*rotate(45)*shift(-4.5,-4.5)*scale(9)*unitsquare;
+path C=box((22.8640,2.5),(29.8640,9.5));
+path D=shift(32.0711,6)*rotate(45)*shift(-2,-2)*scale(4)*unitsquare;
+filldraw(A,pa+opacity(0.7));filldraw(B,pb+opacity(0.7));filldraw(C,pc+opacity(0.7));filldraw(D,pd+opacity(0.7));
+label("$A$",(6,6));label("$B$",(17.3284,6));label("$C$",(26.3640,6));label("$D$",(32.0711,6));
+label("$12$",(6,0),S);label("$9$",(17.3284,6-4.5*sqrt(2)),S);label("$7$",(26.3640,2.5),S);label("$4$",(32.0711,6-2*sqrt(2)),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

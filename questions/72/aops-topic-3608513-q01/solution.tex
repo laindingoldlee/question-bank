@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3608513_easy_geometry_problem
+% Stable identity: aops-topic-3608513-q01
+Since $EA=EC=8$, the circle $\omega$ with centre $E$ and radius $8$ passes through $A$ and $C$, and $D$ lies on the chord $AC$, inside $\omega$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real c=12, a=4*sqrt(3);
+pair B=(0,0), A=(0,a), C=(c,0), Ep=(4,0);
+pair u=unit(C-A); pair D=A+dot(B-A,u)*u;
+draw(circle(Ep,8),gray+dashed);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--D,blue); draw(A--Ep,red); draw(D--Ep,red+linewidth(1));
+draw(D+0.6*unit(B-D)--D+0.6*unit(B-D)+0.6*unit(C-D)--D+0.6*unit(C-D));
+draw((0,0.6)--(0.6,0.6)--(0.6,0));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The power of $D$ with respect to $\omega$ gives
+\[DA\cdot DC=8^2-DE^2 .\]
+In the right triangle $ABC$ the altitude to the hypotenuse satisfies $BD^2=DA\cdot DC$ (triangles $ADB$ and $BDC$ are similar). Hence
+\[DE^2=64-BD^2=64-36=28,\qquad DE=\boxed{2\sqrt7}.\]
+
+Remark. The data allow two triangles: with $BC=c$, the conditions give $AB^2+c^2=16c$ and $c^3-16c^2+576=0$, so $c=12$ (with $AB=4\sqrt3$, $\angle C=30^\circ$) or $c=2+2\sqrt{13}$. In both, $E$ lies on side $BC$ and $DE=2\sqrt7$, as the argument above shows without computing the triangle. (The figure shows $c=12$.)

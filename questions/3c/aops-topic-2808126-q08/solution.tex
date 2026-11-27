@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h2808126_2001_tamu__best_student_exam__texas_am_university_hs_mathematics_contest
+% Stable identity: aops-topic-2808126-q08
+Joining the centre to the vertices splits the dodecagon into $12$ congruent isosceles triangles with two sides $r$ and apex angle $30^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); pair[] V; for(int k=0;k<12;++k) V.push(dir(30k));
+for(int k=0;k<12;++k) draw(V[k]--V[(k+1)%12],blue);
+fill((0,0)--V[0]--V[1]--cycle,palegray); draw((0,0)--V[0]); draw((0,0)--V[1]);
+label("$r$",V[0]/2,S); label("$30^\circ$",(0.32,0.09)); dot((0,0));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Each has area $\dfrac{1}{2}r^2\sin30^\circ=\dfrac{r^2}{4}$, so the dodecagon has area $12\cdot\dfrac{r^2}{4}=\boxed{3r^2}$.

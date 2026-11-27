@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3232829_2017_mock_arml_team_round_7_revenge_of_the_incenters
+% Stable identity: aops-topic-3232829-q01
+We use two standard facts about the $A$-mixtilinear incircle $\omega_A$.
+
+\emph{(1) $I$ is the midpoint of $DE$.} The homothety at $F$ taking $\omega_A$ to $\Gamma$ maps the tangent lines $AB$, $AC$ to parallel tangents of $\Gamma$, touching at the midpoints $M_C$ of arc $AB$ and $M_B$ of arc $AC$ (not containing $C$, $B$); so $F,D,M_C$ and $F,E,M_B$ are collinear. Pascal's theorem for the hexagon $CM_CFM_BBA$ on $\Gamma$ shows that $CM_C\cap M_BB=I$, $M_CF\cap BA=D$ and $FM_B\cap AC=E$ are collinear. Since $AD=AE$ and $AI$ bisects $\angle A$, $I$ is the midpoint of $DE$ and $AI\perp DE$.
+
+\emph{(2) $C,E,I,F$ are concyclic.} $\angle EFC=\angle M_BFC$ is an inscribed angle on the arc $M_BC$, which is half of arc $AC$, so $\angle EFC=\dfrac{\angle B}{2}$. Also $\angle AIC=90^\circ+\dfrac{\angle B}{2}$ and $\angle AIE=90^\circ$, so $\angle EIC=\dfrac{\angle B}{2}$. With $F$ and $I$ on the same side of $EC$, the quadrilateral $CFIE$ is cyclic.
+
+\emph{Conclusion.} By the Japanese theorem for cyclic quadrilaterals, the incentres of the four triangles $CFI$, $FIE$, $IEC$, $ECF$ cut out by the diagonals of the cyclic quadrilateral $CFIE$ form a rectangle. The three points $I_F,I_I,I_C$ are three vertices of this rectangle, so they form a right triangle (its other two angles are acute). The largest angle is $\boxed{90^\circ}$, independently of the side lengths.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(20,0), C=(7,sqrt(120));
+pair I=(17*A+13*B+20*C)/50;
+pair O=(10,1.32366285), K=(10.4,5.6963146);
+real R=abs(A-O), r=abs(K-(10.4,0));
+pair D=(10.4,0), Ep=A+abs(D)*unit(C-A);
+pair F=O+R*unit(K-O);
+pair inc(pair P,pair Q,pair T){real a=abs(Q-T),b=abs(P-T),c=abs(P-Q);return (a*P+b*Q+c*T)/(a+b+c);}
+pair IF=inc(C,F,I), II=inc(F,I,Ep), IC=inc(Ep,C,F), IE=inc(I,Ep,C);
+draw(circle(O,R),gray);draw(circle(K,r),deepgreen);
+draw(A--B--C--cycle);
+draw(C--F--I--Ep--cycle,blue);
+draw(D--Ep,gray+dashed);
+draw(IF--II--IE--IC--cycle,red+dashed);
+fill(IF--II--IC--cycle,pink+opacity(0.6));draw(IF--II--IC--cycle,red);
+dot(I);dot(F);dot(D);dot(Ep);dot(IF);dot(II);dot(IC);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NW);label("$D$",D,S);label("$E$",Ep,W);label("$F$",F,N);label("$I$",I,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

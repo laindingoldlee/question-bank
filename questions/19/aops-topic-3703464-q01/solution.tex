@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3703464_what_is_barycentric_bash
+% Stable identity: aops-topic-3703464-q01
+Let line $AP$ meet $BC$ at $X$.
+
+\textbf{Where $X$ lies on $BC$.} Triangles $ABX$ and $ACX$ have the same height from $A$, and so do triangles $PBX$ and $PCX$ from $P$. Hence
+\[\dfrac{BX}{XC}=\dfrac{[ABX]}{[ACX]}=\dfrac{[PBX]}{[PCX]}=\dfrac{[ABX]-[PBX]}{[ACX]-[PCX]}=\dfrac{[PAB]}{[PCA]}.\]
+A point dividing $BC$ in the ratio $BX:XC=u:v$ is $X=\dfrac{vB+uC}{u+v}$, so
+\[X=\dfrac{[PCA]\,B+[PAB]\,C}{[PCA]+[PAB]}.\]
+
+\textbf{Where $P$ lies on $AX$.} Triangles $PBC$ and $ABC$ share the base $BC$, and their heights are in the ratio $PX:AX$, so $\dfrac{PX}{AX}=\dfrac{[PBC]}{[ABC]}$ and $\dfrac{AP}{AX}=\dfrac{[ABC]-[PBC]}{[ABC]}=\dfrac{[PCA]+[PAB]}{[ABC]}$. Therefore
+\[P=A+\dfrac{AP}{AX}\,(X-A)=\dfrac{[PBC]}{[ABC]}\,A+\dfrac{[PCA]+[PAB]}{[ABC]}\,X=\dfrac{[PBC]\,A+[PCA]\,B+[PAB]\,C}{[ABC]}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3),B=(0,0),C=(5,0),P=(2.1,1.1);
+pair X=extension(A,P,B,C);
+fill(P--B--C--cycle,lightgray);
+draw(A--B--C--cycle); draw(P--B); draw(P--C); draw(A--X,dashed);
+dot(P);dot(X);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$P$",P,NE);label("$X$",X,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+
+\textbf{Centroid.} The medians cut the triangle into six triangles of equal area, so for the centroid $G$ we have $[GBC]=[GCA]=[GAB]=\dfrac{1}{3}[ABC]$: coordinates $(1:1:1)$, i.e. $G=\dfrac{A+B+C}{3}$.
+
+\textbf{Incentre.} The incentre $I$ is at distance $r$ (the inradius) from every side, so $[IBC]=\dfrac{ar}{2}$, $[ICA]=\dfrac{br}{2}$, $[IAB]=\dfrac{cr}{2}$: coordinates $(a:b:c)$, i.e. $I=\dfrac{aA+bB+cC}{a+b+c}$.
+
+(This is why "barycentric bashing" is powerful: every point defined by areas, ratios or concurrent cevians gets simple coordinates, and lines, areas and collinearity become determinant computations in these coordinates.)

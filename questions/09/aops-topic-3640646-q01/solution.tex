@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3640646_5th_cabri_clubs_1997_round_2_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640646-q01
+Construction. Choose any point $A'$ on $\omega$. Construct $B'$ on $\omega$ with $\angle A'OB'=2\angle C$, and then $C'$ on $\omega$, continuing in the same rotational direction, with $\angle B'OC'=2\angle A$ (angles are doubled by copying them twice). Then the remaining arc $C'A'$ has central angle $360^\circ-2\angle C-2\angle A=2\angle B$.
+
+Proof. The three central angles $2\angle C$, $2\angle A$, $2\angle B$ are each less than $360^\circ$ and add up to $360^\circ$, so the arcs $A'B'$, $B'C'$, $C'A'$ do not overlap and each vertex of $A'B'C'$ is opposite the arc not containing it. By the inscribed angle theorem,
+\[\angle A'C'B'=\dfrac{1}{2}\cdot2\angle C=\angle C,\qquad \angle B'A'C'=\angle A,\qquad \angle A'B'C'=\angle B .\]
+So $A'B'C'$ has the same angles as $ABC$ and the triangles are similar. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real a=50,bb=75,cc=55;
+pair O=(0,0);
+pair A1=dir(210), B1=rotate(2*cc)*A1, C1=rotate(2*a)*B1;
+draw(unitcircle); draw(A1--B1--C1--cycle);
+draw(O--A1,dashed); draw(O--B1,dashed); draw(O--C1,dashed);
+dot(O);dot(A1);dot(B1);dot(C1);
+label("$O$",O,N);label("$A'$",A1,SW);label("$B'$",B1,SE);label("$C'$",C1,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

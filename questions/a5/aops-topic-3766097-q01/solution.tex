@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3766097_maximum_number_of_tokens_on_a_chessboard_with_even_line_counts
+% Stable identity: aops-topic-3766097-q01
+Number rows and columns $0$ to $7$. The diagonals in the direction $i+j=s$ have $s+1$ squares for $s\le7$ and $15-s$ squares for $s\ge7$, so their length is odd exactly when $s$ is even, i.e. on the squares with $i+j$ even (one colour of the board). The diagonals $i-j=d$ have $8-|d|$ squares, odd exactly when $d$ is odd, i.e. on the squares with $i+j$ odd.
+
+\textbf{Upper bound.} The $8$ odd-length diagonals of the first direction partition the $32$ squares of one colour, and the $8$ odd-length diagonals of the second direction partition the $32$ squares of the other colour. An odd-length line with an even number of tokens has at least one empty square, so there are at least $8+8=16$ empty squares, and at most $64-16=48$ tokens.
+
+\textbf{Construction with $48$.} Leave empty exactly the $16$ squares of the two long diagonals and fill all others:
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<8;++i) for(int j=0;j<8;++j){
+ if((i+j)%2==0) fill(box((i,j),(i+1,j+1)),gray(0.85));
+ if(i!=j && i+j!=7) fill(circle((i+0.5,j+0.5),0.3),blue);}
+draw(box((0,0),(8,8)),linewidth(1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Each row and column then has $8-2=6$ tokens. A diagonal parallel to one long diagonal meets the other long diagonal in at most one square, and it does so exactly when its length is odd (the common square is at its middle); so it has (odd length) $-1$ or (even length) $-0$ tokens, an even number in both cases, and the two long diagonals have $0$. The answer is $\boxed{48}$.

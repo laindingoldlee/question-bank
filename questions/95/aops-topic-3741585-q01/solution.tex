@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3741585_2014_omk_muda_part_a_malaysia_intermediate
+% Stable identity: aops-topic-3741585-q01
+Let the small radius be $r$, so $\pi r^2=6$. Neighbouring circles touch at the midpoint of the segment joining their centres, so the hexagon has side $2r$ and the points of tangency are the midpoints of its sides. The distance from the centre of a regular hexagon with side $2r$ to the midpoint of a side is its apothem, $\dfrac{\sqrt3}{2}\cdot2r=\sqrt3\,r$. So the large circle has radius $\sqrt3\,r$ and area $3\pi r^2=\boxed{18}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r=1; pair[] Q; for(int i=0;i<6;++i) Q.push(2r*dir(60i));
+for(int i=0;i<6;++i){draw(circle(Q[i],r)); dot((Q[i]+Q[(i+1)%6])/2);}
+draw(operator--(...Q)--cycle,gray+dashed);
+draw(circle((0,0),sqrt(3)*r),blue+linewidth(1));
+draw((0,0)--(Q[0]+Q[1])/2,red); label("$\sqrt3\,r$",(Q[0]+Q[1])/4,NW,red);
+draw(Q[0]--Q[0]+r*dir(-90)); label("$r$",Q[0]+0.5r*dir(-90),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

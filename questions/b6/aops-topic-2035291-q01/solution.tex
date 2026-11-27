@@ -1,0 +1,60 @@
+% Source: https://artofproblemsolving.com/community/c4h2035291_abcdxy_concurrent_or__cyclic_circumcircle_kharkiv_city_xi_2017_ukr
+% Stable identity: aops-topic-2035291-q01
+Work in coordinates and, for a circle $\Gamma$ with centre $(p,q)$ and radius $r$, write
+\[\Gamma(Z)=(x-p)^2+(y-q)^2-r^2\qquad(Z=(x,y))\]
+for the power of $Z$ with respect to $\Gamma$; every such function has the form $x^2+y^2+(\text{linear terms})$. The difference of two such functions is a linear function, and if the circles meet, it vanishes exactly on the common chord line (the radical axis).
+
+Let $\Gamma_0$ be the circle $EAB$, $\Gamma_1$ the circle $EDC$, and $t=\dfrac{AM}{AD}=\dfrac{BN}{BC}\in(0,1)$, so that $M=(1-t)A+tD$ and $N=(1-t)B+tC$. Consider
+\[\Phi(Z)=(1-t)\,\Gamma_0(Z)+t\,\Gamma_1(Z).\]
+It again has the form $x^2+y^2+(\text{linear})$, so $\Phi=0$ is a circle (or a point or empty), and $\Phi(E)=0$.
+
+\emph{$\Phi$ vanishes at $M$ and $N$.} Parametrise the line $AD$ by arclength $s$, with coordinates $e,a,d,m$ for $E,A,D,M$. On this line $\Gamma_0$ restricts to a monic quadratic in $s$ with roots $e$ and $a$ (the line meets $\Gamma_0$ at $E$ and $A$), so $\Gamma_0=(s-e)(s-a)$ there; similarly $\Gamma_1=(s-e)(s-d)$. Therefore
+\[\Phi(M)=(m-e)\big[(1-t)(m-a)+t(m-d)\big]=(m-e)\big(m-(1-t)a-td\big)=0,\]
+because $m=(1-t)a+td$. The same computation on line $BC$ gives $\Phi(N)=0$.
+
+So $\Phi=0$ is a circle through $E$, $M$, $N$; since these points are not collinear, it is the circumcircle of $EMN$. Now the line $XY$ is the radical axis of $\omega$ and this circle:
+\[\omega(Z)-\Phi(Z)=(1-t)\big(\omega(Z)-\Gamma_0(Z)\big)+t\big(\omega(Z)-\Gamma_1(Z)\big)=0 .\]
+Here $\ell_{AB}(Z)=\omega(Z)-\Gamma_0(Z)$ is a linear function vanishing at $A$ and $B$ (both circles pass through them), so $\ell_{AB}=0$ is the line $AB$; likewise $\ell_{CD}=\omega-\Gamma_1$ defines the line $CD$. Thus line $XY$ has equation
+\[(1-t)\,\ell_{AB}(Z)+t\,\ell_{CD}(Z)=0 .\]
+If $AB$ and $CD$ meet at a point $P$, then $\ell_{AB}(P)=\ell_{CD}(P)=0$, so $P$ lies on $XY$. If $AB\parallel CD$, the linear parts of $\ell_{AB}$ and $\ell_{CD}$ are proportional, and so is the linear part of the combination: $XY$ is parallel to them. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(-0.0872,0.9962);
+pair B=(0.4226,0.9063);
+pair C=(0.9962,-0.0872);
+pair D=(-0.2588,-0.9659);
+pair Ep=(-0.0269,1.6849);
+pair M=(-0.1558,0.2113);
+pair Np=(0.6520,0.5089);
+pair Xp=(-0.6853,0.7283);
+pair Y=(0.7386,0.6742);
+pair Pp=(2.0142,0.6257);
+draw(unitcircle); draw(circle((0.0356,0.9370),0.7505),blue);
+draw(A--B--C--D--cycle); draw(A--Ep--B); draw(B--Pp,gray); draw(C--Pp,gray);
+draw(Xp--Pp,red+linewidth(0.9));
+label("$\omega$",dir(205),W);
+dot(A);
+label("$A$",A,N);
+dot(B);
+label("$B$",B,NE);
+dot(C);
+label("$C$",C,SE);
+dot(D);
+label("$D$",D,S);
+dot(Ep);
+label("$E$",Ep,N);
+dot(M);
+label("$M$",M,W);
+dot(Np);
+label("$N$",Np,SE);
+dot(Xp);
+label("$X$",Xp,W);
+dot(Y);
+label("$Y$",Y,E);
+dot(Pp);
+label("$P$",Pp,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

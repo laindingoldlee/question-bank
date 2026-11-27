@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3562016_can_anyone_solve_this_binomial_identity
+% Stable identity: aops-topic-3562016-q01
+Count the $(m+n+1)$-element subsets of $X=\{1,2,\dots,l+q+1\}$; there are $\dbinom{l+q+1}{m+n+1}$ of them.
+
+Classify such a subset by its $(n+1)$-th smallest element $x$. The subset is then determined by choosing $n$ elements below $x$ (from the $x-1$ numbers $1,\dots,x-1$) and $m$ elements above $x$ (from the $l+q+1-x$ numbers above it). So the number of subsets with a given $x$ is
+\[\binom{x-1}{n}\binom{l+q+1-x}{m}.\]
+We need $x-1\ge n\ge q$, so $x\ge q+1$, and we may write $x=q+k+1$ with $0\le k\le l$. (Values $x\le q$ contribute nothing, because then $x-1<q\le n$; this is where the hypothesis $n\ge q$ is used.) Then $x-1=q+k$ and $l+q+1-x=l-k$, and summing over $k$,
+\[\binom{l+q+1}{m+n+1}=\sum_{k=0}^{l}\binom{q+k}{n}\binom{l-k}{m}. \qquad\blacksquare\]
+
+\textbf{About the posted version.} The post had $(l-k)\dbinom mk$ in place of $\dbinom{l-k}{m}$; that version is false. For $l=5$, $m=2$, $n=3$, $q=1$ it gives
+\[\sum_{k=0}^{5}(5-k)\binom2k\binom{1+k}{3}=3\cdot1\cdot1=3,\]
+whereas $\dbinom{7}{6}=7$, and the corrected sum is $\dbinom32\binom33+\dbinom22\binom43=3+4=7$. (The identity is (5.26) in Graham, Knuth and Patashnik, \emph{Concrete Mathematics}.)

@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3742295_a_function_fbbb_ntobbb_n_satisfies_underbraceffcdots_fncdots_
+% Stable identity: aops-topic-3742295-q01
+Write $f^k$ for the $k$-fold iterate. With $m=f(n)$ the equation reads $f^{m}(n)\cdot f(m)=n^2$, and $f^m(n)=f^{m-1}(m)$.
+
+\emph{$f$ is injective.} If $f(n_1)=f(n_2)=m$, then $n_1^2=f^{m-1}(m)f(m)=n_2^2$, so $n_1=n_2$.
+
+\emph{Every orbit is a cycle of length $1$ or $2$.} Fix $n$ and let $n_k=f^k(n)$. The set $\{n_0,n_1,\dots\}$ of positive integers has a least element $n_j$. Apply the equation to $n_j$: $f^{n_{j+1}}(n_j)\cdot f(f(n_j))=n_j^2$, i.e. $n_{j+n_{j+1}}\cdot n_{j+2}=n_j^2$. Both factors are terms of the orbit after $n_j$, so both are $\ge n_j$, and their product is $n_j^2$; hence $n_{j+2}=n_j$. So $n_j$ lies on a cycle of length $1$ or $2$. Since $f$ is injective, no point outside a cycle can be mapped into it, so $n$ itself lies on that cycle: $f(f(n))=n$ for every $n$.
+
+\emph{Which 2-cycles are allowed.} If $f(n)=m\ne n$ and $f(m)=n$, the equation at $n$ gives $f^m(n)\cdot n=n^2$, so $f^m(n)=n$, which for a 2-cycle means $m$ is even. Symmetrically $n$ is even. Conversely, let $f$ be any function that swaps the numbers within some disjoint pairs of even numbers and fixes everything else. For a fixed point $f^{n}(n)f(n)=n\cdot n$. For a pair $\{n,m\}$ of even numbers, $f^{m}(n)=n$ (an even number of steps around a 2-cycle) and $f(f(n))=n$, so $f^m(n)\cdot f(f(n))=n^2$. So all these functions work.
+
+Hence $f(1000)$ is $1000$ (a fixed point) or any even number $m\ne1000$ (swap $1000$ with $m$). The possible values are exactly \[\boxed{\text{all even positive integers}}.\]

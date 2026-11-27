@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3599944_2025_inamo_seniors_1st_round_osnk
+% Stable identity: aops-topic-3599944-q16
+Put $A=(0,0)$, $B=(60,0)$, $C=(60,85)$, $D=(0,85)$ and $E=(e,0)$. Unfold the path by reflecting the end point in the three sides, last mirror first: reflect $E$ in $DA$ ($x=0$) to $(-e,0)$, then in $CD$ ($y=85$) to $(-e,170)$, then in $BC$ ($x=60$) to $E'=(120+e,170)$. Each journey corresponds to a broken line from $A$ to $E'$ of the same length, so the shortest journey has length
+\[AE'=\sqrt{(120+e)^2+170^2}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(60,0),C=(60,85),D=(0,85);
+draw(A--B--C--D--cycle,linewidth(1));
+draw((60,0)--(120,0)--(120,170)--(60,170)--(60,85),gray+dashed); draw((60,85)--(120,85),gray+dashed);
+pair E1=(50,0), P1=(60,60), P2=(85,85), P3=(120,120), Ei=(170,170);
+pair Q2=(35,85), Q3=(0,50);
+draw(A--P1--Q2--Q3--E1,blue+linewidth(1));
+draw(P1--Ei,red+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(E1);dot(Ei);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NW);label("$D$",D,NW);label("$E$",E1,SW);label("$E'$",Ei,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Setting this equal to $170\sqrt2$ gives $120+e=170$, so $e=\boxed{50}$.
+
+Check that the straight line $y=x$ from $A$ to $E'=(170,170)$ really crosses the images of the sides in the right order: it meets $BC$ at $(60,60)$, the image of $CD$ at $(85,85)$ and the image of $DA$ at $(120,120)$, all within the segments. Folding back, the journey is $A\to(60,60)\to(35,85)\to(0,50)\to E(50,0)$ (blue), with length $170\sqrt2$.

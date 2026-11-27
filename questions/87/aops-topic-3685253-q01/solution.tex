@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3685253_trigonometry
+% Stable identity: aops-topic-3685253-q01
+Since $\cot\dfrac{4\pi}{7}=-\cot\dfrac{3\pi}{7}$, the expression is $S=u+v+w$ with $u=\cot\dfrac{\pi}{7}$, $v=\cot\dfrac{2\pi}{7}$, $w=\cot\dfrac{4\pi}{7}$.
+
+\emph{Sum of squares.} If $\theta=\dfrac{k\pi}{7}$ ($k=1,\ldots,6$), then $\sin7\theta=0$. Writing $(\cos\theta+i\sin\theta)^7$ and dividing the imaginary part by $\sin^7\theta$ gives, with $x=\cot\theta$,
+\[7x^6-35x^4+21x^2-1=0 .\]
+Its six roots are $\pm\cot\dfrac{\pi}{7},\pm\cot\dfrac{2\pi}{7},\pm\cot\dfrac{3\pi}{7}$, so by Vieta's formulas (in $x^2$) the sum of the squares of $\cot\dfrac{k\pi}{7}$, $k=1,2,3$, is $\dfrac{35}{7}=5$. Since $w^2=\cot^2\dfrac{3\pi}{7}$, we get $u^2+v^2+w^2=5$.
+
+\emph{Products.} The angles $\dfrac{\pi}{7},\dfrac{2\pi}{7},\dfrac{4\pi}{7}$ add up to $\pi$. For angles $\alpha+\beta+\gamma=\pi$ we have $\cot\gamma=-\cot(\alpha+\beta)=\dfrac{1-\cot\alpha\cot\beta}{\cot\alpha+\cot\beta}$, which rearranges to $\cot\alpha\cot\beta+\cot\beta\cot\gamma+\cot\gamma\cot\alpha=1$. So $uv+vw+wu=1$.
+
+Hence $S^2=5+2\cdot1=7$. Finally $S>0$, because $u>\cot\dfrac{\pi}{4}=1$ while $|w|=\cot\dfrac{3\pi}{7}<\cot\dfrac{2\pi}{7}=v$, so $v+w>0$. Therefore $S=\boxed{\sqrt7}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray);
+draw((-1.2,0)--(1.2,0),gray); draw((0,-1.2)--(0,1.2),gray);
+pair O=(0,0);
+draw(O--dir(180/7),blue); draw(O--dir(360/7),blue); draw(O--dir(720/7),red);
+label("$\dfrac{\pi}{7}$",dir(180/7),dir(180/7));
+label("$\dfrac{2\pi}{7}$",dir(360/7),dir(360/7));
+label("$\dfrac{4\pi}{7}$",dir(720/7),dir(720/7));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

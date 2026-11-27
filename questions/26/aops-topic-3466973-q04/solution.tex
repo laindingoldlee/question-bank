@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3466973_goodbye_aops
+% Stable identity: aops-topic-3466973-q04
+Put $D=(0,0)$, $C=(1,0)$, $B=(1,1)$, $A=(0,1)$, $P=(0,p)$, $Q=(1,q)$, $R=(r,1)$, $S=(s,0)$. Then $\overrightarrow{PQ}=(1,q-p)$ and $\overrightarrow{RS}=(s-r,-1)$, and perpendicularity gives $(s-r)-(q-p)=0$, i.e. $p-q=r-s$. Hence
+\[RS^2=(r-s)^2+1=(p-q)^2+1=PQ^2 ,\]
+so $RS=PQ=\boxed{\dfrac{3\sqrt3}{4}}$. (Geometrically: rotating the square by $90^\circ$ about its centre maps the direction of $PQ$ to that of $RS$, and two perpendicular segments joining opposite sides have equal lengths.)
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,1),B=(1,1),C=(1,0),D=(0,0);
+real p=0.9,q=0.9-sqrt(11)/4,r=0.95,s=0.95-sqrt(11)/4;
+pair P=(0,p),Q=(1,q),R=(r,1),Sp=(s,0);
+draw(A--B--C--D--cycle);
+draw(P--Q,blue);draw(R--Sp,red);
+draw(P--(1,p),gray+dashed);draw(R--(r,0),gray+dashed);
+label("$A$",A,NW);label("$B$",B,NE);label("$C$",C,SE);label("$D$",D,SW);
+label("$P$",P,W);label("$Q$",Q,E);label("$R$",R,N);label("$S$",Sp,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

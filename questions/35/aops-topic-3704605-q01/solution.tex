@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3704605_exact_length_of_the_beetle_2002_czech_and_slovak_juniors_p3_iii_z9
+% Stable identity: aops-topic-3704605-q01
+Each non-head segment has $4$ legs, so there are $\dfrac{12}{4}=3$ such segments and $4$ segments in all.
+
+A central cross-section of a ball of radius $r$ has area $\pi r^2$. If its area is $1.21$ times the next one, the radius is $\sqrt{1.21}=1.1$ times the next radius. So the radii are
+\[r_1=0.2662,\quad r_2=\dfrac{0.2662}{1.1}=0.242,\quad r_3=\dfrac{0.242}{1.1}=0.22,\quad r_4=\dfrac{0.22}{1.1}=0.2\ \text{(cm)}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real[] r={2.662,2.42,2.2,2.0};
+real x=0;
+for(int i=0;i<4;++i){ draw(circle((x+r[i],0),r[i]),linewidth(0.8)); x+=2r[i]; }
+draw((0,-3.3)--(x,-3.3),Arrows); label("length $=2(r_1+r_2+r_3+r_4)$",(x/2,-3.3),S);
+label("head",(r[0],0));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The balls touch along a line, so the length is the sum of the diameters:
+\[2(0.2662+0.242+0.22+0.2)=2\cdot0.9282=\boxed{1.8564\text{ cm}} .\]

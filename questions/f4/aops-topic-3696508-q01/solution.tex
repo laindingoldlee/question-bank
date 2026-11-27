@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3696508_pmo28_qualis_i5_interior_angles_of_three_convex_polygons
+% Stable identity: aops-topic-3696508-q01
+A convex polygon with $n$ sides has interior angle sum $(n-2)\cdot180^\circ$. If the three polygons have $n_1\le n_2\le n_3$ sides, then
+\[180^\circ\left(n_1+n_2+n_3-6\right)=3060^\circ,\qquad n_1+n_2+n_3=17+6=23 .\]
+The smallest of three numbers with sum $23$ is at most $\dfrac{23}{3}<8$, so $n_1\le7$. The value $7$ is attained by a heptagon and two octagons ($7+8+8=23$):
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+path pg(int n,pair c,real r){path p; for(int k=0;k<n;++k) p=p--(c+r*dir(90+360*k/n)); return p--cycle;}
+draw(subpath(pg(7,(0,0),1),1,8),linewidth(1)); draw(subpath(pg(8,(2.4,0),1),1,9),linewidth(1)); draw(subpath(pg(8,(4.8,0),1),1,9),linewidth(1));
+label("$7$",(0,0)); label("$8$",(2.4,0)); label("$8$",(4.8,0));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Check: $5\cdot180^\circ+6\cdot180^\circ+6\cdot180^\circ=17\cdot180^\circ=3060^\circ$. The answer is $\boxed{7}$, choice (d).

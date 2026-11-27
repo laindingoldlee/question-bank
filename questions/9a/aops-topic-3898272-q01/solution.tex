@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3898272_ioqm_2026_p19
+% Stable identity: aops-topic-3898272-q01
+Since $\angle AEC=90^\circ$, $F$ is the circumcentre of the right triangle $AEC$, so $FE=FC$ and $\angle FEC=\angle FCE=\angle ECB$. Similarly $\angle BED=90^\circ$ gives $GE=GB$ and $\angle GEB=\angle GBE=\angle EBC$.
+
+In triangle $EBD$ the angle at $B$ is acute (the angle at $E$ is right), so $\angle EBC<90^\circ$ and $\angle ECB=180^\circ-45^\circ-\angle EBC>45^\circ$. Hence $\angle FEC>45^\circ=\angle BEC$, so the ray $EF$ lies beyond $EB$, i.e.\ $F$ is between $A$ and $B$; similarly $G$ is between $C$ and $D$. Therefore
+\[\angle FEG=\angle FEC+\angle BEG-\angle BEC=(\angle ECB+\angle EBC)-45^\circ=135^\circ-45^\circ=\boxed{90^\circ}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair Ep=(0,1.4);
+real a0=-151.5;
+pair X(real a){ return extension(Ep,Ep+dir(a),(0,0),(1,0)); }
+pair A=X(a0), B=X(a0+45), C=X(a0+90), D=X(a0+135);
+pair F=(A+C)/2, G=(B+D)/2;
+draw((A.x-0.4,0)--(D.x+0.4,0));
+draw(Ep--A);draw(Ep--B);draw(Ep--C);draw(Ep--D);
+draw(Ep--F,red);draw(Ep--G,red);
+dot(A);dot(B);dot(C);dot(D);dot(F,red);dot(G,red);dot(Ep);
+label("$A$",A,S);label("$B$",B,S);label("$C$",C,S);label("$D$",D,S);label("$F$",F,S,red);label("$G$",G,S,red);label("$E$",Ep,N);
+real r=0.32;
+draw(arc(Ep,r,a0,a0+45));draw(arc(Ep,r+0.06,a0+45,a0+90));draw(arc(Ep,r+0.12,a0+90,a0+135));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3564160_acute_angle_altitudes_say_that_ten_times_fast
+% Stable identity: aops-topic-3564160-q01
+Let $a=BC$, $b=CA$, $c=AB$. By the angle bisector theorem $DB=\dfrac{ac}{b+c}$, $DC=\dfrac{ab}{b+c}$, so
+\[DC-DB=\dfrac{a(b-c)}{b+c}=\dfrac{36a}{b+c}=24\quad\Longrightarrow\quad b+c=\dfrac{3a}{2}.\]
+The triangle is acute, so $E$ lies between $B$ and $C$ and $EC+EB=a$; by Pythagoras $EC^2-EB^2=(b^2-AE^2)-(c^2-AE^2)=b^2-c^2$. Hence
+\[EC-EB=\dfrac{b^2-c^2}{a}=\dfrac{(b-c)(b+c)}{a}=36\cdot\dfrac{3}{2}=\boxed{54}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(7,0), A=(2.6,3.4);
+real c=abs(A-B), bb=abs(A-C);
+pair D=B+(C-B)*c/(c+bb), Ep=(A.x,0);
+draw(A--B--C--cycle,black+linewidth(0.8));
+draw(A--D,blue); draw(A--Ep,red);
+draw(Ep+(0,0.25)--Ep+(0.25,0.25)--Ep+(0.25,0),red);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,SE); label("$E$",Ep,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

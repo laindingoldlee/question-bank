@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3471140_this_math_problem_will_make_you_angry
+% Stable identity: aops-topic-3471140-q01
+The region is symmetric in both axes and in the line $y=x$, so $S$ is $8$ times the area of its part with $0\le y\le x$. In the first quadrant the curves $y=4-x^2$ and $x=4-y^2$ meet on $y=x$ at $x=c$ with $c=4-c^2$, i.e. $c=\dfrac{\sqrt{17}-1}{2}$. For $0\le y\le x$ the binding constraint is $y\le4-x^2$, so the eighth consists of the triangle under $y=x$ for $0\le x\le c$ and the region under $y=4-x^2$ for $c\le x\le2$:
+\[\dfrac{c^2}{2}+\int_c^2(4-x^2)\,dx=\dfrac{c^2}{2}+\dfrac{16}{3}-4c+\dfrac{c^3}{3}.\]
+Using $c^2=4-c$ and $c^3=4c-c^2=5c-4$, this equals $6-\dfrac{17}{6}c$. Hence
+\[S=48-\dfrac{68}{3}c=48-\dfrac{34}{3}(\sqrt{17}-1)=\dfrac{178-34\sqrt{17}}{3}\approx12.605,\]
+so $2S\approx25.21$ and the answer is $\boxed{25}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return 4-x^2;} real g(real x){return x^2-4;}
+path p1=graph(f,-2.3,2.3), p2=graph(g,-2.3,2.3);
+path p3=reflect((0,0),(1,1))*p1, p4=reflect((0,0),(1,1))*p2;
+real c=(sqrt(17)-1)/2;
+draw(p1,blue); draw(p2,blue); draw(p3,red); draw(p4,red);
+draw((-4.5,0)--(4.5,0),gray,Arrow); draw((0,-4.5)--(0,4.5),gray,Arrow);
+dot((c,c)); label("$(c,c)$",(c,c),NE);
+label("$y=4-x^2$",(1.2,3.4),E,blue); label("$x=4-y^2$",(3.4,1.4),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

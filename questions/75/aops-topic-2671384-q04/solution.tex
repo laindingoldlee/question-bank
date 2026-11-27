@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2671384_indonesia_regional_mo_2002
+% Stable identity: aops-topic-2671384-q04
+Let $s$ be the side length. By Ptolemy's inequality for the four points $A,B,C,P$,
+\[PB\cdot AC\le PA\cdot BC+PC\cdot AB,\quad\text{i.e.}\quad PB\le PA+PC,\]
+with equality if and only if $A,B,C,P$ lie on a circle in the order $A,B,C,P$, i.e. $P$ lies on the arc $AC$ of the circumcircle not containing $B$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=dir(90),B=dir(210),C=dir(330),P=dir(-45+0*30);
+P=dir(10);
+draw(unitcircle,gray); draw(A--B--C--cycle); draw(P--A,blue); draw(P--C,blue); draw(P--B,red);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$P$",P,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+($\Rightarrow$) If $PB=PA+PC$, the equality case shows that $P$ is on the circumcircle.
+
+($\Leftarrow$) Let $P$ be on the circumcircle. If $P$ is on arc $AC$ not containing $B$ (endpoints included), Ptolemy's theorem gives $PB=PA+PC$. If $P$ is on arc $AB$ not containing $C$, Ptolemy for $A,P,B,C$ gives $PC=PA+PB\ge PB$; combined with $PC\le PB$ this forces $PA=0$, i.e. $P=A$, which is an endpoint of arc $AC$ and already covered. The arc $BC$ is handled the same way (it forces $P=C$). So in all cases $PB=PA+PC$. $\blacksquare$

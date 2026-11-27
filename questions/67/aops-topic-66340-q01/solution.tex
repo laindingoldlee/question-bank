@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h66340_area_of_the_figure
+% Stable identity: aops-topic-66340-q01
+The overlap is a parallelogram whose sides lie along the edges of the two strips. Each of its sides along one strip crosses the other strip, whose width is $1$, at angle $\alpha$, so that side has length $\dfrac{1}{\sin\alpha}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real al=55;
+pair u=dir(al);
+real L=1/Sin(al);
+pair P0=(0,0), P1=(L,0), P2=(L,0)+L*u, P3=L*u;
+draw((-1.2,0)--(2.8,0)); draw((-1.2,1)--(2.8,1));
+draw((-0.9*u)--(2.2*u)); draw(((-0.9*u)+L*(1,0))--((2.2*u)+L*(1,0)));
+fill(P0--P1--P2--P3--cycle,palegreen);
+draw(P0--P1--P2--P3--cycle,deepgreen);
+draw((-1.2,0)--(2.8,0)); draw((-1.2,1)--(2.8,1));
+draw((-0.9*u)--(2.2*u)); draw(((-0.9*u)+L*(1,0))--((2.2*u)+L*(1,0)));
+draw(arc((0,0),0.35,0,al)); label("$\alpha$",0.35*dir(al/2),dir(al/2));
+label("$1$",(2.6,0.5),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Taking a side of length $\dfrac{1}{\sin\alpha}$ along the first strip as base, the height is the width $1$ of that strip. Hence the area is $\dfrac{1}{\sin\alpha}\cdot1=\boxed{\textbf{(B)}\ \dfrac{1}{\sin\alpha}}$. (The overlap is in fact a rhombus, since both pairs of sides have length $\dfrac{1}{\sin\alpha}$.)

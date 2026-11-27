@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3601921_inversion
+% Stable identity: aops-topic-3601921-q01
+(a) $A$ lies outside $\omega$ ($\omega$ lies in the region between $\alpha$ and $\beta$ and does not pass through $A$), so the power of $A$ with respect to $\omega$ is positive; let $AT$ be a tangent from $A$ to $\omega$ and put $r=AT$. The circle $\Gamma$ with centre $A$ and radius $r$ passes through $T$, and at $T$ its radius $AT$ is tangent to $\omega$, i.e. the radii of the two circles at $T$ are perpendicular. So $\Gamma\perp\omega$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real r=sqrt(7);
+pair A=(0,0);
+draw(circle((3.5,0),3.5)); draw(circle((7/6,0),7/6));
+draw(circle((2,2),1),deepgreen+linewidth(1));
+draw(circle(A,r),dashed+gray);
+draw((1,-3.6)--(1,3.6),blue); draw((3,-3.6)--(3,3.6),blue);
+draw((-0.5,0)--(7.4,0),gray+0.3);
+dot(A); dot((2,2),deepgreen);
+label("$A$",A,W); label("$\alpha$",(3.5,0)+3.5*dir(-50),SE); label("$\beta$",(7/6,0)+(7/6)*dir(-110),S);
+label("$\omega$",(2,2)+dir(120),NW,deepgreen); label("$\Gamma$",r*dir(140),NW,gray);
+label("$\alpha'$",(1,3.6),N,blue); label("$\beta'$",(3,3.6),N,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(b) \emph{$\omega$ is fixed.} Inversion in $\Gamma$ sends a point $X\ne A$ to the point $X'$ on ray $AX$ with $AX\cdot AX'=r^2$. If a line through $A$ meets $\omega$ at $X$ and $Y$, then $AX\cdot AY$ is the power of $A$, namely $r^2$, and $X,Y$ lie on the same ray from $A$ (as $A$ is outside $\omega$). So $X'=Y$, and $\omega$ is mapped onto itself (pointwise it is not fixed; its points are swapped in pairs).
+
+\emph{$\alpha$ and $\beta$ become parallel lines.} A circle through the centre $A$ of inversion is mapped to a line not through $A$, perpendicular to the diameter of that circle through $A$: if $AK$ is the diameter of $\alpha$ and $X\in\alpha$, the image $K'$ of $K$ and $X'$ of $X$ satisfy $AX\cdot AX'=AK\cdot AK'$, so triangles $AXK$ and $AK'X'$ are similar and $\angle AK'X'=\angle AXK=90^\circ$. The centres of $\alpha$ and $\beta$ both lie on the line through $A$ perpendicular to their common tangent at $A$, so both diameters through $A$ lie on this one line, and both image lines $\alpha'$, $\beta'$ are perpendicular to it. Hence $\alpha'\parallel\beta'$.
+
+\emph{Tangency.} Inversion is a bijection of the plane without $A$. Since $\omega$ meets $\alpha$ in exactly one point, which is not $A$, the image $\omega$ meets the line $\alpha'$ in exactly one point, so $\alpha'$ is tangent to $\omega$; similarly for $\beta'$.
+
+So in the inverted picture $\omega$ sits between two parallel lines and touches both. Any other circle tangent to $\alpha$ and $\beta$ (and not through $A$) is mapped to a circle tangent to both lines, hence of the same diameter as $\omega$; this is why a Pappus chain of circles inverts to a row of equal circles between two parallel lines. Only the circle $\omega$ used to choose $r$ is mapped to itself.

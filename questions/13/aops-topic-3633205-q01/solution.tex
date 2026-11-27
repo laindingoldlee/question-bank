@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3633205_usa_tst_for_vimc_2025_a9_smooth_sequences
+% Stable identity: aops-topic-3633205-q01
+\textbf{Setup.} $b_1\ge a_1\ge1$, and $a_{i+1}\ge a_i+1>b_i$ gives $b_{i+1}>b_i$, so $k_i=\dfrac{b_{i+1}}{b_i}$ is an integer $\ge2$. Write $b_i=a_i+\varphi_i$ with $0\le\varphi_i<1$. Then $b_{i+1}=k_ia_i+k_i\varphi_i$, so
+\[a_{i+1}=k_ia_i+e_i,\quad e_i=\lfloor k_i\varphi_i\rfloor\in\{0,\ldots,k_i-1\},\quad \varphi_{i+1}=\{k_i\varphi_i\},\]
+and the ratio $r_i=\dfrac{a_{i+1}}{a_i}=k_i+\dfrac{e_i}{a_i}$ lies in $[k_i,k_i+1)$.
+
+\textbf{Structure of the $k_i$.} As the $r_i$ increase, $k_1\le k_2\le\cdots\le k_{10}$. If $k_i=k_{i+1}=k$, then $\dfrac{e_i}{a_i}<\dfrac{e_{i+1}}{a_{i+1}}$ and $a_{i+1}\ge ka_i$ give $e_{i+1}>ke_i$; since $e_{i+1}\le k-1$, this forces $e_i=0$ and $e_{i+1}\ge1$. So no value occurs three times in a row (the middle one would need $e=0$ and $e\ge1$), i.e. each value occurs at most twice.
+
+\textbf{Bounding.} $a_{11}=\lfloor b_{11}\rfloor=\lfloor b_1K\rfloor$ with $K=k_1\cdots k_{10}$. Ten nondecreasing integers $\ge2$, each used at most twice, have $K\ge(2\cdot3\cdot4\cdot5\cdot6)^2=518400$; the next smallest products are $604800$ (last $6$ replaced by $7$) and then more than $663337$. In both cases with $K<663337$ the sequence starts $2,2,3,3,4,4,5,5$.
+
+For a repeated pair $k_i=k_{i+1}=k$: $e_i=0$ means $\varphi_{i+1}=k\varphi_i$, and $e_{i+1}=\lfloor k^2\varphi_i\rfloor\ge1$ means $\varphi_{i+2}=k^2\varphi_i-e_{i+1}\le k^2\varphi_i-1$, i.e.
+\[\varphi_i\ge\dfrac{1+\varphi_{i+2}}{k^2}.\]
+If $K=604800$, the first pair alone gives $\varphi_1\ge\dfrac{1}{4}$, so $a_{11}\ge\left\lfloor\dfrac{5}{4}\cdot604800\right\rfloor=756000$. If $K=518400$ (pairs $2,2,3,3,4,4,5,5,6,6$), chaining the five pairs from the end:
+\[\varphi_9\ge\dfrac{1}{36},\quad\varphi_7\ge\dfrac{37}{900},\quad\varphi_5\ge\dfrac{937}{14400},\quad\varphi_3\ge\dfrac{15337}{129600},\quad\varphi_1\ge\dfrac{144937}{518400},\]
+so $b_1\ge1+\varphi_1\ge\dfrac{663337}{518400}$ and $a_{11}\ge663337$.
+
+\textbf{Construction.} $b_1=\dfrac{663337}{518400}$ with multipliers $2,2,3,3,4,4,5,5,6,6$ gives
+\[a=1,\ 2,\ 5,\ 15,\ 46,\ 184,\ 737,\ 3685,\ 18426,\ 110556,\ 663337,\]
+with ratios $2<2.5<3<3.0\overline{6}<4<4.005\ldots<5<5.0002\ldots<6<6.000009\ldots$, strictly increasing. Hence the least value of $a_{11}$ is $\boxed{663337}$.

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3690196_some_easy_proof_problems_for_beginers_and_harder_proof_problems_too_geometry
+% Stable identity: aops-topic-3690196-q03
+Let the circles have centres $O_1,O_2,O_3$ and radii $r_1,r_2,r_3$. The common external tangents of circles $i$ and $j$ are symmetric about line $O_iO_j$, so they meet at a point $X_{ij}$ on that line; the homothety with centre $X_{ij}$ that maps one tangent point to the other maps circle $i$ to circle $j$, so $X_{ij}$ is the external centre of similitude, lying on line $O_iO_j$ outside segment $O_iO_j$ with
+\[\dfrac{X_{ij}O_i}{X_{ij}O_j}=\dfrac{r_i}{r_j}.\]
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0),O2=(5,0.6),O3=(2.2,3.2); real r1=1.3,r2=0.9,r3=0.6;
+pair X(pair P,real a,pair Q,real c){return (c*P-a*Q)/(c-a);}
+pair X12=X(O1,r1,O2,r2),X13=X(O1,r1,O3,r3),X23=X(O2,r2,O3,r3);
+void tang(pair Xp,pair O,real r){ real dd=abs(Xp-O); real al=degrees(acos(r/dd)); real base=degrees(Xp-O);
+  draw(Xp--(O+r*dir(base+al)),gray); draw(Xp--(O+r*dir(base-al)),gray);}
+tang(X12,O1,r1); tang(X13,O1,r1); tang(X23,O2,r2);
+draw(circle(O1,r1),linewidth(0.9)); draw(circle(O2,r2),linewidth(0.9)); draw(circle(O3,r3),linewidth(0.9));
+draw(O1--O2--O3--cycle,dashed);
+draw(X23--X12,red+linewidth(1));
+dot(O1);dot(O2);dot(O3);dot(X12,red);dot(X13,red);dot(X23,red);
+label("$O_1$",O1,N,fontsize(8pt));label("$O_2$",O2,N,fontsize(8pt));label("$O_3$",O3,SE,fontsize(7pt));label("$X_{12}$",X12,S);label("$X_{13}$",X13,N);label("$X_{23}$",X23,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+If $O_1,O_2,O_3$ are collinear, all three points lie on that line. Otherwise, apply Menelaus' theorem to triangle $O_1O_2O_3$. Each $X_{ij}$ lies on the extension of a side (outside the segment), and
+\[\dfrac{O_1X_{12}}{X_{12}O_2}\cdot\dfrac{O_2X_{23}}{X_{23}O_3}\cdot\dfrac{O_3X_{13}}{X_{13}O_1}=\dfrac{r_1}{r_2}\cdot\dfrac{r_2}{r_3}\cdot\dfrac{r_3}{r_1}=1 .\]
+Three points on the (extended) sides with product of unsigned ratios $1$ and all three outside the segments are collinear by the converse of Menelaus' theorem (in signed form the product is $(-1)^3\cdot1=-1$). So $X_{12},X_{23},X_{13}$ are collinear (Monge's theorem). The radii must be distinct so that the external tangents of each pair meet, and no circle lies inside another so that the external tangents exist.

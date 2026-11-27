@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3615270_nice_geometry_proof_question
+% Stable identity: aops-topic-3615270-q01
+Since $AH\perp BC$, the perpendicular bisector $\ell_A$ of $AH$ is parallel to $BC$, and it passes through the midpoint of $AH$. Let $m_A$ be the line through $A$ parallel to $BC$; the homothety $\eta$ with centre $H$ and ratio $\dfrac{1}{2}$ maps $A$ to the midpoint of $AH$ and so maps $m_A$ to $\ell_A$. Similarly $\eta(m_B)=\ell_B$ and $\eta(m_C)=\ell_C$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.4), B=(0,0), C=(4,0);
+pair H=extension(A,(A.x,0),B,B+rotate(90)*(C-A));
+pair a2=(A+H)/2, b2=(B+H)/2, c2=(C+H)/2;
+pair X=extension(b2,b2+(C-A),c2,c2+(A-B)), Y=extension(c2,c2+(A-B),a2,a2+(B-C)), Z=extension(a2,a2+(B-C),b2,b2+(C-A));
+pair P1=B+C-A, P2=C+A-B, P3=A+B-C;
+draw(P1--P2--P3--cycle,gray+dashed);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(X--Y--Z--cycle,blue+linewidth(0.9));
+draw(A--H,gray); draw(B--H,gray); draw(C--H,gray);
+dot(H); dot(a2); dot(b2); dot(c2);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$H$",H,dir(200));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The lines $m_A,m_B,m_C$ (through each vertex parallel to the opposite side) form the anticomplementary triangle of $ABC$ (dashed): its vertices are $B+C-A$, $C+A-B$, $A+B-C$, so it is the image of $ABC$ under the homothety at the centroid with ratio $-2$, and its sides are $2BC$, $2CA$, $2AB$.
+
+Applying $\eta$, the triangle formed by $\ell_A,\ell_B,\ell_C$ (blue) is the image of the anticomplementary triangle under a homothety of ratio $\dfrac{1}{2}$. Its sides are therefore $BC$, $CA$, $AB$ (with $\ell_A\parallel BC$ carrying the side of length $BC$, and so on), so it is congruent to triangle $ABC$ (indeed it is the image of $ABC$ under a half-turn).

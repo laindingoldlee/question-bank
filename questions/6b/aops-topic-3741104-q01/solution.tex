@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3741104_parallel_wanted_2008_omk_muda_part_b2_malaysia_intermediate
+% Stable identity: aops-topic-3741104-q01
+Since $AB=AC$, the line $AM$ is the axis of symmetry of the triangle, so the point $N$ on it satisfies $NB=NC$. Now $\angle NCB=\angle ACB-\angle ACE=80^\circ-20^\circ=60^\circ$, hence also $\angle NBC=60^\circ$, and triangle $NBC$ is equilateral: $NB=NC=BC$ and $\angle BNC=60^\circ$.
+
+In triangle $FBC$ we have $\angle FBC=80^\circ-10^\circ=70^\circ$ and $\angle FCB=80^\circ$, so $\angle BFC=30^\circ$. Consider the circle $\omega$ with centre $N$ and radius $NB=NC$. Points $X$ on the same side of $BC$ as $N$ lie on $\omega$ exactly when $\angle BXC=\dfrac{1}{2}\angle BNC=30^\circ$ (inscribed angle theorem and its converse). The point $F$ is on the same side of $BC$ as $A$ and $N$ and sees $BC$ under $30^\circ$, so $F\in\omega$, that is, $NF=NC$.
+
+Triangle $NFC$ is therefore isosceles, and
+\[\angle NFC=\angle NCF=\angle ACB-\angle NCB=80^\circ-60^\circ=20^\circ=\angle BAC .\]
+The lines $FN$ and $AB$ make equal corresponding angles with the transversal $AC$ (both angles are on the same side of $AC$ and open towards $C$), so $FN\parallel AB$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(-1,0),C=(1,0),A=(0,tan(80*pi/180)),M=(0,0);
+pair Ep=extension(C,C+dir(120),A,B), F=extension(B,B+dir(70),A,C), Nn=(0,tan(60*pi/180));
+draw(A--B--C--cycle); draw(A--M,gray); draw(C--Ep); draw(B--F);
+draw(circle(Nn,2),dashed+gray);
+draw(F--Nn,red+linewidth(1)); draw(B--Nn,blue);
+dot(Ep);dot(F);dot(Nn);dot(M);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$M$",M,S);
+label("$E$",Ep,W);label("$F$",F,E);label("$N$",Nn,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

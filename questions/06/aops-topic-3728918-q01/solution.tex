@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3728918_2025_stanford_math_tournament__geometry_round
+% Stable identity: aops-topic-3728918-q01
+The three corner triangles $FAD$, $DBE$, $ECF$ each have one angle $60^\circ$ and, since $\angle ADF+\angle BDE=120^\circ$ and $\angle ADF+\angle AFD=120^\circ$, angles $\angle AFD=\angle BDE$ etc.; with $DF=DE$ they are congruent (ASA). So $AD=BE=CF=x$ and $AF=6-x$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(3,3*sqrt(3)); pair D=(A+B)/2,Ep=(B+C)/2,F=(C+A)/2;
+fill(D--Ep--F--cycle,rgb(0.8,0.88,1)); fill(F--A--D--cycle,rgb(1,0.85,0.8));
+draw(A--B--C--cycle,linewidth(1)); draw(D--Ep--F--cycle,blue);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,S); label("$E$",Ep,NE); label("$F$",F,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $[FAD]=\dfrac{\sqrt3}{4}x(6-x)$ and, by the law of cosines, $DF^2=x^2+(6-x)^2-x(6-x)=36-3x(6-x)$. The condition $[DEF]=[FAD]$ reads $36-3x(6-x)=x(6-x)$, so $x(6-x)=9$ and $DF^2=36-27=9$. The side length is $\boxed{3}$ (with $x=3$, the medial triangle).

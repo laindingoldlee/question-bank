@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3400889_parallelogram_is_a_square___2004_romania_nmo_sl_78_p7
+% Stable identity: aops-topic-3400889-q01
+Use coordinates with line $DA$ as the $x$-axis: $D=(0,0)$, $A=(a,0)$, $C=(c,h)$, $B=(c+a,h)$ with $a,h>0$. The angle at $C$ between $\overrightarrow{CB}=(a,0)$ and $\overrightarrow{CD}=(-c,-h)$ is at least $90^\circ$, so $c\ge0$; and $BC\ge CD$ means $a^2\ge c^2+h^2$, in particular $a>c$.
+
+Take $M=(m,0)$ and $N=(c+n,h)$ with $m,n\in[0,a]$. Then $\overrightarrow{CM}=(m-c,-h)$, $\overrightarrow{DN}=(c+n,h)$ and
+\[CM\perp DN\iff(m-c)(c+n)=h^2 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real a=4,c=1,h=2; pair D=(0,0),A=(a,0),C=(c,h),B=(c+a,h);
+real n=2; real m=c+h^2/(c+n); pair M=(m,0),Nn=(c+n,h);
+draw(A--B--C--D--cycle,linewidth(1)); draw(C--M,red); draw(D--Nn,blue);
+dot(M);dot(Nn);
+label("$D$",D,SW); label("$A$",A,SE); label("$B$",B,NE); label("$C$",C,NW); label("$M$",M,S); label("$N$",Nn,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Which perpendicular pairs give equal lengths?} If $CM\perp DN$ and $CM=DN$, then $(m-c)^2=(c+n)^2$; as $c+n\ge0$ and the product is $h^2>0$, $m-c=c+n>0$, so $m-c=c+n=h$. Thus at most one perpendicular pair has $CM=DN$.
+
+\textbf{How many perpendicular pairs are there?} For $n\in[0,a]$ with $c+n>0$, the perpendicular partner is $m=c+\dfrac{h^2}{c+n}$, which is automatically $>c\ge0$; it lies in $[0,a]$ iff $\dfrac{h^2}{c+n}\le a-c$, i.e. $n\ge n_0=\dfrac{h^2}{a-c}-c$. Since $a^2-c^2\ge h^2$, we have $n_0\le a$, so the admissible $n$ form the interval $[\max(0,n_0),a]$, which is nonempty. By hypothesis every admissible pair has $CM=DN$, and there is at most one such pair; so the interval is a single point: $n_0=a$, i.e. $a^2-c^2=h^2$.
+
+Then the only pair is $n=a$, $m=a$, i.e. $N=B$, $M=A$, and the hypothesis gives $m-c=c+n$, i.e. $a-c=a+c$, so $c=0$. Hence $\angle D=90^\circ$ and $a^2=h^2$, i.e. $AD=CD$: $ABCD$ is a rectangle with equal adjacent sides, a square. $\blacksquare$

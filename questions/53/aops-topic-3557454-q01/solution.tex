@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3557454_brumo_2025_team_round_problem_13
+% Stable identity: aops-topic-3557454-q01
+Put the centre $O$ of $\omega$ at the origin. The distance from $O$ to $\ell$ is $\sqrt{13^2-12^2}=5$, so let $\ell$ be the line $y=-5$, with $P=(-12,-5)$, $Q=(12,-5)$. Let $M=(0,-13)$ and $M'=(0,13)$ be the midpoints of the two arcs $PQ$. Note $MP^2=12^2+8^2=208$ and $M'P^2=12^2+18^2=468$.
+
+\textbf{Two standard facts.} (i) If a circle is tangent to $\omega$ at $T$ and to $\ell$ at $U$, the homothety centred at $T$ taking that circle to $\omega$ maps $\ell$ to a tangent of $\omega$ parallel to $\ell$, i.e. the tangent at $M$ or $M'$; so $T$, $U$ and one of $M,M'$ are collinear. For an internally tangent circle (positive ratio) it is the arc midpoint on the other side of $\ell$ from $T$; for an externally tangent circle (negative ratio) it is the one on the same side as $T$. (ii) If a line through $M$ meets $\ell$ at $U$ and $\omega$ again at $T$, then $MU\cdot MT=MP^2$, because triangles $MPU$ and $MTP$ are similar (they share the angle at $M$, and $\angle MPQ=\angle MTP$ since arcs $MP$ and $MQ$ are equal). The same holds for $M'$.
+
+The circle $\omega_2$ at $Y$ and $\omega_1$ at $X$ lie on opposite sides of $\ell$; let $Y$ be on the side of $O$ (we check at the end that the other labelling is impossible). Let $D=(d,-5)$ with $0<|d|<12$.
+\begin{itemize}
+\item $Y$ lies on line $MD$ with $MY=\dfrac{208}{MD}$, and $MD^2=d^2+64$, so $Y=M+\dfrac{208}{d^2+64}(d,8)$.
+\item $X$ lies on line $M'D$ with $M'X=\dfrac{468}{M'D}$, $M'D^2=d^2+324$, so $X=M'+\dfrac{468}{d^2+324}(d,-18)$.
+\item $F$ is where line $M'Y$ meets $\ell$. Here $13-y_Y=26-\dfrac{1664}{d^2+64}=\dfrac{26d^2}{d^2+64}$, so $x_F=\dfrac{18\,x_Y}{13-y_Y}=\dfrac{18\cdot208d}{26d^2}=\dfrac{144}{d}$.
+\item $E$ is where line $MX$ meets $\ell$. Here $y_X+13=26-\dfrac{8424}{d^2+324}=\dfrac{26d^2}{d^2+324}$, so $x_E=\dfrac{8\,x_X}{y_X+13}=\dfrac{8\cdot468d}{26d^2}=\dfrac{144}{d}$.
+\end{itemize}
+So $E=F=\left(\dfrac{144}{d},-5\right)$ always. The condition $YD=YE$ says that $Y$ lies on the perpendicular bisector of $DE$, i.e.
+\[\dfrac{208d}{d^2+64}=\dfrac{1}{2}\left(d+\dfrac{144}{d}\right)\iff416d^2=(d^2+64)(d^2+144)\iff d^4-208d^2+9216=0,\]
+so $d^2=64$ or $d^2=144$. The second puts $D$ at $P$ or $Q$ (degenerate), so $d=\pm8$; take $d=8$. Then $Y=(13,0)$, $\omega_2$ has centre $(8,0)$ and radius $5$, $D=(8,-5)$ and $E=F=(18,-5)$, and
+\[YF=YD=\sqrt{5^2+5^2}=\boxed{5\sqrt2}.\]
+(With the other labelling, $Y$ on the small side of $\ell$, one finds in the same way that $YD<YE$ for every $D$ strictly between $P$ and $Q$, so the condition cannot hold.)
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+draw(circle((0,0),13));
+draw((-15,-5)--(30,-5));
+pair O=(0,0),Y=(13,0),D=(8,-5),X=(936/97,-845/97),F=(18,-5),M=(0,-13),Mp=(0,13);
+draw(circle((8,0),5),blue); draw(circle((8,-65/9),20/9),blue);
+draw(circle((18,0),5),red); draw(circle((18,-16.25),11.25),red);
+draw(M--D--Y,dashed+gray); draw(Mp--Y--F,dashed+gray);
+dot(O);dot(Y);dot(D);dot(X);dot(F);dot(M);dot(Mp);dot((-12,-5));dot((12,-5));
+label("$O$",O,W);label("$Y$",Y,NE);label("$D$",D,SW);label("$X$",X,SW);label("$E=F$",F,NE);
+label("$M$",M,S);label("$M'$",Mp,N);label("$P$",(-12,-5),SW);label("$Q$",(12,-5),SE);label("$\ell$",(30,-5),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

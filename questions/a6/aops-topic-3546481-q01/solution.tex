@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3546481_nc_state_math_contest_wake_tech_regional_problems_and_solutions
+% Stable identity: aops-topic-3546481-q01
+\textbf{The two graphs.} The first function is
+\[f(x)=\begin{cases}4-2x,&x\le2,\\0,&2\le x\le4,\\2x-8,&x\ge4,\end{cases}\]
+and the second, $g(x)=4-|x-3|$, is a tent with peak $(3,4)$.
+
+\textbf{Intersections.} For $x\le2$: $4-2x=1+x$ gives $x=1$, the point $(1,2)$. For $x\ge4$: $2x-8=7-x$ gives $x=5$, the point $(5,2)$. Between them $g\ge f$.
+
+\textbf{Area.} The enclosed region is the pentagon with vertices $(1,2)$, $(2,0)$, $(4,0)$, $(5,2)$, $(3,4)$. By the shoelace formula,
+\[2\cdot\text{Area}=(1\cdot0-2\cdot2)+(2\cdot0-4\cdot0)+(4\cdot2-5\cdot0)+(5\cdot4-3\cdot2)+(3\cdot2-1\cdot4)=-4+0+8+14+2=20,\]
+so the area is $\boxed{10}$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return abs(x-2)+abs(x-4)-2;}
+real g(real x){return -abs(x-3)+4;}
+fill((1,2)--(2,0)--(4,0)--(5,2)--(3,4)--cycle,paleblue);
+draw((-0.5,0)--(6.5,0),Arrow); draw((0,-0.5)--(0,4.8),Arrow);
+draw(graph(f,0,6),blue); draw(graph(g,0,6),red);
+dot((1,2));dot((2,0));dot((4,0));dot((5,2));dot((3,4));
+label("$(1,2)$",(1,2),W); label("$(5,2)$",(5,2),E); label("$(3,4)$",(3,4),N);
+label("$(2,0)$",(2,0),S); label("$(4,0)$",(4,0),S);
+label("$x$",(6.5,0),E); label("$y$",(0,4.8),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

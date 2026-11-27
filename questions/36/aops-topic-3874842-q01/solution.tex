@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3874842_onevariable_inequality
+% Stable identity: aops-topic-3874842-q01
+Write $s=\sin x$, $c=\cos x$ and use $s^2+c^2=1$ to compare the expression $F$ with a perfect square:
+\[(2\sqrt3\,s+16c-3\sqrt3)^2=12s^2+256c^2+27+64\sqrt3\,sc-36s-96\sqrt3\,c .\]
+Since $256c^2=256-256s^2$, this equals $283-244s^2+64\sqrt3\,sc-36s-96\sqrt3\,c=283-F$. Hence
+\[F=283-(2\sqrt3\sin x+16\cos x-3\sqrt3)^2\le283,\]
+with equality iff $2\sqrt3\sin x+16\cos x=3\sqrt3$. This is attainable because the left side ranges over $\left[-\sqrt{268},\sqrt{268}\right]$ and $3\sqrt3=\sqrt{27}<\sqrt{268}$. The maximum is $\boxed{283}$ (attained near $x\approx83.7^\circ$).
+
+(The square is found by asking for $p,q,r$ with $F+(ps+qc-r)^2$ constant after replacing $c^2$ by $1-s^2$: matching the $s$, $c$ and $sc$ terms gives $pr=18$, $qr=48\sqrt3$, $pq=32\sqrt3$, so $r^2=27$.)
+\begin{asy}
+usepackage("amsmath");
+size(7cm,4.5cm,IgnoreAspect);
+defaultpen(fontsize(10pt));
+import graph;
+real F(real x){return 244*sin(x)^2+36*sin(x)+96*sqrt(3)*cos(x)-64*sqrt(3)*sin(x)*cos(x);}
+draw(graph(F,0,2pi,500),blue+linewidth(0.8));
+draw((0,0)--(2pi+0.5,0),Arrow); draw((0,-200)--(0,330),Arrow);
+draw((0,283)--(2pi,283),dashed+gray); label("$283$",(0,283),W);
+real x0=1.46102; dot((x0,283),red);
+label("$x$",(2pi+0.5,0),E); label("$2\pi$",(2pi,0),S); label("$\pi$",(pi,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

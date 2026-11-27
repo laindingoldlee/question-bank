@@ -1,0 +1,47 @@
+% Source: https://artofproblemsolving.com/community/c4h2029017_aa__kbb_1m_when_b_1kbc_a_1mac_kharkiv_city_xi_2013__ukr
+% Stable identity: aops-topic-2029017-q01
+We use directed angles between lines modulo $180^\circ$.
+
+\emph{Step 1: $K,M,A_1,B_1$ are concyclic.} Since $\angle AA_1B=\angle AB_1B=90^\circ$, the points $A,B,A_1,B_1$ lie on the circle with diameter $AB$, so $\angle(A_1B_1,A_1B)=\angle(AB_1,AB)$, i.e.\ $\angle(B_1A_1,BC)=\angle(AC,AB)$. Using $B_1K\parallel BC$ and $A_1M\parallel AC$:
+\[\angle(B_1K,B_1A_1)=\angle(BC,B_1A_1)=\angle(AB,AC)=\angle(MK,MA_1).\]
+Hence $K,M,A_1,B_1$ are concyclic, and so
+\[\angle(KB_1,KA_1)=\angle(MB_1,MA_1). \tag{1}\]
+
+\emph{Step 2.} As $AA_1\perp BC\parallel B_1K$ and $BB_1\perp AC\parallel A_1M$,
+\[\angle(A_1A,A_1K)=\angle(A_1A,B_1K)+\angle(B_1K,A_1K)=90^\circ+\angle(KB_1,KA_1),\]
+\[\angle(B_1B,B_1M)=\angle(B_1B,A_1M)+\angle(A_1M,B_1M)=90^\circ-\angle(MB_1,MA_1).\]
+By (1), $\angle(A_1A,A_1K)=-\angle(B_1B,B_1M)$.
+
+\emph{Step 3: back to ordinary angles.} Because the triangle is acute, $A_1$ lies on segment $BC$ and $B_1$ on segment $CA$, and $K$ lies on segment $AB$, so the ray $A_1K$ lies inside the right angle $AA_1B$; thus $\alpha=\angle AA_1K\in(0^\circ,90^\circ)$ and the rotation from $A_1A$ to $A_1K$ has the same sense as the rotation from $A_1A$ to $A_1B$, which is the orientation of triangle $CAB$, i.e.\ of $ABC$. Similarly $\beta=\angle BB_1M\in(0^\circ,90^\circ)$, and the rotation from $B_1B$ to $B_1M$ has the sense of the rotation from $B_1B$ to $B_1A$, the orientation of $CBA$, the opposite one. With $\sigma=\pm1$ the orientation sign, $\angle(A_1A,A_1K)=\sigma\alpha$ and $\angle(B_1B,B_1M)=-\sigma\beta$, so Step 2 gives $\sigma\alpha\equiv\sigma\beta\pmod{180^\circ}$. Both angles lie in $(0^\circ,90^\circ)$, hence $\alpha=\beta$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.0000,0.0000);
+pair B=(7.0000,0.0000);
+pair C=(2.5000,4.5000);
+pair A1=(3.5000,3.5000);
+pair B1=(1.6509,2.9717);
+pair K=(4.6226,0.0000);
+pair M=(1.5556,0.0000);
+draw(A--B--C--cycle); draw(A--A1,gray); draw(B--B1,gray);
+draw(B1--K,blue); draw(A1--M,blue);
+draw(A1--K,red+linewidth(0.9)); draw(B1--M,red+linewidth(0.9));
+draw(K--M--A1--B1--cycle,dashed+heavygreen);
+dot(A);
+label("$A$",A,SW);
+dot(B);
+label("$B$",B,SE);
+dot(C);
+label("$C$",C,N);
+dot(A1);
+label("$A_1$",A1,NE);
+dot(B1);
+label("$B_1$",B1,NW);
+dot(K);
+label("$K$",K,S);
+dot(M);
+label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

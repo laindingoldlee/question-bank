@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h61891_isosceles_trapezoid
+% Stable identity: aops-topic-61891-q01
+Put $A=(-3,0)$, $B=(3,0)$; the height is $\sqrt{5^2-1^2}=2\sqrt6$, so $D=(-2,2\sqrt6)$, $C=(2,2\sqrt6)$. By symmetry the circle has centre $(0,y)$ and radius $r$, and external tangency gives
+\[9+y^2=(3+r)^2,\qquad4+(2\sqrt6-y)^2=(2+r)^2 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real h=2*sqrt(6); pair A=(-3,0),B=(3,0),C=(2,h),D=(-2,h);
+real r=(-60+48*sqrt(3))/23; real y=(12+r)/(2*sqrt(6)); pair Q=(0,y);
+draw(A--B--C--D--cycle,linewidth(1));
+draw(arc(A,3,0,78.5),gray); draw(arc(B,3,101.5,180),gray); draw(arc(C,2,180,281.5),gray); draw(arc(D,2,258.5,360),gray);
+draw(circle(Q,r),blue); dot(Q,blue);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$3$",A+(1.5,0),S); label("$2$",D+(1,0),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Subtracting, $-19+4\sqrt6\,y=5+2r$, so $y=\dfrac{12+r}{2\sqrt6}$. Substituting in the first equation: $9+\dfrac{(12+r)^2}{24}=(3+r)^2$, i.e. $23r^2+120r-144=0$, whose positive root is
+\[r=\dfrac{-120+\sqrt{27648}}{46}=\dfrac{-60+48\sqrt3}{23}\approx0.98 .\]
+So $k+m+n+p=60+48+3+23=\boxed{134}$.

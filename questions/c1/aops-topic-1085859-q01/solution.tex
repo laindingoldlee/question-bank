@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h1085859_trunk_of_cone
+% Stable identity: aops-topic-1085859-q01
+Let the smaller base have radius $r$ and height $h$ above the base, so $r^2+h^2=R^2$ with $0\le r<R$. The slant height is
+\[s=\sqrt{h^2+(R-r)^2}=\sqrt{R^2-r^2+R^2-2Rr+r^2}=\sqrt{2R(R-r)},\]
+and the lateral area is
+\[L=\pi(R+r)s=\pi(R+r)\sqrt{2R(R-r)} .\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=3;real r=R/3;real h=sqrt(R^2-r^2);
+draw(arc((0,0),R,0,180));draw((-R,0)--(R,0));
+draw((-R,0)--(-r,h)--(r,h)--(R,0),blue+1);
+draw((0,0)--(0,h),dashed);draw((0,0)--(r,h),gray);
+label("$h$",(0,h/2),W);label("$r$",(-r/2,h),S);label("$R$",(r/2,h/2),SE,gray);label("$R$",(R/2,0),S);
+dot((0,0));label("$O$",(0,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+As $r\to R$ (a very flat frustum) $L\to0$, so there is no positive minimum.
+
+For the maximum, maximise $\varphi(r)=(R+r)^2(R-r)$ on $[0,R)$:
+\[\varphi'(r)=2(R+r)(R-r)-(R+r)^2=(R+r)(R-3r),\]
+which is positive for $r<\dfrac {R}{3}$ and negative for $r>\dfrac {R}{3}$. So the maximum is at $r=\dfrac {R}{3}$, with
+\[h=\sqrt{R^2-\dfrac{R^2}{9}}=\boxed{\dfrac{2\sqrt2}{3}R},\qquad L_{\max}=\pi\cdot\dfrac{4R}{3}\cdot\sqrt{\dfrac{4R^2}{3}}=\dfrac{8\pi R^2}{3\sqrt3}\]
+(larger than the value $\sqrt2\pi R^2$ for the full cone, $r=0$).

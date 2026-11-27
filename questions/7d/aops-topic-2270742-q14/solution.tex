@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h2270742_pmc_10_problems_1115
+% Stable identity: aops-topic-2270742-q14
+Let $M$ be the midpoint of $BC$; then $AM=\sqrt{1+\dfrac{1}{4}}=\dfrac{\sqrt5}{2}\approx1.118$. The second square has vertex $M$, two vertices at distance $1$ from $M$ and one at distance $\sqrt2$, and by rotating it about $M$ these can be anywhere on the circles of radii $1$ and $\sqrt2$ about $M$. So the possible values of $r$ are $AM$ together with the distances from $A$ to points of these circles, i.e. the intervals $\left[\dfrac{\sqrt5}{2}-1,\dfrac{\sqrt5}{2}+1\right]$ and $\left[\sqrt2-\dfrac{\sqrt5}{2},\sqrt2+\dfrac{\sqrt5}{2}\right]$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1),M=(1,0.5);
+pair u=unit(M-A);
+draw(A--B--C--D--cycle,linewidth(1));
+draw(circle(M,1),gray+dotted); draw(circle(M,sqrt(2)),gray+dotted);
+pair Q1=M+rotate(45)*u,Q2=M+sqrt(2)*u,Q3=M+rotate(-45)*u;
+draw(M--Q1--Q2--Q3--cycle,blue);
+pair R1=M-u,R2=R1+rotate(90)*(-u),R3=M+rotate(90)*(-u);
+draw(M--R1--R2--R3--cycle,red);
+draw(A--Q2,dashed);
+dot(A); dot(M); dot(Q2); dot(R1);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$M$",M,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The minimum is $\dfrac{\sqrt5}{2}-1$ (smaller than $\sqrt2-\dfrac{\sqrt5}{2}$, since $\sqrt5<1+\sqrt2$), and the maximum is $\dfrac{\sqrt5}{2}+\sqrt2$ (a diagonal pointing away from $A$, blue). The difference is $\sqrt2+1$, answer $\boxed{\textbf{(E)}}$.

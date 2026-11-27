@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3498391_ev_of_cube_walk_2025_discus_aime_p15
+% Stable identity: aops-topic-3498391-q01
+Let $N=2024$ and $M=3N$. A path is a word with $N$ letters of each of the three kinds, and all such words are equally likely. After $k$ steps the position $(a,b,c)$ counts the letters of each kind among the first $k$ letters, so $a+b+c=k$ and $a$ has the hypergeometric distribution (draw $k$ of $M$ letters, $N$ of which are of the first kind):
+\[E[a]=\dfrac {k}{3},\qquad \operatorname{Var}(a)=k\cdot\dfrac{1}{3}\cdot\dfrac{2}{3}\cdot\dfrac{M-k}{M-1}.\]
+Since $ab+bc+ca=\dfrac{k^2-(a^2+b^2+c^2)}{2}$ and by symmetry $E[a^2]=E[b^2]=E[c^2]$,
+\[E[ab+bc+ca]=\dfrac{k^2-3E[a^2]}{2}=\dfrac{k^2}{2}-\dfrac{3}{2}\left(\dfrac{k^2}{9}+\dfrac{2k(M-k)}{9(M-1)}\right)=\dfrac{k^2}{3}-\dfrac{k(M-k)}{3(M-1)} .\]
+By linearity of expectation, $A=\displaystyle\sum_{k=0}^{M}\left(\dfrac{k^2}{3}-\dfrac{k(M-k)}{3(M-1)}\right)$. Using
+\[\sum_{k=0}^{M}k^2=\dfrac{M(M+1)(2M+1)}{6},\qquad \sum_{k=0}^{M}k(M-k)=\dfrac{(M-1)M(M+1)}{6},\]
+we get
+\[A=\dfrac{M(M+1)(2M+1)}{18}-\dfrac{M(M+1)}{18}=\dfrac{M^2(M+1)}{9}=N^2(3N+1).\]
+(Check with $N=1$: the six paths each visit points with $ab+bc+ca=0,0,1,3$, so $A=4=1^2\cdot4$.)
+
+For $N=2024$: $A=2024^2\cdot6073$. Modulo $1000$: $2024^2\equiv24^2=576$ and $576\cdot73=42048$, so the remainder is $\boxed{48}$.

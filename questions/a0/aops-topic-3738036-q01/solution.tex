@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3738036_area_chasing_1979_czech_and_slovak_nmo_juniors_z_iii_c3
+% Stable identity: aops-topic-3738036-q01
+The segments $AF$ and $BE$ are medians, so $M$ is the centroid; the isosceles condition is not needed.
+\begin{itemize}
+\item $EF$ is a midline, so triangle $EFC$ is similar to $ABC$ with ratio $\dfrac{1}{2}$: $[EFC]=\dfrac {S}{4}$.
+\item The median $BE$ halves the triangle: $[ABE]=\dfrac {S}{2}$. Since $BM=\dfrac{2}{3}BE$, $[ABM]=\dfrac{2}{3}\cdot\dfrac {S}{2}=\dfrac {S}{3}$ and $[AME]=\dfrac{1}{3}\cdot\dfrac {S}{2}=\dfrac {S}{6}$.
+\item By symmetry of the same argument with the median $AF$: $[BMF]=\dfrac {S}{6}$.
+\item The remaining triangle: $[EFM]=S-\dfrac {S}{4}-\dfrac {S}{3}-\dfrac {S}{6}-\dfrac {S}{6}=\dfrac{S}{12}$.
+\end{itemize}
+\[\boxed{[ABM]=\dfrac {S}{3},\quad[EFM]=\dfrac{S}{12},\quad[AME]=[BMF]=\dfrac {S}{6},\quad[EFC]=\dfrac {S}{4}}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), C=(2,3.2), Ep=(A+C)/2, F=(B+C)/2, M=(A+B+C)/3;
+draw(A--B--C--cycle); draw(A--F--Ep--B,linewidth(1));
+dot(M);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$E$",Ep,W); label("$F$",F,E); label("$M$",M,N);
+label("$\dfrac {S}{3}$",(A+B+M)/3); draw((3.3,2.6)--(Ep+F+M)/3+(0.1,0.02),gray,EndArrow(4)); label("$\dfrac{S}{12}$",(3.3,2.6),NE);
+label("$\dfrac {S}{6}$",(A+M+Ep)/3+(-0.05,0)); label("$\dfrac {S}{6}$",(B+M+F)/3+(0.05,0)); label("$\dfrac {S}{4}$",(Ep+F+C)/3+(0,0.25));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

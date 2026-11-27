@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3882533_sfmo_2026_team_round
+% Stable identity: aops-topic-3882533-q11
+Label the faces $T_0,\dots,T_{11}$ (upper pyramid) and $B_0,\dots,B_{11}$ (lower), with $T_i$ and $B_i$ sharing the $i$-th base edge. Each $T_i$ is adjacent to $T_{i\pm1}$ and $B_i$, and similarly for $B_i$. By central symmetry the face parallel to $T_0$ is $B_6$. So we count walks of length $13$ from $T_0$ to $B_6$ in this adjacency graph.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+int n=12; real ry=0.3;
+pair top=(0,1.4), bot=(0,-1.4);
+pair[] V; for(int i=0;i<n;++i){ real t=2pi*i/n+0.15; V.push((cos(t),ry*sin(t))); }
+for(int i=0;i<n;++i){
+  bool back=V[i].y>0.05;
+  pen pp= back ? dashed+gray : black;
+  draw(top--V[i],pp); draw(bot--V[i],pp);
+  draw(V[i]--V[(i+1)%n], (back && V[(i+1)%n].y>0.05) ? dashed+gray : black);
+}
+fill(bot--V[3]--V[4]--cycle,lightred); fill(top--V[9]--V[10]--cycle,lightblue);
+dot(top); dot(bot); label("$A$",(top+V[9]+V[10])/3,black);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+A step either moves $\pm1$ around the $12$-cycle or switches layer. We need an odd number $j$ of switches, and the $13-j$ cycle steps must have net displacement $\equiv6\pmod{12}$. With $L=13-j\le12$ cycle steps the displacement is $\pm6$, giving $2\dbinom{L}{\dfrac{L-6}{2}}$ choices of cycle steps. The switches can be placed among the $13$ steps in $\dbinom{13}{j}$ ways:
+\[\begin{array}{c|c|c|c}
+j&L&2\dbinom{L}{\dfrac{L-6}{2}}&\dbinom{13}{j}\cdot(\text{previous})\\\hline
+1&12&2\cdot220=440&13\cdot440=5720\\
+3&10&2\cdot45=90&286\cdot90=25740\\
+5&8&2\cdot8=16&1287\cdot16=20592\\
+7&6&2&1716\cdot2=3432\\
+\ge9&\le4&0&0
+\end{array}\]
+The total is $5720+25740+20592+3432=\boxed{55484}$.

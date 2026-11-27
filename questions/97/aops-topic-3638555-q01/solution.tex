@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3638555_geometry
+% Stable identity: aops-topic-3638555-q01
+\textbf{Answer.} $AEF$ is an isosceles right triangle with the right angle at $A$; in fact $AE=AF=AH$.
+
+Triangles $HBA$ and $HAC$ are similar (both right-angled at $H$, and $\angle HBA=\angle B=90^\circ-\angle C=\angle HAC$), with ratio $\dfrac{BA}{AC}$ (ratio of hypotenuses). The incentres correspond, so $\dfrac{HI}{HJ}=\dfrac{AB}{AC}$. Also $HI$ and $HJ$ bisect the right angles $\angle AHB$ and $\angle AHC$, so $\angle IHJ=45^\circ+45^\circ=90^\circ$. Hence the right triangles $IHJ$ and $BAC$ are similar (legs in the same ratio), with $I\leftrightarrow B$, and so $\angle HIJ=\angle ABC=\angle B$.
+
+Let $K$ be the intersection of $IJ$ with $AH$. In triangle $IHK$, $\angle KIH=\angle B$ and $\angle IHK=45^\circ$, so $\angle IKH=135^\circ-\angle B$, and the vertical angle $\angle AKF$ is also $135^\circ-\angle B$. In triangle $AKF$, $\angle KAF=\angle HAC=\angle B$, so
+\[\angle AFE=180^\circ-\angle B-\left(135^\circ-\angle B\right)=45^\circ .\]
+As $\angle EAF=90^\circ$, also $\angle AEF=45^\circ$: triangle $AEF$ is isosceles and right-angled at $A$.
+
+Finally, triangles $AEI$ and $AHI$ share $AI$, have $\angle EAI=\angle HAI$ ($AI$ bisects $\angle BAH$) and $\angle AEI=45^\circ=\angle AHI$, so they are congruent and $AE=AH$; likewise $AF=AH$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair inc(pair a,pair b,pair c){real la=abs(b-c), lb=abs(c-a), lc=abs(a-b); return (la*a+lb*b+lc*c)/(la+lb+lc);}
+pair B=(0,0), C=(5,0), A=(1.8,2.4), H=(1.8,0);
+pair I=inc(A,H,B), J=inc(A,H,C);
+pair Ep=extension(I,J,A,B), F=extension(I,J,A,C);
+draw(A--B--C--cycle); draw(A--H,dashed); draw(Ep--F,blue);
+draw(H--H+(0,0.2)--H+(0.2,0.2)--H+(0.2,0)); 
+dot(I); dot(J);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$H$",H,S);
+label("$I$",I,S); label("$J$",J,S); label("$E$",Ep,W); label("$F$",F,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

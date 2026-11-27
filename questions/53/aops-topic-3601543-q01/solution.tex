@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3601543_pmo20_areas_i7
+% Stable identity: aops-topic-3601543-q01
+Clearing denominators, $13y+13x=xy$, so $(x-13)(y-13)=169=13^2$. Since $\dfrac{1}{x}<\dfrac{1}{13}$ we have $x>13$ and likewise $y>13$, so both factors are positive divisors of $169$: $(1,169),(13,13),(169,1)$. The points are
+\[(14,182),\qquad(26,26),\qquad(182,14),\]
+so the polygon is a triangle.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair P1=(14,182),P2=(26,26),P3=(182,14);
+draw((0,0)--(200,0),gray,Arrow(4)); draw((0,0)--(0,200),gray,Arrow(4));
+fill(P1--P2--P3--cycle,paleblue); draw(P1--P2--P3--cycle,blue);
+dot(P1);dot(P2);dot(P3);
+label("$(14,182)$",P1,E); label("$(26,26)$",P2,SW); label("$(182,14)$",P3,N);
+label("$x$",(200,0),S); label("$y$",(0,200),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the shoelace formula,
+\[\text{Area}=\dfrac{1}{2}\left|14(26-14)+26(14-182)+182(182-26)\right|=\dfrac{1}{2}\left|168-4368+28392\right|=\boxed{12096}.\]

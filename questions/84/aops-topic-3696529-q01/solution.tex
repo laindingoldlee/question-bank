@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3696529_pmo28_qualis_ii5_minimize_length_sum
+% Stable identity: aops-topic-3696529-q01
+Place $A=(0,0)$, $B=(6,0)$, $C=(6,8)$, $D=(0,8)$, so $Z=(0,4)$, line $BC$ is $x=6$ and line $CD$ is $y=8$.
+
+Reflect $A$ in line $BC$ to get $A'=(12,0)$ and reflect $Z$ in line $CD$ to get $Z'=(0,12)$. For $X$ on $BC$ and $Y$ on $CD$ we have $AX=A'X$ and $YZ=YZ'$, so
+\[AX+XY+YZ=A'X+XY+YZ'\ge A'Z'=\sqrt{12^2+12^2}=\sqrt{288}\]
+by the triangle inequality.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(6,8),D=(0,8),Z=(0,4),X=(6,6),Y=(4,8),A2=(12,0),Z2=(0,12);
+draw(A--B--C--D--cycle,linewidth(1));
+draw(A--X--Y--Z,red+linewidth(1));
+draw(X--A2,red+dashed); draw(Y--Z2,red+dashed); draw(B--A2,dotted); draw(D--Z2,dotted);
+dot(A);dot(B);dot(C);dot(D);dot(Z);dot(X);dot(Y);dot(A2);dot(Z2);
+label("$A$",A,SW); label("$B$",B,S); label("$C$",C,NE); label("$D$",D,W); label("$Z$",Z,W);
+label("$X$",X,E); label("$Y$",Y,N); label("$A'$",A2,SE); label("$Z'$",Z2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Equality holds when $X$ and $Y$ lie on segment $A'Z'$, the line $x+y=12$. It meets $x=6$ at $(6,6)$, which is on segment $BC$, and $y=8$ at $(4,8)$, which is on segment $CD$, so the bound is attained. Hence $m^2=\boxed{288}$, answer (c).

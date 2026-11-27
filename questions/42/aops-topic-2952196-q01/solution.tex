@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2952196_angle__2_right_angles_3_midpoints__2019_kazakstan_juniors_regional_7th_p5
+% Stable identity: aops-topic-2952196-q01
+Since $Y$ is the midpoint of $AB$ and $XY\perp AB$, the point $X$ lies on the perpendicular bisector of $AB$, so $XA=XB$. Likewise $XZ\perp BC$ at the midpoint $Z$ gives $XB=XC$. Finally $XA=XD$ because $X$ is the midpoint of $DA$. Hence $A,B,C,D$ lie on a circle centred at $X$, and $AD$ is a diameter.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(180), Dd=dir(0), B=dir(142), C=dir(60), X=(0,0);
+pair Y=(A+B)/2, Z=(B+C)/2;
+draw(unitcircle,dashed+gray);
+draw(A--B--C--Dd--cycle,linewidth(0.8));
+draw(A--C,blue); draw(X--Y,red); draw(X--Z,red); draw(A--Dd,gray);
+dot(A);dot(B);dot(C);dot(Dd);dot(X);dot(Y);dot(Z);
+label("$A$",A,W); label("$B$",B,NW); label("$C$",C,NE); label("$D$",Dd,E); label("$X$",X,S); label("$Y$",Y,SW); label("$Z$",Z,NE);
+label("$19^\circ$",C+0.3*dir(222),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By Thales' theorem $\angle ACD=90^\circ$. Since $A$ and $B$ lie on the same side of $CD$ in the convex quadrilateral, ray $CA$ lies inside $\angle BCD$, and
+\[\angle ACB=\angle BCD-\angle ACD=109^\circ-90^\circ=\boxed{19^\circ}.\]

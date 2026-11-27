@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3498385_cosine_power_sum_2025_discus_aime_p12
+% Stable identity: aops-topic-3498385-q01
+Let $n=2024$ and $\omega=e^{\dfrac{2\pi i}{n}}$, so the angles are $\dfrac{2\pi j}{n}$, $j=1,\dots,n$, and $\cos\dfrac{2\pi j}{n}=\dfrac{\omega^j+\omega^{-j}}{2}$. By the binomial theorem,
+\[\sum_{j=1}^{n}\cos^k\dfrac{2\pi j}{n}=\dfrac{1}{2^k}\sum_{m=0}^{k}\binom km\sum_{j=1}^{n}\omega^{(2m-k)j}=\dfrac{n}{2^k}\sum_{\substack{0\le m\le k\\ n\mid 2m-k}}\binom km ,\]
+because $\sum_j\omega^{rj}$ is $n$ if $n\mid r$ and $0$ otherwise. The prime $2017$ does not divide $n$ or $2^k$, so the sum has the required form exactly when $2017$ divides $T_k=\sum_{n\mid2m-k}\binom km$ (or $T_k=0$).
+
+\emph{Odd $k$.} $2m-k$ is odd, never divisible by $2024$, so the sum is $0$. All $1500$ odd $k$ count.
+
+\emph{Even $k=2h$.} Since $|2m-k|\le k\le3000<2\cdot2024$, the allowed values are $2m-k\in\{0,\pm2024\}$, so
+\[T_k=\binom{2h}{h}+2\binom{2h}{h+1012}\qquad(\text{the second term only when }h\ge1012).\]
+By Kummer's theorem, $2017$ divides $\binom{a+b}{a}$ exactly when adding $a$ and $b$ in base $2017$ produces a carry.
+\begin{itemize}
+\item $h\le1008$ (i.e.\ $k\le2016$): $h+h<2017$, no carry, so $2017\nmid\binom{2h}{h}$ and $T_k=\binom{2h}h$; not counted.
+\item $1009\le h\le1011$ ($k=2018,2020,2022$): $h<2017\le2h$, so there is a carry and $2017\mid\binom{2h}{h}=T_k$; counted.
+\item $1012\le h\le1500$ ($k\ge2024$): still $2017\mid\binom{2h}{h}$, but in $\binom{2h}{h+1012}$ the parts are $h+1012\ge2017$ and $h-1012<2017$. Writing $k=2017+\rho$ with $0\le\rho<2017$, the base-$2017$ digits are $(1,\,h+1012-2017)$ and $(0,\,h-1012)$, whose units digits add to $\rho$ with no carry. So $2017\nmid\binom{2h}{h+1012}$ and $2017\nmid T_k$; not counted.
+\end{itemize}
+Hence $N=1500+3=1503$, and the remainder is $\boxed{503}$.

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3643212_2025_brumo__brown_university_math_olympiad__guts_round_problems_2536
+% Stable identity: aops-topic-3643212-q33
+Since $W,X,Y,Z$ lie on the boundary of a convex polygon in this cyclic order, $WXYZ$ is a convex quadrilateral traversed consistently, so its area equals the signed shoelace area
+\[\dfrac{1}{2}\left(W\times X+X\times Y+Y\times Z+Z\times W\right),\]
+where $P\times Q=p_xq_y-p_yq_x$. Each term is a product of coordinates of two independent points, so by linearity and independence
+\[\mathbb E[\text{area}]=\text{area of the quadrilateral formed by }\mathbb E[W],\mathbb E[X],\mathbb E[Y],\mathbb E[Z],\]
+i.e. by the midpoints of $AB$, $CD$, $EF$, $GH$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<12;++k) V.push(dir(90+30*k));
+string[] L={"A","B","C","D","E","F","G","H","I","J","K","L"};
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--V[8]--V[9]--V[10]--V[11]--cycle,linewidth(1));
+for(int k=0;k<12;++k) label("$"+L[k]+"$",V[k],1.1*dir(90+30*k));
+pair Wp=0.3*V[0]+0.7*V[1], X=0.6*V[2]+0.4*V[3], Y=0.5*V[4]+0.5*V[5], Z=0.2*V[6]+0.8*V[7];
+filldraw(Wp--X--Y--Z--cycle,palegray,blue+linewidth(1));
+dot(Wp);dot(X);dot(Y);dot(Z);
+label("$W$",Wp,dir(105),blue); label("$X$",X,dir(165),blue); label("$Y$",Y,dir(225),blue); label("$Z$",Z,dir(285),blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+These midpoints lie on the inscribed circle, whose radius is the apothem $\rho=\dfrac{1}{2\tan15^\circ}=\dfrac{2+\sqrt3}{2}$, at angular positions $60^\circ$ apart (every other side, spaced $2\cdot30^\circ$). So the quadrilateral consists of three triangles with apex at the centre, each with two sides $\rho$ and angle $60^\circ$:
+\[\text{area}=3\cdot\dfrac{1}{2}\rho^2\sin60^\circ=\dfrac{3\sqrt3}{4}\cdot\dfrac{7+4\sqrt3}{4}=\boxed{\dfrac{36+21\sqrt3}{16}}.\]

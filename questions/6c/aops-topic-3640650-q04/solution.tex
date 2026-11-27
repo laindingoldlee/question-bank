@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3640650_5th_cabri_clubs_1997_finals_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640650-q04
+Let $\dfrac{BP_1}{BC}=t$ with $0<t<1$. Each parallel transfers the ratio:
+\[\dfrac{CP_2}{CA}=\dfrac{CP_1}{CB}=1-t,\quad \dfrac{AP_3}{AB}=\dfrac{AP_2}{AC}=t,\quad \dfrac{BP_4}{BC}=\dfrac{BP_3}{BA}=1-t,\quad \dfrac{CP_5}{CA}=\dfrac{CP_4}{CB}=t .\]
+So $AP_3=tc$ and $AP_5=(1-t)b$, and triangles $AP_3P_5$ and $ABC$ share the angle at $A$. They are similar with $A\leftrightarrow A$ exactly when the sides around $A$ are proportional, in one of two ways:
+
+$P_3\leftrightarrow B$: $\dfrac{tc}{c}=\dfrac{(1-t)b}{b}$, so $t=\dfrac{1}{2}$: $P_1$ is the midpoint of $BC$ (then $P_3P_5\parallel BC$).
+
+$P_3\leftrightarrow C$: $\dfrac{tc}{b}=\dfrac{(1-t)b}{c}$, so $t=\dfrac{b^2}{b^2+c^2}$: $P_1$ divides $BC$ with $BP_1:P_1C=b^2:c^2=CA^2:AB^2$ (then $P_3P_5$ is antiparallel to $BC$).
+
+So $\boxed{P_1\text{ is the midpoint of }BC\text{, or }BP_1:P_1C=CA^2:AB^2}$; the two points coincide when $AB=AC$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.2),B=(0,0),C=(5,0);
+real c=abs(A-B), bb=abs(A-C); real t=bb^2/(bb^2+c^2);
+pair P1=B+t*(C-B), P2=C+(1-t)*(A-C), P3=A+t*(B-A), P4=B+(1-t)*(C-B), P5=C+t*(A-C);
+draw(A--B--C--cycle);
+draw(P1--P2--P3--P4--P5,gray);
+fill(A--P3--P5--cycle,paleblue); draw(A--P3--P5--cycle,blue);
+dot(P1);dot(P2);dot(P3);dot(P4);dot(P5);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);
+label("$P_1$",P1,S);label("$P_2$",P2,NE);label("$P_3$",P3,W);label("$P_4$",P4,S);label("$P_5$",P5,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

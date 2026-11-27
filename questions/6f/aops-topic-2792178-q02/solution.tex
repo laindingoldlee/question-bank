@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h2792178_2006_kettering_university_mathematics_olympiad_for_high_school_students
+% Stable identity: aops-topic-2792178-q02
+Let $a=BC$, $b=CA$, $c=AB$, let $h$ be the altitude from $A$, and let $\Delta$ be the area.
+
+\textbf{The side of the square.} The top side of the square is a segment parallel to $BC$ at height $s$, with its ends on $AB$ and $AC$. The triangle above it is similar to $ABC$ with ratio $\dfrac{h-s}{h}$, so its base is $a\cdot\dfrac{h-s}{h}=s$, which gives $s=\dfrac{ah}{a+h}$. Also $r=\dfrac{2\Delta}{a+b+c}=\dfrac{ah}{a+b+c}$. Therefore
+\[\dfrac{s}{r}=\dfrac{a+b+c}{a+h}.\]
+
+\textbf{Upper bound.} Let $H$ be the foot of the altitude from $A$. Since the angles at $B$ and $C$ are acute, $H$ lies inside $BC$; put $BH=x$ and $HC=a-x$ with $0<x<a$. By the triangle inequality in the right triangles $ABH$ and $ACH$, $c<x+h$ and $b<(a-x)+h$. So $a+b+c<2a+2h$, that is $\dfrac {s}{r}<2$.
+
+\textbf{Lower bound.} Reflect $C$ in the line through $A$ parallel to $BC$ to get $C'$; then $AC'=AC=b$ and $BC'=\sqrt{a^2+4h^2}$ (the horizontal distance from $B$ to $C'$ is $a$ and the vertical distance is $2h$). By the triangle inequality $b+c=C'A+AB\ge BC'=\sqrt{a^2+4h^2}$. Hence it suffices to show
+\[a+\sqrt{a^2+4h^2}>\sqrt2\,(a+h),\quad\text{that is}\quad \sqrt{a^2+4h^2}>\left(\sqrt2-1\right)a+\sqrt2\,h .\]
+Both sides are positive, and
+\[a^2+4h^2-\left(\left(\sqrt2-1\right)a+\sqrt2\,h\right)^2=2\left[\left(\sqrt2-1\right)a^2-\left(2-\sqrt2\right)ah+h^2\right].\]
+The bracket is a quadratic form with positive leading coefficients and discriminant $\left(2-\sqrt2\right)^2-4\left(\sqrt2-1\right)=10-8\sqrt2<0$, so it is positive for all $a,h>0$. Thus $a+b+c>\sqrt2\,(a+h)$, that is $\dfrac {s}{r}>\sqrt2$.
+
+Together, $\sqrt2\,r<s<2r$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(7,0), A=(2.5,4.5);
+real h=A.y, a=C.x; real s=a*h/(a+h);
+pair P=A+(B-A)*(h-s)/h, Q=A+(C-A)*(h-s)/h;
+pair P0=(P.x,0), Q0=(Q.x,0);
+draw(A--B--C--cycle); filldraw(P0--Q0--Q--P--cycle,lightgray);
+real aa=length(B-C), bb=length(C-A), cc=length(A-B); pair I=(aa*A+bb*B+cc*C)/(aa+bb+cc); real r=I.y;
+draw(circle(I,r),blue); draw(A--(A.x,0),dashed);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$s$",(P0+P)/2+(-0.25,0),W); label("$h$",(A.x,2.9),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

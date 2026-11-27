@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3846077_ktom_monthly_june_2016
+% Stable identity: aops-topic-3846077-q04
+Two circles have exactly three common tangents precisely when they are externally tangent: the two external tangents plus the common tangent at the point of contact. (Disjoint circles outside each other have $4$, intersecting circles $2$, internally tangent circles $1$, nested circles $0$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0),O2=(11,0);
+draw(circle(O1,4),blue); draw(circle(O2,7),red); draw(O1--O2,dashed); dot(O1); dot(O2); dot((4,0));
+draw((4,-8)--(4,8),gray);
+real th=aCos(-3/11); pair u=dir(th), v=dir(-th);
+pair p1=4u, q1=(11,0)+7u, p2=4v, q2=(11,0)+7v;
+draw((p1+0.25*(p1-q1))--(q1+0.15*(q1-p1)),gray); draw((p2+0.25*(p2-q2))--(q2+0.15*(q2-p2)),gray);
+label("$4$",(2,0),S); label("$7$",(7.5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For externally tangent circles the distance between centres is the sum of the radii, $4+7=\boxed{11}$.

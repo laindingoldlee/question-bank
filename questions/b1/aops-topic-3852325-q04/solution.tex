@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3852325_a_level_maths
+% Stable identity: aops-topic-3852325-q04
+\emph{(a)} $R\cos(\theta+\alpha)=R\cos\alpha\cos\theta-R\sin\alpha\sin\theta$, so $R\cos\alpha=5$ and $R\sin\alpha=4$. Hence $R=\sqrt{25+16}=\sqrt{41}$ and $\tan\alpha=\dfrac{4}{5}$, $\alpha=0.675$:
+\[\mathrm f(\theta)=\boxed{\sqrt{41}\cos(\theta+0.675)}.\]
+\emph{(b)} (i) A stretch parallel to the $y$-axis with scale factor $\sqrt{41}$ (giving $y=\sqrt{41}\cos\theta$). (ii) Then a translation by $\alpha\approx0.675$ in the negative $\theta$ direction, i.e.\ by the vector $\begin{pmatrix}-0.675\\0\end{pmatrix}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm,5cm,IgnoreAspect);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real t){return 5*cos(t)-4*sin(t);}
+real g(real t){return cos(t);}
+draw(graph(f,0,2pi,200),blue+linewidth(0.8)); draw(graph(g,0,2pi,200),gray);
+draw((0,0)--(6.6,0),Arrow); draw((0,-7)--(0,7),Arrow);
+label("$y=\mathrm{f}(\theta)$",(5.6,f(5.6)),W,blue); label("$y=\cos\theta$",(2*pi,1),NE,gray);
+draw((-0.1,sqrt(41))--(0.1,sqrt(41))); label("$\sqrt{41}$",(0,sqrt(41)),W);
+real al=atan(4/5); pair mn=(pi-al,-sqrt(41)); dot(mn); label("$(\pi-\alpha,-\sqrt{41})$",mn,S,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{(c)} As $\theta$ varies, $\mathrm f(\theta)$ takes every value in $[-\sqrt{41},\sqrt{41}]$, so $(\mathrm f(\theta))^2$ takes every value in $[0,41]$. Then $4+\mathrm f^2$ ranges over $[4,45]$ and
+\[\boxed{2\le \mathrm g(\theta)\le\dfrac{45}{2}}.\]

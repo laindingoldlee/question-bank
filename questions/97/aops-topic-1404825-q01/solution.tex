@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h1404825_2016_mathcounts_national_team_10
+% Stable identity: aops-topic-1404825-q01
+Let $B=(0,0)$, $A=(1,0)$, $C=(0,k)$, so the hypotenuse is $x+\dfrac {y}{k}=1$. The larger square $[0,s]^2$ has its corner $(s,s)$ on $AC$: $s\left(1+\dfrac{1}{k}\right)=1$, so $s=\dfrac{k}{1+k}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real k=(11-sqrt(85))/6; real a=8, c=a*k; real s=a*c/(a+c), t=s/(1+k);
+pair B=(0,0),A=(a,0),C=(0,c);
+draw(A--B--C--cycle,linewidth(0.9)); filldraw((0,0)--(s,0)--(s,s)--(0,s)--cycle,palegreen,deepgreen); filldraw((s,0)--(s+t,0)--(s+t,t)--(s,t)--cycle,paleyellow,orange);
+filldraw((s,t)--(s+t,t)--(s,s)--cycle,paleblue,blue);
+label("$A$",A,SE);label("$B$",B,SW);label("$C$",C,N);label("$s$",(s/2,0),S);label("$t$",(s+t/2,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The smaller square $[s,s+t]\times[0,t]$ has its corner $(s+t,t)$ on $AC$. The shaded triangle has vertices $(s,t)$, $(s+t,t)$, $(s,s)$; its hypotenuse lies on $AC$ and its legs are parallel to those of $ABC$, so it is similar to $ABC$ with legs $t$ (horizontal) and $s-t$ (vertical). Hence $\dfrac{s-t}{t}=k$, so $t=\dfrac{s}{1+k}=\dfrac{k}{(1+k)^2}$, and the similarity ratio is $\dfrac {t}{1}=t$. So
+\[\dfrac{[\text{shaded}]}{[ABC]}=t^2=\dfrac{k^2}{(1+k)^4}=\dfrac{9}{289}\implies\dfrac{k}{(1+k)^2}=\dfrac{3}{17}.\]
+The larger square has area $s^2$ and the triangle has area $\dfrac {k}{2}$, so the required ratio is
+\[\dfrac{2s^2}{k}=\dfrac{2k^2}{k(1+k)^2}=2\cdot\dfrac{k}{(1+k)^2}=\boxed{\dfrac{6}{17}}.\]
+(Here $3k^2-11k+3=0$, $k=\dfrac{11\pm\sqrt{85}}{6}$; both roots describe the same figure with the legs' roles swapped.)

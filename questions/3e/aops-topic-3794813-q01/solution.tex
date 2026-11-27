@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3794813_two_swapped_weights
+% Stable identity: aops-topic-3794813-q01
+Number the places $1$ to $6$; before the swap place $k$ held the $k$-gram weight. Let $w_k$ be the mass now in place $k$. There are $\dbinom62=15$ possible swaps.
+
+\emph{Lower bound.} Each weighing has $3$ outcomes, so two weighings distinguish at most $9<15$ cases. At least $3$ weighings are needed.
+
+\emph{Three weighings suffice.} Write $(i,j)$ for ``the weights in places $i$ and $j$ were swapped''.
+\begin{enumerate}
+\item Weigh $w_2+w_4$ against $w_6$ (normally $6=6$).
+\begin{itemize}
+\item \emph{Left lighter}: the swap is $(1,2)$, $(3,4)$ or $(1,4)$. Weigh $w_3$ against $w_4$: lighter means $(1,2)$; otherwise weigh $w_2$ against $w_4$: lighter means $(3,4)$, heavier means $(1,4)$.
+\item \emph{Balance}: the swap is $(1,3)$, $(2,4)$, $(1,5)$ or $(3,5)$. Weigh $w_4$ against $w_5$, then $w_3$ against $w_4$: (lighter, lighter) means $(1,3)$; (lighter, heavier) means $(2,4)$; (heavier, lighter) means $(1,5)$; (heavier, heavier) means $(3,5)$.
+\item \emph{Left heavier}: one of the other $8$ swaps. Weigh $w_1+w_3$ against $w_4$.
+\begin{itemize}
+\item Lighter: $(4,6)$, $(4,5)$ or $(2,3)$. Weigh $w_2+w_3$ against $w_4$: lighter, balance, heavier mean $(4,6)$, $(4,5)$, $(2,3)$ respectively.
+\item Balance: $(2,6)$, $(5,6)$ or $(2,5)$. Weigh $w_1+w_6$ against $w_5$: lighter, balance, heavier mean $(2,6)$, $(5,6)$, $(2,5)$ respectively.
+\item Heavier: $(1,6)$ or $(3,6)$. Weigh $w_3$ against $w_5$: lighter means $(1,6)$, heavier means $(3,6)$.
+\end{itemize}
+\end{itemize}
+\end{enumerate}
+For instance, in the first weighing the swap $(1,4)$ gives $w_2+w_4=2+1=3<6$, while $(2,4)$ gives $4+2=6=w_6$. Every one of the $15$ swaps is checked the same way, and each leaf of the scheme above contains exactly one swap. So the minimum is $\boxed{3}$.

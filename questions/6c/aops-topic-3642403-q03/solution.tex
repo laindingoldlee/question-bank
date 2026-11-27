@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3642403_2025_mmm_individual__michigan_math_meet
+% Stable identity: aops-topic-3642403-q03
+The centre of $P$ must be at distance at least $400$ from each side, so it is uniform on the concentric square of side $2025-800=1225$. The circles intersect iff the distance $d$ between centres satisfies $400-90\le d\le400+90$, i.e. $310\le d\le490$: an annulus around the centre, which fits inside the $1225\times1225$ square since $490<612.5$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real s=2025/2; draw(box((-s,-s),(s,s)),linewidth(1));
+draw(box((-612.5,-612.5),(612.5,612.5)),dashed+gray);
+draw(circle((0,0),90),red); filldraw(circle((0,0),490),opacity(0.15)+blue,blue+dashed); filldraw(circle((0,0),310),white,blue+dashed); draw(circle((0,0),90),red);
+pair P=(400,0)*0+(0,400); draw(circle(P,400),gray); dot(P);
+label("$O$",(90,0),E,red); label("centres of $P$",(0,-560),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The probability is
+\[\dfrac{\pi(490^2-310^2)}{1225^2}=\dfrac{144000\pi}{1500625}=\boxed{\dfrac{1152\pi}{12005}}.\]

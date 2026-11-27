@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3449474_pmo27_qualis_iii2_fractal
+% Stable identity: aops-topic-3449474-q01
+Let $u=X_1C=X_1A$. Triangle $AX_1C$ is isosceles with apex angle $120^\circ$, so $\angle C=30^\circ$ and $AC=\sqrt3\,u$.
+
+Each later triangle has a $30^\circ$ angle at $C$ and a $120^\circ$ angle at the new point, so it is again a $30$-$30$-$120$ triangle, whose base (the side through $C$ used next) is $\sqrt3$ times its legs. Hence
+\[CY_1=\dfrac{CX_1}{\sqrt3},\quad CX_2=\dfrac{CY_1}{\sqrt3},\ \dots,\quad\text{so}\quad CY_i=\dfrac{u}{\sqrt3\cdot3^{i-1}} .\]
+Thus
+\[AY_6=AC-CY_6=\sqrt3u-\dfrac{u}{243\sqrt3}=\dfrac{(729-1)u}{243\sqrt3}=\dfrac{728u}{243\sqrt3}.\]
+Setting this equal to $\dfrac{728}{81}$ gives $u=\dfrac{243\sqrt3}{81}=3\sqrt3$.
+
+Finally $\angle AX_1B=60^\circ$, $X_1A=u$, $X_1B=3u$, so by the law of cosines
+\[AB^2=u^2+9u^2-2\cdot u\cdot3u\cdot\dfrac{1}{2}=7u^2=189,\qquad AB=3\sqrt{21}.\]
+Hence $a+b=3+21=\boxed{24}$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real u=1;
+pair C=(0,0), B=(4*u,0), X1=(u,0), A=(1.5*u,sqrt(3)/2*u);
+pair dA=unit(A-C);
+draw(A--B--C--cycle);
+draw(A--X1,blue);
+pair Xp=X1; real cx=u;
+for(int i=1;i<=4;++i){
+  real cy=cx/sqrt(3); pair Y=cy*dA; draw(Xp--Y,blue);
+  real cx2=cy/sqrt(3); pair X2=(cx2,0); draw(Y--X2,blue);
+  if(i==1){label("$Y_1$",Y,NW,fontsize(9pt)); label("$X_2$",X2,S,fontsize(9pt));}
+  Xp=X2; cx=cx2;
+}
+label("$A$",A,N); label("$B$",B,SE); label("$C$",C,SW); label("$X_1$",X1,S);
+label("$120^\circ$",X1,3*N+0.6*E,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

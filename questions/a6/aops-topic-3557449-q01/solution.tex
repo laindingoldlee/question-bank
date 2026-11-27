@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3557449_brumo_2025_team_round_problem_10
+% Stable identity: aops-topic-3557449-q01
+Equal chords subtend equal arcs, so the arcs $AB,BC,CD$ equal the arcs $DE,EF,FA$ respectively, and the arcs $AB+BC+CD$ make up half the circle. Hence $AD$ is a diameter, $AD=2R$.
+
+In quadrilateral $ABCD$, inscribed in a semicircle on $AD$, the angles at $B$ and $C$ are right angles, so
+\[AC^2=4R^2-CD^2=4R^2-20,\qquad BD^2=4R^2-AB^2=4R^2-5 .\]
+Ptolemy's theorem for the cyclic quadrilateral $ABCD$ gives $AC\cdot BD=AB\cdot CD+BC\cdot AD=\sqrt5\cdot2\sqrt5+3\cdot2R=10+6R$. With $v=2R$:
+\[(v^2-20)(v^2-5)=(10+3v)^2\iff v^4-34v^2-60v=0\iff v(v+2)(v^2-2v-30)=0 .\]
+The positive root is $v=1+\sqrt{31}$, so $R=\boxed{\dfrac{1+\sqrt{31}}{2}}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=(1+sqrt(31))/2;
+real x=2*asin(sqrt(5)/(2R))*180/pi, y=2*asin(3/(2R))*180/pi;
+pair A=R*dir(180),B=R*dir(180-x),C=R*dir(180-x-y),D=R*dir(0),E=R*dir(-x),F=R*dir(-x-y);
+draw(circle((0,0),R),gray);
+draw(A--B--C--D--E--F--cycle,blue);
+draw(A--D,dashed); draw(A--C,dotted); draw(B--D,dotted);
+label("$A$",A,W);label("$B$",B,NW);label("$C$",C,NE);label("$D$",D,E);label("$E$",E,SE);label("$F$",F,SW);
+label("$\sqrt5$",(A+B)/2,W);label("$3$",(B+C)/2,N);label("$\sqrt{20}$",(C+D)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

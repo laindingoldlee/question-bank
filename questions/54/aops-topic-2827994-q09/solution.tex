@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h2827994_2012_tamu__best_student_exam__texas_am_university_hs_mathematics_contest
+% Stable identity: aops-topic-2827994-q09
+$\angle APB$ is obtuse exactly when $P$ lies strictly inside the circle with diameter $AB$ (Thales). That circle has centre $(2,1)$ and radius $\sqrt5$; the part of its disc on the pentagon's side of line $AB$ is a half disc of area $\dfrac{5\pi}{2}$. It lies inside the pentagon: its points satisfy $x+2y\ge4$, and on that side of the circle $x\ge0$ (the arc starts at $A=(0,2)$), $y\le1+\sqrt5<4$ and $x\le2+\sqrt5<2\pi+1$.
+
+The pentagon is the rectangle $[0,2\pi+1]\times[0,4]$ minus the triangle with vertices $(0,0)$, $(4,0)$, $(0,2)$, so its area is $4(2\pi+1)-4=8\pi$. The probability is
+\[\dfrac{\dfrac{5\pi}{2}}{8\pi}=\boxed{\dfrac{5}{16}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,2), B=(4,0), C=(2pi+1,0), D=(2pi+1,4), Ep=(0,4);
+fill(arc((2,1),sqrt(5),degrees(B-(2,1)),degrees(A-(2,1))+360)--cycle,lightgray);
+draw(A--B--C--D--Ep--cycle);
+draw(circle((2,1),sqrt(5)),dashed+gray);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

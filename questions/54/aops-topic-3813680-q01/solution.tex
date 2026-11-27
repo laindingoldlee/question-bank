@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3813680_british_flag_theorem
+% Stable identity: aops-topic-3813680-q01
+Draw the line through $P$ perpendicular to $AB$, meeting $AB$ at $X$ and $CD$ at $Y$ (for $P$ outside the rectangle the same argument works with signed lengths; the coordinate version below covers all cases).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,0),C=(5,3),D=(0,3),P=(1.6,1.45),X=(1.6,0),Y=(1.6,3);
+draw(A--B--C--D--cycle,linewidth(1)); draw(P--A,red); draw(P--C,red); draw(P--B,blue); draw(P--D,blue); draw(X--Y,dashed);
+dot(P); label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,E); label("$X$",X,S); label("$Y$",Y,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By Pythagoras, $PA^2=AX^2+XP^2$, $PB^2=BX^2+XP^2$, $PC^2=CY^2+YP^2$, $PD^2=DY^2+YP^2$. Since $AXYD$ and $BXYC$ are rectangles, $AX=DY$ and $BX=CY$, so
+\[PA^2+PC^2=AX^2+XP^2+BX^2+YP^2=DY^2+YP^2+BX^2+XP^2=PD^2+PB^2 .\]
+Coordinate check valid for every $P$: with $A=(0,0)$, $B=(w,0)$, $C=(w,h)$, $D=(0,h)$ and $P=(x,y)$, both sides equal $x^2+y^2+(x-w)^2+(y-h)^2$.

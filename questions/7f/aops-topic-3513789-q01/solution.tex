@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3513789_pmo25_areas_i16_three_circles_and_its_no_longer_p__q
+% Stable identity: aops-topic-3513789-q01
+Let the centres be $O_1,O_2,O_3$ and let $\Gamma_2$ have radius $r$. The sides of triangle $O_1O_2O_3$ are $1+r$, $r+25$ and $26$, and each tangency point lies on a side. On side $O_1O_2$ the point $A$ is at distance $1$ from $O_1$ and $r$ from $O_2$; similarly for $B$ and $C$. These are exactly the tangent lengths of the incircle of triangle $O_1O_2O_3$ (the tangent lengths from $O_1,O_2,O_3$ are $s-(r+25)=1$, $s-26=r$, $s-(1+r)=25$, where $s=26+r$). So $A,B,C$ are the points where the incircle of $O_1O_2O_3$ touches its sides, and the circumcircle of $ABC$ is that incircle.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real r1=1, r2=1.4, r3=2.6;
+pair O1=(0,0), O3=(r1+r3,0);
+pair O2=intersectionpoints(circle(O1,r1+r2),circle(O3,r2+r3))[0];
+draw(circle(O1,r1)); draw(circle(O2,r2)); draw(circle(O3,r3));
+draw(O1--O2--O3--cycle,gray);
+pair A=O1+r1*unit(O2-O1), B=O2+r2*unit(O3-O2), C=O1+r1*unit(O3-O1);
+real s=(r1+r2+r2+r3+r1+r3)/2; real area=sqrt(s*r1*r2*r3);
+pair Ic=((r2+r3)*O1+(r1+r3)*O2+(r1+r2)*O3)/(2*s);
+draw(circle(Ic,area/s),blue+dashed);
+draw(A--B--C--cycle,red);
+dot(O1);dot(O2);dot(O3);dot(A,red);dot(B,red);dot(C,red);
+label("$O_1$",O1,SW);label("$O_2$",O2,N);label("$O_3$",O3,SE);
+label("$A$",A,NW);label("$B$",B,NE);label("$C$",C,2*S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The figure is not to scale.) Hence the inradius of $O_1O_2O_3$ is $1$. By Heron's formula its area is $\sqrt{(26+r)\cdot25\cdot1\cdot r}$, and area $=$ inradius $\times\,s$, so
+\[\sqrt{25r(26+r)}=26+r\quad\Longrightarrow\quad 25r=26+r\quad\Longrightarrow\quad r=\dfrac{13}{12}.\]
+Indeed $1<\dfrac{13}{12}<25$. So $p=13$, $q=12$ and $pq=\boxed{156}$.

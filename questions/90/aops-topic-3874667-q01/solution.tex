@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3874667_solvefire_bronze_round_24_problem_7
+% Stable identity: aops-topic-3874667-q01
+Triangles $ADE$ and $ACB$ share angle $A$ and have $\angle ADE=\angle ACB$, so they are similar with $DE$ corresponding to $CB$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.5,4.5),B=(0,0),C=(6,0); real k=4/9;
+pair D=A+k*(C-A)*abs(C-A)/abs(B-A)*abs(B-A)/abs(C-A);
+pair Dp=A+(4/9)*abs(A-C)/abs(A-B)*(B-A), Ep=A+(4/9)*abs(A-B)/abs(A-C)*(C-A);
+draw(A--B--C--cycle,linewidth(0.9)); draw(Dp--Ep,blue);
+dot(Dp);dot(Ep); label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",Dp,W);label("$E$",Ep,NE);
+label("$8$",(Dp+Ep)/2,S,blue); label("$16$",(A+Dp+Ep)/3,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area of $ABC$ is $16+65=81$, so the area ratio is $\dfrac{16}{81}$ and the ratio of sides is $\dfrac{4}{9}$. Hence $\dfrac{DE}{BC}=\dfrac{4}{9}$ and $BC=\dfrac{9}{4}\cdot8=\boxed{18}$.

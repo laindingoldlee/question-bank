@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3170839_2022_dmm_individual_round__duke_math_meet
+% Stable identity: aops-topic-3170839-q10
+Track only the half-dollar's position $h$. If $h\ge2$, it moves to $h-1$ exactly when $k\ge h$, with probability $\dfrac{6-h}{4}$, and otherwise stays. If $h=1$, it moves to $k$. It can return to position $5$ only from position $1$, with $k=5$.
+
+\emph{Leaving.} From $h=5$ it leaves with probability $\dfrac{1}{4}$ per step: expected $4$ steps, arriving at $4$.
+
+\emph{Returning.} Let $e_h$ be the expected number of steps from position $h$ to reach $5$. Then
+\[e_4=2+e_3,\quad e_3=\dfrac{4}{3}+e_2,\quad e_2=1+e_1,\quad e_1=1+\dfrac{1}{4}(e_2+e_3+e_4+0).\]
+(From $h\ge2$, the expected wait before moving down is $\dfrac{4}{6-h}$.) Writing $e_2=e_1+1$, $e_3=e_1+\dfrac{7}{3}$, $e_4=e_1+\dfrac{13}{3}$, the last equation becomes $e_1=1+\dfrac{1}{4}\left(3e_1+\dfrac{23}{3}\right)$, so $e_1=\dfrac{35}{3}$ and $e_4=16$.
+
+The expected total is $4+16=\boxed{20}$.

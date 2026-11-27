@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3762453_cmm_2026_team_round
+% Stable identity: aops-topic-3762453-q03
+Write $L$ for $\log_2$ and $P$ for $x\mapsto N^x$. Pressing $P$ on a positive integer always gives a positive integer, and $L(x)$ is a positive integer iff $x=2^m$ with $m\ge1$.
+
+\emph{Five presses suffice.} If the start $x$ is not a power of $2$ with exponent $\ge1$, one press of $L$ succeeds. If $N$ is not a power of $2$, then $P,L$ gives $x\log_2N$, irrational. If $N=2^j$ but $j$ is not a power of $2$, then $P,L,L$ gives $\log_2(jx)=\log_2j+\log_2 x$, not an integer. So assume $N=2^{2^i}$ ($i\ge1$) and $x=2^a$. Then
+\[x\xrightarrow{P}2^{2^{i+a}}\xrightarrow{P}2^{2^i2^{2^{i+a}}}\xrightarrow{L}2^{\,i+2^{i+a}}\xrightarrow{L}i+2^{i+a}\xrightarrow{L}\log_2\left(i+2^{i+a}\right),\]
+and since $2^{i+a}<i+2^{i+a}<2^{i+a+1}$ the last value is not an integer. So $P,P,L,L,L$ always succeeds.
+
+\emph{Four presses do not suffice.} Let $N=2^{2^{16}}$ (so $j=2^{16}$, $i=16$) and $x=2^{16}$ (so $a=16=2^{2^2}$). Every sequence of at most four presses keeps positive integers. We track numbers of the form $2^m$: here $P(2^m)=2^{2^{16}\cdot2^m}=2^{2^{m+16}}$ and $L(2^m)=m$. Starting from $2^{16}$:
+\begin{itemize}
+\item after $L$: $16=2^4$, then $L$ gives $4$, $2$, $1$ in turn, and $P$ applied to $2^4$, $2^2$ or $2^1$ gives $2^{2^{20}}$, $2^{2^{18}}$, $2^{2^{17}}$, whose next logarithms $2^{20},20$ (and so on) are positive integers;
+\item after $P$: $2^{2^{32}}$; then $L,L,L$ gives $2^{32},32,5$, while $L,P,L$ gives $2^{32}\to2^{2^{48}}\to2^{48}$, and $P,L,L$ gives $2^{2^{16}\cdot2^{2^{32}}}=2^{2^{16+2^{32}}}\to2^{16+2^{32}}\to16+2^{32}$.
+\end{itemize}
+All $30$ sequences of length at most $4$ end (and pass only) through positive integers; this was also confirmed by a symbolic computer check.
+
+Hence $k=\boxed{5}$.

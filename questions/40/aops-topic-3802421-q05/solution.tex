@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c3h3802421_onmaps_2018_p45
+% Stable identity: aops-topic-3802421-q05
+Let $s$ be the side length. The exterior angles at $A$ and $E$ are $72^\circ$, so triangle $APE$ has angles $72^\circ,72^\circ,36^\circ$ and $PE=\dfrac{s}{2\cos72^\circ}$. For $Q$ to be outside, $\overrightarrow{EQ}$ has the direction of $\overrightarrow{BA}$, i.e.\ of $\overrightarrow{AP}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(90),B=dir(162),C=dir(234),D=dir(306),Ep=dir(18);
+pair P=extension(A,B,D,Ep); pair Q=Ep+(A-B), R=D+(A-B);
+draw(A--B--C--D--Ep--cycle,linewidth(1));
+draw(A--P,gray+dashed); draw(Ep--P,gray+dashed);
+draw(D--Ep--Q--R--cycle,blue);
+draw(P--Q,red); draw(P--R,red);
+label("$A$",A,NW); label("$B$",B,W); label("$C$",C,SW); label("$D$",D,S); label("$E$",Ep,NW);
+label("$P$",P,N); label("$Q$",Q,E); label("$R$",R,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{$PQ=s$.} Since $EQ\parallel AP$, $\angle PEQ=\angle APE=36^\circ$. The foot of the perpendicular from $Q$ to line $PE$ is at distance $EQ\cos36^\circ=s\cos36^\circ$ from $E$, and
+\[s\cos36^\circ=\dfrac{1}{2}PE\iff4\cos36^\circ\cos72^\circ=1,\]
+which is true: $4\sin36^\circ\cos36^\circ\cos72^\circ=2\sin72^\circ\cos72^\circ=\sin144^\circ=\sin36^\circ$. So the foot is the midpoint of $PE$, and $QP=QE=s$. In particular $\angle EPQ=\angle PEQ=36^\circ$.
+
+\textbf{The circle.} Now $QP=QE=QR=s$, so $P,E,R$ lie on the circle with centre $Q$ and radius $s$. As $D,E,P$ are collinear, $\angle DEQ=180^\circ-36^\circ=144^\circ$, so the rhombus angle at $Q$ is $\angle EQR=36^\circ$. The inscribed angle $\angle EPR$ subtends the same arc $ER$, so $\angle EPR=18^\circ$. Ray $PR$ lies between rays $PE$ and $PQ$, hence
+\[\angle RPQ=\angle EPQ-\angle EPR=36^\circ-18^\circ=\boxed{18^\circ}.\]

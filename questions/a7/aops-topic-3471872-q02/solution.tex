@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3471872_incenterexcenter_configuration
+% Stable identity: aops-topic-3471872-q02
+Let $D,E,F$ be the touch points on $BC,CA,AB$, and $I_A,I_B,I_C$ the excentres.
+
+\emph{The intouch and excentral triangles are homothetic.} $AE=AF$ and $AI$ bisects angle $A$, so $EF\perp AI$. The line $I_BI_C$ is the external bisector at $A$, also perpendicular to $AI$. So $EF\parallel I_BI_C$, and likewise $FD\parallel I_CI_A$, $DE\parallel I_AI_B$. Two triangles with pairwise parallel sides are homothetic or translates; they are not translates because their circumradii differ ($r$ for $DEF$, and $2R>r$ for the excentral triangle, see below). So there is a homothety $h$ with $h(I_A)=D$, $h(I_B)=E$, $h(I_C)=F$.
+
+\emph{Centres of the excentral triangle.} $AI_A\perp I_BI_C$ (internal and external bisectors), and similarly at $B$, $C$, so $A,B,C$ are the feet of the altitudes of $I_AI_BI_C$ and $I$ is its orthocentre. Its nine-point circle passes through $A,B,C$, so it is the circumcircle of $ABC$, with centre $O$ and radius $R$; hence the excentral circumradius is $2R$, and its circumcentre $V$ satisfies: $O$ is the midpoint of $IV$. So the Euler line of the excentral triangle is the line $IV=OI$ (well defined as $O\ne I$ for a non-equilateral triangle).
+
+\emph{Transfer.} $h$ maps circumcentre to circumcentre and orthocentre to orthocentre: $h(V)=I$ (the circumcentre of $DEF$ is $I$) and $h(I)=H'$, the orthocentre of $DEF$. So $h$ maps line $VI$ to line $IH'$, which is therefore parallel to $VI$. A line parallel to $VI$ through the point $I$ of $VI$ is $VI$ itself. Hence the Euler line $IH'$ of $DEF$ is the line $OI$. ($DEF$ is not equilateral, since it is homothetic to the excentral triangle, whose angles $90^\circ-\dfrac {A}{2}$, etc., are not all equal.)
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.4),B=(0,0),C=(5,0);
+real a=abs(B-C),b=abs(C-A),c=abs(A-B),s=(a+b+c)/2; pair I=(a*A+b*B+c*C)/(a+b+c); real r=abs(I.y);
+pair D=(B.x+(s-b),0); pair Ep=A+(s-a)*unit(C-A); pair F=A+(s-a)*unit(B-A);
+real d=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y));
+pair O=((dot(A,A)*(B.y-C.y)+dot(B,B)*(C.y-A.y)+dot(C,C)*(A.y-B.y))/d,(dot(A,A)*(C.x-B.x)+dot(B,B)*(A.x-C.x)+dot(C,C)*(B.x-A.x))/d);
+pair Hp=D+Ep+F-3*I+I;
+draw(A--B--C--cycle); draw(circle(I,r),gray); draw(D--Ep--F--cycle,blue);
+pair u=unit(O-I); draw(I-1.6*u--O+1.2*u,red);
+dot(I); dot(O); dot(Hp,blue);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,SW); label("$O$",O,NE); label("$H'$",Hp,W,blue);
+label("$D$",D,S); label("$E$",Ep,NE); label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

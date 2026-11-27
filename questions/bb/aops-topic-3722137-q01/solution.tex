@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3722137_geometry
+% Stable identity: aops-topic-3722137-q01
+(a) In triangle $DBC$ the angle at $B$ is right and $BA\perp DC$, so $BA$ is the altitude to the hypotenuse. Triangles $ABD$ and $ACB$ are similar (right angles at $A$, and $\angle ABD=90^\circ-\angle ABC=\angle ACB$), so $\dfrac{AD}{AB}=\dfrac{AB}{AC}$, i.e.\ $x^2=AD\cdot y$ and $AD=\dfrac{x^2}{y}$.
+
+(b) $DB\perp BC$, $CE\perp BC$ and $DE\parallel BC$, so all four angles of $DBCE$ are right: it is a rectangle, with $DB=CE$ and $DE=BC=z$. Triangles $DBA$ and $CDE$ have right angles at $A$ and $E$, and $\angle BDA=\angle DCE$ (alternate angles, since $DB\parallel CE$). So $\triangle DBA\sim\triangle CDE$ with $D\leftrightarrow C$, $B\leftrightarrow D$, $A\leftrightarrow E$.
+
+(c) From the similarity, $\dfrac{DB}{BA}=\dfrac{CD}{DE}$ and $\dfrac{DA}{BA}=\dfrac{CE}{DE}$. Since $CD=y+AD=y+\dfrac{x^2}{y}=\dfrac{x^2+y^2}{y}$,
+\[DB=\dfrac{x\,(x^2+y^2)}{yz},\qquad CE=\dfrac{DA\cdot DE}{BA}=\dfrac{\dfrac{x^2}{y}\cdot z}{x}=\dfrac{xz}{y}.\]
+As $DB=CE$, $\dfrac{x(x^2+y^2)}{yz}=\dfrac{xz}{y}$, which simplifies to $x^2+y^2=z^2$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(0,3), C=(4,0);
+real ad=9/4; pair D=(-ad,0);
+pair Ep=C+(D-B);
+draw(A--B--C--cycle,linewidth(0.9)); draw(D--A,dashed); draw(D--B); draw(D--Ep--C,blue);
+draw((0.25,0)--(0.25,0.25)--(0,0.25));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);
+label("$A$",A,S); label("$B$",B,N); label("$C$",C,E); label("$D$",D,W); label("$E$",Ep,S);
+label("$x$",(0,1.5),E); label("$y$",(2,0),N); label("$z$",(2,1.5),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

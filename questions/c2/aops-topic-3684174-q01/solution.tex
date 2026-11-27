@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3684174_4_circles_int_tangent_to_a_big_circle_2024_belgium_omb_juniors_p3
+% Stable identity: aops-topic-3684174-q01
+Put the centre of $\mathcal C$ at $O=(0,0)$, with the centres of $\mathcal C_1,\mathcal C_2$ on the $x$-axis; the diameter $d$ is then the $y$-axis.
+
+\textbf{a)} The two equal circles are tangent at $O$ and to $\mathcal C$, so each diameter is a radius of $\mathcal C$: $2a=12$, $\boxed{a=6}$. Their centres are $O_1=(6,0)$, $O_2=(-6,0)$.
+
+\textbf{b)} By symmetry the circle of radius $b$ has centre $(0,y)$ with $y=12-b$ (internal tangency to $\mathcal C$). External tangency to $\mathcal C_1$: $6^2+(12-b)^2=(6+b)^2$, i.e. $36+144-24b=36+12b$, so $\boxed{b=4}$ (centre $(0,8)$).
+
+\textbf{c)} The circle of radius $c$ lies below the $x$-axis, between $\mathcal C_1$, $\mathcal C$ and $d$; tangency to $d$ puts its centre at $(c,-y)$ with $y>0$. Then
+\[c^2+y^2=(12-c)^2\quad\text{and}\quad(c-6)^2+y^2=(6+c)^2 .\]
+Subtracting, $c^2-(c-6)^2=(12-c)^2-(6+c)^2$, i.e. $12c-36=108-36c$, so $\boxed{c=3}$, with $y^2=81-9=72$, centre $\left(3,-6\sqrt2\right)$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+draw(circle((0,0),12));
+draw(circle((6,0),6)); draw(circle((-6,0),6));
+draw(circle((0,8),4),blue);
+draw(circle((3,-6*sqrt(2)),3),red);
+draw((0,-12)--(0,12),dashed); draw((-12,0)--(12,0),gray);
+dot((0,0)); dot((6,0)); dot((-6,0)); dot((0,8)); dot((3,-6*sqrt(2)));
+label("$O$",(0,0),SW); label("$a$",(6,0)+(3,0),N); label("$b$",(0,8)+(2,0),N); label("$c$",(3,-6*sqrt(2))+(1.5,0),N);
+label("$d$",(0,12),NE); label("$\mathcal C_1$",(6,0)+6*dir(60),NE); label("$\mathcal C_2$",(-6,0)+6*dir(120),NW);
+draw((6,0)--(12,0),Arrows(4)); draw((0,8)--(4,8),Arrows(4)); draw((3,-6*sqrt(2))--(6,-6*sqrt(2)),Arrows(4));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

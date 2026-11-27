@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3713678_pq_parallel_to_bc
+% Stable identity: aops-topic-3713678-q01
+From the similarity, $\angle ABE=\angle DEC$, so $AB\parallel DE$ (corresponding angles on line $BC$), and $\angle AEB=\angle DCE$, so $AE\parallel DC$. Let $t=\dfrac{EC}{BE}$; the similarity ratio is $t$, so the height of $D$ above $BC$ is $t$ times the height $h$ of $A$.
+
+In triangle $BDC$, the line $EP$ is parallel to $CD$, so $\dfrac{BP}{PD}=\dfrac{BE}{EC}=\dfrac{1}{t}$, and the height of $P$ is $\dfrac{1}{1+t}$ of the height of $D$:
+\[h_P=\dfrac{t\,h}{1+t}.\]
+In triangle $CAB$, the line $EQ$ is parallel to $AB$, so $\dfrac{CQ}{QA}=\dfrac{CE}{EB}=t$, and the height of $Q$ is $\dfrac{t}{1+t}$ of the height of $A$:
+\[h_Q=\dfrac{t\,h}{1+t}.\]
+$P$ and $Q$ are at the same height above $BC$, so $PQ\parallel BC$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),Ep=(3,0),C=(7,0),A=(1,2.5);
+real t=4/3; pair D=Ep+t*(A-B);
+pair P=extension(A,Ep,B,D), Q=extension(A,C,D,Ep);
+draw(B--C,linewidth(0.9)); draw(A--B); draw(A--Ep); draw(D--Ep); draw(D--C);
+draw(B--D,gray); draw(A--C,gray);
+draw(P--Q,blue+dashed);
+dot(P); dot(Q);
+label("$B$",B,SW); label("$E$",Ep,S); label("$C$",C,SE); label("$A$",A,N); label("$D$",D,N);
+label("$P$",P,N); label("$Q$",Q,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3233306_2015_bogtro__mock_arml_individual__3_isosceles_equilateral_2_right_angles
+% Stable identity: aops-topic-3233306-q01
+At $D$: $\angle ADF=180^\circ-90^\circ-60^\circ=30^\circ$; likewise $\angle AFD=30^\circ$. So $\angle A=120^\circ$ and $\angle B=\angle C=30^\circ$.
+
+Let $DE=EF=FD=s$. In the right triangle $BDE$ with $\angle B=30^\circ$: $BE=2s$; similarly in triangle $CFE$: $CE=2s$. So $BC=4s$. The altitude of $ABC$ from $A$ is $2s\tan30^\circ=\dfrac{2s}{\sqrt3}$, so
+\[[ABC]=\dfrac{1}{2}\cdot4s\cdot\dfrac{2s}{\sqrt3}=\dfrac{4s^2}{\sqrt3},\qquad[DEF]=\dfrac{\sqrt3}{4}s^2,\]
+and the ratio is
+\[\dfrac{[DEF]}{[ABC]}=\dfrac{\sqrt3}{4}\cdot\dfrac{\sqrt3}{4}=\boxed{\dfrac{3}{16}}.\]
+(Check: $BD=s\sqrt3$ and $AB=\dfrac{4s}{\sqrt3}$, so $AD=\dfrac{s}{\sqrt3}>0$, and the triangle $ADF$ with $AD=AF=\dfrac{s}{\sqrt3}$ and angle $120^\circ$ has $DF=s$, as required.)
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real t=sqrt(3);
+pair B=(0,0), C=(4,0), A=(2,2/t), Ep=(2,0), D=(1.5,t/2), F=(2.5,t/2);
+draw(A--B--C--cycle); draw(D--Ep--F--cycle,blue);
+pair u=unit(B-D), w=unit(Ep-D); draw(D+0.18u--D+0.18u+0.18w--D+0.18w);
+pair u2=unit(C-F), w2=unit(Ep-F); draw(F+0.18u2--F+0.18u2+0.18w2--F+0.18w2);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$E$",Ep,S); label("$D$",D,NW); label("$F$",F,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

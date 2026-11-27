@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3607947_geometry_easy
+% Stable identity: aops-topic-3607947-q01
+The bisector splits $\angle B$ into two $60^\circ$ angles. Compare areas, using $[XYZ]=\dfrac{1}{2}\,XY\cdot XZ\sin\angle X$:
+\[[ABC]=[ABE]+[EBC]\quad\Longrightarrow\quad \dfrac{1}{2}\cdot5\cdot15\sin120^\circ=\dfrac{1}{2}\cdot5\cdot BE\sin60^\circ+\dfrac{1}{2}\cdot15\cdot BE\sin60^\circ .\]
+Since $\sin120^\circ=\sin60^\circ$, this gives $75=20\,BE$, so $BE=\boxed{\dfrac{15}{4}}$. (In general, for $\angle B=120^\circ$ the bisector has length $\dfrac{ac}{a+c}$.)
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(15,0), A=5*dir(120);
+pair Ep=A+(C-A)*(5/20);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--Ep,blue+linewidth(1));
+dot(A);dot(B);dot(C);dot(Ep);
+label("$A$",A,NW); label("$B$",B,S); label("$C$",C,SE); label("$E$",Ep,NE);
+label("$5$",(A+B)/2,W); label("$15$",(B+C)/2,S);
+label("$60^\circ$",B+2.6*dir(30)); label("$60^\circ$",B+2.0*dir(92));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

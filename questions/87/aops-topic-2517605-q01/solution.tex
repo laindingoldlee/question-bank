@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2517605_abaddc_for_cyclic_abcd_abc60o_bc__cd_2017_polish_jmo_r1_p4
+% Stable identity: aops-topic-2517605-q01
+Let $BC=CD=x$. Since $ABCD$ is cyclic, $\angle ADC=180^\circ-\angle ABC=120^\circ$. Apply the law of cosines to the common side $AC$ in triangles $ABC$ and $ADC$:
+\[AC^2=AB^2+x^2-2\cdot AB\cdot x\cos60^\circ=AB^2+x^2-AB\cdot x,\]
+\[AC^2=AD^2+x^2-2\cdot AD\cdot x\cos120^\circ=AD^2+x^2+AD\cdot x .\]
+Subtracting,
+\[AB^2-AD^2=x\left(AB+AD\right),\qquad\text{so}\qquad AB-AD=x=DC,\]
+after dividing by $AB+AD>0$. Hence $AB=AD+DC$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=dir(0),D=dir(70),C=dir(120),B=dir(170); pair K=A+abs(D-A)*unit(B-A);
+draw(unitcircle,gray); draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,dashed); draw(C--K,red); dot(K);
+label("$A$",A,E); label("$B$",B,W); label("$C$",C,N); label("$D$",D,NE); label("$K$",K,S); label(scale(0.7)*"$60^\circ$",B+0.3*dir(-15));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(Synthetic view: $AC$ bisects $\angle BAD$ because the chords $CB$ and $CD$ are equal. The point $K$ on $AB$ with $AK=AD$ gives triangle $AKC$ congruent to $ADC$, so $CK=CD=CB$ and $\angle BKC=60^\circ$; triangle $BKC$ is equilateral and $KB=DC$.)

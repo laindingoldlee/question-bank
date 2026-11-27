@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3579386_interesting_geometry
+% Stable identity: aops-topic-3579386-q01
+Let $D$ be the point on segment $CB$ with $CD=1$. Then $\dfrac{CD}{CP}=\dfrac{1}{2}=\dfrac{CP}{CB}$, and triangles $CDP$ and $CPB$ share the angle at $C$, so they are similar (SAS) and
+\[\dfrac{PD}{BP}=\dfrac{CP}{CB}=\dfrac{1}{2},\qquad\text{i.e.}\qquad\dfrac{1}{2}BP=PD .\]
+(This also holds when $P$ is on line $CB$, by direct check.) Hence
+\[AP+\dfrac{1}{2}BP=AP+PD\ge AD=\sqrt{6^2+1^2}=\sqrt{37},\]
+with equality when $P$ is the point where segment $AD$ meets the circle (it does, since $A$ is outside the circle and $D$ is inside).
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),A=(0,6),B=(4,0),D=(1,0);
+draw(circle(C,2),gray);
+draw(A--C--B,black); draw(A--B,gray);
+path s=A--D; pair P=intersectionpoint(s,circle(C,2));
+draw(A--P--B,blue); draw(P--D,red); draw(C--P,gray+dashed);
+dot(C); dot(D); dot(P); dot(A); dot(B);
+label("$C$",C,SW); label("$A$",A,N); label("$B$",B,SE); label("$D$",D,S); label("$P$",P,E);
+label("$1$",(0.5,0),S,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The minimum is $\boxed{\sqrt{37}}$.

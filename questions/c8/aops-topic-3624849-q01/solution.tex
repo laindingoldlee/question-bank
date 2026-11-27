@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3624849_summer_mission_math_tournament_champion_round_p13
+% Stable identity: aops-topic-3624849-q01
+Unfold the table: instead of reflecting the ball, reflect the table, tiling the plane with copies of the rectangle. Put $A=(0,0)$ with $AB$ along the $x$-axis; the ball then moves along the straight line through $(69,50)$, i.e. through the points $(69t,50t)$.
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(420,0),C=(420,50),Dp=(0,50);
+real fold(real v,real L){ real w=v-2L*floor(v/(2L)); return w<=L ? w : 2L-w; }
+path p; for(int i=0;i<=420;++i){ real x=i; p=p--(fold(x,420),fold(50x/69,50)); }
+draw(A--B--C--Dp--cycle,linewidth(0.9)); draw(p,blue);
+dot(A); dot((69,50),red);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",Dp,NW); label("$F$",(69,50),N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The ball reaches a vertex when $(69t,50t)=(420m,50n)$ for positive integers $m,n$, i.e. $t=n$ and $69n=420m$. Since $\gcd(69,420)=3$, i.e. $23n=140m$, the first time is $n=140$, $m=23$.
+
+Along the way the line crosses the horizontal lines $y=50,100,\dots,50\cdot139$ ($139$ bounces off $AB$ or $CD$, the first being at $F$) and the vertical lines $x=420,\dots,420\cdot22$ ($22$ bounces off $AD$ or $BC$), never at a lattice corner before the end because $n=140$, $m=23$ is the first common point. Adding the final arrival at a vertex, the number of bounces is
+\[139+22+1=\boxed{162}.\]

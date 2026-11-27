@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3694932_triangle_angles_wanted_right_triangle_2025_argentina_oma_regional_r4_l2_p3
+% Stable identity: aops-topic-3694932-q01
+Since $r\parallel BC$ and $BC\perp AC$, we have $\angle QAP=90^\circ$. Let $M$ be the midpoint of $PQ$. In the right triangle $QAP$ the median to the hypotenuse is half of it:
+\[MA=MQ=MP=\dfrac{PQ}{2}=AB .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real t=Tan(57); pair C=(0,0),B=(1,0),A=(0,t),P=(0,Tan(19)); pair Q=extension(B,P,A,A+(1,0)); pair M=(P+Q)/2;
+draw(A--B--C--cycle,linewidth(1)); draw((Q.x-0.3,t)--(1,t),gray); draw(B--Q,blue); draw(A--M,red);
+dot(P);dot(Q);dot(M);
+label("$A$",A,NE); label("$B$",B,SE); label("$C$",C,SW); label("$P$",P,W); label("$Q$",Q,N); label("$M$",M,S); label("$r$",(1,t),E,gray);
+label(scale(0.7)*"$19^\circ$",(0.62,0.03),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By alternate angles ($AQ\parallel BC$), $\angle AQM=\angle QBC=19^\circ$. Triangle $MAQ$ is isosceles, so its exterior angle at $M$ is $\angle AMP=2\cdot19^\circ=38^\circ$. Triangle $ABM$ is isosceles with $AB=AM$, so $\angle ABM=\angle AMB=38^\circ$. Since $M$ lies on ray $BP$ beyond $P$,
+\[\angle ABC=\angle ABP+\angle PBC=38^\circ+19^\circ=57^\circ,\qquad \angle BAC=33^\circ .\]
+The angles are $\boxed{\angle A=33^\circ,\ \angle B=57^\circ,\ \angle C=90^\circ}$, and indeed $AC=BC\tan57^\circ>BC$.

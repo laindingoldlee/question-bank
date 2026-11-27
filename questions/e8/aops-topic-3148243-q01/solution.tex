@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3148243_ioqm_202324_p18
+% Stable identity: aops-topic-3148243-q01
+Let $n=50$. We show the maximum is $\dfrac{3n-8}{2}=71$.
+
+\textbf{Upper bound.} The crossing diagonals of $\mathcal F$ come in disjoint pairs; let there be $k$ crossing pairs and $u$ diagonals that cross nothing, so $|\mathcal F|=u+2k$. For a crossing pair $AC$, $BD$ (with $A,B,C,D$ in this order around $\mathcal P$), call $AB,BC,CD,DA$ its \emph{quadrilateral sides}.
+
+(i) No diagonal of $\mathcal F$ crosses a quadrilateral side. A chord crossing $AB$ has one endpoint strictly between $A$ and $B$ on the boundary and the other outside that arc, and one checks that it then separates $A$ from $C$ or $B$ from $D$, i.e. it crosses $AC$ or $BD$, which already have their one crossing.
+
+(ii) From each crossing pair pick one diagonal, say $AC$. The $u+k$ diagonals so obtained, together with all quadrilateral sides, are pairwise non-crossing (by (i) and the same separation argument applied to two quadrilaterals). Extend this non-crossing set to a triangulation $T$ of $\mathcal P$. It has $n-3$ diagonals, so $u+k\le n-3$.
+
+(iii) In $T$, the triangles $ABC$ and $ACD$ are faces (their sides are in $T$ and no vertex of $\mathcal P$ lies inside them). Different crossing pairs give different triangles: if a triangle of one pair, say $ABC$, also belonged to another pair, the other pair's chosen diagonal would be a side $AB$ or $BC$, which would then be crossed, contradicting (i). Since $T$ has $n-2$ triangles, $2k\le n-2$.
+
+Adding, $|\mathcal F|=(u+k)+k\le(n-3)+\dfrac{n-2}{2}=\dfrac{3n-8}{2}=71$.
+
+\textbf{Construction.} Label the vertices $1,\dots,50$ in order and draw the $23$ ``ladder'' diagonals $\{i,51-i\}$ for $i=2,\dots,24$. They cut $\mathcal P$ into $24$ quadrilaterals $(i,i+1,50-i,51-i)$, $i=1,\dots,24$; add both diagonals of each. Each added diagonal crosses only the other diagonal of its quadrilateral, and the ladder diagonals cross nothing. This gives $23+48=71$ diagonals (the figure shows the same construction for a $12$-gon: $4+10=14=\dfrac{3\cdot12-8}{2}$).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+int n=12; pair[] V; for(int i=0;i<n;++i) V.push(dir(90+180/n-360*i/n));
+draw(polygon(n),invisible);
+for(int i=0;i<n;++i) draw(V[i]--V[(i+1)%n],linewidth(1));
+// ladder chords (i, n-1-i) for i=1..4 (0-based), quads (i,i+1,n-2-i,n-1-i)
+for(int i=1;i<=4;++i) draw(V[i]--V[n-1-i],blue+linewidth(0.9));
+for(int i=0;i<=4;++i){ draw(V[i]--V[n-2-i],red); draw(V[i+1]--V[n-1-i],red);}
+for(int i=0;i<n;++i) dot(V[i]);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The answer is $\boxed{71}$.

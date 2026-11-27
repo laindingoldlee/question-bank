@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h66925_coordinate_plane_dissection
+% Stable identity: aops-topic-66925-q01
+Put $u=y$, $v=y-\sqrt3x$, $w=y+\sqrt3x$, so the lines are $u=i$, $v=2j$, $w=2l$ with $i,j,l\in\{-10,\dots,10\}$. Lines $v=2j$ and $w=2l$ meet at the point with $y=j+l$. A horizontal line $u=i$ at vertical distance $1$ from that point cuts off an equilateral triangle of height $1$, i.e.\ of side $\dfrac{2}{\sqrt3}$. No other line crosses its interior, since parallel lines of each family are $1$ apart.
+
+Conversely, every small triangle has one side on each family. (In the figure, drawn for $|k|\le3$, an upward triangle is blue and a downward one red.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real s3=sqrt(3);
+for(int k=-3;k<=3;++k){
+  draw((-3.5,k)--(3.5,k),gray(0.5));
+  draw(((-3.5-2k)/s3,-3.5)--((3.5-2k)/s3,3.5),gray(0.5));
+  draw(((2k+3.5)/s3,-3.5)--((2k-3.5)/s3,3.5),gray(0.5));
+}
+clip((-3.5,-3.5)--(3.5,-3.5)--(3.5,3.5)--(-3.5,3.5)--cycle);
+fill((0,0)--(2/s3,0)--(1/s3,1)--cycle,blue); fill((0,0)--(1/s3,1)--(-1/s3,1)--cycle,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the small triangles correspond to the triples $(i,j,l)$ with $j+l-i=\pm1$.
+
+For $j+l-i=1$ we need $i=j+l-1\in[-10,10]$, i.e.\ $j+l\in[-9,11]$. Of the $21^2=441$ pairs $(j,l)$, those with $j+l\le-10$ number $1+2+\cdots+11=66$, and those with $j+l\ge12$ number $1+2+\cdots+9=45$. This leaves $441-66-45=330$. By the symmetry $(i,j,l)\mapsto(-i,-j,-l)$ the case $j+l-i=-1$ also gives $330$. The total is $\boxed{660}$.

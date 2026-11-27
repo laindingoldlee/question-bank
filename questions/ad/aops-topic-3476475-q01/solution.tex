@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3476475_geometry
+% Stable identity: aops-topic-3476475-q01
+Let $s$ be the side length. Use vectors with origin at $P$; then $\vec A+\vec B+\vec C=\vec 0$ and $|\vec A|=|\vec B|=|\vec C|=\dfrac{s}{\sqrt3}$ (the circumradius). Let $\vec q$ be the position of $Q$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,sqrt(3)),B=(-1,0),C=(1,0); pair Pp=(A+B+C)/3; pair Q=(1.7,1.6);
+draw(A--B--C--cycle);
+draw(Q--A,blue); draw(Q--B,blue); draw(Q--C,blue); draw(Q--Pp,red+1);
+dot(Pp);dot(Q);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$P$",Pp,SW);label("$Q$",Q,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then
+\[QA^2=|\vec q-\vec A|^2=|\vec q|^2-2\,\vec q\cdot\vec A+\dfrac{s^2}{3},\]
+and similarly for $B$, $C$. Adding, the middle terms give $-2\,\vec q\cdot(\vec A+\vec B+\vec C)=0$, so
+\[QA^2+QB^2+QC^2=3|\vec q|^2+s^2=3QP^2+BC^2 .\]
+Hence $QA^2+QB^2+QC^2-BC^2=3QP^2$, and the ratio is $\boxed{3}$ for every $Q\ne P$.

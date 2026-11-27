@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3564508_range_if_omega_for_no_inscribed_right_triangle_y__sinomega_x
+% Stable identity: aops-topic-3564508-q01
+\emph{(1)} Let $f(x)=\sin(\omega x)$. For $x_1<x_2$ the slope of the chord is, by the mean value theorem, $f'(\xi)=\omega\cos(\omega\xi)$ for some $\xi\in(x_1,x_2)$, so $|\text{slope}|\le\omega\le1$; equality would need $|\cos(\omega x)|=1$ at $\xi$, and in fact $|\text{slope}|<1$ strictly, because $\dfrac{f(x_2)-f(x_1)}{x_2-x_1}=\dfrac{1}{x_2-x_1}\displaystyle\int_{x_1}^{x_2}\omega\cos(\omega x)\,dx$ and $|\omega\cos(\omega x)|<1$ except at isolated points.
+
+A chord of the graph is never vertical. If a right triangle $PAB$ with right angle at $P$ had its vertices on the graph, the chords $PA$ and $PB$ would be perpendicular non-vertical lines, so their slopes $m_1,m_2$ would satisfy $m_1m_2=-1$ (a horizontal chord cannot be perpendicular to a non-vertical one). But $|m_1m_2|<1$. Contradiction.
+
+\emph{(2)} Take the peak $P=\left(\dfrac{\pi}{2\omega},1\right)$ and, for $v>0$, the two points
+\[A_v=\left(\dfrac{\pi}{2\omega}-\dfrac {v}{\omega},\ \cos v\right),\qquad B_v=\left(\dfrac{\pi}{2\omega}+\dfrac {v}{\omega},\ \cos v\right)\]
+of the curve, symmetric about the vertical line through $P$. Triangle $A_vPB_v$ is isosceles with apex $P$; it has a right angle at $P$ exactly when the chord $PB_v$ has slope $-1$, i.e. when
+\[g(v)=\dfrac{\omega(1-\cos v)}{v}=1 .\]
+Now $g$ is continuous on $(0,\pi]$, $g(v)\to0$ as $v\to0^+$, and $g(\pi)=\dfrac{2\omega}{\pi}\ge1$. By the intermediate value theorem $g(v_0)=1$ for some $v_0\in(0,\pi]$, and $A_{v_0}PB_{v_0}$ is an inscribed right triangle.
+
+\emph{Remark.} The exact threshold lies between $1$ and $\dfrac{\pi}{2}$: the construction in (2) works exactly when $\omega\max_{v>0}\dfrac{1-\cos v}{v}\ge1$, i.e. $\omega\ge\dfrac{1+4\tau^2}{4\tau}\approx1.380$ where $\tau\approx1.1656$ is the root of $\tan\tau=2\tau$ in $\left(0,\dfrac{\pi}{2}\right)$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph;
+real w=2.0000;
+real f(real x){return sin(w*x);}
+draw(graph(f,-0.6,3.4),black+linewidth(0.8));
+draw((-0.7,0)--(3.6,0),Arrow(5)); draw((0,-1.2)--(0,1.4),Arrow(5));
+pair P=(0.7854,1.0000), A=(0.2308,0.4454), B=(1.3400,0.4454);
+draw(A--P--B--cycle,blue);
+real q=0.12; pair u=unit(A-P), v=unit(B-P);
+draw(P+q*u--P+q*(u+v)--P+q*v,blue);
+dot(P); dot(A); dot(B);
+label("$P$",P,N); label("$A$",A,W); label("$B$",B,E);
+label("$y=\sin(\omega x)$",(3.0,f(3.0)),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

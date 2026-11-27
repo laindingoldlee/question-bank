@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3800755_triangles_with_equal_areas_onmaps_2013_p9
+% Stable identity: aops-topic-3800755-q01
+Scale so that $AB=1$; then $AD=\sqrt3$ (since $\tan\angle ADB=\dfrac{AB}{AD}=\dfrac{1}{\sqrt3}$). Put $A=(0,0)$, $B=(1,0)$, $D=(0,\sqrt3)$, $M=\left(\dfrac{1}{2},\dfrac{\sqrt3}{2}\right)$:
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real s=sqrt(3); pair A=(0,0),B=(1,0),C=(1,s),D=(0,s),M=(B+D)/2; pair F=(0,1/s),Ep=(-1,0);
+fill(Ep--A--F--cycle,paleblue); fill(F--M--D--cycle,pink); draw(A--B--C--D--cycle,linewidth(1)); draw(B--D); draw(Ep--A); draw(Ep--M,blue);
+label("$A$",A,S); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$M$",M,NE); label("$F$",F,W); label("$E$",Ep,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$\vec{BD}=(-1,\sqrt3)$, so the perpendicular through $M$ has direction $(\sqrt3,1)$: its points are $\left(\dfrac{1}{2}+\sqrt3t,\ \dfrac{\sqrt3}{2}+t\right)$. It meets $x=0$ at $t=-\dfrac{1}{2\sqrt3}$, giving $F=\left(0,\dfrac{1}{\sqrt3}\right)$, and $y=0$ at $t=-\dfrac{\sqrt3}{2}$, giving $E=(-1,0)$. Then
+\[[EAF]=\dfrac{1}{2}\cdot EA\cdot AF=\dfrac{1}{2}\cdot1\cdot\dfrac{1}{\sqrt3}=\dfrac{1}{2\sqrt3},\]
+and triangle $FMD$ has base $FD=\sqrt3-\dfrac{1}{\sqrt3}=\dfrac{2}{\sqrt3}$ on the $y$-axis and height $\dfrac{1}{2}$ (the $x$-coordinate of $M$), so $[FMD]=\dfrac{1}{2}\cdot\dfrac{2}{\sqrt3}\cdot\dfrac{1}{2}=\dfrac{1}{2\sqrt3}$. The areas are equal.

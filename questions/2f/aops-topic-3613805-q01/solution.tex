@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3613805_counting_unordered_triples_with_gcd_restriction
+% Stable identity: aops-topic-3613805-q01
+Count ordered triples first. Write the exponents of $2,3,5$ in $a,b,c$; for each prime they form an ordered triple of nonnegative integers with sum $3$, $5$, $7$ respectively, chosen independently. Let $m_2,m_3,m_5$ be the minima of these triples, so $\gcd(a,b,c)=2^{m_2}3^{m_3}5^{m_5}$. The gcd is at most $5$ exactly when $(m_2,m_3,m_5)$ is $(0,0,0)$, $(1,0,0)$, $(0,1,0)$ or $(0,0,1)$ (the values $1,2,3,5$).
+
+The number of ordered triples with sum $n$ and all entries $\ge m$ is $\dbinom{n-3m+2}{2}$. Hence:
+\begin{itemize}
+\item prime $2$ ($n=3$): minimum $0$ in $10-1=9$ ways, minimum $1$ in $1$ way;
+\item prime $3$ ($n=5$): minimum $0$ in $21-6=15$ ways, minimum $1$ in $6$ ways;
+\item prime $5$ ($n=7$): minimum $0$ in $36-15=21$ ways, minimum $1$ in $15-3=12$ ways.
+\end{itemize}
+Ordered triples: $9\cdot15\cdot21+1\cdot15\cdot21+9\cdot6\cdot21+9\cdot15\cdot12=2835+315+1134+1620=5904$.
+
+Triples with a repeated entry: $a=b=c$ is impossible ($5$ is not a multiple of $3$). For $a=b$, $a^2c=N$ and the gcd is $\gcd(a,c)$. The exponent of $2$ in $a$ is $0$ or $1$ (minimum $0$ or $1$); of $3$ is $0,1,2$ (minimum $0,1,1$); of $5$ is $0,1,2,3$ (minimum $0,1,2,1$). The allowed patterns give $1+1+2+2=6$ choices of $(a,c)$, and each gives $3$ ordered triples, so $18$ ordered triples have a repeat.
+
+Each set of three distinct numbers corresponds to $6$ ordered triples, so the answer is $\dfrac{5904-18}{6}=\boxed{981}$.
+
+(The posted solution got $23$ because it treated $\gcd(a,b,c)=1$ as ``no two of $a,b,c$ share a prime factor''. But $\gcd(a,b,c)=1$ only says that no prime divides all three; for example $\{2\cdot3,\ 2\cdot3^4,\ 2\cdot5^7\}$ has $\gcd 2$ and $\{4\cdot3,\ 2\cdot3^4,\ 5^7\}$ has $\gcd 1$.)

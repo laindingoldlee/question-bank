@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c3h3800781_bisector_of_angle_in_rectangle_onmaps_2012_p5
+% Stable identity: aops-topic-3800781-q01
+Extend $AF$ to meet line $BC$ at $G$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=4,b=2*Tan(68); pair A=(0,0),B=(a,0),C=(a,b),D=(0,b),F=(a/2,b),Ep=(a,a*Tan(46)),G=(a,a*Tan(68));
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--Ep,blue); draw(A--G,gray+dashed); draw(C--G,gray+dashed); draw(A--F,red); draw(Ep--F,blue);
+dot(F); dot(Ep);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$F$",F,N); label("$E$",Ep,SE); label("$G$",G,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangles $ADF$ and $GCF$ are congruent ($DF=FC$, vertical angles at $F$, right angles at $D$ and $C$), so $AF=FG$. Since $AD\parallel BG$, $\angle AGE=\angle DAF=\angle EAF$, so triangle $EAG$ is isosceles with $EA=EG$. Its median $EF$ is then also an altitude: $\angle AFE=90^\circ$.
+
+In triangle $AEF$, $\angle EAF=90^\circ-68^\circ=22^\circ$, so $\angle EAD=44^\circ$ and
+\[\angle BAE=90^\circ-44^\circ=\boxed{46^\circ}.\]

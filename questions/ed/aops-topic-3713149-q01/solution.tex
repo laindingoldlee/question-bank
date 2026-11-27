@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3713149_mock_amc_problem
+% Stable identity: aops-topic-3713149-q01
+The centres form an equilateral triangle of side $2$ with centre $O$; its inradius is $\dfrac{1}{\sqrt3}$ and its circumradius is $\dfrac{2}{\sqrt3}$. Everything is symmetric about $O$, so both $T_1$ and $T_2$ are centred at $O$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real s3=sqrt(3);
+pair O1=(2/s3)*dir(90),O2=(2/s3)*dir(210),O3=(2/s3)*dir(330);
+real R1=2*(1/s3+1), R2=2*(2/s3-1);
+pair T1a=R1*dir(90),T1b=R1*dir(210),T1c=R1*dir(330);
+pair T2a=R2*dir(270),T2b=R2*dir(30),T2c=R2*dir(150);
+draw(T1a--T1b--T1c--cycle,blue+linewidth(1));
+draw(O1--O2--O3--cycle,gray+dashed);
+fill(T2a--T2b--T2c--cycle,rgb(1,0.85,0.8)); draw(T2a--T2b--T2c--cycle,red+linewidth(1));
+draw(circle(O1,1)); draw(circle(O2,1)); draw(circle(O3,1));
+dot(O1);dot(O2);dot(O3);
+label("$T_1$",T1c,SE,blue); label("$T_2$",(0,-0.47),red+fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{$T_1$.} Each side of $T_1$ is parallel to a side of the centres' triangle at distance $1$ further out, so the inradius of $T_1$ is $\dfrac{1}{\sqrt3}+1$. An equilateral triangle with inradius $\rho$ has side $2\sqrt3\,\rho$, so $T_1$ has side $2\sqrt3\left(\dfrac{1}{\sqrt3}+1\right)=2+2\sqrt3$.
+
+\textbf{$T_2$.} A side of $T_2$ tangent to the circle at a centre $O_i$ is perpendicular to $OO_i$ and lies between $O$ and $O_i$ (otherwise it would leave the centres' triangle), at distance $1$ from $O_i$. Its distance from $O$ is $\dfrac{2}{\sqrt3}-1$, so $T_2$ is the equilateral triangle with inradius $\dfrac{2}{\sqrt3}-1$, pointing the opposite way to the centres' triangle. Its side is $2\sqrt3\left(\dfrac{2}{\sqrt3}-1\right)=4-2\sqrt3$. (Its circumradius $2\left(\dfrac{2}{\sqrt3}-1\right)\approx0.31$ is less than $\dfrac{1}{\sqrt3}\approx0.58$, so it does fit inside the centres' triangle.)
+
+Therefore
+\[\dfrac{4-2\sqrt3}{2+2\sqrt3}=\dfrac{2-\sqrt3}{1+\sqrt3}=\dfrac{(2-\sqrt3)(\sqrt3-1)}{2}=\boxed{\dfrac{3\sqrt3-5}{2}}\approx0.098 .\]

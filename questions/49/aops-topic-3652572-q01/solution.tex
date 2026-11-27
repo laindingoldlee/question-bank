@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3652572_2020_hmi_continuoustiebreaker_2__harvest_math_invitational
+% Stable identity: aops-topic-3652572-q01
+By Heron's formula with $s=15$, $[ABC]=\sqrt{15\cdot6\cdot5\cdot4}=30\sqrt2$, so $[ABM]=15\sqrt2$. The median formula gives
+\[AM^2=\dfrac{2\cdot9^2+2\cdot10^2-11^2}{4}=\dfrac{241}{4},\qquad AM=\dfrac{\sqrt{241}}{2}.\]
+The distance $h$ from $B$ to $AM$ satisfies $\dfrac{1}{2}\cdot AM\cdot h=[ABM]$, so
+\[h=\dfrac{30\sqrt2}{\dfrac{\sqrt{241}}{2}}=\dfrac{60\sqrt2}{\sqrt{241}}=\dfrac{60\sqrt{482}}{241}.\]
+Here $482=2\cdot241$ is square-free and $\gcd(60,241)=1$, so $a+b+c=60+482+241=\boxed{783}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(11,0),A=(102/22,sqrt(81-(102/22)^2)),M=(5.5,0);
+pair u=unit(M-A); pair F=A+dot(B-A,u)*u;
+draw(A--B--C--cycle); draw(A--M); draw(B--F,red+dashed);
+dot(A);dot(B);dot(C);dot(M);dot(F);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$M$",M,S);
+label("$9$",(A+B)/2,NW);label("$10$",(A+C)/2,NE);label("$h$",(B+F)/2,N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

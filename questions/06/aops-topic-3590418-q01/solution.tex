@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3590418_looking_for_the_source_of_this_stairclimbing_competition_problem
+% Stable identity: aops-topic-3590418-q01
+Let $d=\gcd(a,b)$. The answer is $\boxed{n=a+b-d}$.
+
+\emph{Reduction.} Every position is a multiple of $d$, so the top must be a multiple of $d$, and dividing all positions by $d$ reduces to $\gcd(a,b)=1$ with staircase $\dfrac {n}{d}$. So it suffices to show that for coprime $a,b$ the minimum is $a+b-1$.
+
+\emph{$n=a+b-1$ works.} Use the rule: go up if the position $p$ satisfies $p\le n-a=b-1$, otherwise ($p\ge b$) go down. Both moves stay in $[0,n]$, so a move is always possible. Each move changes the position by $+a$ or $-b\equiv+a\pmod{a+b}$, so after $k$ moves the position is the residue of $ka$ modulo $a+b$ (positions lie in $[0,a+b-1]$, a full residue system). Since $\gcd(a,a+b)=1$, the first $a+b$ moves visit every step from $0$ to $a+b-1=n$, and after exactly $a+b$ moves he is back at $0$.
+
+\emph{$n\le a+b-2$ fails.} Then $n-a<b-1$. From position $p$ he can go up only if $p\le n-a$ and down only if $p\ge b$, and both cannot hold, so from every position at most one move is possible. Likewise a position $q$ can be entered from $q-a$ only if $q\ge a$, and from $q+b$ only if $q\le n-b<a-1$; so every position has at most one predecessor. So the walk from $0$ is forced, and returning to $0$ means it runs around a cycle. A cycle with $u$ moves up and $v$ moves down has $ua=vb$, so $b\mid u$ and $a\mid v$ (coprimality), and it has at least $a+b$ moves. But a cycle in this graph visits distinct positions, and there are only $n+1\le a+b-1$ of them. Hence he cannot return to $0$ at all after leaving it, and the task is impossible.
+
+So the minimum is $a+b-1$ for coprime $a,b$, and $a+b-\gcd(a,b)$ in general.

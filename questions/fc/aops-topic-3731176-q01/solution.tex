@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3731176_straight_lines
+% Stable identity: aops-topic-3731176-q01
+Every point of a bisector of angle $B$ (internal or external) is equidistant from the lines $AB$ and $BC$. The distances from $O$ are $\dfrac{7}{\sqrt{16+a^2}}$ and $\dfrac{4}{\sqrt{a^2+1}}$, so
+\[49(a^2+1)=16(a^2+16)\iff a^2=\dfrac{69}{11}.\]
+Now decide which sign gives the internal bisector. A point $X$ lies on the internal bisector of $B$ iff $X$ is on the same side of $AB$ as $C$ and on the same side of $BC$ as $A$, or on the opposite side of both (the backward extension). With $L_{AB}(x,y)=4x+ay+7$ and $L_{BC}=ax+y+4$ we have $L_{AB}(O)=7>0$ and $L_{BC}(O)=4>0$, so we need $L_{AB}(C)$ and $L_{BC}(A)$ to have the same sign. Solving the equations,
+\[A=\left(\dfrac{14-a^2}{3a-8},\dfrac{4a-21}{3a-8}\right),\qquad C=\left(\dfrac{a-8}{2a-3},\dfrac{12-a^2}{2a-3}\right),\]
+\[L_{AB}(C)=-\dfrac{a^3-30a+53}{2a-3},\qquad L_{BC}(A)=-\dfrac{a^3-30a+53}{3a-8}.\]
+These have the same sign iff $(2a-3)(3a-8)>0$, i.e.\ $a<\dfrac{3}{2}$ or $a>\dfrac{8}{3}$. Since $\sqrt{\dfrac{69}{11}}\approx2.505$ lies between $\dfrac{3}{2}$ and $\dfrac{8}{3}$, the positive root gives the external bisector, and the answer is
+\[a=\boxed{-\sqrt{\dfrac{69}{11}}=-\dfrac{\sqrt{759}}{11}}\approx-2.505 .\]
+(For this $a$, $B\approx(7.49,14.75)$, and the segment from $B$ towards $O$ runs into the triangle.)
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real a=-sqrt(69/11);
+pair B=extension((-7/4,0),(-7/4,0)+(-a,4),(-4/a,0),(-4/a,0)+(1,-a));
+pair A=extension((-7/4,0),(-7/4,0)+(-a,4),(-a/3,0),(-a/3,0)+(2,-3));
+pair C=extension((-4/a,0),(-4/a,0)+(1,-a),(-a/3,0),(-a/3,0)+(2,-3));
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--(0,0),red+dashed);
+draw((-1,0)--(8,0),gray);draw((0,-1)--(0,15),gray);
+dot((0,0));label("$O$",(0,0),SW);
+label("$A$",A,W);label("$B$",B,N);label("$C$",C,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3717846_abcd_with_abbccd_dadb_200102_germany_lwmb_21
+% Stable identity: aops-topic-3717846-q01
+Let $AB=BC=CD=1$ and $\angle ADB=\angle BDC=\delta$. Since the diagonal $DB$ bisects the interior angle at $D$, the points $A$ and $C$ lie on opposite sides of $DB$.
+
+Triangle $BCD$ is isosceles with $CB=CD$, so $\angle CBD=\angle CDB=\delta$, $\angle C=180^\circ-2\delta$ and $DB=2\cos\delta$. Triangle $ABD$ is isosceles with $DA=DB$ and apex angle $\delta$, so $\angle DAB=\angle DBA=90^\circ-\dfrac{\delta}{2}$ and $AB=2\,DB\sin\dfrac{\delta}{2}=4\cos\delta\sin\dfrac{\delta}{2}$. The condition $AB=1$ with $s=\sin\dfrac{\delta}{2}$, $\cos\delta=1-2s^2$, becomes
+\[4s(1-2s^2)=1\iff8s^3-4s+1=0\iff(2s-1)(4s^2+2s-1)=0 .\]
+Since $0<\delta<90^\circ$, $0<s<\dfrac{\sqrt2}{2}$, so $s=\dfrac{1}{2}$ or $s=\dfrac{\sqrt5-1}{4}=\sin18^\circ$.
+\begin{itemize}
+\item $s=\dfrac{1}{2}$: $\delta=60^\circ$. Then $\angle A=60^\circ$, $\angle B=60^\circ+60^\circ=120^\circ$, $\angle C=60^\circ$, $\angle D=120^\circ$ (a rhombus made of two equilateral triangles).
+\item $s=\sin18^\circ$: $\delta=36^\circ$. Then $\angle A=72^\circ$, $\angle B=72^\circ+36^\circ=108^\circ$, $\angle C=108^\circ$, $\angle D=72^\circ$.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair D1=(0,0),B1=(1,0),A1=rotate(-60)*(1,0),C1=rotate(60)*(1,0)/1;
+// case 1: rhombus 60/120
+pair Dd=(0,0),Bb=(1.0,0),Aa=dir(-60),Cc=dir(60);
+draw(Dd--Aa--Bb--Cc--cycle,linewidth(1)); draw(Dd--Bb,dashed);
+label("$D$",Dd,W); label("$B$",Bb,E); label("$A$",Aa,S); label("$C$",Cc,N);
+// case 2: delta=36
+real dl=36; real db=2*Cos(dl);
+pair D2=(2.4,0),B2=D2+(db,0),A2=D2+db*dir(-dl),C2=D2+dir(dl)*1;
+draw(D2--A2--B2--C2--cycle,linewidth(1)); draw(D2--B2,dashed);
+label("$D$",D2,W); label("$B$",B2,E); label("$A$",A2,S); label("$C$",C2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the angles $(\angle A,\angle B,\angle C,\angle D)$ are $\boxed{(60^\circ,120^\circ,60^\circ,120^\circ)}$ or $\boxed{(72^\circ,108^\circ,108^\circ,72^\circ)}$; both quadrilaterals exist (figure).

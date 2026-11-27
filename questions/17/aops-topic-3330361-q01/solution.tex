@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3330361_2x2_trig_system_iii_soros_olympiad_199697_r3_118
+% Stable identity: aops-topic-3330361-q01
+Let $U=(2\cos y,2\sin y)$, a point of the circle of radius $2$ about the origin, $X=(x,0)$ and $Q=(3,4)$. Then
+\[2(3-2\cos y)^2+2(4-2\sin y)^2=2\,UQ^2,\qquad2(3-x)^2+32=2\,XQ^2,\qquad(x-2\cos y)^2+4\sin^2y=UX^2 .\]
+So the system says $UQ=XQ$ and $UX^2=2XQ^2=XQ^2+UQ^2$: by the converse of Pythagoras, triangle $UQX$ is isosceles with a right angle at $Q$ (note $XQ\ge4>0$). So $U$ is obtained from $X$ by a rotation of $\pm90^\circ$ about $Q$. Since $X-Q=(x-3,-4)$:
+\begin{itemize}
+\item rotation by $+90^\circ$: $U-Q=(4,x-3)$, $U=(7,x+1)$, which is never on the circle of radius $2$;
+\item rotation by $-90^\circ$: $U-Q=(-4,3-x)$, $U=(-1,7-x)$. On the circle: $1+(7-x)^2=4$, so $x=7\pm\sqrt3$ and $U=(-1,\mp\sqrt3)$.
+\end{itemize}
+$U=(-1,-\sqrt3)$ means $\cos y=-\dfrac{1}{2}$, $\sin y=-\dfrac{\sqrt3}{2}$; $U=(-1,\sqrt3)$ means $\cos y=-\dfrac{1}{2}$, $\sin y=\dfrac{\sqrt3}{2}$. The solutions are
+\[\boxed{x=7+\sqrt3,\ y=-\dfrac{2\pi}{3}+2k\pi}\qquad\text{and}\qquad\boxed{x=7-\sqrt3,\ y=\dfrac{2\pi}{3}+2k\pi}\qquad(k\in\mathbb Z).\]
+Check for the first: all three expressions equal $2(3-x)^2+32=2\left(4+\sqrt3\right)^2+32=70+16\sqrt3$, and $(x-2\cos y)^2+4\sin^2y=\left(8+\sqrt3\right)^2+3=70+16\sqrt3$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), Q=(3,4), X=(7+sqrt(3),0), U=(-1,-sqrt(3)), X2=(7-sqrt(3),0), U2=(-1,sqrt(3));
+draw((-2.8,0)--(9.5,0),gray); draw((0,-2.8)--(0,5),gray);
+draw(circle(O,2));
+draw(U--Q--X--cycle,blue); draw(U2--Q--X2--cycle,red+dashed);
+pair a=unit(U-Q), c=unit(X-Q); draw(Q+0.5*a--Q+0.5*a+0.5*c--Q+0.5*c,blue);
+dot(O);dot(Q);dot(X);dot(U);dot(X2);dot(U2);
+label("$O$",O,SW); label("$Q(3,4)$",Q,N); label("$X$",X,S); label("$U$",U,SW); label("$X'$",X2,S); label("$U'$",U2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

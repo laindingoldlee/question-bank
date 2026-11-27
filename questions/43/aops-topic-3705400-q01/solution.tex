@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3705400_n2_circles_of_radius_rn_from_triangular_piece__2001_spain_local_t_p5
+% Stable identity: aops-topic-3705400-q01
+\textbf{Lemma.} If a disc of radius $r$ lies inside a triangle, the inradius $\rho$ of the triangle is at least $r$. Indeed, let the centre $O$ have distances $d_a,d_b,d_c$ to the sides $a,b,c$; the disc lies inside, so each distance is at least $r$, and
+\[\rho s=[ABC]=\dfrac{1}{2}\left(a\,d_a+b\,d_b+c\,d_c\right)\ge\dfrac{1}{2}(a+b+c)r=sr,\]
+where $s$ is the semiperimeter. Hence $\rho\ge r$.
+
+\textbf{Subdivision.} Divide each side into $n$ equal parts and draw through the division points the lines parallel to the sides. The triangle is cut into $n^2$ small triangles: $\dfrac{n(n+1)}{2}$ "upright" ones, which are images of $ABC$ under homotheties of ratio $\dfrac{1}{n}$, and $\dfrac{n(n-1)}{2}$ "inverted" ones, which are images of $ABC$ under a homothety of ratio $-\dfrac{1}{n}$ (a half-turn composed with scaling). All $n^2$ are congruent to one another and similar to $ABC$ with ratio $\dfrac{1}{n}$, so each has inradius $\dfrac{\rho} {n}\ge\dfrac {r}{n}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(2,4.5); int n=3;
+pair P(int i,int j){return A+(i/n)*(B-A)+(j/n)*(C-A);}
+void inc(pair X,pair Y,pair Z){ real a=abs(Y-Z),b=abs(Z-X),c=abs(X-Y); pair I=(a*X+b*Y+c*Z)/(a+b+c);
+  real s=(a+b+c)/2; real r=sqrt((s-a)*(s-b)*(s-c)/s); draw(circle(I,r),blue);}
+for(int i=0;i<n;++i) for(int j=0;i+j<n;++j){ inc(P(i,j),P(i+1,j),P(i,j+1)); if(i+j<n-1) inc(P(i+1,j),P(i+1,j+1),P(i,j+1)); }
+for(int k=1;k<n;++k){ draw(P(k,0)--P(0,k),gray); draw(P(k,0)--P(k,n-k),gray); draw(P(0,k)--P(n-k,k),gray);}
+draw(A--B--C--cycle,linewidth(1));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Each small triangle therefore contains a disc of radius $\dfrac {r}{n}$ (a disc of that radius concentric with its incircle), and these $n^2$ discs lie in different small triangles, so they do not overlap. $\blacksquare$

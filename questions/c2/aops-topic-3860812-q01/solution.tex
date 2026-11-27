@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3860812_area_equals_rs_problem
+% Stable identity: aops-topic-3860812-q01
+Let $a,b,c$ be the side lengths, $s=\dfrac{a+b+c}{2}$ and $K$ the area. From $K=\dfrac{1}{2}ah_a$ we get $\dfrac{1}{h_a}=\dfrac {a}{2K}$, and similarly for $b,c$.
+
+Joining the incentre $I$ to the vertices splits the triangle into $IBC$, $ICA$, $IAB$, with heights $r$ on the sides $a,b,c$, so $K=\dfrac{1}{2}r(a+b+c)=rs$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.9,2.6), B=(0,0), C=(4,0);
+real a=abs(B-C), bb=abs(C-A), c=abs(A-B);
+pair I=(a*A+bb*B+c*C)/(a+bb+c);
+real r=I.y;
+pair H=(A.x,0);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(circle(I,r),blue);
+draw(A--H,red); draw(H+(0.12,0)--H+(0.12,0.12)--H+(0,0.12),red);
+draw(I--(I.x,0),blue); dot(I,blue);
+draw(I--A,dashed+gray); draw(I--B,dashed+gray); draw(I--C,dashed+gray);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,NE,blue); label("$h_a$",(A.x,1.7),W,red); label("$r$",(I.x,r/2),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Therefore
+\[\dfrac{1}{h_a}+\dfrac{1}{h_b}+\dfrac{1}{h_c}=\dfrac{a+b+c}{2K}=\dfrac{2s}{2rs}=\dfrac{1}{r} .\]

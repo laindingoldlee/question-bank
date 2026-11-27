@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h70177_parallel_segments_in_a_rectangle
+% Stable identity: aops-topic-70177-q01
+The diagonal $AC$ has length $\sqrt{3^2+4^2}=5$. The segment $P_kQ_k$ joins points with $P_kB=4\cdot\dfrac{168-k}{168}$ and $Q_kB=3\cdot\dfrac{168-k}{168}$, so triangle $P_kBQ_k$ is similar to $ABC$ with ratio $\dfrac{168-k}{168}$, and $P_kQ_k\parallel AC$ with
+\[P_kQ_k=5\cdot\dfrac{168-k}{168}.\]
+The same lengths occur on the other side of the diagonal. Hence the total is
+\[5+2\sum_{k=1}^{167}\dfrac{5(168-k)}{168}=5+\dfrac{10}{168}\cdot\dfrac{167\cdot168}{2}=5+835=\boxed{840}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(4,3),D=(0,3);
+draw(A--B--C--D--cycle); draw(A--C,red);
+for(int k=1;k<12;++k){ real t=(12-k)/12; draw((4-4t,0)--(4,3t),gray); draw((0,3-3t)--(4t,3),gray);}
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$4$",(2,0),S); label("$3$",(4,1.5),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

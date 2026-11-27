@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c3h3765413_pmt_team_round__squares_and_cubes__div_a
+% Stable identity: aops-topic-3765413-q01
+The volume goes from $3^3=27$ cm$^3$ to $2^3=8$ cm$^3$ (the blue cube in the sketch is what remains):
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real k=0.45; pair dx=(1,0),dy=(0,1),dz=k*dir(35);
+pair P(real x,real y,real z){return x*dx+y*dy+z*dz;}
+void box(real a,real b,real c,real x0,real y0,real z0,pen p){
+ draw(P(x0,y0,z0)--P(x0+a,y0,z0)--P(x0+a,y0+b,z0)--P(x0,y0+b,z0)--cycle,p);
+ draw(P(x0,y0+b,z0)--P(x0,y0+b,z0+c)--P(x0+a,y0+b,z0+c)--P(x0+a,y0+b,z0),p);
+ draw(P(x0+a,y0,z0)--P(x0+a,y0,z0+c)--P(x0+a,y0+b,z0+c),p);}
+box(3,3,3,0,0,0,black+linewidth(1));
+filldraw(P(0,0,0)--P(2,0,0)--P(2,2,0)--P(0,2,0)--cycle,paleblue,blue);
+filldraw(P(0,2,0)--P(0,2,2)--P(2,2,2)--P(2,2,0)--cycle,paleblue,blue);
+filldraw(P(2,0,0)--P(2,0,2)--P(2,2,2)--P(2,2,0)--cycle,lightblue,blue);
+label("$3$",P(1.5,0,0),S); label("$2$",P(1,2,0),NW,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The decrease is $27-8=\boxed{19}$ cm$^3$.

@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3586365_extended_wilsons
+% Stable identity: aops-topic-3586365-q01
+Work in the group $U$ of residues coprime to $n$.
+
+\emph{Pairing.} Each $x\in U$ has an inverse $x^{-1}\in U$. Pair $x$ with $x^{-1}$ when they differ; each pair has product $1$. So $P_n\equiv\prod_{x\in T}x$, where $T=\{x\in U:x^2\equiv1\}$.
+
+\emph{The product over $T$.} If $T=\{1\}$ (this happens for $n=2$), the product is $1\equiv-1\pmod 2$. If $T=\{1,-1\}$, the product is $-1$. If $|T|>2$, pick $t\in T$ with $t\ne1$. The map $x\mapsto tx$ sends $T$ to $T$, has no fixed points and is its own inverse, so $T$ splits into $\dfrac{|T|}{2}$ pairs $\{x,tx\}$ with product $tx^2\equiv t$. Hence $\prod_{x\in T}x\equiv t^{\dfrac{|T|}{2}}$, and since $|T|$ will be a power of $2$ at least $4$, the exponent $\dfrac{|T|}{2}$ is even and the product is $1$.
+
+\emph{Counting $T$.} By the Chinese remainder theorem, $|T|$ is the product of the numbers of solutions of $x^2\equiv1$ modulo each prime power in $n$.
+\begin{itemize}
+\item Mod $p^k$, $p$ odd: $p^k\mid(x-1)(x+1)$ and $p$ cannot divide both factors (they differ by $2$), so $x\equiv\pm1$: $2$ solutions.
+\item Mod $2$: $1$ solution. Mod $4$: $x\equiv1,3$: $2$ solutions.
+\item Mod $2^a$, $a\ge3$: $x$ is odd and one of $x\pm1$ is $\equiv2\pmod4$, so $2^{a-1}$ divides the other; $x\equiv\pm1\pmod{2^{a-1}}$ gives exactly $4$ solutions $\pm1,\ 2^{a-1}\pm1$.
+\end{itemize}
+So $|T|$ is a power of $2$, and $|T|\le2$ exactly when $n$ has at most one odd prime factor and $2^a\,\|\,n$ with $a\le1$, or $n=4$: that is, $n\in\{2,4,p^k,2p^k\}$. In those cases $|T|=1$ (only $n=2$) or $|T|=2$, giving $P_n\equiv-1$; in all other cases $|T|\ge4$ and $P_n\equiv1$. $\blacksquare$
+
+(For $n=p$ prime this is Wilson's theorem; this generalisation is due to Gauss.)

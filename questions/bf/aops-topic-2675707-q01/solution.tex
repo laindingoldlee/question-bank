@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2675707_bisector_of_bac___ad_trapezium_ab__be_ac__de_nzmo_2021_r1_p2
+% Stable identity: aops-topic-2675707-q01
+Let $\alpha=\angle BAC$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real k=2; real ca=1/3, sa=sqrt(1-ca^2);
+pair A=(0,0),C=(2,0),B=(ca,sa),Ep=(2/3,0);
+pair D=Ep+k*(Ep-B);
+draw(A--B--C--D--cycle);draw(A--C);draw(B--D);
+real al=degrees(atan2(sa,ca));
+draw(A--1.5*dir(al/2),blue);
+pair u1=0.15*dir(al/2),u2=0.15*unit(D);
+draw(A+u1--A+u1+u2--A+u2,blue);
+dot(Ep);
+label("$A$",A,W);label("$B$",B,N);label("$C$",C,E);label("$D$",D,S);label("$E$",Ep,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $AB\parallel CD$, triangles $ABE$ and $CDE$ are similar (vertical angles at $E$ and alternate angles $\angle BAE=\angle DCE$, $\angle ABE=\angle CDE$). As $AB=BE$, the similar triangle has $CD=DE$. Together with $DE=AC$ this gives $CD=AC$, so triangle $ACD$ is isosceles with apex $C$.
+
+The apex angle is $\angle ACD=\angle BAC=\alpha$ (alternate angles, $AB\parallel CD$). Hence
+\[\angle CAD=\dfrac{180^\circ-\alpha}{2}=90^\circ-\dfrac{\alpha}{2} .\]
+In the convex trapezium, $B$ and $D$ lie on opposite sides of the diagonal $AC$. The bisector of $\angle BAC$ makes the angle $\dfrac{\alpha}{2}$ with ray $AC$ on the side of $B$, and $AD$ makes the angle $90^\circ-\dfrac{\alpha}{2}$ with ray $AC$ on the side of $D$. So the angle between the bisector and $AD$ is
+\[\dfrac{\alpha}{2}+90^\circ-\dfrac{\alpha}{2}=90^\circ. \qquad\blacksquare\]

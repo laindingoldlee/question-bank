@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3579684_a_geometry_problem_to_calculate_the_size_of_an_angle
+% Stable identity: aops-topic-3579684-q01
+The base angles are $\angle CAB=\angle CBA=50^\circ$, so $\angle DAC=40^\circ$ and $\angle DBC=30^\circ$. Let $\angle ACD=x$, so $\angle DCB=80^\circ-x$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), C=(2,2*tan(50*pi/180));
+real t1=tan(10*pi/180), t2=tan(20*pi/180);
+real xd=4*t2/(t1+t2); pair D=(xd,xd*t1);
+draw(A--B--C--cycle);
+draw(A--D--B,blue); draw(C--D,red);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,dir(-95)*1.6);
+label("$10^\circ$",A+1.25*dir(5),fontsize(8pt)); label("$40^\circ$",A+0.85*dir(32),fontsize(8pt));
+label("$20^\circ$",B+1.05*dir(171),fontsize(8pt)); label("$30^\circ$",B+0.8*dir(146),fontsize(8pt));
+label("$60^\circ$",C+0.75*dir(258),red+fontsize(8pt)); label("$20^\circ$",C+1.05*dir(301),red+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the trigonometric form of Ceva's theorem for the cevians $AD$, $BD$, $CD$,
+\[\dfrac{\sin\angle BAD}{\sin\angle DAC}\cdot\dfrac{\sin\angle ACD}{\sin\angle DCB}\cdot\dfrac{\sin\angle CBD}{\sin\angle DBA}=1,
+\quad\text{i.e.}\quad \dfrac{\sin x}{\sin(80^\circ-x)}=\dfrac{\sin40^\circ\sin20^\circ}{\sin10^\circ\sin30^\circ}.\]
+The left side is strictly increasing in $x$ on $(0^\circ,80^\circ)$, so there is at most one solution. We check that $x=60^\circ$ works, i.e. that
+\[\sin60^\circ\sin10^\circ\sin30^\circ=\sin20^\circ\sin20^\circ\sin40^\circ .\]
+From the identity $\sin20^\circ\sin40^\circ\sin80^\circ=\dfrac{\sqrt3}{8}$ (because $\sin\theta\sin(60^\circ-\theta)\sin(60^\circ+\theta)=\dfrac{1}{4}\sin3\theta$ with $\theta=20^\circ$),
+\[\sin^2 20^\circ\sin40^\circ=\sin20^\circ\cdot\dfrac{\sqrt3}{8\sin80^\circ}=\dfrac{2\sin10^\circ\cos10^\circ\sqrt3}{8\cos10^\circ}=\dfrac{\sqrt3}{4}\sin10^\circ,\]
+which equals $\sin60^\circ\sin30^\circ\sin10^\circ=\dfrac{\sqrt3}{4}\sin10^\circ$. So $x=60^\circ$.
+
+In triangle $ADC$, $\angle ADC=180^\circ-40^\circ-60^\circ=\boxed{80^\circ}$.

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3464114_do_ita
+% Stable identity: aops-topic-3464114-q01
+Apply Pascal's theorem to the six points taken in the order $A,C,E,B,F,D$, i.e. to the (self-intersecting) hexagon $ACEBFD$. Its sides are
+\[AC,\ CE,\ EB,\ BF,\ FD,\ DA,\]
+and the pairs of opposite sides are $(AC,BF)$, $(CE,FD)$ and $(EB,DA)$. Their intersection points are
+\[AC\cap BF=K,\qquad CE\cap FD=L,\qquad EB\cap DA=X,\]
+where $X$ is the intersection of $AD$ and $BE$. By Pascal's theorem $K$, $L$, $X$ are collinear, i.e. the line $KL$ passes through $X=AD\cap BE$. So $AD$, $BE$, $KL$ are concurrent. $\blacksquare$
+
+The figure shows the configuration: the Pascal line $KL$ passes through $X$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real[] ang={100,40,-20,-80,-150,160};
+pair A=dir(ang[0]),B=dir(ang[1]),C=dir(ang[2]),D=dir(ang[3]),Ep=dir(ang[4]),F=dir(ang[5]);
+draw(unitcircle);
+draw(A--B--C--D--Ep--F--cycle);
+pair K=extension(A,C,B,F), L=extension(C,Ep,F,D), X=extension(A,D,B,Ep);
+draw(A--C,gray); draw(B--F,gray); draw(C--Ep,gray); draw(F--D,gray);
+draw(A--D,blue); draw(B--Ep,blue);
+draw(K+0.5*(K-L)--L+0.5*(L-K),red+dashed);
+dot(K);dot(L);dot(X);
+label("$A$",A,dir(ang[0]));label("$B$",B,dir(ang[1]));label("$C$",C,dir(ang[2]));label("$D$",D,dir(ang[3]));label("$E$",Ep,dir(ang[4]));label("$F$",F,dir(ang[5]));
+label("$K$",K,NW);label("$L$",L,SW);label("$X$",X,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

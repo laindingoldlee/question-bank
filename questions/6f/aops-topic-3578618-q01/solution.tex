@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3578618_geometry_trigonometry_olympiads
+% Stable identity: aops-topic-3578618-q01
+Since $BY$ bisects the $120^\circ$ angle, $\angle ABY=\angle YBC=60^\circ$. Extend $AB$ beyond $B$ to a point $T$; then $\angle CBT=180^\circ-120^\circ=60^\circ$.
+
+\emph{Triangle $ABY$.} Line $BC$ makes $60^\circ$ angles with both $BY$ and $BT$, so it is the external bisector of angle $ABY$. Line $AX$ bisects angle $BAY$ (which is angle $BAC$). So $X$, the intersection of $AX$ and $BC$, is the excenter of triangle $ABY$ opposite $A$. An excenter lies on the external bisector at the third vertex, so $YX$ bisects the exterior angle of triangle $ABY$ at $Y$, i.e. angle $BYC$.
+
+\emph{Triangle $CBY$.} In the same way, extending $CB$ beyond $B$, line $BA$ is the external bisector of angle $CBY$, and $CZ$ bisects angle $BCY$. So $Z$ is the excenter of triangle $CBY$ opposite $C$, and $YZ$ bisects angle $AYB$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0); pair C=(4,0); real Cang=35, Aang=25;
+real BA=4*sin(Cang*pi/180)/sin(Aang*pi/180);
+pair A=BA*dir(120);
+real la=abs(C-B), lb=abs(A-C), lc=abs(A-B);
+pair X=B+(C-B)*lc/(lc+lb), Y=A+(C-A)*lc/(lc+la), Z=B+(A-B)*la/(la+lb);
+draw(A--B--C--cycle);
+draw(A--X,gray+dashed); draw(B--Y,gray+dashed); draw(C--Z,gray+dashed);
+draw(X--Y--Z,blue+1);
+pair u=unit(X-Y), v=unit(Z-Y); draw(Y+0.3*u--Y+0.3*(u+v)--Y+0.3*v,blue);
+dot(A);dot(B);dot(C);dot(X);dot(Y);dot(Z);
+label("$A$",A,NW);label("$B$",B,S);label("$C$",C,SE);label("$X$",X,S);label("$Y$",Y,NE);label("$Z$",Z,W);
+label("$120^\circ$",B,(0.6,1.6),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The angles $AYB$ and $BYC$ are supplementary, so their bisectors $YZ$ and $YX$ form the angle
+\[\angle XYZ=\dfrac{1}{2}\angle AYB+\dfrac{1}{2}\angle BYC=\dfrac{1}{2}\cdot180^\circ=\boxed{90^\circ}.\]

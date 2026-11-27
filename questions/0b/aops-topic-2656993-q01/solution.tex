@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2656993_paint_33_squares_on_a__9x9_board_2017_may_olympiad_l1_p2
+% Stable identity: aops-topic-2656993-q01
+\textbf{Yes.} Call a row or column \emph{full} if it has $4$ painted squares. The condition says exactly that every unpainted square lies in a full row or a full column.
+
+\textbf{Construction.} Number rows and columns $1$ to $9$. In the top-left $6\times6$ block paint square $(r,c)$ when $c-r\equiv0,1,2,3\pmod 6$; this paints $4$ squares in each of rows $1$-$6$ and columns $1$-$6$. Also paint the whole bottom-right $3\times3$ block (rows and columns $7$-$9$), and nothing else.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<=9;++i){draw((i,0)--(i,9),gray); draw((0,i)--(9,i),gray);}
+for(int r=0;r<6;++r) for(int k=0;k<4;++k){int c=(r+k)%6; fill(shift(c,8-r)*unitsquare,paleblue);}
+for(int r=6;r<9;++r) for(int c=6;c<9;++c) fill(shift(c,8-r)*unitsquare,pink);
+for(int i=0;i<=9;++i){draw((i,0)--(i,9),gray); draw((0,i)--(9,i),gray);}
+draw((0,0)--(9,0)--(9,9)--(0,9)--cycle,linewidth(1));
+draw((6,0)--(6,9),linewidth(1)); draw((0,3)--(9,3),linewidth(1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In total $24+9=33$ squares are painted. Rows $1$-$6$ have $4$ painted squares (all inside the $6\times6$ block) and rows $7$-$9$ have $3$; the same holds for the columns. Now take any unpainted square $(r,c)$. If $r\le6$, row $r$ is full; if $r\ge7$, then $c\le6$ (the bottom-right block is completely painted), so column $c$ is full. So painting it creates a $5$ in a row or column, as required.
+
+(One can also check that the count $33$ forces this shape: if $k$ rows are not full, the number of painted squares is $36-4k+s$ with $s\le3k$ painted squares in those rows, which gives $k=3$ and three squares in each such row.)

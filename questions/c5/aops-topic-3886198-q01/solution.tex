@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3886198_2026_discus_mock_aime_13__summation_of_binomial_coefficients
+% Stable identity: aops-topic-3886198-q01
+Note $(i+j)n-ij=n^2-(n-i)(n-j)$ and $(n-i)\dbinom ni=(i+1)\dbinom n{i+1}=n\dbinom{n-1}{i}$. With $A(n)=\sum a_i\dbinom ni$ and $B(n)=\sum b_j\dbinom nj$ the left side is therefore
+\[n^2A(n)B(n)-n^2A(n-1)B(n-1).\]
+So $F=AB$ satisfies $F(n)-F(n-1)=26\dbinom n{12}+5\dbinom n5$ as polynomials, and $F(0)=0$ (no $i=0$ or $j=0$ terms). Summing, by the hockey-stick identity,
+\[A(n)B(n)=26\dbinom{n+1}{13}+5\dbinom{n+1}{6}=\dfrac{(n+1)n(n-1)(n-2)(n-3)(n-4)}{720}\cdot G(n),\]
+where $G(n)=\dfrac{(n-5)(n-6)\cdots(n-11)}{332640}+5$ (as $13!=720\cdot332640\cdot26$). One checks $G(0)=-\dfrac{11!}{4!\cdot332640}+5=-5+5=0$, so $G(n)=nH(n)$ with $H$ of degree $6$, $H(0)\ne0$; $H$ has no rational root and is irreducible over $\mathbb Q$ (its factorisations modulo $13$ and $17$ have degree patterns $1+5$ and $2+4$, which no factorisation over $\mathbb Q$ can refine).
+
+Comparing leading coefficients forces $a_6b_7\ne0$, so $\deg A=6$, $\deg B=7$, and $A(0)=B(0)=0$. Hence $A$ is $n$ times a degree-$5$ factor of $\dfrac{F}{n^2}$; since $H$ is irreducible of degree $6$, the only choice is
+\[A=\lambda(n+1)n(n-1)(n-2)(n-3)(n-4)=720\lambda\dbinom{n+1}6=720\lambda\left(\dbinom n5+\dbinom n6\right),\]
+so $a_5=720\lambda$, and $B=\dfrac{F}{A}$. Expanding $B$ in the basis $\dbinom nj$ (by finite differences at $n=0,1,2,3$) with $\lambda=\dfrac{1}{720}$ gives
+\[B=\dfrac{35}{11}\dbinom n1-\dfrac{21}{11}\dbinom n2+\dfrac{35}{33}\dbinom n3-\dfrac{35}{66}\dbinom n4+\dfrac{5}{22}\dbinom n5-\dfrac{5}{66}\dbinom n6+\dfrac{1}{66}\dbinom n7 .\]
+In particular $b_3=\dfrac{35}{33}$ for $a_5=1$, and in general $a_5b_3=\dfrac{35}{33}$ (the scale $\lambda$ cancels). The answer is $35+33=\boxed{68}$.

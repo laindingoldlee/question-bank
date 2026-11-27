@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3739424_ab_x__md__ac__x_me_1954_romania_nmo_81
+% Stable identity: aops-topic-3739424-q01
+Write $c=AB$, $b=AC$ and $x=BD=CE$.
+
+(a) Apply Menelaus' theorem to triangle $ADE$ and the line through $B$, $C$, $M$ ($B$ on line $AD$, $C$ on line $AE$, $M$ on line $DE$):
+\[\dfrac{AB}{BD}\cdot\dfrac{DM}{ME}\cdot\dfrac{EC}{CA}=1 .\]
+Since $BD=EC$, this gives $AB\cdot MD=AC\cdot ME$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1,4),B=(0,0),C=(6,0),D=(0.3881,1.5522),Ep=(4.7506,0.9995),M=(12.6397,0);
+draw(A--B--C--cycle,linewidth(1)); draw(C--M,dashed); draw(D--M);
+dot(D); dot(Ep); dot(M);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,S); label("$D$",D,W); label("$E$",Ep,NE); label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(b) Apply Menelaus to triangle $ABC$ and line $DEM$:
+\[\dfrac{AD}{DB}\cdot\dfrac{BM}{MC}\cdot\dfrac{CE}{EA}=1,\qquad\text{i.e.}\qquad \dfrac{c-x}{x}\cdot\dfrac{BM}{MC}\cdot\dfrac{x}{b-x}=1 .\]
+Because $c-x<b-x$, $\dfrac{BM}{MC}=\dfrac{b-x}{c-x}>1$, so $M$ lies beyond $C$, and $MC=CB$ means $BM=2MC$. Then $2(c-x)=b-x$, so
+\[BD=x=\boxed{2AB-AC}.\]
+This point exists (with $0<x<c$) exactly when $AC<2AB$, which is needed for the configuration $MC=CB$ to occur.

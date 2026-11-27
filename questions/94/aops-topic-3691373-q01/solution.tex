@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3691373_magnetiles_reference
+% Stable identity: aops-topic-3691373-q01
+Every face is a triangle or a square (each edge borders one of each). Going round a vertex, consecutive faces share an edge, so they alternate triangle, square, triangle, square, $\dots$; with $m$ triangles and $m$ squares the face angles at the vertex add up to $150m^\circ$, which must be less than $360^\circ$ in a convex polyhedron. So $m=2$: every vertex lies on two triangles and two squares, in the order triangle, square, triangle, square, and has degree $4$.
+
+Counting, $E=2V$, and each edge borders one triangle and one square, so $3t=E=4s$. Euler's formula $V-E+F=2$ gives $\dfrac {E}{2}-E+\dfrac {E}{3}+\dfrac {E}{4}=2$, so $E=24$, $V=12$, $t=8$, $s=6$. Each square is surrounded by four triangles and each triangle by three squares; starting from one square and gluing faces as forced around each vertex reproduces the face pattern of the cuboctahedron, and by Cauchy's rigidity theorem a convex polyhedron is determined by its faces and their gluing. So $\mathcal P$ is the cuboctahedron with edge $1$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+triple[] P={(1,1,0),(1,-1,0),(-1,1,0),(-1,-1,0),(1,0,1),(1,0,-1),(-1,0,1),(-1,0,-1),(0,1,1),(0,1,-1),(0,-1,1),(0,-1,-1)};
+pair pr(triple t){return (t.x-0.42*t.y, t.z-0.25*t.y+0.12*t.x);}
+for(int i=0;i<12;++i) for(int j=i+1;j<12;++j){ triple d=P[i]-P[j]; if(abs(d.x*d.x+d.y*d.y+d.z*d.z-2)<1e-6){ bool back=(P[i].y>0.5 && P[j].y>0.5); draw(pr(P[i])--pr(P[j]), back? dashed+gray : linewidth(0.9)); } }
+for(int i=0;i<12;++i) dot(pr(P[i]));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The cuboctahedron with vertices at the permutations of $(\pm1,\pm1,0)$ has edge $\sqrt2$; it is the cube $[-1,1]^3$ with its eight corners cut off, each corner a tetrahedron with three perpendicular edges of length $1$ and volume $\dfrac{1}{6}$. Its volume is $8-\dfrac{8}{6}=\dfrac{20}{3}$. Scaling the edge from $\sqrt2$ to $1$ multiplies the volume by $\left(\dfrac{1}{\sqrt2}\right)^3=\dfrac{1}{2\sqrt2}$, so
+\[\operatorname{vol}(\mathcal P)=\dfrac{20}{3}\cdot\dfrac{1}{2\sqrt2}=\boxed{\dfrac{5\sqrt2}{3}}.\]

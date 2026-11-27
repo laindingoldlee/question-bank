@@ -98,6 +98,8 @@ Assign content tags inclusively: include every material topic appearing in the q
 
 Do not invent synonyms, alternate spellings, broader/narrower variants, or new tags. Do not tag a theorem or technique merely because it could be used: it must be used in the supplied solution or genuinely needed to understand the question. Remove duplicate tags.
 
+If a recurring topic or technique has no suitable tag, do not put a new tag in `metadata.json`. Keep the nearest existing tags, and record a proposal in `proposed_tags.json` (tag name, section, definition, example IDs, and the IDs it would apply to). A proposed tag becomes usable only after it has been approved and added to this list; approved tags are then backfilled into earlier output with `apply_tags.py`.
+
 ### Arithmetic and numerical reasoning
 
 - Whole-number operations
@@ -126,7 +128,9 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Factors and multiples
 - Prime numbers
 - Prime factorisation
+- Legendre's formula and p-adic valuations
 - HCF and LCM
+- Euclidean algorithm and Bezout's identity
 - Divisor counting
 - Sum of divisors
 - Perfect powers
@@ -140,8 +144,11 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Modular exponentiation
 - Chinese remainder theorem
 - Fermat's little theorem
+- Wilson's theorem
 - Euler's theorem and totient
 - Multiplicative order
+- Primitive roots
+- Lucas's and Kummer's theorems
 - Quadratic residues
 - Digits and bases
 - Units digits and last digits
@@ -150,6 +157,7 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Diophantine equations
 - Linear Diophantine equations
 - Pythagorean triples
+- Sums of two squares
 - Triangular numbers
 - Continued fractions
 
@@ -172,6 +180,11 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Inequalities
 - AM-GM inequality
 - Cauchy-Schwarz inequality
+- Power mean inequality
+- Jensen's inequality and convexity
+- Schur's inequality
+- Sum of squares method
+- Tangent line trick
 - Exponents
 - Radicals
 - Logarithms
@@ -180,10 +193,14 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Polynomial roots
 - Vieta's formulas
 - Remainder theorem and factor theorem
+- Irreducible polynomials
+- Lagrange interpolation
 - Newton's sums
+- Symmetric polynomials and pqr
 - Partial fractions
 - Functions
 - Functional equations
+- Injective and surjective functions
 - Inverse functions
 - Piecewise functions
 - Custom operations
@@ -220,13 +237,16 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Congruence
 - Medians and centroids
 - Altitudes
+- Orthocentres
 - Midpoints
 - Perpendicular bisectors
 - Angle bisectors
 - Angle bisector theorem
 - Ceva's theorem
+- Menelaus's theorem
 - Stewart's theorem
 - Mass points
+- Barycentric coordinates
 - Quadrilaterals and polygons
 - Parallelograms
 - Rectangles
@@ -245,8 +265,10 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Tangent circles
 - Power of a point
 - Radical axis
+- Poles and polars
 - Circumcircles and circumcentres
 - Incircles and incentres
+- Excircles and excentres
 - Ptolemy's theorem
 - Lengths, perimeter, and area
 - Area decomposition
@@ -272,6 +294,7 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Rotations
 - Translations
 - Dilations and homothety
+- Inversion
 - Vectors
 - Loci and geometric constraints
 - Solid geometry
@@ -338,6 +361,7 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Geometric probability
 - Geometric distribution
 - Expected value
+- Linearity of expectation
 - Random walks
 - Recursive probability
 - Sampling with replacement
@@ -355,8 +379,10 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Logical deduction
 - Truth-tellers and liars
 - Counterexamples
+- Error analysis
 - Cryptarithms
 - Magic squares
+- Make-a-number puzzles
 - Games and strategies
 - Combinatorial games
 - Mathematical induction
@@ -396,6 +422,8 @@ Do not invent synonyms, alternate spellings, broader/narrower variants, or new t
 - Do not use a technique tag for superficial steps. Nearly every algebraic solution includes some manipulation; add **Algebraic manipulation** only when manipulation is a substantial target skill.
 - Use **Casework** only for nontrivial structural cases, not separate answer choices or a routine positive/negative split.
 - Use **Mathematical induction** only when induction is part of the supplied argument.
+- The specific inequality tags (**AM-GM inequality**, **Cauchy-Schwarz inequality**, **Power mean inequality**, **Jensen's inequality and convexity**, **Schur's inequality**, **Sum of squares method**, **Tangent line trick**) are technique tags: add one only when that method is used in the solution, and keep **Inequalities** as the parent tag.
+- Use **Error analysis** for questions that present a flawed argument, solution or claim and ask for the error to be found and explained.
 
 Examples:
 

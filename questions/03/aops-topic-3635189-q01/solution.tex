@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3635189_continous_figure_under_48o_rotation_2004_germany_r3_92
+% Stable identity: aops-topic-3635189-q01
+(a) Since $48^\circ=2\cdot\dfrac{360^\circ}{15}$, the regular $15$-gon centred at $O$ (its vertices at angles $24^\circ k$) is invariant under the rotation by $48^\circ$. (So is a circle centred at $O$.)
+
+(b) If a figure is invariant under the rotation $\rho$ by $48^\circ$, it is invariant under every power of $\rho$. Since $8\cdot48^\circ=384^\circ=360^\circ+24^\circ$, the rotation $\rho^8$ is the rotation by $24^\circ$. So every such figure is invariant under the rotation by $24^\circ$, and $\varphi\le24^\circ$.
+
+On the other hand, the regular $15$-gon from (a) is invariant under the rotation by $48^\circ$, but its only rotational symmetries about $O$ are the rotations by multiples of $24^\circ$. So no angle $0^\circ<\varphi<24^\circ$ works. Hence $\varphi=\boxed{24^\circ}$, which is $\gcd\left(48^\circ,360^\circ\right)$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<15;++k) V.push(dir(90+24*k));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--V[8]--V[9]--V[10]--V[11]--V[12]--V[13]--V[14]--cycle);
+pair O=(0,0); dot(O); label("$O$",O,S);
+draw(O--V[0],gray); draw(O--V[2],gray); draw(arc(O,0.35,90,138),red,Arrow); label("$48^\circ$",0.5*dir(114),N,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

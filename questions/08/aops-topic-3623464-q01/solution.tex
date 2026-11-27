@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3623464_01_problem
+% Stable identity: aops-topic-3623464-q01
+Call a rectangle with four black corner squares a black rectangle; it is the same as two rows and two columns whose four crossing squares are black.
+
+\textbf{$k=53$ forces a black rectangle.} Suppose $53$ squares are black and there is no black rectangle. Let row $i$ contain $r_i$ black squares, so $\sum r_i=53$. Each row contains $\dbinom{r_i}{2}$ pairs of columns in which it is black. If the same pair of columns occurred in two rows, those four squares would form a black rectangle. So all these pairs are different, and
+\[\sum_{i=1}^{13}\dbinom{r_i}{2}\le\dbinom{13}{2}=78 .\]
+But $\dbinom{r}{2}$ is convex, so for a fixed sum $53=13\cdot4+1$ the left side is smallest when the $r_i$ are as equal as possible: twelve rows with $4$ and one row with $5$. Then
+\[\sum\dbinom{r_i}{2}\ge12\cdot6+10=82>78,\]
+a contradiction. (If some $r_i$ differ by $2$ or more, moving one black square from a larger row to a smaller row does not increase the sum, so the bound holds for all distributions.)
+
+\textbf{$52$ black squares need not give one.} Number the rows and columns $0,1,\dots,12$ and in row $i$ colour black the columns $i,\ i+1,\ i+3,\ i+9$ (mod $13$). The differences of $\{0,1,3,9\}$ are
+\[\pm1,\ \pm3,\ \pm9,\ \pm2,\ \pm8,\ \pm6,\]
+which are all twelve nonzero residues mod $13$, each exactly once. If rows $i$ and $j$ had two common black columns $u\neq v$, then $u-v$ would be a difference of the set in two ways (once shifted by $i$, once by $j$), which is impossible. So any two rows share at most one black column and there is no black rectangle, with $13\cdot4=52$ black squares.
+
+Hence the answer is $\boxed{53}$.

@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3646803_2024_ramc_hs_individual_round__rochester_area_math_competition
+% Stable identity: aops-topic-3646803-q15
+Let $O$ be the centre and $R$ the radius. Folding along $m$ is the reflection $\sigma_m$ in the line $m$; it maps the circle to the circle of radius $R$ centred at $O_1=\sigma_m(O)$ and $A$ to $C$. Similarly $\sigma_n(O)=O_2$ and $\sigma_n(B)=C$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real c=Tan(34.5);
+pair Cp=(0,c), O1=(1,c), O2=(-1,c);
+pair m1=O1/2, m2=m1+rotate(90)*O1, n1=O2/2, n2=n1+rotate(90)*O2;
+pair A=reflect(m1,m2)*Cp, B=reflect(n1,n2)*Cp;
+draw(circle(O,1),linewidth(1));
+pair[] im=intersectionpoints(circle(O1,1),circle(O,1)); pair[] in=intersectionpoints(circle(O2,1),circle(O,1));
+real a0=degrees(im[0]),a1=degrees(im[1]); if(a1<a0) {real t=a0;a0=a1;a1=t;} if(a1-a0>180) {real t=a0;a0=a1;a1=t+360;}
+real b0=degrees(in[0]),b1=degrees(in[1]); if(b1<b0) {real t=b0;b0=b1;b1=t;} if(b1-b0>180) {real t=b0;b0=b1;b1=t+360;}
+path capm=arc(O,1,a0,a1), capn=arc(O,1,b0,b1);
+fill(capm--cycle,rgb(0.85,0.9,1)); fill(capn--cycle,rgb(1,0.88,0.88));
+draw(reflect(m1,m2)*capm,blue+dashed); draw(reflect(n1,n2)*capn,red+dashed);
+draw(im[0]--im[1],blue); draw(in[0]--in[1],red);
+pair P=extension(im[0],im[1],in[0],in[1]);
+draw(im[1]--P,blue+dotted); draw(im[0]--P,blue+dotted); draw(in[1]--P,red+dotted); draw(in[0]--P,red+dotted);
+dot(O); dot(Cp); dot(A); dot(B); dot(P);
+label("$O$",O,S); label("$C$",Cp,S); label("$A$",A,dir(A)); label("$B$",B,dir(B)); label("$m$",0.3*im[0]+0.7*im[1],E,blue); label("$n$",0.3*in[0]+0.7*in[1],W,red);
+label("$\alpha$",P,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The folded arcs lie on two circles of radius $R$ through $C$ that are tangent at $C$. They are not the same circle ($m\ne n$), so they are externally tangent and $C$ is the midpoint of $O_1O_2$: $\overrightarrow{CO_1}=-\overrightarrow{CO_2}=R\mathbf u$ for a unit vector $\mathbf u$.
+
+Let $\rho_m,\rho_n$ be the linear reflections in the directions of $m$ and $n$. Since $\sigma_m$ maps $O_1\mapsto O$ and $C\mapsto A$, we get $\overrightarrow{OA}=\rho_m(\overrightarrow{O_1C})=\rho_m(-R\mathbf u)$; similarly $\overrightarrow{OB}=\rho_n(\overrightarrow{O_2C})=\rho_n(R\mathbf u)$. Hence
+\[\overrightarrow{OB}=\rho_n\rho_m\bigl(\rho_m(R\mathbf u)\bigr)=-\rho_n\rho_m\bigl(\overrightarrow{OA}\bigr).\]
+The composition $\rho_n\rho_m$ is the rotation by $2\varphi$, where $\varphi$ is the angle from $m$ to $n$. So $\overrightarrow{OB}$ is $\overrightarrow{OA}$ rotated by $2\varphi+180^\circ$, and
+\[2\varphi+180^\circ\equiv\pm42^\circ\pmod{360^\circ}\quad\Longrightarrow\quad\varphi\equiv\pm69^\circ\pmod{180^\circ}.\]
+Thus the acute angle between $m$ and $n$ is always $90^\circ-\dfrac{42^\circ}{2}=69^\circ$, for every admissible fold. The largest (indeed the only) possible value is $\alpha=\boxed{69}$ degrees.

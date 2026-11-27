@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c3h3768248_2020_kazakhstan_junior_regional_olympiad_8_grade
+% Stable identity: aops-topic-3768248-q18
+Number the checkers $1,2,\dots,25$ from left to right. Checkers move only to the right, and the order of two checkers changes only when one jumps over the other. In the final reversed order, checker $1$ is to the right of all others, so it has jumped over each of the other $24$ checkers at least once; similarly checker $25$ has been jumped over by every other checker.
+
+\textbf{$N\ge50$.} Checker $1$ makes at least $24$ jumps of $2$ cells, so it ends in cell $1+48=49$ or further: $N\ge49$. Suppose $N=49$. Then checker $1$ makes exactly $24$ jumps and no simple moves, so it is always in an odd-numbered cell, and the final block is cells $25$ to $49$ with checker $25$ in cell $25$. Checker $25$ starts in cell $25$ and moves only right, so it never moves. But checker $1$ must at some moment jump over checker $25$, from cell $24$ to cell $26$, and $24$ is even: a contradiction. Hence $N\ge50$.
+
+\textbf{$N=50$ works.} With $N=50$ the final block is cells $26$ to $50$, checker $k$ ending in cell $51-k$. Checker $k$ moves $51-2k$ cells, of which $2(25-k)$ come from jumping the $25-k$ checkers to its right, so each checker makes exactly one simple move. Such a schedule exists; one way to produce it is the rule
+\begin{itemize}
+\item if some checker can jump over a checker with a larger number (one it has not yet passed), make the rightmost such jump;
+\item otherwise, the leftmost checker that has not yet made its simple move and has an empty cell to its right makes it.
+\end{itemize}
+For $3$ checkers on a $1\times6$ strip ($a,b,c$ in cells $1,2,3$) this gives: $c$ moves to $4$; $a$ jumps $b$ to $3$; $a$ jumps $c$ to $5$; $b$ moves to $3$; $a$ moves to $6$; $b$ jumps $c$ to $5$, ending with $c,b,a$ in cells $4,5,6$. For $25$ checkers the same rule finishes with the reversed block in cells $26$ to $50$ (we followed it through move by move; it never needs a cell beyond $50$).
+
+The answer is $N=50$, $\textbf{(B)}$.

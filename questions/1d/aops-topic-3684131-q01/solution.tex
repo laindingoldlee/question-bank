@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3684131_equilateral_wanted__2023_kazakstan_juniors_regional_7th_p1
+% Stable identity: aops-topic-3684131-q01
+Since $\angle ADB=\angle AEB=90^\circ$, the points $D$ and $E$ lie on the circle with diameter $AB$, whose centre is $M$. Hence $MD=ME=\dfrac{AB}{2}$.
+
+The inscribed angle $\angle DBE$ of this circle equals $\angle CBE=90^\circ-\angle ACB=30^\circ$ (triangle $BEC$ is right-angled at $E$; in the acute triangle $D$ lies on segment $BC$ and $E$ on segment $AC$). The corresponding central angle is $\angle DME=2\cdot30^\circ=60^\circ$.
+
+An isosceles triangle with apex angle $60^\circ$ is equilateral, so $DME$ is equilateral. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), B=(5,0), A=4*dir(60);
+pair ft(pair X, pair U, pair V){ return U+dot(X-U,V-U)/dot(V-U,V-U)*(V-U); }
+pair D=ft(A,B,C), Ep=ft(B,A,C), M=(A+B)/2;
+draw(A--B--C--cycle);
+draw(A--D,gray); draw(B--Ep,gray);
+draw(circle(M,abs(A-B)/2),gray+dashed);
+draw(D--M--Ep--cycle,red+linewidth(1));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(M);
+label("$A$",A,N); label("$B$",B,SE); label("$C$",C,SW); label("$D$",D,S); label("$E$",Ep,NW); label("$M$",M,NE);
+label("$60^\circ$",C,(4,1.5));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

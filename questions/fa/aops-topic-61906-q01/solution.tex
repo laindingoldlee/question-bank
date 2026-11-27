@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h61906_minimum_distance_travelled
+% Stable identity: aops-topic-61906-q01
+The slant height is $\sqrt{600^2+(200\sqrt7)^2}=\sqrt{360000+280000}=800$. Cutting the cone along a generator and unrolling it gives a circular sector of radius $800$ whose arc is the base circumference $1200\pi$, so its angle is $\dfrac{1200\pi}{800}=\dfrac{3\pi}{2}$. Points on exactly opposite sides of the cone are half the circumference apart, i.e.\ at angle $\dfrac{3\pi}{4}$ in the sector (going either way). The shortest path is the straight segment in the sector (it stays inside the sector since $\dfrac{3\pi}{4}<\pi$), and by the law of cosines
+\[d^2=125^2+(375\sqrt2)^2-2\cdot125\cdot375\sqrt2\cos135^\circ=15625+281250+93750=390625,\]
+so $d=\boxed{625}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=4;
+pair O=(0,0);
+draw(O--R*dir(0)); draw(O--R*dir(270)); draw(arc(O,R,0,270));
+pair P=0.625*dir(45)*1, Q=(375*sqrt(2)/800*R)*dir(180);
+P=(125/800*R)*dir(45);
+draw(O--P,gray); draw(O--Q,gray); draw(P--Q,red+linewidth(0.9));
+dot(O); dot(P); dot(Q);
+draw(arc(O,0.9,45,180));
+label("$V$",O,SE); label("$A$",P,NE); label("$B$",Q,NW);
+label("$135^\circ$",0.9*dir(112),N); label("$800$",(R/2,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

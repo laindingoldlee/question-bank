@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3636088_a_list_of_problems
+% Stable identity: aops-topic-3636088-q08
+Call two numbers \emph{close} if at most one number lies between them, and call an arrangement of $1,\ldots,n$ \emph{good} if every $k<n$ is close to some larger number. Let $A_n$ be the number of good arrangements (circular, so there are $(n-1)!$ arrangements in total). For $n=3,4$ every two numbers are close, so $A_3=2$, $A_4=6$.
+
+Let $n\ge5$. In a good arrangement, $n-1$ must be close to $n$ (nothing else is larger).
+
+\textbf{Case 1: $n-1$ is adjacent to $n$.} Deleting $n$ gives a good arrangement of $1,\ldots,n-1$: any number close to $n$ is still close to $n-1$ afterwards (the neighbourhood $\ldots u\,v\,n\,(n-1)\,w\ldots$ becomes $\ldots u\,v\,(n-1)\,w\ldots$), and other distances do not increase. Conversely, inserting $n$ next to $n-1$ (on either side) in a good arrangement of $n-1$ numbers gives a good arrangement: the only pairs that move apart are pairs across the insertion point, and all the numbers involved are close to $n$. So this case gives $2A_{n-1}$ arrangements.
+
+\textbf{Case 2: exactly one number $x$ lies between $n$ and $n-1$.} Deleting $x$ and $n-1$ leaves a good arrangement of the other $n-2$ numbers (with $n$ the largest): the two numbers on the far side of $n-1$ were close to $n-1$ and become close to $n$, and no other distance increases. Conversely, given a good arrangement of $n-2$ numbers (relabelled), we may choose $x\in\{1,\ldots,n-2\}$ and a side of $n$, and insert $x,n-1$ there; one checks as before that everything stays good. This gives $2(n-2)A_{n-2}$ arrangements.
+
+Hence $A_n=2A_{n-1}+2(n-2)A_{n-2}$, and
+\[A_5=24,\ A_6=96,\ A_7=432,\ A_8=2016,\ A_9=10080,\ A_{10}=20160+32256=52416 .\]
+Therefore
+\[p=\dfrac{52416}{9!}=\dfrac{52416}{362880}=\boxed{\dfrac{13}{90}}.\]

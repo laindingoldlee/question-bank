@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3635787_bcd_equilateral_if_ac_bisects_bcd__2002_germany_r2_93
+% Stable identity: aops-topic-3635787-q01
+Let $\angle ABC=\beta$, $\angle ACB=\gamma$, so $\beta+\gamma=90^\circ$ and $\beta>45^\circ>\gamma$. (The point $D$ indeed lies beyond $A$: $BD=\dfrac{BC}{2\cos\beta}>BC\cos\beta=BA$ because $\cos^2\beta<\dfrac{1}{2}$.)
+
+Since $D$ is on the perpendicular bisector of $BC$, $DB=DC$, so $\angle DCB=\angle DBC=\beta$. As $A$ lies between $B$ and $D$, the ray $CA$ lies inside $\angle BCD$, and
+\[\angle ACD=\angle BCD-\angle BCA=\beta-\gamma .\]
+\begin{itemize}
+\item $AC$ bisects $\angle BCD$ $\iff$ $\gamma=\beta-\gamma$ $\iff$ $\beta=2\gamma$ $\iff$ $\beta=60^\circ$ (using $\beta+\gamma=90^\circ$).
+\item $BCD$ is equilateral $\iff$ the isosceles triangle $BCD$ has base angle $\beta=60^\circ$.
+\end{itemize}
+Both conditions are equivalent to $\beta=60^\circ$, hence to each other. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(0,1),C=(sqrt(3),0),D=(0,-1);
+draw(A--B--C--cycle,linewidth(1)); draw(A--D,dashed); draw(C--D,blue);
+pair Mbc=(B+C)/2; draw(D--Mbc,red); draw(Mbc+0.12*unit(D-Mbc)--Mbc+0.12*unit(D-Mbc)+0.12*unit(C-Mbc)--Mbc+0.12*unit(C-Mbc),red);
+draw((0,0.1)--(0.1,0.1)--(0.1,0));
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,E); label("$D$",D,S);
+label("$30^\circ$",C+0.42*dir(165),fontsize(8pt)); label("$30^\circ$",C+0.42*dir(195),fontsize(8pt)); label("$60^\circ$",B+0.3*dir(-70),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

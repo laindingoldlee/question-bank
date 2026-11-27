@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3168692_2021_hmi_continuous_round__harvest_math_invitational
+% Stable identity: aops-topic-3168692-q05
+Treat the left side as a quadratic in $y^2$ and factor:
+\[y^4-2x^2y^2-3x^4-4y^2+12x^2=(y^2-3x^2)(y^2+x^2-4).\]
+(Expanding the right side gives $y^4+x^2y^2-4y^2-3x^2y^2-3x^4+12x^2$.) So for $y\ge0$ the graph is the union of the rays $y=\sqrt3x$ and $y=-\sqrt3x$ and the upper half of the circle $x^2+y^2=4$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+draw(arc((0,0),2,0,180),linewidth(0.9));
+draw((0,0)--2.4*dir(60),linewidth(0.9)); draw((0,0)--2.4*dir(120),linewidth(0.9));
+fill((0,0)--arc((0,0),2,60,120)--cycle,palered);
+draw((0,0)--2*dir(60)); draw((0,0)--2*dir(120)); draw(arc((0,0),2,60,120),red+linewidth(0.9));
+draw((-2.6,0)--(2.6,0),gray); draw((0,-0.2)--(0,2.6),gray);
+label("$y=\sqrt3x$",2.4*dir(60),E,fontsize(8pt)); label("$y=-\sqrt3x$",2.4*dir(120),W,fontsize(8pt)); label("$x^2+y^2=4$",2*dir(20),E,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The rays make angles $60^\circ$ and $120^\circ$ with the positive $x$-axis, so the only region enclosed by the graph is the circular sector of radius $2$ between them, of angle $60^\circ$:
+\[\text{area}=\dfrac{60}{360}\cdot\pi\cdot2^2=\dfrac{2\pi}{3}\approx2.094 .\]
+The least integer greater than the area is $\boxed{3}$.

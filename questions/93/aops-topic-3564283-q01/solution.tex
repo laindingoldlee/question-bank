@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3564283_area_of_triangle_inside_regular_hexagon
+% Stable identity: aops-topic-3564283-q01
+Let $s$ be the side and $K=\dfrac{\sqrt3}{4}s^2$ the area of an equilateral triangle of side $s$. Opposite sides of the hexagon are parallel at distance $\sqrt3s$.
+
+\emph{$[PAF]$.} $CD\parallel FA$, so $[PAF]=\dfrac{1}{2}\cdot s\cdot\sqrt3s=2K$ for every $P$ on $CD$. Thus $2K=64$, $K=32$.
+
+\emph{$[PEF]+[PAB]$.} As $P$ moves along $CD$, the distances from $P$ to lines $EF$ and $AB$ change linearly, so both areas are linear in $P$. At $P=C$: $[CEF]=\dfrac{1}{2}s\cdot\sqrt3s=2K$ ($BC\parallel EF$) and $[CAB]=K$. At $P=D$: $[DEF]=K$ and $[DAB]=2K$ ($DE\parallel AB$). Hence $[PEF]+[PAB]=3K$ for every $P$ on $CD$.
+
+Therefore $[PAB]=3\cdot32-48=\boxed{48}$. (Here $[PEF]=48=\dfrac{3}{2}K$, so $P$ is the midpoint of $CD$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.0000,0.0000), B=(0.5000,0.8660), C=(-0.5000,0.8660), D=(-1.0000,0.0000), Ep=(-0.5000,-0.8660), Fp=(0.5000,-0.8660), P=(-0.7500,0.4330);
+draw(A--B--C--D--Ep--Fp--cycle,black+linewidth(0.8));
+fill(P--A--Fp--cycle,paleblue); fill(P--Ep--Fp--cycle,palered); fill(P--A--B--cycle,palegreen);
+draw(A--B--C--D--Ep--Fp--cycle,black+linewidth(0.8));
+draw(P--A); draw(P--Fp); draw(P--Ep); draw(P--B);
+dot(P);
+label("$A$",A,E); label("$B$",B,NE); label("$C$",C,NW); label("$D$",D,W); label("$E$",Ep,SW); label("$F$",Fp,SE); label("$P$",P,W);
+label("$64$",(P+A+Fp)/3); label("$48$",(P+Ep+Fp)/3); label("$?$",(P+A+B)/3);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3530847_why_does_the_combined_equation_have_two_negative_solutions
+% Stable identity: aops-topic-3530847-q01
+Let $P=(x_0,y_P)$ with $y_P=-\sqrt{x_0^2+1}<0$; it lies below the parabola, so the two tangents exist. The chord of contact $AB$ is $x_0x=2(y+y_P)$, with slope $\dfrac{x_0}{2}$. The tangent to $C_2$ at $Q=(t,\dfrac{t^2}{4})$ has slope $\dfrac {t}{2}$, so $t=x_0$ and
+\[l:\ y=\dfrac{x_0}{2}x-\dfrac{x_0^2}{4},\qquad |QF|=\dfrac{x_0^2}{4}+1\ \text{(focal distance, directrix }y=-1).\]
+Eliminate $x$ using $x=\dfrac{2}{x_0}\left(y+\dfrac{x_0^2}{4}\right)$ (here $x_0\ne0$, since for $x_0=0$ the line $y=0$ misses $C_1$) in $y^2-x^2=1$:
+\[(4x_0^2-16)y^2-8x_0^2y-x_0^4-4x_0^2=0 .\]
+Each root $y$ gives one intersection point of $l$ with the whole hyperbola, and the point lies on $C_1$ exactly when $y<0$. \emph{This is why both roots must be negative}: $C_1$ is only the lower branch.
+
+Conditions: $4x_0^2-16\ne0$; discriminant $64x_0^4+4(4x_0^2-16)(x_0^4+4x_0^2)>0$, which simplifies to $x_0^4+4x_0^2-16>0$, i.e. $x_0^2>2\sqrt5-2$; sum $\dfrac{8x_0^2}{4x_0^2-16}<0$ and product $\dfrac{-(x_0^4+4x_0^2)}{4x_0^2-16}>0$, both meaning $x_0^2<4$. Hence $2\sqrt5-2<x_0^2<4$ and
+\[|QF|=\dfrac{x_0^2}{4}+1\in\boxed{\left(\dfrac{\sqrt5+1}{2},\,2\right)}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real x0=1.8; real yP=-sqrt(1+x0^2);
+pair P=(x0,yP), Q=(x0,x0^2/4), Fc=(0,1);
+real d=sqrt(x0^2-4*yP);
+pair T1=(x0-d,(x0-d)^2/4), T2=(x0+d,(x0+d)^2/4);
+real f(real x){return x^2/4;}
+real h(real x){return -sqrt(1+x^2);}
+real hu(real x){return sqrt(1+x^2);}
+draw(graph(f,-4.5,4.5),blue);
+draw(graph(h,-4.5,4.5),red);draw(graph(hu,-4.5,4.5),red+dotted);
+draw(P--T1,gray);draw(P--T2,gray);draw(T1--T2,gray+dashed);
+draw((-3.5,0.9*(-3.5)-0.81)--(4.5,0.9*4.5-0.81),deepgreen);
+draw((-5,0)--(5,0),Arrow(4));draw((0,-5)--(0,6),Arrow(4));
+dot(P);dot(Q);dot(Fc);dot(T1);dot(T2);
+label("$P$",P,SE);label("$Q$",Q,NW);label("$F$",Fc,W);label("$A$",T1,W);label("$B$",T2,E);label("$l$",(4.5,3.24),E);
+label("$C_2$",(-4,4),W);label("$C_1$",(-4.3,-4.4),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

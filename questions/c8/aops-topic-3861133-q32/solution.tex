@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c3h3861133_spring_2025_lmt_guts_rounds_712
+% Stable identity: aops-topic-3861133-q32
+Equal opposite chords $AB=CD$ make $ABCD$ an isosceles trapezoid with $AD\parallel BC$ (a rectangle would need $BC^2+4$ to be a square with $BC\ge1$, impossible). Its diagonals are equal, $AC=BD=d$, and Ptolemy gives $d^2=AB\cdot CD+AD\cdot BC=4+ab$ with $a=AD$, $b=BC$; the legs $2$ force $|a-b|<4$, and $a\ne b$. If $b=a+k$ with $k\in\{1,2,3\}$, then $d^2=a^2+ka+4$, which for $k=2$ equals $(a+1)^2+3$ (never a square for $a\ge1$), for $k=3$ lies strictly between $(a+1)^2$ and $(a+2)^2$, and for $k=1$ lies strictly between $a^2$ and $(a+1)^2$ unless $a\le3$, where only $a=3$ works ($d=4$). So $\{a,b\}=\{3,4\}$, $d=4$, and the perimeter is $2+2+3+4=\boxed{11}$:
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real h=sqrt(4-0.25); pair B=(0,0),C=(4,0),A=(0.5,h),D=(3.5,h); real oy=(h^2+2.25-4)/(2*h); pair O=(2,oy); draw(circle(O,abs(O-B)),gray);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,blue); draw(B--D,blue); label("$A$",A,NW);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,NE);
+label("$2$",(A+B)/2,W);label("$2$",(C+D)/2,E);label("$3$",(A+D)/2,N);label("$4$",(B+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The diagonals are $4$.)

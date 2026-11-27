@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3475105_nine_point_circle
+% Stable identity: aops-topic-3475105-q01
+Let $M$ be the midpoint of $BC$ and $Y$ the midpoint of $PX$.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair B=(-1,0),C=(1,0),M=(0,0),A=(0.7,1.6);
+real k=(A.x^2+A.y^2-1)/(2*A.y);
+pair O=(0,k), H=A+B+C-2*O, Pp=(A+H)/2, Nc=(O+H)/2;
+real R=abs(A-O);
+real t=A.x+A.y*(A.y-k)/A.x; pair T=(t,0);
+pair X=Pp+dot(O-Pp,T-Pp)/dot(T-Pp,T-Pp)*(T-Pp);
+pair Y=(Pp+X)/2;
+draw(circle(O,R),gray); draw(circle(Nc,R/2),blue);
+draw(A--B--T); draw(A--C);
+draw(A--T,gray+dashed); draw(A--O,gray+dashed);
+draw(Pp--T,red); draw(O--X,dotted); draw(A--M,gray);
+dot(A);dot(B);dot(C);dot(M);dot(O);dot(H);dot(Pp);dot(T);dot(X);dot(Y);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,S);label("$M$",M,S);label("$O$",O,W);label("$H$",H,W);label("$P$",Pp,NE);label("$T$",T,S);label("$X$",X,N);label("$Y$",Y,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Step 1: $PM$ is a diameter of the nine-point circle.} With vectors from origin $O$ we have $\vec H=\vec A+\vec B+\vec C$, so $\vec P=\dfrac{\vec A+\vec H}{2}=\vec A+\vec M$ and the nine-point centre is $\vec N=\dfrac{\vec H}{2}=\dfrac{\vec A}{2}+\vec M$, the midpoint of $P$ and $M$. Both $P$ and $M$ lie on the nine-point circle, so $PM$ is a diameter. Also $\vec P-\vec A=\vec M-\vec O$, so $APMO$ is a parallelogram and the midpoint $Z$ of $PO$ is the midpoint of $AM$.
+
+\textbf{Step 2: reduction.} Since $Y$ lies on line $PT$, it is on the circle with diameter $PM$ if it is the foot of the perpendicular from $M$ to $PT$ (then $Y=P$ or $\angle PYM=90^\circ$). Orthogonal projection onto line $PT$ is an affine map sending $P\mapsto P$ and $O\mapsto X$, so it sends the midpoint $Z$ of $PO$ to the midpoint $Y$ of $PX$. Hence $M$ and $Z$ have the same projection $Y$ as soon as $ZM\perp PT$, i.e. as soon as $AM\perp PT$ (as $Z$ is the midpoint of $AM$). It remains to prove $AM\perp PT$.
+
+\textbf{Step 3: $AM\perp PT$ by coordinates.} Put $B=(-1,0)$, $C=(1,0)$, $M=(0,0)$, $A=(p,q)$ with $q>0$; scalene gives $AB\ne AC$, so $p\ne0$. Then $O=(0,k)$ with $k=\dfrac{p^2+q^2-1}{2q}$ (from $OA=OB$), and $P=A+(M-O)=(p,q-k)$. The point $T=(t,0)$ satisfies $(A-T)\cdot(A-O)=0$, i.e. $(p-t)p+q(q-k)=0$, so $t=p+\dfrac{q(q-k)}{p}$. Therefore
+\[T-P=\left(\dfrac{q(q-k)}{p},\,-(q-k)\right)=\dfrac{q-k}{p}\,(q,-p),\qquad M-A=(-p,-q),\]
+and $(q,-p)\cdot(-p,-q)=-pq+pq=0$. So $PT\perp AM$, and by Step 2 the midpoint $Y$ of $PX$ is the foot of the perpendicular from $M$ to $PT$, which lies on the circle with diameter $PM$, the nine-point circle. $\blacksquare$

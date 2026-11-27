@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h2232748_acm_bdm_wanted_acbd__given_2014_denmark_mo__mohr_contest_p3
+% Stable identity: aops-topic-2232748-q01
+Set up coordinates with $M$ at the origin and the half-line as the positive $x$-axis. Since $M$ is the midpoint of $AB$ we may write $A=(p,h)$ and $B=(-p,-h)$ with $h\ne0$, and $C=(c,0)$, $D=(d,0)$ with $c,d>0$. Let $u=\angle ACM$ and $v=\angle BDM$. (The feet of the perpendiculars from $A$ and $B$ to the line are $P=(p,0)$ and $Q=(-p,0)$, symmetric about $M$, and $AP=BQ=|h|$.)
+
+\textbf{The condition.} $AC^2=(c-p)^2+h^2$ and $BD^2=(d+p)^2+h^2$, so $AC=BD$ gives $(c-p)^2=(d+p)^2$, i.e.
+\[c-p=d+p\qquad\text{or}\qquad c-p=-(d+p).\]
+The second option means $c+d=0$, impossible since $c,d>0$. Hence $c-p=d+p$.
+
+\textbf{The angles.} With $\overrightarrow{CA}=(p-c,h)$ and $\overrightarrow{CM}=(-c,0)$,
+\[\cos u=\dfrac{\overrightarrow{CA}\cdot\overrightarrow{CM}}{AC\cdot CM}=\dfrac{c(c-p)}{AC\cdot c}=\dfrac{c-p}{AC},\]
+and with $\overrightarrow{DB}=(-p-d,-h)$, $\overrightarrow{DM}=(-d,0)$,
+\[\cos v=\dfrac{d(d+p)}{BD\cdot d}=\dfrac{d+p}{BD}.\]
+Since $c-p=d+p$ and $AC=BD$, $\cos u=\cos v$, and as both angles lie in $(0^\circ,180^\circ)$, $u=v$. $\blacksquare$
+
+(Synthetically: the right triangles $APC$ and $BQD$ have $AP=BQ$ and $AC=BD$, so they are congruent; the sign argument above shows that $C$ and $D$ lie on the same side of $P$ and $Q$ respectively, so the angles at $C$ and $D$ correspond.)
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair M=(0,0); real p=-1.2, h=1.6;
+pair A=(p,h), B=(-p,-h);
+real c=3.4; real d=c-2*p;   // from c-p=d+p
+pair Cc=(c,0), Dd=(d,0);
+draw(M--(d+1,0),Arrow);
+draw(A--B,gray);
+draw(A--Cc,blue); draw(B--Dd,red);
+draw(A--(p,0),dashed); draw(B--(-p,0),dashed);
+dot(M);dot(A);dot(B);dot(Cc);dot(Dd);dot((p,0));dot((-p,0));
+label("$M$",M,N+0.6*E);label("$A$",A,NW);label("$B$",B,SE);label("$C$",Cc,N);label("$D$",Dd,N);
+label("$P$",(p,0),S);label("$Q$",(-p,0),N);
+label("$u$",Cc+(-0.55,0.13),blue);label("$v$",Dd+(-0.55,-0.16),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

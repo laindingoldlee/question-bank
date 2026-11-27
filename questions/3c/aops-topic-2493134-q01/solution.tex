@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2493134_af___ce_wanted_acddce__ecb_abac_72o_2019_moldova_nmo_72
+% Stable identity: aops-topic-2493134-q01
+The base angles are $54^\circ$, so $\angle ACD=\angle DCE=\angle ECB=18^\circ$ and $\angle ACE=36^\circ$. In triangle $ACE$, $\angle AEC=180^\circ-72^\circ-36^\circ=72^\circ$; in triangle $BEC$, $\angle BEC=180^\circ-54^\circ-18^\circ=108^\circ$.
+
+Let $F'$ be the point of $BC$ with $\angle F'AC=54^\circ$ (it lies on side $BC$ because $54^\circ<72^\circ$); then $\angle F'AB=18^\circ$, and since $\angle F'AC=\angle F'CA=54^\circ$, the angle between $AF'$ and $CE$ is $180^\circ-54^\circ-36^\circ=90^\circ$ (triangle formed with $AC$). So it suffices to show $F'=F$.
+
+$\angle F'AE=\angle F'AB=18^\circ=\angle ECF'$, and $A,C$ lie on the same side of line $EF'$ (the line $EF'$ cuts off the vertex $B$). Hence $A,C,F',E$ are concyclic, and $\angle F'EC=\angle F'AC=54^\circ$. Then $\angle BEF'=108^\circ-54^\circ=54^\circ=\angle F'EC$, so $EF'$ bisects $\angle BEC$, i.e. $F'=F$. Therefore $AF\perp CE$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(2,0), A=(1,Tan(54));
+pair D=extension(C,C+dir(180-36),A,B), Ep=extension(C,C+dir(180-18),A,B);
+pair F=extension(A,A+rotate(-54)*(C-A),B,C);
+pair H=extension(A,F,C,Ep);
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--D); draw(C--Ep); draw(Ep--F,blue); draw(A--F,red);
+draw(H+0.08*unit(C-H)--H+0.08*unit(C-H)+0.08*unit(A-H)--H+0.08*unit(A-H));
+dot(D);dot(Ep);dot(F);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,W); label("$E$",Ep,W); label("$F$",F,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

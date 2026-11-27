@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3623332_iimc_2021_ks3_b1_more_janky_asian_geo
+% Stable identity: aops-topic-3623332-q01
+\textbf{$P$ is the circumcentre.} The circumcentre $O$ of the acute triangle lies inside it, satisfies $OB=OC$ and $\angle BOC=2\angle BAC$. The points $X$ inside the triangle with $XB=XC$ lie on the perpendicular bisector of $BC$, and on that line, on the same side of $BC$ as $A$, the angle $\angle BXC$ decreases strictly as $X$ moves away from $BC$; so only one such point has $\angle BXC=2\angle A$. Hence $P=O$.
+
+\textbf{$CL$ bisects $\angle PCH$.} In the isosceles triangle $OBC$, $\angle OCB=90^\circ-\angle A$, and in the right triangle $CHA$, $\angle ACH=90^\circ-\angle A$. So the rays $CO$ and $CH$ make equal angles with $CB$ and $CA$ respectively, and the bisector $CL$ of $\angle ACB$ also bisects $\angle OCH$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=28; real s=degrees(acos(0.6)), t=degrees(acos(-0.4));
+real Ad=(t-s)/2, Bd=(t+s)/2, Cd=180-Ad-Bd;
+real a=2R*Sin(Ad), bb=2R*Sin(Bd), c=2R*Sin(Cd);
+pair A=(0,0), B=(c,0), C=bb*dir(Ad);
+pair O=(c/2,sqrt(R^2-c^2/4));
+pair H=(C.x,0);
+pair L=(c*bb/(a+bb),0);
+fill(C--O--L--cycle,palered); fill(C--H--L--cycle,paleblue);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(C--H,dashed); draw(C--L,blue); draw(C--O,red); draw(O--L,red); draw(H--L,blue+linewidth(1.1));
+draw(H--H+(0,2.2)--H+(-2.2,2.2)--H-(2.2,0));
+dot(A);dot(B);dot(C);dot(O);dot(H);dot(L);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$P=O$",O,W);label("$H$",H,S);label("$L$",L,S);
+label("$28$",(C+O)/2,NW);label("$28$",(C+H)/2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Congruent triangles.} Triangles $CPL$ and $CHL$ have $CP=CH=28$, the common side $CL$ and the equal included angles $\angle PCL=\angle HCL$, so they are congruent (SAS). Therefore
+\[[CHL]=[CPL]=196 .\]
+Triangle $CHL$ is right-angled at $H$, so $\dfrac{1}{2}\cdot CH\cdot LH=196$, that is $14\,LH=196$ and
+\[LH=\boxed{14}.\]
+(Such a triangle exists: from $\tan\angle HCL=\dfrac{14}{28}=\dfrac{1}{2}$ we get $\cos\angle OCH=\cos(\angle B-\angle A)=\dfrac{3}{5}$, and $CH=2R\sin A\sin B=28$ with $R=28$ gives $\sin A\sin B=\dfrac{1}{2}$, so $\cos(A+B)=-\dfrac{2}{5}$; this gives $\angle A\approx30.2^\circ$, $\angle B\approx83.4^\circ$, $\angle C\approx66.4^\circ$, an acute triangle.)

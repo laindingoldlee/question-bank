@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c3h3775972_2026_emcc_team_round
+% Stable identity: aops-topic-3775972-q13
+A line $y=mx+k$ is tangent to a parabola when the quadratic equation for their intersection has a double root:
+\[x^2+(4-m)x+(9-k)=0:\ (4-m)^2=4(9-k),\qquad 4x^2-(8+m)x+(3-k)=0:\ (m+8)^2=16(3-k).\]
+From the first, $k=9-\dfrac{(4-m)^2}{4}=5+2m-\dfrac{m^2}{4}$. Substituting in the second and simplifying gives $m^2-16m-32=0$, so $m=8\pm4\sqrt6$. Using $m^2=16m+32$,
+\[k=5+2m-(4m+8)=-3-2m,\]
+so each common tangent is $y=m(x-2)-3$ and passes through $(2,-3)$:
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+import graph;
+transform Tr=scale(1,0.25);
+real f(real x){return x^2+4x+9;} real g(real x){return 4x^2-8x+3;}
+real m1=8-4*sqrt(6), m2=8+4*sqrt(6);
+real l1(real x){return m1*(x-2)-3;} real l2(real x){return m2*(x-2)-3;}
+draw(Tr*((-5,0)--(4,0)),Arrow(TeXHead)); draw(Tr*((0,-12)--(0,24)),Arrow(TeXHead));
+draw(Tr*graph(f,-4.5,0.6),blue+linewidth(0.9)); draw(Tr*graph(g,-0.9,3.3),red+linewidth(0.9));
+draw(Tr*graph(l1,-4.5,3.6),gray); draw(Tr*graph(l2,1.5,3.45),gray);
+dot(Tr*(2,-3)); label("$(2,-3)$",Tr*(2,-3),E);
+real x1=2-2*sqrt(6), x2=2-sqrt(6)/2, x3=2+sqrt(6)/2;
+dot(Tr*(x1,f(x1)),blue); dot(Tr*(x2,g(x2)),red); dot(Tr*(x3,g(x3)),red);
+label("$y=x^2+4x+9$",Tr*(-4.5,f(-4.5)),W,blue); label("$y=4x^2-8x+3$",Tr*(3.3,g(3.3)),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The tangents meet at $\boxed{(2,-3)}$.

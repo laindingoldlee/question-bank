@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3635842_aephpfcg_iff_p_lies_on_diagonal_of_rectangle_abcd_2015_germany_r2_93
+% Stable identity: aops-topic-3635842-q01
+Put $A=(0,0)$, $B=(w,0)$, $C=(w,h)$, $D=(0,h)$ and $P=(x,y)$ with $0<x<w$, $0<y<h$. Then $AEPH$ has sides $x$ and $y$, and $PFCG$ has sides $w-x$ and $h-y$, so
+\[[AEPH]-[PFCG]=xy-(w-x)(h-y)=hx+wy-wh .\]
+The diagonal $BD$ is the line $\dfrac {x}{w}+\dfrac {y}{h}=1$, that is $hx+wy=wh$.
+
+(a) If $P$ is on $BD$, then $hx+wy-wh=0$, so the two areas are equal.
+
+(b) If the two areas are equal, then $hx+wy=wh$, which is exactly the equation of the line $BD$; since $P$ is inside the rectangle, it lies on the diagonal $BD$.
+
+(Geometrically for (a): the diagonal $BD$ halves the rectangles $ABCD$, $EBFP$ and $HPGD$, and subtracting the halves of the two small ones from each side of $BD$ leaves $[AEPH]=[PFCG]$.)
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(6,4),D=(0,4); pair P=(2.4,2.4);
+fill(A--(P.x,0)--P--(0,P.y)--cycle,lightgray); fill(P--(6,P.y)--C--(P.x,4)--cycle,lightgray);
+draw(A--B--C--D--cycle); draw(B--D,dashed);
+draw((P.x,0)--(P.x,4)); draw((0,P.y)--(6,P.y));
+dot(P); label("$P$",P,NE);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$E$",(P.x,0),S);label("$F$",(6,P.y),E);label("$G$",(P.x,4),N);label("$H$",(0,P.y),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

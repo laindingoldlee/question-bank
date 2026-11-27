@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h2780422_trigonometry_equation
+% Stable identity: aops-topic-2780422-q01
+First, no multiple of $\pi$ is a root: if $x=m\pi$ then $\cos2x=1$ and $\cos3x=\pm1$, so the left side is $\pm6$. Hence we may multiply by $\sin x\ne0$ without gaining or losing roots. Since $2\cos2x\sin x=\sin3x-\sin x$,
+\[(2\cos2x+1)\sin x=\sin3x,\]
+and the equation becomes $2\cos3x\sin3x=\sin x$, that is, $\sin6x=\sin x$ with $\sin x\ne0$. This holds when
+\[6x=x+2k\pi\iff x=\dfrac{2k\pi}{5}\qquad\text{or}\qquad 6x=\pi-x+2k\pi\iff x=\dfrac{(2k+1)\pi}{7},\]
+and we must discard the multiples of $\pi$. The two families never overlap, because $\dfrac{2k}{5}=\dfrac{2j+1}{7}$ would give $14k=5(2j+1)$, even $=$ odd.
+
+\emph{First family.} $-4\pi\le\dfrac{2k\pi}{5}\le6\pi$ means $-10\le k\le15$; we remove $k=-10,-5,0,5,10,15$. The remaining $20$ values of $k$ have sum $\displaystyle\sum_{k=-10}^{15}k-15=65-15=50$, giving roots with sum $\dfrac{2\pi}{5}\cdot50=20\pi$.
+
+\emph{Second family.} $m=2k+1$ runs over the odd numbers from $-27$ to $41$ ($35$ values, sum $35\cdot7=245$); we remove the odd multiples of $7$, namely $-21,-7,7,21,35$ (sum $35$). The remaining $30$ values have sum $210$, giving roots with sum $\dfrac{\pi}{7}\cdot210=30\pi$.
+
+So there are $50$ roots, and their sum is $\boxed{50\pi}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return 2*cos(3*x)*(2*cos(2*x)+1);}
+real sx=1, sy=0.35;
+draw((0,0)--(2*pi*sx+0.3,0),Arrow(6)); draw((0,-6*sy-0.2)--(0,6*sy+0.4),Arrow(6));
+path g=graph(new real(real t){return sy*f(t/sx);},0,2*pi*sx,600);
+draw(g,blue);
+draw((0,sy)--(2*pi*sx,sy),red+dashed);
+label("$y=1$",(2*pi*sx,sy),NE,red);
+label("$x$",(2*pi*sx+0.3,0),SE); label("$\pi$",(pi*sx,0),S); label("$2\pi$",(2*pi*sx,0),S);
+for(int k=1;k<5;++k) dot((2*k*pi/5*sx,sy),black);
+for(int k=0;k<7;++k) if(k!=3) dot(((2*k+1)*pi/7*sx,sy),black);
+label("$y=2\cos 3x\,(2\cos 2x+1)$",(pi*sx,6*sy+0.25),N,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3582705_find_the_valueplease
+% Stable identity: aops-topic-3582705-q01
+Let $\theta=\dfrac{\pi}{13}$ and use $2\cos u\cos v=\cos(u+v)+\cos(u-v)$ on each product:
+\[2\cos9\theta\cos3\theta=\cos12\theta+\cos6\theta,\quad 2\cos3\theta\cos\theta=\cos4\theta+\cos2\theta,\quad 2\cos9\theta\cos\theta=\cos10\theta+\cos8\theta .\]
+So twice the required sum is
+\[\cos2\theta+\cos4\theta+\cos6\theta+\cos8\theta+\cos10\theta+\cos12\theta=\sum_{k=1}^{6}\cos\dfrac{2k\pi}{13}.\]
+The $13$th roots of unity sum to $0$, so taking real parts, $1+\sum_{k=1}^{12}\cos\dfrac{2k\pi}{13}=0$; since $\cos\dfrac{2k\pi}{13}=\cos\dfrac{2(13-k)\pi}{13}$, this gives $1+2\sum_{k=1}^{6}\cos\dfrac{2k\pi}{13}=0$, i.e. $\sum_{k=1}^{6}\cos\dfrac{2k\pi}{13}=-\dfrac{1}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.2,0)--(1.2,0),gray); draw((0,-1.2)--(0,1.2),gray);
+for(int k=0;k<13;++k) dot(dir(360*k/13),gray);
+pair P1=dir(180/13), P3=dir(3*180/13), P9=dir(9*180/13);
+draw((0,0)--P1,blue); draw((0,0)--P3,blue); draw((0,0)--P9,blue);
+dot(P1,blue); dot(P3,blue); dot(P9,blue);
+label("$\dfrac{\pi}{13}$",P1,E,blue); label("$\dfrac{3\pi}{13}$",P3,NE,blue); label("$\dfrac{9\pi}{13}$",P9,NW,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence the required value is $\dfrac{1}{2}\cdot\left(-\dfrac{1}{2}\right)=\boxed{-\dfrac{1}{4}}$.

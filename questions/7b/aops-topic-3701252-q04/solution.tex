@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3701252_2022_german_mo_r1_g1112_p4
+% Stable identity: aops-topic-3701252-q04
+Denote by $\ell_{XY}$ the tangent drawn from centre $X$ to circle $Y$. The sides of the hexagon lie on: $PQ\subset\ell_{AB}$, $QR\subset\ell_{CB}$, $RS\subset\ell_{BC}$, $ST\subset\ell_{AC}$, $TU\subset\ell_{CA}$, $UP\subset\ell_{BA}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(10,0),C=(3.5,8); real r=1.2;
+pair P=(5.000,0.604),Q=(7.967,0.963),R=(6.281,3.619),Sp=(3.738,6.094),T=(2.305,3.757),U=(1.535,1.023);
+draw(circle(A,r)); draw(circle(B,r)); draw(circle(C,r));
+pen tl=gray(0.55);
+draw(A--(Q+0.25*(Q-A)),tl); draw(B--(U+0.2*(U-B)),tl); draw(B--(Sp+0.15*(Sp-B)),tl);
+draw(C--(Q+0.25*(Q-C)),tl); draw(A--(Sp+0.12*(Sp-A)),tl); draw(C--(U+0.2*(U-C)),tl);
+draw(P--Q--R--Sp--T--U--cycle,blue+linewidth(1.1));
+dot(A); dot(B); dot(C);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("$P$",P,S); label("$Q$",Q,NW); label("$R$",R,E); label("$S$",Sp,W); label("$T$",T,W); label("$U$",U,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Step 1: the vertices near the midpoints.} The lines $\ell_{AB}$ and $\ell_{BA}$ are mirror images of each other in the perpendicular bisector of $AB$ (the circles are congruent, so reflection swaps $A$ and $B$ together with their circles, and preserves the side of $AB$ on which $C$ lies). Hence $P=\ell_{AB}\cap\ell_{BA}$ lies on that bisector and $AP=BP=:m_{AB}$. Similarly $BR=CR=m_{BC}$ and $CT=AT=m_{CA}$.
+
+\emph{Step 2: the vertices near the centres.} $Q$ is the intersection of two tangents to circle $B$ (namely $\ell_{AB}$ and $\ell_{CB}$), so its two tangent segments to circle $B$ are equal; call this length $t_B$. Let $L_{XY}=\sqrt{XY^2-r^2}$ be the tangent length from $X$ to circle $Y$ (so $L_{AB}=L_{BA}$, etc.). Along $\ell_{AB}$ the point of tangency with circle $B$ is at distance $L_{AB}$ from $A$, and $Q$ lies between $A$ and this point (the two tangents $\ell_{AB}$, $\ell_{CB}$ meet in front of circle $B$, inside the triangle); thus $AQ=L_{AB}-t_B$ and likewise $CQ=L_{CB}-t_B$. In the same way $BU=L_{BA}-t_A$, $CU=L_{CA}-t_A$ and $AS=L_{AC}-t_C$, $BS=L_{BC}-t_C$.
+
+\emph{Step 3: the side lengths.} On each line the points lie in the order centre, midpoint vertex, centre vertex, so
+\[PQ=AQ-AP=L_{AB}-t_B-m_{AB},\qquad UP=BU-BP=L_{AB}-t_A-m_{AB},\]
+\[RS=BS-BR=L_{BC}-t_C-m_{BC},\qquad QR=CQ-CR=L_{BC}-t_B-m_{BC},\]
+\[TU=CU-CT=L_{CA}-t_A-m_{CA},\qquad ST=AS-AT=L_{CA}-t_C-m_{CA}.\]
+Therefore
+\[(PQ+RS+TU)-(QR+ST+UP)=(t_A-t_B)+(t_B-t_C)+(t_C-t_A)=0,\]
+which proves $PQ+RS+TU=QR+ST+UP$. $\blacksquare$
+
+The congruence of the circles is used in Step 1 (mirror symmetry of $\ell_{AB}$ and $\ell_{BA}$) and in $L_{AB}=L_{BA}$.

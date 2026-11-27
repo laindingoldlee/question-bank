@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3643054_2025_georgia_tech_hsmc_proof_test__high_school_math_competition
+% Stable identity: aops-topic-3643054-q04
+A move is \emph{safe} if it leaves every layer stable; a player with no safe move must make an unsafe move and lose. So this is a normal-play game in which the last player to make a safe move wins, and layers are independent; we compute Sprague-Grundy values.
+
+The states of one layer that are stable: full $\{L,M,R\}$; $\{L,R\}$ (middle removed); $\{M,L\}$ or $\{M,R\}$; and $\{M\}$.
+\begin{itemize}
+\item $\{M\}$: removing $M$ empties the layer (unstable): no safe move, value $0$.
+\item $\{L,R\}$: removing either brick leaves one outer brick (unstable): value $0$.
+\item $\{M,L\}$: removing $L$ gives $\{M\}$ (value $0$); removing $M$ is unsafe. Value $\operatorname{mex}\{0\}=1$.
+\item Full layer: safe moves to $\{L,R\}$ (value $0$) or $\{M,L\},\{M,R\}$ (value $1$). Value $\operatorname{mex}\{0,1\}=2$.
+\end{itemize}
+The starting position has value $2\oplus2\oplus\cdots\oplus2$ ($n$ times), which is $2$ if $n$ is odd and $0$ if $n$ is even. Hence \textbf{Alice wins when $n$ is odd and Bob wins when $n$ is even.}
+
+(Explicitly: for even $n$, Bob copies Alice's move in a paired layer; for odd $n$, Alice first removes the middle brick of one layer, leaving a layer with no safe moves, and then copies Bob.)

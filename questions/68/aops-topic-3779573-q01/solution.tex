@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3779573_in_triangle_5_29_30_and_two_perpendiculars__find_area_of_bch
+% Stable identity: aops-topic-3779573-q01
+Since $\angle ABH=\angle ACH=90^\circ$, the points $B$ and $C$ lie on the circle with diameter $AH$, which is therefore the circumcircle of $ABC$, and $AH=2R$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,0),C=(8.4,28.8),H=(5,715/24);
+pair O=(A+H)/2; draw(circle(O,abs(H-O)),gray);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--H--C,blue); draw(A--H,dashed);
+draw((5,0)--(5,0.9)--(4.1,0.9)); pair u=unit(A-C),v=unit(H-C); draw(C+0.9*u--C+0.9*(u+v)--C+0.9*v);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$H$",H,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the law of cosines, $\cos A=\dfrac{25+900-841}{2\cdot5\cdot30}=\dfrac{7}{25}$, so $\sin A=\dfrac{24}{25}$ and $2R=\dfrac{BC}{\sin A}=\dfrac{29\cdot25}{24}=\dfrac{725}{24}$. Then
+\[BH=\sqrt{AH^2-AB^2}=\dfrac{\sqrt{725^2-120^2}}{24}=\dfrac{715}{24},\qquad CH=\sqrt{AH^2-AC^2}=\dfrac{\sqrt{725^2-720^2}}{24}=\dfrac{85}{24}.\]
+In the quadrilateral $ABHC$ the angles at $B$ and $C$ are right, so $\angle BHC=180^\circ-A$ and $\sin\angle BHC=\dfrac{24}{25}$. Hence
+\[[BCH]=\dfrac{1}{2}\cdot\dfrac{715}{24}\cdot\dfrac{85}{24}\cdot\dfrac{24}{25}=\dfrac{715\cdot85}{1200}=\boxed{\dfrac{2431}{48}}\approx50.65 .\]

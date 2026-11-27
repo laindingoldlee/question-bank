@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3686570_ac__ad__db_ad_angle_bisector_abbc__lithuania_mo_2006_ixx_p2
+% Stable identity: aops-topic-3686570-q01
+Let $\angle A=\angle C=\alpha$. Take $K$ on $AC$ with $AK=AD$; then $KC=AC-AD=DB$.
+
+By the angle bisector theorem $\dfrac{DB}{DC}=\dfrac{AB}{AC}$, so, using $AB=CB$,
+\[\dfrac{CK}{CD}=\dfrac{DB}{DC}=\dfrac{CB}{CA}.\]
+Triangles $CKD$ and $CBA$ share the angle at $C$, so they are similar (SAS), and $\angle CKD=\angle CBA=180^\circ-2\alpha$. Hence $\angle AKD=2\alpha$.
+
+On the other hand triangle $ADK$ is isosceles with apex angle $\angle DAK=\dfrac{\alpha}{2}$, so $\angle AKD=90^\circ-\dfrac{\alpha}{4}$. Therefore $2\alpha=90^\circ-\dfrac{\alpha}{4}$, $\alpha=40^\circ$, and the angles are
+\[\boxed{\angle A=\angle C=40^\circ,\quad \angle B=100^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), C=(4,0); pair B=(2,2*Tan(40));
+pair D=extension(A,A+dir(20),B,C);
+real ad=abs(D-A); pair K=(ad,0);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D,blue); draw(D--K,red);
+dot(D);dot(K);
+label("$A$",A,SW);label("$B$",B,N);label("$C$",C,SE);label("$D$",D,NE);label("$K$",K,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

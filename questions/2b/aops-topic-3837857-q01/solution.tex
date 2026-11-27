@@ -1,0 +1,40 @@
+% Source: https://artofproblemsolving.com/community/c4h3837857_sum_of_sq_of_distances_of_a_point_on_a_unit_circle_from_the_vertices_is_fixed
+% Stable identity: aops-topic-3837857-q01
+Place the circle at the origin of the complex plane, with $A_i$ represented by $a_i=\omega^{i}\zeta$, where $\omega=\cos\dfrac{2\pi}{n}+i\sin\dfrac{2\pi}{n}$ and $|\zeta|=1$, and $P$ by $p$ with $|p|=1$. Since $|a_i|=|p|=1$,
+\[PA_i^2=|p-a_i|^2=(p-a_i)(\overline p-\overline{a_i})=2-p\,\overline{a_i}-\overline p\,a_i .\]
+Summing over $i$,
+\[\sum_{i=1}^nPA_i^2=2n-p\,\overline{\sum a_i}-\overline p\sum a_i .\]
+But $\displaystyle\sum_{i=1}^na_i=\zeta\omega\left(1+\omega+\cdots+\omega^{n-1}\right)=\zeta\omega\cdot\dfrac{\omega^n-1}{\omega-1}=0$ because $\omega^n=1$ and $\omega\ne1$ for $n\ge2$. Hence
+\[\sum_{i=1}^nPA_i^2=\boxed{2n},\]
+independent of $P$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray);
+draw((0.2079,-0.9781)--(0.8944,-0.4473)--(0.9074,0.4204)--(0.2371,0.9715)--(-0.6117,0.7911)--(-0.9999,0.0150)--(-0.6351,-0.7724)--cycle);
+draw((-0.1736,0.9848)--(0.2079,-0.9781),red);
+dot((0.2079,-0.9781));
+label("$A_{1}$",(0.2079,-0.9781),(0.208,-0.978));
+draw((-0.1736,0.9848)--(0.8944,-0.4473),red);
+dot((0.8944,-0.4473));
+label("$A_{2}$",(0.8944,-0.4473),(0.894,-0.447));
+draw((-0.1736,0.9848)--(0.9074,0.4204),red);
+dot((0.9074,0.4204));
+label("$A_{3}$",(0.9074,0.4204),(0.907,0.420));
+draw((-0.1736,0.9848)--(0.2371,0.9715),red);
+dot((0.2371,0.9715));
+label("$A_{4}$",(0.2371,0.9715),(0.237,0.971));
+draw((-0.1736,0.9848)--(-0.6117,0.7911),red);
+dot((-0.6117,0.7911));
+label("$A_{5}$",(-0.6117,0.7911),(-0.612,0.791));
+draw((-0.1736,0.9848)--(-0.9999,0.0150),red);
+dot((-0.9999,0.0150));
+label("$A_{6}$",(-0.9999,0.0150),(-1.000,0.015));
+draw((-0.1736,0.9848)--(-0.6351,-0.7724),red);
+dot((-0.6351,-0.7724));
+label("$A_{7}$",(-0.6351,-0.7724),(-0.635,-0.772));
+dot((-0.1736,0.9848)); label("$P$",(-0.1736,0.9848),N); dot((0,0)); label("$O$",(0,0),SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

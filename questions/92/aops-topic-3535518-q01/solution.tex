@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3535518_serving_some_good_tea
+% Stable identity: aops-topic-3535518-q01
+Measure the amount of pure tea in "percent-litres", so the pot initially contains $T_0=m$ units, and a volume $V\le1$ containing $T$ units has concentration $c=\dfrac{T}{V}$ percent.
+
+\emph{A strategy.} Keep the pot full: repeatedly serve a tiny volume $dv$ and refill with $dv$ of water. Then $dT=-c\,dv=-T\,dv$, so $T=m e^{-v}$ after serving $v$ litres. The concentration reaches $n\%$ when $v=\ln\dfrac {m}{n}$. At that moment the pot holds $1$ litre of tea of concentration exactly $n\%$; serve all of it. Total: $1+\ln\dfrac {m}{n}$ litres.
+
+\emph{Optimality.} Serving only happens while $c\ge n$, i.e. while $V\le\dfrac {T}{n}$; also $V\le1$. When a volume $dS$ is served, $dT=-c\,dS=-\dfrac{T}{V}dS$, so
+\[dS=V\cdot\dfrac{-dT}{T}\le\min\!\left(1,\dfrac {T}{n}\right)\dfrac{-dT}{T}.\]
+Adding water does not change $T$, and $T$ only decreases while serving, from $m$ to some final value $\ge0$. Hence
+\[S\le\int_0^{m}\min\!\left(1,\dfrac {T}{n}\right)\dfrac{dT}{T}=\int_n^m\dfrac{dT}{T}+\int_0^n\dfrac{dT}{n}=\ln\dfrac {m}{n}+1 .\]
+So the maximum is $\boxed{1+\ln\dfrac{m}{n}}$ litres.

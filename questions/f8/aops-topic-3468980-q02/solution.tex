@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3468980_tricky_triangle_area_problem
+% Stable identity: aops-topic-3468980-q02
+Take $O=(0,0)$, $M=(0,-d)$, the circle $x^2+y^2=1$.
+
+$B=\left(\sqrt{1-d^2},-d\right)$. For $A=(u,u-d)$ with $u>0$: $u^2+(u-d)^2=1$, i.e. $2u^2-2du+d^2-1=0$, whose positive root is
+\[u=\dfrac{d+\sqrt{2-d^2}}{2},\qquad u-d=\dfrac{\sqrt{2-d^2}-d}{2}\ge0 \quad(\text{since }d<1).\]
+Then
+\[[AOB]=\dfrac{1}{2}\left|x_Ay_B-x_By_A\right|=\dfrac{1}{2}\left(du+\sqrt{1-d^2}\,(u-d)\right),\]
+because both terms $du$ and $\sqrt{1-d^2}(u-d)$ are nonnegative. Substituting,
+\[\boxed{[AOB]=\dfrac{d^2+d\sqrt{2-d^2}+\sqrt{1-d^2}\left(\sqrt{2-d^2}-d\right)}{4}}.\]
+Checks: $d=\dfrac{1}{2}$ gives $\dfrac{1+\sqrt7+\sqrt{21}-\sqrt3}{16}$ (part 1); $d=0$ gives $\dfrac{\sqrt2}{4}=\dfrac{1}{2}\sin45^\circ$, as it should since then $M=O$ and $\angle AOB=45^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real d=0.3; pair O=(0,0), M=(0,-d), B=(sqrt(1-d*d),-d); real u=(d+sqrt(2-d*d))/2; pair A=(u,u-d);
+draw(unitcircle); fill(A--O--B--cycle,lightgray); draw(A--O--B--cycle);
+draw(M--A,dashed); draw(M--B,dashed); draw(O--M,dotted);
+dot(O);dot(M);dot(A);dot(B);
+label("$O$",O,NW); label("$M$",M,SW); label("$A$",A,NE); label("$B$",B,SE); label("$d$",(0,-d/2),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

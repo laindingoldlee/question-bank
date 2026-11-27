@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3684132_2_equilaterals_and_another_triangle__2023_kazakstan_juniors_regional_8th_p4
+% Stable identity: aops-topic-3684132-q01
+Coordinates: $C=(0,0)$, $A=(2a,0)$, $B=(0,2b)$, so $M=(a,0)$, $L=(0,b)$, $N=(a,b)$. The equilateral triangle on $AM$ outside $ABC$ (below the $x$-axis) has apex $C_1=\left(\dfrac{3a}{2},-\dfrac{\sqrt3}{2}a\right)$, and the one on $BL$ (left of the $y$-axis) has apex $C_2=\left(-\dfrac{\sqrt3}{2}b,\dfrac{3b}{2}\right)$. Then
+\[\vec u=\vec{C_1N}=\left(-\dfrac {a}{2},\ b+\dfrac{\sqrt3}{2}a\right),\qquad \vec v=\vec{C_2N}=\left(a+\dfrac{\sqrt3}{2}b,\ -\dfrac {b}{2}\right).\]
+We get
+\[|\vec u|^2=|\vec v|^2=a^2+b^2+\sqrt3\,ab,\qquad \vec u\cdot\vec v=-\dfrac{1}{2}\left(a^2+b^2+\sqrt3\,ab\right).\]
+So $NC_1=NC_2$ and $\cos\angle C_1NC_2=-\dfrac{1}{2}$, i.e. $\angle C_1NC_2=120^\circ$. Triangle $C_1NC_2$ is isosceles with apex angle $120^\circ$, so its base angles are
+\[\angle NC_1C_2=\boxed{30^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=2, b=1.4;
+pair C=(0,0), A=(2a,0), B=(0,2b), M=(a,0), L=(0,b), Nn=(a,b);
+pair C1=(1.5a,-sqrt(3)/2*a), C2=(-sqrt(3)/2*b,1.5b);
+draw(A--B--C--cycle);
+draw(A--C1--M,gray); draw(B--C2--L,gray);
+draw(Nn--C1,red); draw(Nn--C2,red); draw(C1--C2,blue);
+dot(A);dot(B);dot(C);dot(M);dot(L);dot(Nn);dot(C1);dot(C2);
+label("$A$",A,E); label("$B$",B,N); label("$C$",C,SW); label("$M$",M,N); label("$L$",L,E); label("$N$",Nn,NE); label("$C_1$",C1,S); label("$C_2$",C2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

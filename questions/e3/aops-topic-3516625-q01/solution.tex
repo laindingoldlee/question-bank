@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3516625_combinatorics
+% Stable identity: aops-topic-3516625-q01
+\textbf{Answer:} $n=1$ and every $n\ge4$.
+
+\textbf{$n=1$:} three non-collinear points.
+
+\textbf{$n=2,3$ are impossible.} If $M$ generates at least one plane but not all its points lie in that plane, then $M$ contains four points not in a common plane. Any three of them are non-collinear (otherwise all four would be coplanar), and the four planes through the four triples are distinct (two triples share only two points, and a plane through all four points does not exist). So $M$ generates at least $4$ planes. Hence $M$ generates $1$ plane (all points coplanar, not all collinear), $0$ planes (all collinear) or at least $4$.
+
+\textbf{Every $n=k+2\ge4$ ($k\ge2$) occurs.} Take $k$ points $A_1,\dots,A_k$ on a line $\ell$ and two points $P,Q$ such that the lines $PQ$ and $\ell$ are skew.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair L1=(-0.5,0), L2=(6.5,0);
+draw(L1--L2);
+pair[] A={(0.5,0),(2,0),(3.5,0),(5,0)};
+for(int i=0;i<4;++i){dot(A[i]); label("$A_"+string(i+1)+"$",A[i],S);}
+pair P=(2.5,2.4), Q=(4.6,-1.9);
+dot(P); dot(Q); label("$P$",P,N); label("$Q$",Q,S);
+draw(P--Q,dashed);
+for(int i=0;i<4;++i){draw(P--A[i],gray+0.4); draw(Q--A[i],gray+0.4);}
+label("$\ell$",L2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+A triple of non-collinear points is either $\{A_i,A_j,P\}$ (plane $(\ell,P)$), $\{A_i,A_j,Q\}$ (plane $(\ell,Q)$), or $\{A_i,P,Q\}$ (plane $\pi_i$ through the line $PQ$ and $A_i$). The planes $(\ell,P)$ and $(\ell,Q)$ are different, since otherwise $\ell$ and $PQ$ would be coplanar. The $\pi_i$ are distinct, because a plane containing $PQ$ and two of the $A_i$ contains $\ell$ as well; and no $\pi_i$ equals $(\ell,P)$ or $(\ell,Q)$ for the same reason. So exactly $k+2$ planes are generated.

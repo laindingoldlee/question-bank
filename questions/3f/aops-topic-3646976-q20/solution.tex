@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3646976_2024_smt_guts_round_7_9__stanford_math_tournament
+% Stable identity: aops-topic-3646976-q20
+Stretch horizontally by $\dfrac{1}{3}$: with $u=\dfrac {x}{3}$ the ellipse becomes the unit circle $u^2+y^2=1$ and the line becomes $y=3\sqrt7\,u+4$; all areas are divided by $3$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph; real s=sqrt(7);
+path ell=scale(3,1)*unitcircle;
+fill(ell,rgb(0.85,0.9,1));
+pair[] X=intersectionpoints(ell,(-4,-4*s+4)--(1,s+4));
+draw(ell,linewidth(1)); draw((-2.2,-2.2*s+4)--(0.2,0.2*s+4),red);
+draw((-3.5,0)--(3.5,0),gray,Arrow); draw((0,-1.4)--(0,2.6),gray,Arrow);
+dot(X[0]); dot(X[1]);
+label("$y=\sqrt7x+4$",(0.15,0.2*s+4),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The distance from the origin to $3\sqrt7u-y+4=0$ is $\dfrac{4}{\sqrt{63+1}}=\dfrac{1}{2}$. A chord at distance $\dfrac{1}{2}$ from the centre of a unit circle subtends a central angle of $120^\circ$, so the smaller segment has area
+\[\dfrac{\pi}{3}-\dfrac{1}{2}\sin120^\circ=\dfrac{\pi}{3}-\dfrac{\sqrt3}{4},\]
+and the larger has area $\pi-\left(\dfrac{\pi}{3}-\dfrac{\sqrt3}{4}\right)=\dfrac{2\pi}{3}+\dfrac{\sqrt3}{4}$. Scaling back by $3$, the larger region of the ellipse has area $\boxed{2\pi+\dfrac{3\sqrt3}{4}}$.

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3635785_discussing_sides_and_angles_of_quad__2001_germany_r2_94
+% Stable identity: aops-topic-3635785-q01
+Three equal sides of a quadrilateral are consecutive, so name the quadrilateral $PQRS$ with $PQ=QR=RS=1$ and $SP=d$. The angles between the equal sides are those at $Q$ and $R$.
+
+\textbf{$B$ is true, and so is $D$ about $B$.} Suppose $\angle Q=\angle R$. The reflection in the perpendicular bisector of $QR$ swaps $Q$ and $R$; since $\angle Q=\angle R$ it maps ray $QP$ to ray $RS$, and since $QP=RS$ it maps $P$ to $S$. So the quadrilateral is symmetric, $\angle P=\angle S$, and $PS\parallel QR$. It is an isosceles trapezoid (or a rectangle), which has a circumcircle.
+
+\textbf{$C$ is true, but $D$ about $C$ is false.} By the symmetry $P\leftrightarrow S$, $Q\leftrightarrow R$ it is enough to treat $\angle P=\angle R=\gamma$. Triangle $QRS$ is isosceles with apex angle $\gamma$, so $QS=2\sin\dfrac{\gamma}{2}$ and $\angle RSQ=\angle RQS=90^\circ-\dfrac{\gamma}{2}$. The law of sines in triangle $PQS$ gives
+\[\sin\angle PSQ=\dfrac{PQ\sin\gamma}{QS}=\dfrac{\sin\gamma}{2\sin\dfrac{\gamma}{2}}=\cos\dfrac{\gamma}{2},\]
+so $\angle PSQ=90^\circ-\dfrac{\gamma}{2}$ or $90^\circ+\dfrac{\gamma}{2}$. In the second case $\angle S=\angle PSQ+\angle QSR=180^\circ$, impossible for a convex quadrilateral. Hence $\angle PSQ=90^\circ-\dfrac{\gamma}{2}$, then $\angle PQS=180^\circ-\gamma-\left(90^\circ-\dfrac{\gamma}{2}\right)=90^\circ-\dfrac{\gamma}{2}$ as well, so $PS=PQ=1$. All four sides are equal: the quadrilateral is a rhombus, and its other two angles are equal. But a rhombus that is not a square (for example with angles $60^\circ$ and $120^\circ$) has no circumcircle, since its opposite angles do not add up to $180^\circ$.
+
+\textbf{$A$ is false, and so is $D$ about $A$.} Take $\angle R=60^\circ$, so $QRS$ is equilateral and $QS=1$. Choose $P$ so that triangle $PQS$ is isosceles with $QP=QS=1$ and $\angle PQS=20^\circ$. Then $\angle QPS=\angle QSP=80^\circ$, and the angles of $PQRS$ are
+\[\angle P=80^\circ,\quad\angle Q=20^\circ+60^\circ=80^\circ,\quad\angle R=60^\circ,\quad\angle S=80^\circ+60^\circ=140^\circ .\]
+It is convex, three sides are equal and $\angle P=\angle Q$, but $\angle R\ne\angle S$. It also has no circumcircle, since $\angle P+\angle R=140^\circ\ne180^\circ$.
+
+\textbf{Summary:} $A$ false, $B$ true, $C$ true; $D$ about $A$ false, about $B$ true, about $C$ false.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair Q=(0,0), R=(1,0), Sp=(0.5,sqrt(3)/2); pair P=Q+dir(80);
+draw(P--Q--R--Sp--cycle); draw(Q--Sp,dashed);
+label("$P$",P,NW); label("$Q$",Q,SW); label("$R$",R,SE); label("$S$",Sp,NE);
+label("$80^\circ$",P,4*dir(-60)); label("$80^\circ$",Q,5*dir(70)); label("$60^\circ$",R,3.5*dir(150)); label("$140^\circ$",Sp,5*dir(-140));
+label("$1$",(Q+R)/2,S); label("$1$",(R+Sp)/2,E); label("$1$",(P+Q)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

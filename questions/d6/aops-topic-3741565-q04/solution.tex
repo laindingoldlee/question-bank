@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3741565_2012_omk_sulong_part_a_malaysia_seniors
+% Stable identity: aops-topic-3741565-q04
+The triangle inequality gives $10<d<70$. A triangle is obtuse exactly when the square of its longest side exceeds the sum of the squares of the other two.
+\begin{itemize}
+\item If $40$ is the longest side ($d\le40$): $1600>900+d^2$, so $d^2<700$, i.e.\ $d\le26$. Values $11,\ldots,26$: $16$ values.
+\item If $d$ is the longest side ($d>40$): $d^2>2500$, so $d\ge51$. Values $51,\ldots,69$: $19$ values.
+\end{itemize}
+In total $16+19=\boxed{35}$ values.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(40,0); real d=20; real x=(40^2+30^2-d^2)/(2*40); pair A=(x,sqrt(30^2-x^2));
+draw(A--B--C--cycle);
+label("$30$",(A+B)/2,NW);label("$d$",(A+C)/2,NE);label("$40$",(B+C)/2,S);
+label("obtuse angle here when $d\le 26$",A,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

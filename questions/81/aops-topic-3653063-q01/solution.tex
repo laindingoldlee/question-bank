@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3653063_2024_smmt_tiebreaker_p1_summer_mission_math_tournament
+% Stable identity: aops-topic-3653063-q01
+After visiting $(3,5)$ the best he can do is go straight to $(-4,-4)$, a distance $\sqrt{7^2+9^2}=\sqrt{130}$.
+
+Before that he goes from $A=(10,15)$ to a point $T$ on $y=x$ and then to $B=(3,5)$; both $A$ and $B$ lie above the line. Reflecting $A$ in $y=x$ gives $A'=(15,10)$, and $AT+TB=A'T+TB\ge A'B=\sqrt{12^2+5^2}=13$, with equality when $T$ is where segment $A'B$ crosses $y=x$, namely $T=\left(\dfrac{45}{7},\dfrac{45}{7}\right)$.
+
+The minimum is $13+\sqrt{130}$, so $a+b=\boxed{143}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw((-5,0)--(16,0),gray,Arrow); draw((0,-5)--(0,16),gray,Arrow);
+draw((-5,-5)--(16,16));
+pair A=(10,15),Ap=(15,10),B=(3,5),D=(-4,-4),T=(45/7,45/7);
+draw(A--T--B--D,red+linewidth(0.8)); draw(Ap--T,dashed);
+dot(A);dot(Ap);dot(B);dot(D);dot(T);
+label("$(10,15)$",A,N);label("$(15,10)$",Ap,E);label("$(3,5)$",B,N);label("$(-4,-4)$",D,E);label("$T$",T,SE);
+label("$y=x$",(16,16),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3679970_20th_pmo_qs_iii_4__doubleangle_trig_identities
+% Stable identity: aops-topic-3679970-q01
+Let $a=\tan x$; then $\tan y=3a$, and $a>0$. Using $\sin2\theta=\dfrac{2\tan\theta}{1+\tan^2\theta}$,
+\[\dfrac{\sin2x}{\sin2y}=\dfrac{\dfrac{2a}{1+a^2}}{\dfrac{6a}{1+9a^2}}=\dfrac{1+9a^2}{3\left(1+a^2\right)}=\dfrac{3}{4},\]
+so $4+36a^2=9+9a^2$ and $a^2=\dfrac{5}{27}$. Using $\tan2\theta=\dfrac{2\tan\theta}{1-\tan^2\theta}$,
+\[\dfrac{\tan2x}{\tan2y}=\dfrac{\dfrac{2a}{1-a^2}}{\dfrac{6a}{1-9a^2}}=\dfrac{1-9a^2}{3\left(1-a^2\right)}=\dfrac{1-\dfrac{5}{3}}{3\cdot\dfrac{22}{27}}=\dfrac{-\dfrac{2}{3}}{\dfrac{22}{9}}=\boxed{-\dfrac{3}{11}}.\]
+(The value is negative because $\tan y=3a=\sqrt{\dfrac{5}{3}}>1$, so $2y>\dfrac{\pi}{2}$ and $\tan2y<0$, while $\tan2x>0$.)
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.2,0)--(1.2,0)); draw((0,-0.3)--(0,1.2));
+real x=degrees(atan(sqrt(5/27))), y=degrees(atan(sqrt(5/3)));
+draw((0,0)--dir(x),blue); draw((0,0)--dir(y),red);
+draw((1,0)--(1,tan(radians(x))),blue+dashed); draw((1,0)--(1,tan(radians(y))),red+dashed);
+label("$x$",0.35*dir(x/2),blue); label("$y$",0.42*dir(x+(y-x)/2),red);
+label("$\tan x$",(1,tan(radians(x))/2),E,blue); label("$\tan y$",(1,tan(radians(y))-0.15),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

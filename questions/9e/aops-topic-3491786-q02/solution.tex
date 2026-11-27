@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3491786_farml_2018__team_event_10_problems
+% Stable identity: aops-topic-3491786-q02
+\textbf{Form of $f(n)$.} The digits of such a number can only be $1,2,4,5,8$ (others bring a prime $3$ or $7$, or a $0$). To minimise, use as few digits as possible and then arrange them in increasing order; $1$s only add digits. We need exactly $n$ fives (each $5$ contributes one factor $5$), and digits from $\{2,4,8\}$ with exponents of $2$ summing to $n$; the fewest is $\left\lceil\dfrac {n}{3}\right\rceil$ digits. Among choices with that many digits, the smallest sorted string is:
+\begin{itemize}
+\item $n=3k$: $k$ eights;
+\item $n=3k+1$: one $2$ and $k$ eights (beats $4,4$ and $k-1$ eights, since it starts with $2$);
+\item $n=3k+2$: one $4$ and $k$ eights (the only option with $k+1$ digits).
+\end{itemize}
+So $f(n)$ is: (a leading $2$ if $n\equiv1$, a leading $4$ if $n\equiv2\pmod3$), then $n$ fives, then $\left\lfloor\dfrac {n}{3}\right\rfloor$ eights.
+
+\textbf{Last three digits.} For $n\ge18$ there are at least $6$ eights, so every $f(n)\equiv888\pmod{1000}$. There are $2018-18+1=2001$ terms, so the sum is $\equiv2001\cdot888\equiv1\cdot888=\boxed{888}\pmod{1000}$.

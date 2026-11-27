@@ -1,0 +1,37 @@
+% Source: https://artofproblemsolving.com/community/c4h3487808_tangent_circlesrandom_circle_condition
+% Stable identity: aops-topic-3487808-q01
+Let $O_1,O_2$ be the centres of the circles $(ABO)$ and $(COD)$. Both circles pass through $O$, so they are tangent at $O$ and $O_1,O,O_2$ are collinear. $O_1$ lies on the perpendicular bisector of $AB$, which passes through $O$, and similarly $O_2$ on that of $CD$; so these perpendicular bisectors coincide and $AB\parallel CD$. Thus $ABCD$ is an isosceles trapezoid, $BC=DA$.
+
+Let the chords $AB$, $BC=DA$, $CD$ subtend central angles $2\alpha$, $2\delta$, $2\gamma$, with $\sin\alpha=\dfrac{AB}{2R}=\dfrac{1}{6}$. In the isosceles triangle $AO_1O$ ($O_1A=O_1O$), $\angle AOO_1=\alpha$, so $\angle AO_1O=180^\circ-2\alpha$. In the isosceles triangle $AOD$, $\angle ADO=90^\circ-\delta$.
+
+\textbf{Case 1: $AB$ and $CD$ on opposite sides of $O$.} Then $2\alpha+4\delta+2\gamma=360^\circ$. The points $A,O_1,O,D$ are concyclic. If $O_1$ and $D$ are on opposite sides of line $AO$, then $\angle AO_1O+\angle ADO=180^\circ$, giving $\delta=90^\circ-2\alpha$; if on the same side, $\angle AO_1O=\angle ADO$ gives $\delta=2\alpha-90^\circ<0$, impossible. So $\delta=90^\circ-2\alpha$ and $2\gamma=360^\circ-2\alpha-4\delta=6\alpha$, i.e. $\gamma=3\alpha$. Then
+\[CD=12\sin3\alpha=12\left(3\cdot\dfrac{1}{6}-4\cdot\dfrac{1}{216}\right)=\dfrac{52}{9}>2,\]
+as required.
+
+\textbf{Case 2: $AB$ and $CD$ on the same side of $O$.} Then the arc $CD$ through the far side is $360^\circ-2\gamma$ and $2\alpha+4\delta+360^\circ-2\gamma=360^\circ$, so $\gamma=\alpha+2\delta$. The same angle argument gives $\delta=90^\circ-2\alpha$ (the other subcase is again impossible), so $\gamma=180^\circ-3\alpha>90^\circ$, impossible for the half-angle of a chord. So Case 1 holds.
+
+\textbf{Area.} Splitting $ABCD$ into the four triangles at $O$,
+\[[ABCD]=\dfrac{R^2}{2}\left(\sin2\alpha+\sin6\alpha+2\sin(180^\circ-4\alpha)\right)=18\left(\sin2\alpha+\sin6\alpha+2\sin4\alpha\right).\]
+With $\sin\alpha=\dfrac{1}{6}$, $\cos\alpha=\dfrac{\sqrt{35}}{6}$: $\sin2\alpha=\dfrac{\sqrt{35}}{18}$, $\cos2\alpha=\dfrac{17}{18}$, $\sin4\alpha=\dfrac{17\sqrt{35}}{162}$, $\cos4\alpha=\dfrac{127}{162}$, $\sin6\alpha=\sin4\alpha\cos2\alpha+\cos4\alpha\sin2\alpha=\dfrac{416\sqrt{35}}{2916}=\dfrac{104\sqrt{35}}{729}$. Hence
+\[[ABCD]=\sqrt{35}+\dfrac{208\sqrt{35}}{81}+\dfrac{34\sqrt{35}}{9}=\dfrac{(81+208+306)\sqrt{35}}{81}=\dfrac{595\sqrt{35}}{81},\]
+and $p+q+r=595+35+81=\boxed{711}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real R=6; pair O=(0,0);
+pair A=(-1,sqrt(35)), B=(1,sqrt(35)), C=(26/9,-8*sqrt(35)/9), D=(-26/9,-8*sqrt(35)/9);
+pair O1=(0,18/sqrt(35)), O2=(0,-36/(2*8*sqrt(35)/9));
+draw(circle(O,R));
+draw(circle(O1,abs(O1-O)),blue);
+draw(circle(O2,abs(O2-O)),red);
+// circle through A, O, D
+pair m1=(A+O)/2, m2=(D+O)/2; pair d1=rotate(90)*(A-O), d2=rotate(90)*(D-O);
+pair Kc=extension(m1,m1+d1,m2,m2+d2); draw(circle(Kc,abs(Kc-O)),dashed+deepgreen);
+draw(A--B--C--D--cycle,black+0.9);
+dot(O);dot(O1);dot(O2);dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,SE); label("$D$",D,SW);
+label("$O$",O,E); label("$O_1$",O1,E); label("$O_2$",O2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

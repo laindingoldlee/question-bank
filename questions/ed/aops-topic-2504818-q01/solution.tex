@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h2504818_ahbc_wanted_orthocenter__bac45o_acute_2006_polish_jmo_r2_p3
+% Stable identity: aops-topic-2504818-q01
+Let $BE$ and $CF$ be altitudes, with $E$ on $AC$ and $F$ on $AB$; they meet at $H$ (inside the triangle, since it is acute).
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), C=(2.5,2.5);
+pair Fp=(C.x,0);
+pair Ep=dot(B,C)/dot(C,C)*C;
+pair H=extension(B,Ep,C,Fp);
+draw(A--B--C--cycle);
+draw(B--Ep,blue); draw(C--Fp,blue); draw(A--H,red+linewidth(0.9)); draw(B--C,red+linewidth(0.9));
+draw(Ep+0.22*unit(A-Ep)--Ep+0.22*unit(A-Ep)+0.22*unit(B-Ep)--Ep+0.22*unit(B-Ep));
+draw(Fp+(-0.22,0)--Fp+(-0.22,0.22)--Fp+(0,0.22));
+dot(H);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$E$",Ep,NW); label("$F$",Fp,S); label("$H$",H,dir(30));
+label("$45^\circ$",A,dir(22)*3.6);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In the right triangle $ABE$ (right angle at $E$), $\angle BAE=45^\circ$, so $\angle ABE=45^\circ$ and $AE=BE$.
+
+Compare the right triangles $AEH$ and $BEC$ (both with a right angle at $E$):
+\begin{itemize}
+\item $AE=BE$;
+\item $\angle EAH=\angle CAH=90^\circ-\angle C$, because $AH$ is perpendicular to $BC$ (it lies on the third altitude);
+\item $\angle EBC=90^\circ-\angle C$, from the right triangle $BEC$.
+\end{itemize}
+So the triangles are congruent (ASA), and $AH=BC$. $\blacksquare$
+
+(Equivalently, $AH=2R\cos A$ and $BC=2R\sin A$, which are equal exactly when $A=45^\circ$.)

@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3585371_graph_fe_hhmo_2025_12
+% Stable identity: aops-topic-3585371-q01
+\textbf{Step 1: $f(n+3)=f(n)+3$.} Indeed $f(n+3)=f\left(f^3(n)\right)=f^3\left(f(n)\right)=f(n)+3$. So $f(n)=n+c_r$ where $r\in\{0,1,2\}$ is the residue of $n$ modulo $3$ and $c_r$ are integer constants.
+
+\textbf{Step 2: residues.} $f$ induces a map $\sigma$ on residues mod $3$, $\sigma(r)\equiv r+c_r$, and $f^3(n)=n+3$ forces $\sigma^3=\mathrm{id}$ and
+\[c_r+c_{\sigma(r)}+c_{\sigma^2(r)}=3\quad\text{for each }r .\]
+If $\sigma$ were the identity, each $c_r\equiv0\pmod3$ and $3c_r=3$, impossible. So $\sigma$ is a $3$-cycle and $c_0+c_1+c_2=3$, with either all $c_r\equiv1\pmod3$ ($\sigma:r\mapsto r+1$) or all $c_r\equiv2\pmod3$ ($\sigma:r\mapsto r-1$). Conversely every such choice gives a solution, provided $f$ takes positive values, i.e. $1+c_1\ge1$, $2+c_2\ge1$, $3+c_0\ge1$: $c_1\ge0$, $c_2\ge-1$, $c_0\ge-2$.
+
+\textbf{Step 3: the cases.} With all $c_r\equiv1$: $c_1,c_2\in\{1,4,\dots\}$, $c_0\in\{-2,1,4,\dots\}$, sum $3$: $(c_0,c_1,c_2)=(1,1,1),(-2,4,1),(-2,1,4)$. With all $c_r\equiv2$: $c_1\in\{2,5,\dots\}$, $c_2,c_0\in\{-1,2,\dots\}$, sum $3$: $(c_0,c_1,c_2)=(-1,2,2),(2,2,-1),(-1,5,-1)$.
+
+Since $100\equiv1\pmod3$, $f(100)=100+c_1$ with $c_1\in\{1,4,2,5\}$, giving the values $101,102,104,105$, all attained. Their sum is $\boxed{412}$.

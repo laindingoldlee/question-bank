@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3681536_cd__ad_bc_iff_ced__90o__when_dab__cba_2025_alberta_hs_mc_r2_p5
+% Stable identity: aops-topic-3681536-q01
+Let $\alpha=\angle DAB=\angle CBA$. Let $F$ be the point on ray $CD$ with $CF=CB$. Since $CE$ bisects $\angle BCF$ and $CB=CF$, triangles $CBE$ and $CFE$ are congruent (SAS), so
+\[\angle CFE=\angle CBE=\alpha,\qquad \angle CEF=\angle CEB .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0); real al=72;
+pair D=A+2*dir(al); pair C=B+2.61174*dir(180-al);
+pair u=unit(B-C),v=unit(D-C); pair w=u+v; pair Ep=extension(C,C+w,A,B);
+pair F=C+length(B-C)*unit(D-C);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(C--Ep,blue); draw(D--Ep,red); draw(Ep--F,dashed);
+dot(Ep);dot(F);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,S);label("$F$",F,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{(a)} Since $A,E,B$ are collinear and $D,C$ lie on the same side of $AB$, $\angle AED+\angle DEC+\angle CEB=180^\circ$, so $\angle AED+\angle CEB=90^\circ$. In particular $\angle CEF=\angle CEB<90^\circ=\angle CED$, so ray $EF$ lies strictly inside $\angle CED$ and $F$ lies on segment $CD$. Then
+\[\angle DEF=\angle DEC-\angle CEF=90^\circ-\angle CEB=\angle AED .\]
+Now apply the law of sines in triangles $DEF$ and $DEA$, which share $DE$; their angles at $F$ and $A$ are $180^\circ-\alpha$ and $\alpha$, with equal sines:
+\[DF=\dfrac{DE\sin\angle DEF}{\sin(180^\circ-\alpha)}=\dfrac{DE\sin\angle AED}{\sin\alpha}=DA .\]
+Hence $CD=CF+FD=CB+AD$.
+
+\textbf{(b)} Now $CD=AD+BC$, so $F$ lies on segment $CD$ with $FD=CD-CB=AD$. In triangles $DEF$ and $DEA$ we have $DF=DA$, the common side $DE$, and $\angle DFE=180^\circ-\alpha$, $\angle DAE=\alpha$. By the law of sines,
+\[\sin\angle DEF=\dfrac{DF\sin\angle DFE}{DE}=\dfrac{DA\sin\alpha}{DE}=\sin\angle DEA,\]
+so either $\angle DEF=\angle DEA$ or $\angle DEF+\angle DEA=180^\circ$. In the second case the angle sums of the two triangles give $\angle FDE+\angle ADE=\bigl(180^\circ-(180^\circ-\alpha)-\angle DEF\bigr)+\bigl(180^\circ-\alpha-\angle DEA\bigr)=180^\circ-180^\circ=0$, which is impossible. So $\angle DEF=\angle DEA$.
+
+The rays $ED$, $EF$, $EC$ lie in this order inside the straight angle $AEB$ (as $F$ is on segment $DC$), so
+\[180^\circ=\angle AED+\angle DEF+\angle FEC+\angle CEB=2\angle DEF+2\angle FEC=2\angle DEC,\]
+and $\angle CED=90^\circ$.

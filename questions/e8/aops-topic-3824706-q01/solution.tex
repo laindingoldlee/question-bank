@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3824706_a_nice_number_theory_problem
+% Stable identity: aops-topic-3824706-q01
+Work modulo the prime $p=1009>999$. The manager chooses a number $k\in\{0,1,\dots,1008\}$ uniformly at random and gives employee $E_i$ the share
+\[s_i\equiv N+k\,i\pmod{1009},\qquad 0\le s_i\le1008\qquad(i=1,2,3,4).\]
+(Geometrically: the points $(i,s_i)$ lie on a ``line'' modulo $p$ whose value at $0$ is the code.)
+
+\textbf{Two employees suffice.} Employees $E_i,E_j$ ($i\ne j$) know $s_i-s_j\equiv k(i-j)\pmod p$. Since $0<|i-j|<p$ and $p$ is prime, $i-j$ is invertible mod $p$, so they recover $k\equiv(s_i-s_j)(i-j)^{-1}$, then $N\equiv s_i-ki\pmod p$; as $0\le N\le999<p$, this residue is the code itself.
+
+\textbf{One employee learns nothing.} Fix $i$ and a share value $s$. For each possible code $N$, the equation $N+ki\equiv s$ has exactly one solution $k\equiv(s-N)i^{-1}\pmod p$. Hence, for every code, every share value occurs with the same probability $\dfrac{1}{1009}$: the distribution of $s_i$ does not depend on $N$. So $E_i$'s share is consistent with all $1000$ codes equally and reveals nothing about the code or any of its digits.
+
+(This is the simplest case of Shamir's secret sharing: with a random polynomial of degree $t-1$ instead of a line, any $t$ shares determine the secret and any $t-1$ reveal nothing.)

@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3761779_2025_knmt_geometry_r2_upper_p5
+% Stable identity: aops-topic-3761779-q01
+\emph{Tangent lengths from $\omega$.} Let $R$ and $\rho$ be the radii of $\omega$ and $\Gamma$. The homothety at $A$ taking $\omega$ to $\Gamma$ sends a point $Q$ of $\omega$ to the second intersection $Q'$ of line $QA$ with $\Gamma$, with $AQ'=\dfrac{\rho}{R}AQ$. If the tangency is internal, $Q'$ lies between $A$ and $Q$; if external, $A$ lies between $Q$ and $Q'$. The power of $Q$ with respect to $\Gamma$ is $QA\cdot QQ'$, so the tangent length from $Q$ is
+\[t_Q=QA\sqrt{1\mp\dfrac{\rho}{R}}=k\cdot QA\]
+for a constant $k$ (with $k<1$ for internal and $k>1$ for external tangency). Hence $BX=7k$ and $CY=6k$, and $\dfrac{BX}{CY}=\dfrac{7}{6}$.
+
+\emph{Using $P$.} $P$ lies on both segments, and $PX=PY=\dfrac{5}{2}$ (the two tangents from $P$). So $BX=PB+\dfrac{5}{2}$ and $CY=PC+\dfrac{5}{2}$. The centre $O$ lies on the bisector of angle $XPY$, and angle $BPC$ is vertical to angle $XPY$, so line $OP$ bisects angle $BPC$ and meets $BC$ at a point $Q$ with $\dfrac{BQ}{QC}=\dfrac{PB}{PC}$.
+
+If $PB:PC=5:4$, say $PB=5s$, $PC=4s$, then $6\left(5s+\dfrac{5}{2}\right)=7\left(4s+\dfrac{5}{2}\right)$ gives $s=\dfrac{5}{4}$. If $PB:PC=4:5$, then $6\left(4s+\dfrac{5}{2}\right)=7\left(5s+\dfrac{5}{2}\right)$ gives $s<0$, which is impossible. Therefore $PB=\dfrac{25}{4}$ and
+\[BX=\dfrac{25}{4}+\dfrac{5}{2}=\boxed{\dfrac{35}{4}}.\]
+Then $k=\dfrac{BX}{7}=\dfrac{5}{4}>1$, so $\Gamma$ is externally tangent to $\omega$, with $\rho=\dfrac{9R}{16}$. Such a configuration exists (for example with $BC\approx7.60$, found numerically), as in the figure.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(7.600478,0), A=(4.655448,5.227504), Wc=(3.800239,1.302377), O=(5.136504,7.435388);
+real R=4.017214, rho=2.259683;
+pair P=(4.725345,4.090674), X=(6.615484,5.726943), Y=(3.287779,6.136010), Q=(4.222488,0);
+draw(circle(Wc,R),gray); draw(circle(O,rho),blue);
+draw(A--B--C--cycle);
+draw(B--X,red); draw(C--Y,red); draw(O--Q,dashed); draw(O--X,dotted); draw(O--Y,dotted);
+dot(A);dot(B);dot(C);dot(O);dot(P);dot(X);dot(Y);dot(Q);
+label("$A$",A,dir(-10)); label("$B$",B,SW); label("$C$",C,SE); label("$O$",O,N); label("$P$",P,W); label("$X$",X,NE); label("$Y$",Y,NW); label("$Q$",Q,S);
+label("$\omega$",Wc+R*dir(-60),SE); label("$\Gamma$",O+rho*dir(30),NE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

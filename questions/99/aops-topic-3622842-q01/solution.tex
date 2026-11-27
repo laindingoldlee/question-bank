@@ -1,0 +1,45 @@
+% Source: https://artofproblemsolving.com/community/c4h3622842_inimc_2024_ks3_a6
+% Stable identity: aops-topic-3622842-q01
+Let the angles of the triangle be $A,B,C$, the inradius $r$, and $s$ the semiperimeter. Then $\angle AED=\angle ABP=\dfrac {B}{2}$.
+
+\textbf{Step 1: lengths on $BC$.} Triangles $BDP$ and $BCP$ have the same angle $\dfrac {B}{2}$ at $B$ between the side $BP$ and the sides $BD$, $BC$, so $\dfrac{[BDP]}{[BCP]}=\dfrac{BD}{BC}$; similarly $\dfrac{[CEP]}{[CBP]}=\dfrac{CE}{CB}$. Choose the unit of length so that
+\[BC=57,\qquad BD=18,\qquad CE=36 .\]
+(Only the shape matters: at the end $\dfrac{[ABC]}{[BPC]}=\dfrac{2s}{BC}$ is a ratio.)
+
+\textbf{Step 2: $PB=PE$.} Reflect $E$ in the bisector $CP$ to $E'$ on $CB$, with $CE'=36$, so $BE'=21$. Then $\angle PE'B=180^\circ-\angle PE'C=180^\circ-\angle PEC=\angle PEA=\dfrac {B}{2}=\angle PBE'$, so triangle $PBE'$ is isosceles and the incircle's touch point $T$ on $BC$ (the foot from $P$) is the midpoint of $BE'$:
+\[s-b=BT=\dfrac{21}{2},\qquad s-c=CT=57-\dfrac{21}{2}=\dfrac{93}{2} .\]
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real a=57, b=378, c=342;
+pair B=(0,0), C=(a,0);
+real cb=(a^2+c^2-b^2)/(2a*c);
+pair A=c*(cb,sqrt(1-cb^2));
+pair I=(a*A+b*B+c*C)/(a+b+c);
+pair D=B+18*unit(A-B), Ee=C+36*unit(A-C);
+pair T=(I.x,0), Ep=(21,0), F=B+10.5*unit(A-B);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(circle(I,abs(I-T)),gray);
+draw(B--I--C,blue); draw(D--Ee,red);
+draw(I--Ep,dashed); draw(I--T,dotted); draw(I--F,dotted);
+clip(box((-22,-6),(62,50)));
+dot(B);dot(C);dot(I);dot(D);dot(Ee);dot(Ep);dot(T);dot(F);
+label("$B$",B,SW);label("$C$",C,SE);label("$P$",I,N);label("$D$",D,W);label("$E$",Ee,NE);
+label("$E'$",Ep,SE);label("$T$",T,S);label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The figure shows the part of the triangle near $BC$; vertex $A$ is far above.)
+
+\textbf{Step 3: the angle at $D$.} The touch point $F$ on $AB$ has $BF=s-b=\dfrac{21}{2}<18=BD$, so $F$ lies between $B$ and $D$ and $FD=18-\dfrac{21}{2}=\dfrac{15}{2}$. In triangle $ADE$, $\angle ADE=180^\circ-A-\dfrac {B}{2}$, so $\angle PDF=A+\dfrac {B}{2}=180^\circ-\left(\dfrac {B}{2}+C\right)$, and in the right triangle $PFD$:
+\[\tan\left(\dfrac {B}{2}+C\right)=-\dfrac{r}{FD}=-\dfrac{2r}{15}.\]
+Also $\tan\dfrac {B}{2}=\dfrac{r}{s-b}=\dfrac{2r}{21}$ and $\tan\dfrac {C}{2}=\dfrac{r}{s-c}=\dfrac{2r}{93}$, so
+\[\tan C=\dfrac{2\cdot\dfrac{2r}{93}}{1-\dfrac{4r^2}{8649}}=\dfrac{372r}{8649-4r^2}.\]
+The addition formula $\tan\left(\dfrac {B}{2}+C\right)=-\dfrac{2r}{15}$ becomes $15\left(\tan\dfrac {B}{2}+\tan C\right)+2r\left(1-\tan\dfrac {B}{2}\tan C\right)=0$, that is
+\[\dfrac{24r}{7}+\dfrac{372r}{8649-4r^2}\cdot\dfrac{315-4r^2}{21}=0\ \Longrightarrow\ 72\left(8649-4r^2\right)=-372\left(315-4r^2\right)\ \Longrightarrow\ r^2=\dfrac{61659}{148}.\]
+
+\textbf{Step 4: the area.} Let $x=s-a$, so $s=x+57$. Heron's formula in the form $r^2s=(s-a)(s-b)(s-c)$ gives
+\[\dfrac{61659}{148}(x+57)=\dfrac{21}{2}\cdot\dfrac{93}{2}\,x=\dfrac{1953}{4}x\ \Longrightarrow\ 10602x=61659\cdot57\ \Longrightarrow\ x=\dfrac{663}{2} .\]
+So $s=\dfrac{777}{2}$ (the sides are in the ratio $BC:CA:AB=57:378:342$). Finally $[ABC]=rs$ and $[BPC]=\dfrac{1}{2}r\cdot BC$, so
+\[[ABC]=[BPC]\cdot\dfrac{2s}{BC}=57\cdot\dfrac{777}{57}=\boxed{777}.\]

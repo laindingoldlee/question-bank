@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3744593_knmt_upper_geo_p5
+% Stable identity: aops-topic-3744593-q01
+The side is $13$. Place the centre at the origin with $A=(13,0)$, $B=\left(\dfrac{13}{2},\dfrac{13\sqrt3}{2}\right)$, $D=(-13,0)$, $E=\left(-\dfrac{13}{2},-\dfrac{13\sqrt3}{2}\right)$, $F=\left(\dfrac{13}{2},-\dfrac{13\sqrt3}{2}\right)$. Then $M=E+6\cdot(1,0)=\left(-\dfrac{1}{2},-\dfrac{13\sqrt3}{2}\right)$, and with $AN=t$, $N=\left(13-\dfrac {t}{2},\dfrac{\sqrt3}{2}t\right)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real s=13;
+pair[] V; for(int k=0;k<6;++k) V.push(s*dir(60*k));
+pair A=V[0],B=V[1],C=V[2],D=V[3],Ep=V[4],F=V[5];
+pair M=Ep+(F-Ep)*6/13, Nn=A+(B-A)*(156/19)/13;
+draw(A--B--C--D--Ep--F--cycle,linewidth(1));
+draw(D--M^^D--Nn,blue); draw(M--Nn,dotted);
+real g1=degrees(M-D)-360, g2=degrees(Nn-D);
+draw(arc(D,3,g1,g2),red);
+label("$60^\circ$",D+4.6*dir((g1+g2)/2),red);
+label("$A$",A,E); label("$B$",B,NE); label("$C$",C,NW); label("$D$",D,W); label("$E$",Ep,SW); label("$F$",F,SE);
+dot(M); dot(Nn); label("$M$",M,S); label("$N$",Nn,NE);
+label("$6$",(Ep+M)/2,N); label("$7$",(M+F)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $M$ is below line $AD$ and $N$ above, ray $DN$ is ray $DM$ turned counterclockwise by $60^\circ$. As complex numbers, $\vec{DM}=\dfrac{25}{2}-\dfrac{13\sqrt3}{2}i$, and
+\[\left(\dfrac{25}{2}-\dfrac{13\sqrt3}{2}i\right)\left(\dfrac{1}{2}+\dfrac{\sqrt3}{2}i\right)=\dfrac{25+39}{4}+\dfrac{25\sqrt3-13\sqrt3}{4}i=16+3\sqrt3\,i .\]
+So $\vec{DN}=\left(26-\dfrac {t}{2},\dfrac{\sqrt3}{2}t\right)$ is a positive multiple of $(16,3\sqrt3)$:
+\[16\cdot\dfrac{\sqrt3}{2}t=3\sqrt3\left(26-\dfrac {t}{2}\right)\iff8t=78-\dfrac{3}{2}t\iff t=\dfrac{156}{19}.\]
+Hence $AN=\boxed{\dfrac{156}{19}}$ (which is less than $13$, so $N$ is on the side).

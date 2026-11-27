@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3433106_ico_q9_2024
+% Stable identity: aops-topic-3433106-q01
+Every $a_i$ has at most $10$ binary digits because $1023=2^{10}-1$, and XOR acts on each binary position separately. So the condition holds exactly when it holds in each of the $10$ positions, and the answer is $T^{10}$, where $T$ is the number of $0$-$1$ sequences $c_1,\ldots,c_{2025}$ around a circle with each term the XOR of its neighbours.
+
+Indices are taken modulo $2025$. The condition $c_i=c_{i-1}\oplus c_{i+1}$ is equivalent to $c_{i+1}=c_{i-1}\oplus c_i$. Hence $c_1=x$ and $c_2=y$ force
+\[c_3=x\oplus y,\quad c_4=y\oplus(x\oplus y)=x,\quad c_5=y,\ \ldots,\]
+so the sequence is $x,\ y,\ x\oplus y$ repeated with period $3$. Because $2025$ is divisible by $3$, the pattern closes up around the circle: the conditions at the positions $2024$, $2025$, $1$ and $2$, which involve the wrap-around, are again of the form "each of $x,y,x\oplus y$ is the XOR of the other two", which is true. So all $4$ choices of $(x,y)$ work and $T=4$.
+
+The number of sequences is $4^{10}=2^{20}=\boxed{1048576}$.

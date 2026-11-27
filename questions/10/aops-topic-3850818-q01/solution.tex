@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3850818_help_on_3d_geo_question_from_aops_book
+% Stable identity: aops-topic-3850818-q01
+The plane passes through the midpoints of $AC$, $AD$, $BD$, $BC$. Each side of this cross-section joins midpoints of two edges of a face, so it is half of $AB$ or of $CD$, i.e.\ $1$; and adjacent sides are parallel to $AB$ and $CD$, which are perpendicular (opposite edges of a regular tetrahedron). So the cross-section is a unit square.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real a=1/sqrt(2); triple A=(1,0,-a),B=(-1,0,-a),C=(0,1,a),D=(0,-1,a);
+pair p(triple t){return (t.x+0.45*t.y, t.z+0.3*t.y);}
+pair Ap=p(A),Bp=p(B),Cp=p(C),Dp=p(D); pair m1=p((A+C)/2),m2=p((A+D)/2),m3=p((B+D)/2),m4=p((B+C)/2);
+fill(m1--m2--m3--m4--cycle,paleblue); draw(m1--m2--m3--m4--cycle,blue);
+draw(Ap--Bp,linewidth(1)); draw(Ap--Cp,linewidth(1)); draw(Ap--Dp,linewidth(1)); draw(Bp--Dp,linewidth(1)); draw(Cp--Dp,linewidth(1)); draw(Bp--Cp,dashed);
+label("$A$",Ap,SE);label("$B$",Bp,SW);label("$C$",Cp,N);label("$D$",Dp,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The half-turn about the line through the midpoints of $AC$ and $BD$ (a line in the cutting plane, perpendicular to $AC$ and to $BD$) swaps $A\leftrightarrow C$ and $B\leftrightarrow D$; it maps the tetrahedron to itself and exchanges the two sides of the cutting plane. So the pieces are congruent and share the $4\sqrt3$ of the original surface equally. Each piece has surface area $2\sqrt3+1$, i.e.\ $\boxed{1+2\sqrt3}$.

@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3781829_fun_problem_set_12_problems
+% Stable identity: aops-topic-3781829-q12
+By the addition formula, $\sin\left(x+\dfrac{\pi}{2}\right)=\sin x\cos\dfrac{\pi}{2}+\cos x\sin\dfrac{\pi}{2}=\cos x$, so $c=\dfrac{\pi}{2}$ works: the graph of $\cos x$ is the graph of $\sin x$ shifted left by $\dfrac{\pi}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return sin(x);} real g(real x){return cos(x);}
+draw((-0.3,0)--(7,0),Arrow); draw((0,-1.3)--(0,1.4),Arrow);
+draw(graph(f,-0.2,6.8),blue); draw(graph(g,-0.2,6.8),red);
+label("$x$",(7,0),SE); label("$y$",(0,1.4),W);
+label("$\sin x$",(4.0,-1),S,blue); label("$\cos x$",(6.3,1),N,red);
+draw((pi/2,1)--(0,1),dashed,Arrow); label("shift $\dfrac{\pi}{2}$",(pi/4,1.0),N);
+label("$\dfrac{\pi}{2}$",(pi/2,0),S); label("$\pi$",(pi,0),SW); label("$2\pi$",(2pi,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+No smaller positive $c$ works: putting $x=0$ gives $\sin c=\cos0=1$, and the smallest positive solution of $\sin c=1$ is $c=\dfrac{\pi}{2}$. Hence $c=\boxed{\dfrac{\pi}{2}}$ (the general solution is $c=\dfrac{\pi}{2}+2k\pi$).

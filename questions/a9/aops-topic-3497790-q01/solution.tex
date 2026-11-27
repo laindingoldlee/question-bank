@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3497790_january_2025_mock_aime_14__divisibility_by_6889
+% Stable identity: aops-topic-3497790-q01
+Let $p=83$ (prime). For $1\le k\le41$, $\dbinom pk=\dfrac {p}{k}\dbinom{p-1}{k-1}$, and $\dbinom{p-1}{k-1}\equiv(-1)^{k-1}\pmod p$ (since $p-j\equiv-j$). So $\dbinom pk=p\,x_k$ with
+\[x_k\equiv\dfrac{(-1)^{k-1}}{k}\pmod p .\]
+A subset sum $p\sum(\pm x_k)$ is divisible by $p^2$ exactly when the corresponding sum of the residues $\pm x_k$ is $0$ modulo $p$. The residues $\pm\dfrac{1}{k}$, $1\le k\le41$, are all different and nonzero, and there are $82=p-1$ of them, so they are exactly the nonzero residues modulo $p$, each once. So we must count non-empty subsets $T\subseteq\{1,2,\dots,p-1\}$ with sum $\equiv0\pmod p$.
+
+Let $\omega=e^{\dfrac{2\pi i}{p}}$. The number of all subsets (including the empty one) with sum $\equiv0$ is
+\[\dfrac{1}{p}\sum_{j=0}^{p-1}\prod_{x=1}^{p-1}(1+\omega^{jx}) .\]
+For $j=0$ the product is $2^{p-1}$. For $j\ne0$, $\omega^{jx}$ runs over all $p$-th roots of unity except $1$; since $\prod_{x=0}^{p-1}(z-\omega^x)=z^p-1$, putting $z=-1$ gives $\prod_{x=0}^{p-1}(1+\omega^x)=2$ ($p$ odd), and dividing by the factor $1+1=2$ for $x=0$ leaves $1$. Hence the count is $\dfrac{2^{p-1}+p-1}{p}$, and removing the empty set,
+\[\dfrac{2^{82}+82}{83}-1=\dfrac{2^{82}-1}{83} .\]
+Computing modulo $1000$ (for instance by reducing $2^{82}$ modulo $83000$ and then dividing by $83$), $\dfrac{2^{82}-1}{83}\equiv\boxed{141}\pmod{1000}$.

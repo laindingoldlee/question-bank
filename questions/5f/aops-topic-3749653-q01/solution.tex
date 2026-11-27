@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3749653_only_geometry_from_2023_eamo__first_east_african_mathematics_olympiad_p3
+% Stable identity: aops-topic-3749653-q01
+First, $C\ne D$: the circles $\Gamma$ and $(ABO)$ meet only at $A$ and $B$, and $C\ne A,B$. Also $D\ne B$, since otherwise $C$ would lie on line $AB$, which meets $(ABO)$ only at $A$ and $B$.
+
+\textbf{If $C=O$,} then $D$ is the point of $\Gamma$ diametrically opposite $A$ and $CB=OB=OD=CD$ are radii.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real R=2;
+pair A=R*dir(200),B=R*dir(330);
+pair X=(A+B)/2; // circumcentre of ABO
+real t1=length(A-O); 
+// circumcentre of A,B,O
+pair m1=(A+O)/2, m2=(B+O)/2;
+pair d1=rotate(90)*(A-O), d2=rotate(90)*(B-O);
+pair Q=extension(m1,m1+d1,m2,m2+d2);
+real rq=length(Q-A);
+pair C=Q+rq*dir(-40);
+// D = second intersection of line AC with Gamma
+pair v=unit(C-A); real tt=-2*dot(A-O,v); pair D=A+tt*v;
+draw(circle(O,R),black+0.8);
+draw(circle(Q,rq),gray+dashed);
+draw(A--B); draw(A--D,blue); draw(B--C--D,red+1);
+draw(O--A,gray); draw(O--B,gray); draw(O--D,gray);
+dot(O);dot(A);dot(B);dot(C);dot(D);
+label("$O$",O,N);label("$A$",A,W);label("$B$",B,SE);label("$C$",C,S);label("$D$",D,NE);label("$\Gamma$",R*dir(120),NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{If $C\ne O$.} In the circle $(ABOC)$ the chords $OA$ and $OB$ are equal, so they subtend equal angles at $C$; hence line $CO$ bisects one of the two angles formed by the lines $CA$ and $CB$ (internally or externally). As line $CA$ is line $CD$, the line $CO$ is the internal or the external bisector of angle $BCD$. Moreover $OB=OD$, so $O$ lies on the perpendicular bisector of $BD$.
+
+Suppose $CB\ne CD$. In triangle $BCD$, the internal bisector from $C$ meets the perpendicular bisector of $BD$ at exactly one point, the midpoint of the arc $BD$ of the circumcircle of $BCD$ not containing $C$; and the external bisector meets it at exactly one point, the midpoint of the arc $BD$ containing $C$. In either case $O$ lies on the circumcircle of $BCD$. But then the circles $(BCD)$ and $(ABC)$ both pass through the three distinct points $B$, $C$, $O$, so they coincide, and $A,B,C,D,O$ are concyclic. This circle passes through $A$, $B$, $D$, so it is $\Gamma$; yet $O$, the centre of $\Gamma$, does not lie on $\Gamma$. This contradiction shows $CB=CD$. $\blacksquare$

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3890957_amsp_admission_test_2009_b7__and_3_equilaterals_2_given_1_wanted
+% Stable identity: aops-topic-3890957-q01
+Let $AB=CD=p$, $BC=AD=q$ and $\angle ABC=\angle ADC=\beta$, so $\angle BCD=180^\circ-\beta$. Then $XB=XC=q$ and $YC=YD=p$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), C=(5,2.5), D=(1,2.5);
+pair X=B+rotate(-60)*(C-B), Y=C+rotate(-60)*(D-C);
+draw(A--B--C--D--cycle,black+1); draw(B--X--C,gray); draw(C--Y--D,gray);
+draw(A--X--Y--cycle,red+1);
+dot(A);dot(B);dot(C);dot(D);dot(X);dot(Y);
+label("$A$",A,SW); label("$B$",B,S); label("$C$",C,NE); label("$D$",D,W); label("$X$",X,E); label("$Y$",Y,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Compare triangles $ABX$, $YDA$ and $YCX$:
+\begin{itemize}
+\item $AB=p$, $BX=q$, and the angle between them is $\beta+60^\circ$ (the equilateral triangle is outside, so the angles add);
+\item $YD=p$, $DA=q$, and the angle between them is $\angle YDC+\angle CDA=60^\circ+\beta$;
+\item $YC=p$, $CX=q$, and the angle at $C$ is the full angle minus $\angle BCD$ and the two $60^\circ$ angles: $360^\circ-(180^\circ-\beta)-60^\circ-60^\circ=60^\circ+\beta$.
+\end{itemize}
+(If $60^\circ+\beta>180^\circ$, the triangle's angle is the reflex complement $300^\circ-\beta$ in all three cases alike.) By SAS the three triangles are congruent, so their third sides are equal: $AX=YA=XY$. Hence triangle $AXY$ is equilateral.

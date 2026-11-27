@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3679927_2023_scmc_fall_individual_round__southern_california_math_competition
+% Stable identity: aops-topic-3679927-q10
+The height of the trapezoid is $h=6\sin60^\circ=3\sqrt3$, so $[ABP]>[ABE]$ iff the distance from $P$ to line $AB$ exceeds $3\sqrt3$ (on either side).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real h=3*sqrt(3);
+pair A=(0,0),B=(6,0),D=(-3,-h),C=(9,-h),Ep=(3,-h);
+fill(arc(A,6,60,120)--cycle,pink); fill(arc(B,6,60,120)--cycle,pink);
+fill(arc(A,6,240,300)--cycle,pink); fill(arc(B,6,240,300)--cycle,pink);
+draw(circle(A,6),blue); draw(circle(B,6),blue);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw((-8,h)--(14,h),dashed); draw((-8,-h)--(14,-h),dashed);
+dot(Ep); dot(A); dot(B);
+label("$A$",A,NW);label("$B$",B,NE);label("$C$",C,SE);label("$D$",D,SW);label("$E$",Ep,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The union.} Two discs of radius $6$ with centres $6$ apart overlap in a lens of area $2\cdot36\cdot\dfrac{\pi}{3}-3\sqrt{108}=24\pi-18\sqrt3$, so the union has area $72\pi-(24\pi-18\sqrt3)=48\pi+18\sqrt3$.
+
+\textbf{The favourable part.} Both centres lie on line $AB$. The part of one disc at distance more than $3\sqrt3=6\cos30^\circ$ from a diameter line, on one side, is a circular segment with central angle $60^\circ$, of area $18\left(\dfrac{\pi}{3}-\dfrac{\sqrt3}{2}\right)=6\pi-9\sqrt3$. On each side the two segments of the two discs lie over $-3<x<3$ and $3<x<9$ (with $A$ at $x=0$), so they do not overlap. The favourable area is $4(6\pi-9\sqrt3)=24\pi-36\sqrt3$.
+
+The probability is
+\[\dfrac{24\pi-36\sqrt3}{48\pi+18\sqrt3}=\dfrac{4\pi-6\sqrt3}{8\pi+3\sqrt3},\]
+so $a+b+c+d=4-6+8+3=\boxed{9}$.

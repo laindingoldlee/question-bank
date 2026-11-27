@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3649113_2023_gmc__gunn_math_competition_team_divisions_a_adv_b_starters
+% Stable identity: aops-topic-3649113-q14
+Let $T$ be the crossing time. The water carries her along the river by $D(T)$: $D=T$ if $T\le5$, and $D=5-2(T-5)=15-2T$ if $T>5$. Her own motion relative to the water must therefore have components $20$ across and $-D$ along the river, and its length is at most $3T$ (equality when she swims at full speed in a fixed direction). So crossing in time $T$ is possible exactly when $400+D^2\le9T^2$.
+
+If $T\le5$: $400+T^2\le9T^2$ needs $T\ge\sqrt{50}>5$, impossible. If $T>5$:
+\[400+(15-2T)^2\le9T^2\iff5T^2+60T-625\ge0\iff T^2+12T-125\ge0\iff T\ge-6+\sqrt{161}\approx6.69 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(20,0),gray); draw((0,20)--(20,20),gray);
+real T=sqrt(161)-6; pair Sv=(0,0), Fv=(0,20);
+draw(Sv--Fv,dashed); draw(Sv--(2*T-15,20),blue,Arrow);
+draw((5,2)--(9,2),red,Arrow); label("current $1$ for $5$ s",(9,2),E,red);
+draw((9,17)--(5,17),red,Arrow); label("current $2$ after",(9,17),E,red);
+dot(Sv); dot(Fv); label("start",Sv,S); label("target",Fv,NW); label("$20$",(0,10),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The minimum time is $\boxed{\sqrt{161}-6}$ seconds.

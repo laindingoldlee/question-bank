@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2674905_max_distance_among_collinear_points_2018_malaysia_omk_juniors_a4
+% Stable identity: aops-topic-2674905-q01
+Give the line a coordinate and walk $A\to B\to C\to D\to E\to F\to A$. Each step is $\pm$ the given length and we return to the start, so
+\[\pm2\pm6\pm8\pm10\pm20\pm22=0 .\]
+The lengths add up to $68$, so the steps with a plus sign add up to $34$. The subsets of $\{2,6,8,10,20,22\}$ with sum $34$ are $\{2,10,22\}$ and its complement $\{6,8,20\}$ (a subset containing both $20$ and $22$ is too big; one containing neither has sum at most $26$; with $22$ alone we need $12=2+10$; with $20$ alone we need $14=6+8$). The two choices are mirror images, so the configuration is unique up to reflection. Taking $A=0$ and the signs $+2,-6,-8,+10,-20,+22$:
+\[A=0,\ B=2,\ C=-4,\ D=-12,\ E=-2,\ F=-22 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+real[] xs={0,2,-4,-12,-2,-22}; string[] nm={"$A$","$B$","$C$","$D$","$E$","$F$"};
+draw((-24,0)--(4,0));
+for(int i=0;i<6;++i){dot((xs[i],0)); label(nm[i],(xs[i],0),(i%2==0)?N:S);}
+label("$-22$",(-22,-2.6)); label("$2$",(2,-2.6));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The extreme points are $F=-22$ and $B=2$, so the largest distance is $\boxed{24}$.

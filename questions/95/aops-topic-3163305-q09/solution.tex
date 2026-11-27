@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3163305_pumac_2012_team_round
+% Stable identity: aops-topic-3163305-q09
+The graph of $xy=0$ is the union of the two coordinate axes. The square has side $7\sqrt2$, so its circumradius (half-diagonal) is $7$.
+
+The boundary of a convex polygon meets a line in no point, one point (touching at a vertex), two points (when the line crosses the interior), or a whole segment (when the line contains a side). If an axis contains a side, $P$ is at distance $\dfrac{7\sqrt2}{2}$ from that axis, so all such $P$ lie on four lines, a set of area $0$. Otherwise each axis gives at most $2$ points, so at least $3$ points means that the square meets \emph{both} axes. Every point of the square is within $7$ of $P$, so this forces $|x_P|\le7$ and $|y_P|\le7$.
+
+Conversely, if $|x_P|<7$ and $|y_P|<7$, take the square with its diagonals parallel to the axes. Its vertices are $P\pm(7,0)$ and $P\pm(0,7)$, so both axes pass through its interior and each meets the boundary in $2$ points; the two pairs share at most the origin, giving at least $3$ points.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw((-10,0)--(10,0),Arrow); draw((0,-10)--(0,10),Arrow);
+fill((-7,-7)--(7,-7)--(7,7)--(-7,7)--cycle,palegreen); draw((-7,-7)--(7,-7)--(7,7)--(-7,7)--cycle,deepgreen);
+pair P=(1,-2);
+draw(P+(7,0)--P+(0,7)--P+(-7,0)--P+(0,-7)--cycle,blue+linewidth(0.9));
+dot(P,blue); label("$P$",P,E,blue);
+pair X1=(P.x-7+abs(P.y),0), X2=(P.x+7-abs(P.y),0), Y1=(0,P.y+7-abs(P.x)), Y2=(0,P.y-7+abs(P.x));
+dot(X1,red);dot(X2,red);dot(Y1,red);dot(Y2,red);
+label("$7$",(7,0),SE); label("$-7$",(-7,0),SW); label("$7$",(0,7),NW); label("$x$",(10,0),E); label("$y$",(0,10),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So, up to sets of area $0$, the required set is the square $[-7,7]\times[-7,7]$, of area $14^2=\boxed{196}$.

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h1265836_polar_equation_for_a_hyperbola
+% Stable identity: aops-topic-1265836-q01
+The point $(-15,\pi)$ is the Cartesian point $(15,0)$, so the vertices are $(3,0)$ and $(15,0)$, the centre is $(9,0)$, $a=6$ and, the focus being the origin, $c=9$. Thus $e=\dfrac {c}{a}=\dfrac{3}{2}$.
+
+Try $r=\dfrac{k}{1+e\cos\theta}$ (directrix $x=\dfrac {k}{e}$, to the right of the focus). At $\theta=0$, $r(0)=\dfrac{k}{\dfrac{5}{2}}=3$ gives $k=\dfrac{15}{2}$, and then $r(\pi)=\dfrac{\dfrac{15}{2}}{1-\dfrac{3}{2}}=-15$, which is exactly the given point $(-15,\pi)$. So
+\[r=\dfrac{15}{2+3\cos\theta}.\]
+Check in Cartesian form: the vertex $(3,0)$ has focal distances $3$ and $15$ to $(0,0)$ and $(18,0)$, difference $12=2a$; the directrix is $x=5$, and $e\cdot(5-3)=3$ is the distance from $(3,0)$ to the focus. The answer is $\boxed{r=\dfrac{15}{2+3\cos\theta}}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real a=6, bb=sqrt(45);
+path br1=graph(new pair(real t){return (9-a*cosh(t), bb*sinh(t));},-1.4,1.4);
+path br2=graph(new pair(real t){return (9+a*cosh(t), bb*sinh(t));},-1.4,1.4);
+draw(br1,blue); draw(br2,blue);
+draw((-8,0)--(26,0),gray); draw((0,-14)--(0,14),gray);
+draw((5,-14)--(5,14),dashed);
+dot((0,0)); dot((3,0)); dot((15,0)); dot((18,0));
+label("$F$",(0,0),SW); label("$V_1$",(3,0),SE,fontsize(7pt)); label("$V_2$",(15,0),SW,fontsize(8pt)); label("$F'$",(18,0),SE,fontsize(8pt)); label("$x=5$",(5,14),E,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

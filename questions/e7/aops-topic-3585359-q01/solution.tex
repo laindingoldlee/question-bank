@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3585359_b__c__120_hhmo_2025_3
+% Stable identity: aops-topic-3585359-q01
+By the law of sines, $\dfrac{AC}{\sin B}=\dfrac{AB}{\sin C}$, so $\sin\left(C+120^\circ\right)=2\sin C$. Expanding,
+\[-\dfrac{1}{2}\sin C+\dfrac{\sqrt3}{2}\cos C=2\sin C\quad\Longrightarrow\quad\tan C=\dfrac{\sqrt3}{5}.\]
+Then
+\[\sin2C=\dfrac{2\tan C}{1+\tan^2C}=\dfrac{\dfrac{2\sqrt3}{5}}{\dfrac{28}{25}}=\dfrac{5\sqrt3}{14},\qquad\cos2C=\dfrac{1-\tan^2C}{1+\tan^2C}=\dfrac{\dfrac{22}{25}}{\dfrac{28}{25}}=\dfrac{11}{14}.\]
+Since $A=180^\circ-B-C=60^\circ-2C$,
+\[\sin A=\dfrac{\sqrt3}{2}\cdot\dfrac{11}{14}-\dfrac{1}{2}\cdot\dfrac{5\sqrt3}{14}=\dfrac{6\sqrt3}{28}=\dfrac{3\sqrt3}{14}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(6*sqrt(7),0), A=(-4*sqrt(7),2*sqrt(21));
+draw(A--B--C--cycle,linewidth(0.8)); draw(B--(-11.5,0),gray+dashed);
+label("$A$",A,N); label("$B$",B,S); label("$C$",C,SE);
+label("$14$",(A+B)/2,W); label("$28$",(A+C)/2,NE); label("$6\sqrt7$",(B+C)/2,S);
+draw(arc(B,1.5,0,139.1066)); label("$C+120^\circ$",B+1.6*dir(70),NE,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area is $\dfrac{1}{2}\cdot AB\cdot AC\cdot\sin A=\dfrac{1}{2}\cdot14\cdot28\cdot\dfrac{3\sqrt3}{14}=42\sqrt3$, so $m=\boxed{42}$. (The figure uses $BC=6\sqrt7$, which follows from the area: $\dfrac{1}{2}\cdot BC\cdot14\sin B=42\sqrt3$ with $\sin B=2\sin C=\sqrt{\dfrac{3}{7}}$.)

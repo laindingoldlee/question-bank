@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2796364_2006_maryland_university_hs_mathematics_competition_part_ii
+% Stable identity: aops-topic-2796364-q04
+Let $b=AC$ and let $s=\dfrac{1}{2}$ be the semiperimeter. The tangent length from $B$ to the incircle $c$ is $s-b$. The circle $c$ touches the lines $BA$, $BC$ and $PQ$ and lies on the other side of $PQ$ from $B$, so it is the excircle of triangle $PBQ$ opposite $B$. The tangent length from $B$ to that excircle equals the semiperimeter of $PBQ$. Hence the perimeter of $PBQ$ is $2(s-b)=1-2b$.
+
+Triangle $PBQ$ is similar to $ABC$ (as $PQ\parallel AC$) with ratio $\dfrac{1-2b}{1}$, so
+\[PQ=b(1-2b)=\dfrac{1}{8}-2\left(b-\dfrac{1}{4}\right)^2\le\dfrac{1}{8} .\]
+Equality holds for $b=\dfrac{1}{4}$, for example $AB=BC=\dfrac{3}{8}$, $AC=\dfrac{1}{4}$. The maximum is $\boxed{\dfrac{1}{8}}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), C=(4,0), B=(1.4,3.2);
+real a=abs(B-C), bb=abs(A-C), cc=abs(A-B);
+pair I=(a*A+bb*B+cc*C)/(a+bb+cc);
+real r=I.y;
+pair P=extension(A,B,(0,2r),(1,2r)), Q=extension(C,B,(0,2r),(1,2r));
+draw(A--B--C--cycle); draw(circle(I,r)); draw(P--Q,blue);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$P$",P,W); label("$Q$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

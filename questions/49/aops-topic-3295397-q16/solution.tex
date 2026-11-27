@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3295397_prmo_2015_p16
+% Stable identity: aops-topic-3295397-q16
+Because $AB\ne AC$, the points $D$ and $E$ are different. The points $A$ and $F$ lie on the same side of line $DE=BC$ and see the segment $DE$ under equal angles, so $A,F,E,D$ are concyclic.
+
+In this circle the chord $AE$ is seen from $D$ under $\angle ADE=90^\circ$, so $AE$ is a diameter and also $\angle AFE=90^\circ$. But $FE$ is a midline of triangle $ABC$, so $FE\parallel AB$; therefore $AB\perp AC$ and $\angle BAC=90^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real t=40;
+pair B=(0,0),C=(4,0),A=4*Cos(t)*(Cos(t),Sin(t)),Ep=(2,0),D=(A.x,0),F=(A+C)/2;
+real cx=(D.x+Ep.x)/2; real cy=((A.x-cx)^2+A.y^2-(D.x-cx)^2)/(2*A.y); pair O=(cx,cy);
+draw(circle(O,abs(O-D)),gray+dashed);
+draw(A--B--C--cycle,linewidth(1)); draw(A--D); draw(A--Ep); draw(Ep--F--D,blue);
+draw(D+(0,0.18)--D+(-0.18,0.18)--D+(-0.18,0));
+dot(D); dot(Ep); dot(F);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,S); label("$F$",F,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $E$ is the circumcentre of the right triangle, $EA=EB$, and $\angle ABC=\angle BAE=40^\circ$, $\angle ACB=50^\circ$. In the right triangle $ADC$, the midpoint $F$ of the hypotenuse satisfies $FD=FA$, so
+\[\angle ADF=\angle DAF=\angle DAC=90^\circ-\angle ACB=\boxed{40}^\circ .\]
+Check: $\angle DAE=\angle BAD-\angle BAE=50^\circ-40^\circ=10^\circ$, and $\angle DFE=\angle DFC-\angle EFC=(180^\circ-2\cdot40^\circ)-90^\circ=10^\circ$.

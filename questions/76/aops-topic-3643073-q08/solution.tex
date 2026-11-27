@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3643073_2024_dmi_team_round__downtown_mathematics_invitational
+% Stable identity: aops-topic-3643073-q08
+\textbf{Inscribed equilateral triangles.} Let an equilateral triangle of side $t$ be inscribed in an equilateral triangle of side $s$ as $XYZ$ is in $ABC$, and let $\alpha=\angle AXZ$. Rotating by $120^\circ$ about the centre shows $AX=BY=CZ$, hence $AZ=s-AX$. In $\triangle AXZ$ (angles $60^\circ,\alpha,120^\circ-\alpha$) the law of sines gives
+\[AX=\dfrac{t\sin(120^\circ-\alpha)}{\sin60^\circ},\quad AZ=\dfrac{t\sin\alpha}{\sin60^\circ},\quad s=AX+AZ=\dfrac{t\cdot2\sin60^\circ\cos(60^\circ-\alpha)}{\sin60^\circ},\]
+so $t=s\,k(\alpha)$ with $k(\alpha)=\dfrac{1}{2\cos(60^\circ-\alpha)}$.
+
+\textbf{The second step.} In $\triangle XYZ$, the corner triangle at $X$ is $XDF$. Since $DF\parallel AB$ and $X\in AB$, co-interior angles give $\angle XDF=180^\circ-\angle DXA=180^\circ-(\alpha+60^\circ)=120^\circ-\alpha$. So $DEF$ is inscribed in $XYZ$ with angle parameter $\alpha'=120^\circ-\alpha$, and $k(\alpha')=\dfrac{1}{2\cos(\alpha-60^\circ)}=k(\alpha)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real s=8; real al=60-aCos(sqrt(2/3));
+pair A=(0,0),B=(s,0),C=s*dir(60);
+real k=1/(2*Cos(60-al)); real t=s*k;
+// X on AB with angle AXZ = al: AX = t sin(120-al)/sin60
+pair X=A+(t*Sin(120-al)/Sin(60))*dir(0);
+pair Y=B+(t*Sin(120-al)/Sin(60))*dir(120);
+pair Z=C+(t*Sin(120-al)/Sin(60))*dir(240);
+real u=t*k; // DEF parallel to ABC inside XYZ
+pair D=X+(u*Sin(120-(120-al))/Sin(60))*unit(Y-X);
+pair Ep=Y+(u*Sin(120-(120-al))/Sin(60))*unit(Z-Y);
+pair F=Z+(u*Sin(120-(120-al))/Sin(60))*unit(X-Z);
+draw(A--B--C--cycle,linewidth(1)); draw(X--Y--Z--cycle,blue+linewidth(0.9)); draw(D--Ep--F--cycle,red+linewidth(0.9));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$X$",X,S,blue); label("$Y$",Y,NE,blue); label("$Z$",Z,NW,blue);
+label("$D$",D,dir(D-(A+B+C)/3),red); label("$E$",Ep,dir(Ep-(A+B+C)/3),red); label("$F$",F,dir(F-(A+B+C)/3),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $XY=8k$ and $DE=XY\cdot k=8k^2=3$, so
+\[XY^2=64k^2=8\cdot DE=24,\qquad[XYZ]=\dfrac{\sqrt3}{4}\cdot24=\boxed{6\sqrt3}.\]
+(Such a configuration exists: $k^2=\dfrac{3}{8}$ requires $\cos(60^\circ-\alpha)=\sqrt{\dfrac{2}{3}}$, which has a solution with $0^\circ<\alpha<120^\circ$.)

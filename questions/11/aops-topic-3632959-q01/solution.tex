@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3632959_2025_knime_14_a5b6c7lcmab2blcmbc2_lcmca2gcdabc15
+% Stable identity: aops-topic-3632959-q01
+\emph{One prime at a time.} Let $x,y,z$ be the exponents of one of the primes in $a,b,c$; the equation must hold exponent by exponent. If $u\le v\le w$ are $x,y,z$ in increasing order, the three pairwise maxima sum to $2w+v$, so
+\[5x+6y+7z=4w+2v+15u.\]
+Here $x\ge1$. If $u=0$, the left side is at least $5(v+w)>4w+2v$ (as $w\ge1$), impossible. So $x,y,z\ge1$.
+\begin{itemize}
+\item If $z=1$, then $z=u$ and $5x+6y=4w+2v+8$. If $x\ge y$ this is $x+4y=8$, so $(x,y)=(4,1)$; if $y>x$ it is $3x+2y=8$, impossible with $y>x\ge1$. So $(x,y,z)=(4,1,1)$, which works: $20+6+7=33=16+2+15$.
+\item If $z\ge2$, then $(x,y,z)\ge(1,1,2)$ coordinatewise, and $(1,1,2)$ works: $5+6+14=25=8+2+15$.
+\end{itemize}
+So every exponent triple dominates $(1,1,2)$ or $(4,1,1)$ coordinatewise. Decreasing an exponent decreases $a+b+c$, so a minimal triple uses one of these two patterns for each prime, and any triple using a strictly larger pattern is not minimal.
+
+\emph{The four candidates.} With $p<q$ and dividing by $pq$:
+\begin{itemize}
+\item both $(1,1,2)$: $(pq,pq,p^2q^2)$, value $2+pq$;
+\item $p$: $(4,1,1)$, $q$: $(1,1,2)$: $(p^4q,pq,pq^2)$, value $p^3+1+q$;
+\item $p$: $(1,1,2)$, $q$: $(4,1,1)$: value $q^3+1+p$, larger than the previous one since $q^3-p^3>q-p$;
+\item both $(4,1,1)$: value $p^3q^3+2>2+pq$.
+\end{itemize}
+So $|S(p,q)|>1$ exactly when $2+pq=p^3+1+q$, i.e. $(p-1)q=p^3-1$, i.e. $q=p^2+p+1$.
+
+Hence $T$ is the set of primes of the form $p^2+p+1$ with $p$ prime: $7,13,31,307,1723,3541,\dots$ Near $2025$: $p=41$ gives $1723$ (prime), $p=43$ gives $1893=3\cdot631$, $p=47$ gives $2257=37\cdot61$, $p=53$ gives $2863=7\cdot409$, $p=59$ gives $3541$. The closest is $1723$, and the answer is $2025-1723=\boxed{302}$.

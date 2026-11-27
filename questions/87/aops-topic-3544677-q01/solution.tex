@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3544677_two_geometry_and_algebra_problems
+% Stable identity: aops-topic-3544677-q01
+The triangle is acute: the largest side satisfies $7^2=49<5^2+6^2=61$. So $O$ is inside it, and $A',B',C'$ are the points diametrically opposite $A,B,C$ on the circumcircle. Going around the circle, the six points occur in the order $A,B',C,A',B,C'$ (each antipode lies on the arc between the other two vertices), so the hexagon is convex with $O$ inside, and it splits into six triangles with apex $O$.
+
+For two points $X,Y$ on the circle, $[OXY]=\dfrac{1}{2}R^2\sin\angle XOY$, and replacing $Y$ by its antipode replaces $\angle XOY$ by $180^\circ-\angle XOY$, which does not change the sine. Hence
+\[[OAB']=[OAB],\ [OB'C]=[OBC],\ [OCA']=[OCA],\ [OA'B]=[OAB],\ [OBC']=[OBC],\ [OC'A]=[OCA],\]
+and the hexagon has area $2([OAB]+[OBC]+[OCA])=2[ABC]$.
+
+By Heron's formula with $s=9$: $[ABC]=\sqrt{9\cdot4\cdot3\cdot2}=6\sqrt6$. The hexagon's area is $\boxed{12\sqrt6}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=7,bb=6,c=5;
+pair B=(0,0), C=(a,0); real x=(c^2-bb^2+a^2)/(2a); pair A=(x,sqrt(c^2-x^2));
+real D=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y));
+pair O=((dot(A,A)*(B.y-C.y)+dot(B,B)*(C.y-A.y)+dot(C,C)*(A.y-B.y))/D,(dot(A,A)*(C.x-B.x)+dot(B,B)*(A.x-C.x)+dot(C,C)*(B.x-A.x))/D);
+pair A2=2O-A, B2=2O-B, C2=2O-C;
+draw(circle(O,abs(A-O)),gray);
+filldraw(A--B2--C--A2--B--C2--cycle,lightblue+opacity(0.4),blue);
+draw(A--B--C--cycle,red);
+draw(A--A2,dashed); draw(B--B2,dashed); draw(C--C2,dashed);
+dot(O); label("$O$",O,SW);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$A'$",A2,S); label("$B'$",B2,NE); label("$C'$",C2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

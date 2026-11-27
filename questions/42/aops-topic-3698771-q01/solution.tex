@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3698771_triangle_inequality_type
+% Stable identity: aops-topic-3698771-q01
+The angles $\angle AXB$ and $\angle AXC$ are supplementary, so one of them is at least $90^\circ$; say $\angle AXB\ge90^\circ$ (the other case is symmetric). In triangle $ABX$ the angle at $X$ is then the largest angle, since the other two angles add up to at most $90^\circ$ and are positive. The longest side is opposite the largest angle, so
+\[AB>AX .\]
+If instead $\angle AXC\ge90^\circ$, the same argument in triangle $AXC$ gives $AC>AX$. In either case $AX<\max(AB,AC)$.
+
+(If $X$ were allowed to be $B$, then $AX=AB$, and $AC$ need not exceed it; this is why $X\ne B,C$ is needed.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3),B=(0,0),C=(5,0),X=(2.2,0);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--X,blue);
+dot(X);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$X$",X,S);
+draw(arc(X,0.45,0,degrees(A-X)),gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3645660_cncm_online_r4_3__spring_2021_3_circles_and_a_equilateral
+% Stable identity: aops-topic-3645660-q01
+Each side of $DEF$ is tangent to the two circles centred at the endpoints of one side of $ABC$, so it is parallel to that side at distance $1$ outside it. With $\mathbf n_a$ the outward unit normal of $BC$ (and similarly $\mathbf n_b,\mathbf n_c$), the tangency points are $B+\mathbf n_a$, $C+\mathbf n_a$ on one side, $C+\mathbf n_b$, $A+\mathbf n_b$ and $A+\mathbf n_c$, $B+\mathbf n_c$ on the others. In order around the hexagon: $P_1=B+\mathbf n_a$, $P_2=C+\mathbf n_a$, $P_3=C+\mathbf n_b$, $P_4=A+\mathbf n_b$, $P_5=A+\mathbf n_c$, $P_6=B+\mathbf n_c$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(90)/sqrt(3),B=dir(210)/sqrt(3),C=dir(330)/sqrt(3);
+pair na=unit(-A),nb=unit(-B),nc=unit(-C);
+pair D=extension(B+nc,A+nc,C+nb,A+nb), Ep=extension(A+nc,B+nc,C+na,B+na), F=extension(A+nb,C+nb,B+na,C+na);
+draw(circle(A,1),gray); draw(circle(B,1),gray); draw(circle(C,1),gray);
+draw(D--Ep--F--cycle,linewidth(1)); draw(A--B--C--cycle);
+pair P1=B+na,P2=C+na,P3=C+nb,P4=A+nb,P5=A+nc,P6=B+nc;
+draw(P1--P2--P3--P4--P5--P6--cycle,dashed); fill(P1--P3--P5--cycle,rgb(0.85,0.9,1)); draw(P1--P3--P5--cycle,blue);
+dot(P1);dot(P2);dot(P3);dot(P4);dot(P5);dot(P6);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$P_1$",P1,S); label("$P_2$",P2,S); label("$P_3$",P3,E); label("$P_4$",P4,NE); label("$P_5$",P5,NW); label("$P_6$",P6,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Put the centre $O$ of $ABC$ at the origin with $A=\left(0,\dfrac{1}{\sqrt3}\right)$, $B=\left(-\dfrac{1}{2},-\dfrac{1}{2\sqrt3}\right)$, $C=\left(\dfrac{1}{2},-\dfrac{1}{2\sqrt3}\right)$, so $\mathbf n_a=(0,-1)$ and $P_1=\left(-\dfrac{1}{2},-\dfrac{1}{2\sqrt3}-1\right)$. By the $120^\circ$ rotational symmetry, $P_1P_3P_5$ is equilateral with circumradius
+\[OP_1^2=\dfrac{1}{4}+\left(1+\dfrac{1}{2\sqrt3}\right)^2=\dfrac{1}{4}+1+\dfrac{1}{\sqrt3}+\dfrac{1}{12}=\dfrac{4}{3}+\dfrac{\sqrt3}{3}.\]
+An equilateral triangle with circumradius $\rho$ has area $\dfrac{3\sqrt3}{4}\rho^2$, so
+\[[P_1P_3P_5]=\dfrac{3\sqrt3}{4}\left(\dfrac{4}{3}+\dfrac{\sqrt3}{3}\right)=\sqrt3+\dfrac{3}{4}=\dfrac{4\sqrt3+3}{4}.\]
+So $(a,b,c,d)=(4,3,3,4)$ and the answer is $\boxed{4334}$.

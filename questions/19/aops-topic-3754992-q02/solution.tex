@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3754992_nt_on_a_cube
+% Stable identity: aops-topic-3754992-q02
+Write $m=2005$ and work with residues modulo $m$. For adjacent corners $u,v$ let $u\to v$ denote the transition that adds the value at $u$ to $v$.
+
+\emph{Subtraction is available.} Applying $u\to v$ exactly $m-1$ times changes the value at $v$ by $(m-1)x\equiv-x\pmod m$. So modulo $m$ we may add or subtract the value of a corner to an adjacent corner.
+
+\emph{Euclid on an edge.} For adjacent $u,v$ with residues $\alpha,\beta\in\{0,\dots,m-1\}$, repeatedly subtract the smaller residue from the larger (and reduce). As in the Euclidean algorithm, this ends with residues $(g,0)$ or $(0,g)$, where $g=\gcd(\alpha,\beta)$ (taking $\gcd(\alpha,0)=\alpha$). If $g$ ends up at the wrong corner, $u\to v$ followed by subtracting $v$ from $u$ moves it: $(g,0)\to(g,g)\to(0,g)$.
+
+\emph{Collecting.} Choose a spanning tree of the cube's graph (for example a path through all $8$ corners, which exists: a Hamiltonian path on the cube) rooted at one end. Working from the far end of the path towards the root, apply Euclid on each edge so that the residue $0$ is left at the corner farther from the root and the gcd moves to the nearer corner. At the end every corner except the root is $\equiv0$, and the root holds some residue $d$.
+
+\emph{Spreading.} Now go back along the path from the root: each corner with residue $d$ adds its value to the next corner, which had residue $0$ and now has residue $d$. After $7$ transitions all eight corners hold values $\equiv d\pmod m$.
+
+Every step consists of legal transitions, finitely many in total, so the required sequence exists.

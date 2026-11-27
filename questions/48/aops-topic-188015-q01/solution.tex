@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h188015_shortest_altitude
+% Stable identity: aops-topic-188015-q01
+Since $15^2+20^2=625=25^2$, the triangle is right-angled, with legs $15$ and $20$. Its area is $\dfrac{1}{2}\cdot15\cdot20=150$. The altitude to a side of length $s$ is $\dfrac{2\cdot150}{s}$, so the shortest altitude is the one to the longest side:
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(20,0), C=(0,15);
+pair u=unit(B-C); pair Hp=C+dot(A-C,u)*u;
+draw(A--B--C--cycle,linewidth(0.8));
+draw(A--Hp,red+dashed);
+draw(A+(1.2,0)--A+(1.2,1.2)--A+(0,1.2));
+dot(A);dot(B);dot(C);dot(Hp);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NW); label("$H$",Hp,NE);
+label("$20$",(A+B)/2,S); label("$15$",(A+C)/2,W); label("$25$",(B+C)/2+(0.8,0.8),NE);
+label("$12$",(A+Hp)/2+(0.3,-1.0),fontsize(8pt)+red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[h=\dfrac{300}{25}=12 .\]
+(The other two altitudes are the legs $20$ and $15$.) The answer is $\boxed{\textbf{(B)}\ 12}$.

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3635033_abed_kite_wanted_if_abc_is_equilateral_2022_germany_r4_92
+% Stable identity: aops-topic-3635033-q01
+We show $BA=BE$ and $DA=DE$.
+
+First, $BE=BC=BA$.
+
+Triangle $ACD$ has $CA=CB=CD$, so it is isosceles with $\angle CDA=\angle CAD=35^\circ$ and $\angle ACD=110^\circ$. Since $D$ and $B$ are on different sides of $AC$, $\angle BCD=\angle BCA+\angle ACD=60^\circ+110^\circ=170^\circ$. Triangle $BCD$ is isosceles ($CB=CD$), so $\angle CBD=\dfrac{180^\circ-170^\circ}{2}=5^\circ$. Hence
+\[\angle ABD=\angle ABC-\angle CBD=60^\circ-5^\circ=55^\circ,\qquad \angle DBE=\angle DBC+\angle CBE=5^\circ+50^\circ=55^\circ,\]
+using that $E$ is on the other side of $BC$ from $A$ (and from $D$, since ray $BD$ lies inside angle $ABC$).
+
+So $BD$ bisects $\angle ABE$, and triangles $ABD$ and $EBD$ are congruent (SAS: $BA=BE$, $\angle ABD=\angle EBD$, $BD$ common). Therefore $DA=DE$. With $BA=BE$ and $DA=DE$, the quadrilateral $ABED$ is a kite with axis $BD$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(2,0),C=(1,sqrt(3));
+pair D=C+2*dir(degrees(A-C)-110);
+pair Ep=B+2*dir(120-50);
+draw(A--B--C--cycle,gray); draw(C--D,gray); draw(B--Ep,gray);
+draw(A--B--Ep--D--cycle,blue+linewidth(1)); draw(B--D,dashed);
+dot(D);dot(Ep);
+label("$A$",A,S);label("$B$",B,SE);label("$C$",C,SE);label("$D$",D,NW);label("$E$",Ep,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

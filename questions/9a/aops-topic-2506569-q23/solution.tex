@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h2506569_greenturtle3141s_favorite_problems
+% Stable identity: aops-topic-2506569-q23
+The segment for $k$ lies on the line $\dfrac {x}{k}+\dfrac {y}{1-k}=1$. Consider the curve $\sqrt x+\sqrt y=1$ ($0\le x,y\le1$), parametrised by $(t^2,(1-t)^2)$, $0\le t\le1$.
+\begin{itemize}
+\item The point $(k^2,(1-k)^2)$ lies on the line for $k$: $\dfrac{k^2}{k}+\dfrac{(1-k)^2}{1-k}=k+(1-k)=1$, and it lies on the segment since $0<k^2<k$.
+\item The slope of the curve there is $\dfrac{dy}{dx}=\dfrac{-2(1-t)}{2t}=-\dfrac{1-k}{k}$ at $t=k$, which is the slope of the line.
+\end{itemize}
+So every segment is tangent to the curve, and the curve is the envelope of the family. Moreover for fixed $(x,y)$ on the curve, $\dfrac {x}{k}+\dfrac {y}{1-k}\ge\dfrac{(\sqrt x+\sqrt y)^2}{k+(1-k)}=1$ by Cauchy-Schwarz, so no segment crosses to the region below the curve. The curve is
+\[\boxed{\sqrt x+\sqrt y=1},\]
+an arc of the parabola $(x-y)^2-2(x+y)+1=0$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(1.15,0),gray,Arrow(4));draw((0,0)--(0,1.15),gray,Arrow(4));
+for(int i=1;i<20;++i){real k=i/20; draw((k,0)--(0,1-k),gray+0.3bp);}
+import graph;
+pair g(real t){return (t^2,(1-t)^2);}
+draw(graph(g,0,1),blue+linewidth(1));
+real k=0.35; draw((k,0)--(0,1-k),red+linewidth(0.8)); dot(g(k),red);
+label("$\sqrt x+\sqrt y=1$",g(0.75),NE,blue+fontsize(8pt));
+label("$(k^2,(1-k)^2)$",g(k),NE,red+fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

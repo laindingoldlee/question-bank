@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3520982_ellipse_area_and_eccentricity
+% Stable identity: aops-topic-3520982-q02
+Substituting $y=kx+2$ into $x^2+3y^2=3$:
+\[\left(1+3k^2\right)x^2+12kx+9=0 .\]
+Two intersection points require the discriminant $144k^2-36\left(1+3k^2\right)=36\left(k^2-1\right)>0$, i.e. $k^2>1$. With $M=(x_1,y_1)$, $N=(x_2,y_2)$, Vieta gives $x_1+x_2=-\dfrac{12k}{1+3k^2}$ and $x_1x_2=\dfrac{9}{1+3k^2}$.
+
+$E$ lies on the circle with diameter $MN$ iff $\angle MEN=90^\circ$, i.e. $\vec{EM}\cdot\vec{EN}=0$:
+\[(x_1+1)(x_2+1)+y_1y_2=0 .\]
+Since $y_1y_2=k^2x_1x_2+2k(x_1+x_2)+4$, this becomes
+\[\left(1+k^2\right)x_1x_2+(2k+1)(x_1+x_2)+5=\dfrac{9\left(1+k^2\right)-12k(2k+1)+5\left(1+3k^2\right)}{1+3k^2}=\dfrac{14-12k}{1+3k^2}=0 .\]
+So $k=\dfrac{7}{6}$, which satisfies $k^2>1$. The answer is $\boxed{k=\dfrac{7}{6}}$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real a=sqrt(3), k=7/6;
+real A2=1+3k^2, B2=12k, C2=9; real dd=sqrt(B2^2-4*A2*C2);
+real x1=(-B2+dd)/(2A2), x2=(-B2-dd)/(2A2);
+pair M=(x1,k*x1+2), Nn=(x2,k*x2+2), Ep=(-1,0), O=(M+Nn)/2;
+draw(ellipse((0,0),a,1),blue+linewidth(0.9));
+draw((-2.4,0)--(2.2,0),gray,Arrow(5));draw((0,-1.4)--(0,2.4),gray,Arrow(5));
+draw((-2.3,k*(-2.3)+2)--(0.25,k*0.25+2),red);
+draw(circle(O,abs(M-Nn)/2),deepgreen+dashed);
+draw(M--Ep--Nn,gray);
+dot(M);dot(Nn);dot(Ep);dot((0,2));
+label("$M$",M,NE);label("$N$",Nn,NW);label("$E(-1,0)$",Ep,SE);label("$(0,2)$",(0,2),E);
+label("$l$",(0.25,k*0.25+2),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

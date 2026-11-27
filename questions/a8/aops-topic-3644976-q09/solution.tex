@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3644976_2024_gim_individual_round__girls_in_math_at_yale
+% Stable identity: aops-topic-3644976-q09
+By the tangent-chord angle, $\angle EDB=\angle EAD=\angle BAD=\angle ACB$, so $DE\parallel AC$. A cyclic quadrilateral $AEDF$ with $DE\parallel AF$ is an isosceles trapezoid, so $DF=AE=11$.
+
+Again by the tangent-chord angle, $\angle PDE=\angle DFE=\angle DFP$, so triangles $PDE$ and $PFD$ (sharing the angle at $P$) are similar:
+\[\dfrac{PD}{PF}=\dfrac{PE}{PD}=\dfrac{DE}{FD}=\dfrac{10}{11}.\]
+Hence $PE=\dfrac{10}{11}PD$ and $PF=\dfrac{11}{10}PD$, and $PF-PE=EF=20$ gives $PD\cdot\dfrac{21}{110}=20$, so $PD=\dfrac{2200}{21}$ and $PF=\dfrac{2420}{21}$. The perimeter is
+\[\dfrac{2200+2420}{21}+11=220+11=\boxed{231}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real AE=11, DE=10, AF=27.9;
+pair A=(0,0), F=(AF,0);
+real h=sqrt(AE^2-((AF-DE)/2)^2);
+pair Ep=((AF-DE)/2,h), D=((AF+DE)/2,h);
+real ox=AF/2; real oy=(ox^2-((ox-Ep.x)^2+Ep.y^2))/(-2*Ep.y); pair O=(ox,oy);
+pair t=rotate(90)*(D-O);
+pair B=extension(D,D+t,A,Ep), C=extension(D,D+t,A,F), P=extension(Ep,F,B,C);
+draw(circle(O,abs(O-A)),gray);
+draw(A--B--C--cycle); draw(B--B+0.12*(P-B),dashed,Arrow); draw(Ep--Ep+0.1*(P-Ep),dashed,Arrow); draw(Ep--F); draw(Ep--D,blue); draw(D--F,red);
+label("to $P$",B+0.12*(P-B),N);
+dot(D); dot(Ep); dot(F);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep,NW); label("$F$",F,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

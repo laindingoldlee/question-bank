@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3684138_cm____ab__2024_kazakstan_juniors_finals_7th_p3
+% Stable identity: aops-topic-3684138-q01
+Take coordinates $C=(0,0)$, $A=(2a,0)$, $B=(0,2b)$ with $a,b>0$; then $D=(a,b)$. The line through $D$ perpendicular to $\vec{CD}=(a,b)$ is
+\[ax+by=a^2+b^2 .\]
+It meets the line $AC$ ($y=0$) at $P=\left(\dfrac{a^2+b^2}{a},0\right)$ and the line $BC$ ($x=0$) at $Q=\left(0,\dfrac{a^2+b^2}{b}\right)$. Hence
+\[M=\dfrac{P+Q}{2}=\dfrac{a^2+b^2}{2}\left(\dfrac{1}{a},\dfrac{1}{b}\right)=\dfrac{a^2+b^2}{2ab}\,(b,a).\]
+So $\vec{CM}$ is parallel to $(b,a)$, while $\vec{AB}=(-2a,2b)$. Their dot product is $-2ab+2ab=0$, so $CM\perp AB$. $\blacksquare$
+
+(Synthetic view: $M$ is the circumcentre of the right triangle $PCQ$, so $\angle MCP=\angle CPQ=90^\circ-\angle PCD=90^\circ-\angle A$, using $DC=DA$; hence $CM$ makes the angle $90^\circ-\angle A$ with $CA$ and is perpendicular to $AB$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=1.6, b=1;
+pair C=(0,0), A=(2a,0), B=(0,2b), D=(a,b);
+pair P=((a*a+b*b)/a,0), Q=(0,(a*a+b*b)/b), M=(P+Q)/2;
+draw(A--B--C--cycle);
+draw(C--D);
+draw(P--Q,blue); draw(A--P,gray); draw(B--Q,gray);
+draw(C--M,red+linewidth(1));
+dot(A);dot(B);dot(C);dot(D);dot(P);dot(Q);dot(M);
+label("$C$",C,SW); label("$A$",A,S); label("$B$",B,W); label("$D$",D,SW); label("$P$",P,S); label("$Q$",Q,W); label("$M$",M,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

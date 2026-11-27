@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3898277_ioqm_2026_p24
+% Stable identity: aops-topic-3898277-q01
+Let $AB=a$, $AD=b$, $BD=d=\sqrt{a^2+b^2}$. From the right triangle $ABD$: $AE=\dfrac{ab}{d}=12$ and $BE=\dfrac{a^2}{d}$. By the symmetry of the rectangle, the foot $F$ of the perpendicular from $C$ to $BD$ satisfies $CF=12$ and $DF=\dfrac{a^2}{d}$, i.e.\ $BF=\dfrac{b^2}{d}$. Then
+\[CE^2=CF^2+EF^2=144+\left(\dfrac{a^2-b^2}{d}\right)^2=193\implies\dfrac{|a^2-b^2|}{d}=7 .\]
+Now $(a^2+b^2)^2=(a^2-b^2)^2+4a^2b^2=49d^2+4\cdot144d^2=625d^2$, and since $a^2+b^2=d^2$, we get $d^2=625$, $d=25$. The area is $ab=12d=\boxed{300}$ (the rectangle is $20\times15$).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(20,0), C=(20,15), D=(0,15);
+pair Ep=B+dot(A-B,D-B)/dot(D-B,D-B)*(D-B);
+draw(A--B--C--D--cycle); draw(B--D); draw(A--Ep,blue); draw(C--Ep,red);
+real s=0.9; pair u=unit(D-B), v=unit(A-Ep);
+draw(Ep+s*u--Ep+s*u+s*v--Ep+s*v);
+dot(Ep);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,N);
+label("$12$",(A+Ep)/2,NW,blue);label("$\sqrt{193}$",(C+Ep)/2,S,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

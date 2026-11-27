@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3514055_pmo26_qualifying_ii11_lattice_points
+% Stable identity: aops-topic-3514055-q01
+$26P$ is the square $[0,78]^2$ with the open square $(26,52)^2$ removed. Its interior consists of the points of the open square $(0,78)^2$ that are not in the closed square $[26,52]^2$. Hence the number of interior lattice points is
+\[77^2-27^2=5929-729=\boxed{5200},\]
+answer (b).
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+fill((0,0)--(3,0)--(3,3)--(0,3)--cycle,lightgray);
+fill((1,1)--(2,1)--(2,2)--(1,2)--cycle,white);
+draw((0,0)--(3,0)--(3,3)--(0,3)--cycle,linewidth(1));
+draw((1,1)--(2,1)--(2,2)--(1,2)--cycle,linewidth(1));
+for(int i=0;i<=3;++i) for(int j=0;j<=3;++j){ if(i==0||i==3||j==0||j==3||(i>=1&&i<=2&&j>=1&&j<=2)) draw(circle((i,j),0.09)); }
+label("$P$",(1.5,0.5));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Via Pick's theorem.} For a lattice polygon with $h$ holes, $A=I+\dfrac {B}{2}+h-1$. For $P$: $A=8$, $B=16$, $h=1$, $I=0$, consistent. Dilating by $26$ multiplies the area by $676$ and the boundary count by $26$ (each lattice segment of the boundary splits into $26$), so $26P$ has $A=5408$, $B=416$, and $I=5408-208-1+1=5200$. (For a polygon without a hole, the same data would give $A=7$ and $4525$ interior points, which is not among the options: the hole is essential.)

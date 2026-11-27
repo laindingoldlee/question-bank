@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3706050____wanted_2_squares_on_sides_of_a_triangle_2020_spain_oma_andalusia_p3
+% Stable identity: aops-topic-3706050-q01
+Use complex numbers with $O=0$, and let $m$ and $a$ be the numbers of $M$ and $A$. Relabelling by a reflection if necessary, assume $O,M,A$ are in counterclockwise order, so $\dfrac {a}{m}$ has positive imaginary part. Multiplication by $i$ is the rotation by $90^\circ$ counterclockwise about $O$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),M=(2.6,0),A=(0.8,2.0);
+pair X=rotate(-90)*M,Y=M+X,V=rotate(90)*A,U=A+V,K=(M+A)/2;
+pair F=extension(O,-K,X,V);
+draw(O--M--A--cycle,linewidth(1)); draw(O--X--Y--M,blue); draw(A--U--V--O,blue);
+draw(O--K,red+linewidth(0.9)); draw(O--F,red+dashed); draw(X--V,deepgreen+linewidth(0.9));
+dot(K); dot(F);
+label("$O$",O,SE); label("$M$",M,E); label("$A$",A,N); label("$X$",X,S); label("$Y$",Y,SE);
+label("$V$",V,W); label("$U$",U,N); label("$K$",K,NE); label("$F$",F,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In square $OXYM$ the vertex $X$ is the neighbour of $O$ other than $M$, so $X$ is $M$ rotated by $\pm90^\circ$ about $O$. The point $-im$ lies on the right of the directed line $OM$, while $A$ lies on its left; since the square is outside the triangle, $X=-im$. In the same way $V$ is $A$ rotated by $\pm90^\circ$, and outside the triangle means the side of $OA$ away from $M$, which is the left side: $V=ia$. Therefore
+\[V-X=ia+im=i(a+m)=2i\cdot\dfrac{a+m}{2}=2i\,k,\]
+where $k=\dfrac{a+m}{2}$ is the number of $K$.
+
+(a) $|XV|=|2ik|=2|k|=2\,OK$.
+
+(b) The vector $\overrightarrow{XV}$ is $\overrightarrow{OK}$ rotated by $90^\circ$ and doubled, so $XV\perp OK$ always. In particular, when the line $OK$ extended beyond $O$ meets segment $XV$ at $F$, the angle at $F$ is a right angle.

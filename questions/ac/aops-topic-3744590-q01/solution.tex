@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3744590_knmt_upper_geo_p3__lower_geo_p5
+% Stable identity: aops-topic-3744590-q01
+Let the circumradius be $R$. A side of length $\ell$ subtends an inscribed angle $\theta$ (half its arc) with $\ell=2R\sin\theta$, and the five half-arcs add up to $180^\circ$.
+
+Guess $R=\dfrac{91}{\sqrt3}$, so that $\ell=\dfrac{182}{\sqrt3}\sin\theta$ and $\sin\theta=\dfrac{\sqrt3\,\ell}{182}$. Then
+\[AB:\ \sin\theta_1=\dfrac{\sqrt3}{2},\quad BC:\ \sin\theta_2=\dfrac{3\sqrt3}{14},\quad CD:\ \sin\theta_3=\dfrac{5\sqrt3}{14},\quad DE:\ \sin\theta_4=\dfrac{7\sqrt3}{26},\quad EA:\ \sin\theta_5=\dfrac{4\sqrt3}{13},\]
+with cosines $\dfrac{1}{2},\dfrac{13}{14},\dfrac{11}{14},\dfrac{23}{26},\dfrac{11}{13}$ (all angles acute). Now
+\[\cos(\theta_2+\theta_3)=\dfrac{13\cdot11-3\cdot5\cdot3}{196}=\dfrac{1}{2},\qquad \cos(\theta_4+\theta_5)=\dfrac{23\cdot22-7\cdot4\cdot6}{676}=\dfrac{1}{2},\]
+so $\theta_1=\theta_2+\theta_3=\theta_4+\theta_5=60^\circ$ and the half-arcs add up to $180^\circ$. Since the sum of the half-arcs decreases strictly as $R$ grows, this $R$ is the circumradius.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=1; real[] s={91,39,65,49,56}; real[] th; real t=0;
+pair[] P; for(int i=0;i<5;++i){P.push(R*dir(t)); t+=2*aSin(s[i]*sqrt(3)/182);}
+draw(circle((0,0),R),gray(0.6));
+draw(P[0]--P[1]--P[2]--P[3]--P[4]--cycle,linewidth(1));
+draw(P[0]--P[2]^^P[1]--P[3]^^P[2]--P[4]^^P[3]--P[0]^^P[4]--P[1],blue+dashed);
+string[] nm={"$A$","$B$","$C$","$D$","$E$"};
+for(int i=0;i<5;++i) label(nm[i],P[i],dir(P[i]));
+for(int i=0;i<5;++i) label("$"+string(s[i])+"$",(P[i]+P[(i+1)%5])/2,unit((P[i]+P[(i+1)%5])/2),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+A diagonal spanning two consecutive sides has length $2R\sin(\theta_i+\theta_{i+1})=\dfrac{182}{\sqrt3}\sin(\theta_i+\theta_{i+1})$:
+\begin{itemize}
+\item $AC$: $\sin(\theta_1+\theta_2)=\dfrac{\sqrt3}{2}\cdot\dfrac{13}{14}+\dfrac{1}{2}\cdot\dfrac{3\sqrt3}{14}=\dfrac{4\sqrt3}{7}$, so $AC=104$;
+\item $BD$: $\sin(\theta_2+\theta_3)=\sin60^\circ$, so $BD=91$;
+\item $CE$: $\sin(\theta_3+\theta_4)=\dfrac{5\sqrt3\cdot23+11\cdot7\sqrt3}{364}=\dfrac{48\sqrt3}{91}$, so $CE=96$;
+\item $DA$: $\sin(\theta_4+\theta_5)=\sin60^\circ$, so $DA=91$;
+\item $EB$: $\sin(\theta_5+\theta_1)=\dfrac{4\sqrt3}{13}\cdot\dfrac{1}{2}+\dfrac{11}{13}\cdot\dfrac{\sqrt3}{2}=\dfrac{15\sqrt3}{26}$, so $EB=105$.
+\end{itemize}
+The sum is $104+91+96+91+105=\boxed{487}$.

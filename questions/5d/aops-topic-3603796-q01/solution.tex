@@ -1,0 +1,40 @@
+% Source: https://artofproblemsolving.com/community/c4h3603796_concurrency_of_iad_geg_and_oi_in_triangle_abc
+% Stable identity: aops-topic-3603796-q01
+Use barycentric coordinates with respect to $ABC$, side lengths $a,b,c$ and $s$ the semiperimeter; put $u=s-a$, $v=s-b$, $w=s-c$. Then
+\[I_a=(-a:b:c),\quad D=(0:w:v),\quad G=(1:1:1),\quad G_e=\left(\dfrac{1}{u}:\dfrac{1}{v}:\dfrac{1}{w}\right)=(vw:uw:uv).\]
+(For $D$: $BD=s-b$, $DC=s-c$.) We show that the point
+\[P=\left(\dfrac {a}{u}:\dfrac {b}{v}:\dfrac {c}{w}\right)\]
+lies on all three lines.
+\begin{asy}
+usepackage("amsmath");
+size(7.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.5,3), B=(0,0), C=(6,0);
+real a=length(B-C), b=length(C-A), c=length(A-B), s=(a+b+c)/2;
+pair I=(a*A+b*B+c*C)/(a+b+c), Ia=(-a*A+b*B+c*C)/(-a+b+c);
+pair D=((s-c)*B+(s-b)*C)/a;
+pair Ge=(A/(s-a)+B/(s-b)+C/(s-c))/(1/(s-a)+1/(s-b)+1/(s-c)); pair G=(A+B+C)/3;
+pair O=extension((A+B)/2,(A+B)/2+rotate(90)*(B-A),(A+C)/2,(A+C)/2+rotate(90)*(C-A));
+pair P=(a/(s-a)*A+b/(s-b)*B+c/(s-c)*C)/(a/(s-a)+b/(s-b)+c/(s-c));
+draw(A--B--C--cycle); draw(circle(I,I.y),gray);
+draw(Ia--P,blue); draw(O--P,red); draw(P--G,heavygreen);
+draw(A--D,gray+dashed);
+dot(I);dot(Ia);dot(D);dot(Ge);dot(G);dot(O);dot(P,red+linewidth(4));
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,E,fontsize(8pt)); label("$I_a$",Ia,S); label("$D$",D,S);
+label("$G_e$",Ge,NE,fontsize(8pt)); label("$G$",G,NE,fontsize(8pt)); label("$O$",O,NE,fontsize(8pt)); label("$P$",P,W,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{$P$ on $I_aD$.} The line through $I_a$ and $D$ has equation $\alpha x+\beta y+\gamma z=0$ with $(\alpha,\beta,\gamma)=I_a\times D$:
+\[\alpha=bv-cw=s(b-c)-(b^2-c^2)=(b-c)(s-b-c)=-(b-c)u,\quad \beta=av,\quad \gamma=-aw.\]
+At $P$: $-(b-c)u\cdot\dfrac {a}{u}+av\cdot\dfrac {b}{v}-aw\cdot\dfrac {c}{w}=-a(b-c)+ab-ac=0$.
+
+\emph{$P$ on $G_eG$.} The line through $G$ and $G_e$ is $u(v-w)x+v(w-u)y+w(u-v)z=0$ (cross product of $(1,1,1)$ and $(vw,uw,uv)$). At $P$ this gives $a(v-w)+b(w-u)+c(u-v)=a(c-b)+b(a-c)+c(b-a)=0$.
+
+\emph{$P$ on $OI$.} Pass to trilinear coordinates (barycentrics divided by $a,b,c$): $I=(1:1:1)$, $O=(\cos A:\cos B:\cos C)$ and $P=\left(\dfrac{1}{u}:\dfrac{1}{v}:\dfrac{1}{w}\right)$. Since $s-a=r\cot\dfrac {A}{2}$, $P=\left(\tan\dfrac {A}{2}:\tan\dfrac {B}{2}:\tan\dfrac {C}{2}\right)$. Let $x=\tan\dfrac {A}{2}$, $y=\tan\dfrac {B}{2}$, $z=\tan\dfrac {C}{2}$; as $\dfrac {A}{2}+\dfrac {B}{2}+\dfrac {C}{2}=90^\circ$, $xy+yz+zx=1$, hence $1+x^2=(x+y)(x+z)$ and
+\[\cos A=\dfrac{1-x^2}{1+x^2}=\dfrac{(1-x^2)(y+z)}{(x+y)(y+z)(z+x)}.\]
+Moreover $(1-x^2)(y+z)=y+z-x(xy+xz)=y+z-x(1-yz)=(x+y+z+xyz)-2x$. So, after multiplying by the common factor $(x+y)(y+z)(z+x)$, the trilinear row of $O$ is $(x+y+z+xyz)(1,1,1)-2(x,y,z)$, a linear combination of the rows of $I$ and $P$. Hence
+\[\det\begin{pmatrix}1&1&1\\ \cos A&\cos B&\cos C\\ x&y&z\end{pmatrix}=0,\]
+and $O$, $I$, $P$ are collinear.
+
+Therefore the three lines pass through the common point $P$ (the isogonal conjugate of the Mittenpunkt).

@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c3h3794443_annulous
+% Stable identity: aops-topic-3794443-q01
+The radius is $9$. Put the centre at $O=(0,0)$ and let $B=(x,y)$, $A=(x,y+8)$, $C=(x+2,y)$:
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r=9; real y0=(-136+sqrt(4352))/34, x0=4*y0+15;
+pair O=(0,0), B=(x0,y0), A=(x0,y0+8), C=(x0+2,y0);
+real ta=degrees(A), tc=degrees(C)+360;
+path sh=arc(O,r,ta,tc)--B--cycle;
+fill(sh,rgb(0.93,0.85,0.7)); draw(sh,linewidth(1));
+draw(arc(O,r,tc-360,ta),dashed+gray);
+draw(O--B,dotted); dot(O); label("$O$",O,SW);
+dot(A);dot(B);dot(C); label("$A$",A,NE); label("$B$",B,SW); label("$C$",C,E);
+label("$8$",(A+B)/2,W); label("$2$",(B+C)/2,S);
+draw(B+(0.6,0)--B+(0.6,0.6)--B+(0,0.6));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[x^2+(y+8)^2=81,\qquad (x+2)^2+y^2=81 .\]
+Subtracting gives $16y+64=4x+4$, so $x=4y+15$, and then $17y^2+136y+208=0$. Of the two roots, $y\approx-2.06$ gives $B\approx(6.76,-2.06)$ with $OB^2\approx49.9<81$ (inside the circle); the other root puts $B$ outside the circle, so it does not give a notch.
+
+The notch consists of the right triangle $ABC$ (area $\dfrac{1}{2}\cdot8\cdot2=8$) and the circular segment cut off by the chord $AC$, on the far side from $O$ (here $O$ and $B$ lie on the same side of $AC$). The chord is $AC=\sqrt{8^2+2^2}=2\sqrt{17}$, so its central angle $\theta$ satisfies
+\[\sin\dfrac{\theta}{2}=\dfrac{\sqrt{17}}{9},\qquad \cos\dfrac{\theta}{2}=\dfrac{8}{9},\qquad \sin\theta=2\cdot\dfrac{\sqrt{17}}{9}\cdot\dfrac{8}{9}=\dfrac{16\sqrt{17}}{81}.\]
+The segment has area $\dfrac{81}{2}(\theta-\sin\theta)=\dfrac{81\theta}{2}-8\sqrt{17}$ with $\theta=2\arccos\dfrac{8}{9}$, i.e.\ $81\arccos\dfrac{8}{9}-8\sqrt{17}$.
+
+So the notch has area $8+81\arccos\dfrac{8}{9}-8\sqrt{17}\approx13.56$, and the remaining piece has area
+\[\boxed{81\pi-8+8\sqrt{17}-81\arccos\dfrac{8}{9}}\approx240.91 .\]

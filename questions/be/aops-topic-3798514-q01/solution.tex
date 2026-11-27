@@ -1,0 +1,41 @@
+% Source: https://artofproblemsolving.com/community/c4h3798514_parabola_circle_geo
+% Stable identity: aops-topic-3798514-q01
+Write the parabola as $x^2=24(y-6)$: vertex $(0,6)$, focal distance $6$, so the focus is $A=(0,12)$ and the directrix is the $x$-axis $y=0$. By symmetry take $P$ and $B$ to the right of the $y$-axis.
+
+Since $AB$ is a diameter, $\angle APB=90^\circ$, so $\angle BPC=90^\circ$ as well. Let $H$ be the foot of the perpendicular from $P$ to the $x$-axis; by the focus-directrix property $PA=PH$.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+path ra(pair Q, pair u, pair v, real s){ return Q+s*unit(u)--Q+s*unit(u)+s*unit(v)--Q+s*unit(v); }
+
+import graph;
+real f(real x){return x^2/24+6;}
+real px=4*sqrt(3), bx=4/sqrt(3), cx=12*sqrt(3);
+pair A=(0,12), P=(px,8), B=(bx,0), C=(cx,0), H=(px,0), O=(A+B)/2;
+draw((-10,0)--(23,0),Arrow(TeXHead)); draw((0,-1)--(0,15),Arrow(TeXHead));
+draw(graph(f,-9,14.5),blue+linewidth(0.9));
+draw(circle(O,abs(A-B)/2),gray+dashed);
+draw(A--B,linewidth(0.8)); draw(A--C,red); draw(P--B,linewidth(0.8)); draw(P--H,dotted);
+draw(ra(P,A-P,B-P,0.8));
+dot(A);dot(B);dot(C);dot(P);dot(H);
+label("$A(0,12)$",A,W); label("$B$",B,S); label("$C$",C,S); label("$P$",P,N+0.6*W); label("$H$",H,S);
+label("$y=\dfrac{x^2}{24}+6$",(-9,f(-9)),W,blue);
+label("directrix $y=0$",(-6,0),S,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let $\varphi$ be the angle between line $AC$ and the downward vertical, so $C=(12\tan\varphi,0)$ and $P=A+t(\sin\varphi,-\cos\varphi)$ with $t=PA$. The condition $PA=PH$ reads $t=12-t\cos\varphi$, so $t=\dfrac{12}{1+\cos\varphi}$.
+
+In right triangle $BPC$, $PH=t$ is the altitude to the hypotenuse $BC$, and $\angle PCB=90^\circ-\varphi$. Hence $PC=\dfrac{t}{\cos\varphi}$ and $BC=\dfrac{PC}{\sin\varphi}=\dfrac{t}{\sin\varphi\cos\varphi}$. With height $12$ from $A$,
+\[[ABC]=6\cdot BC=\dfrac{72}{(1+\cos\varphi)\sin\varphi\cos\varphi}=64\sqrt3,\qquad\text{so}\qquad(1+\cos\varphi)\sin\varphi\cos\varphi=\dfrac{3\sqrt3}{8}.\]
+The point $B$ is $B=P+\dfrac{t}{\sin\varphi}(-\cos\varphi,-\sin\varphi)$, whose $x$-coordinate is $\dfrac{t(\sin^2\varphi-\cos\varphi)}{\sin\varphi}$. It is positive (same side as $P$) exactly when $u=\cos\varphi$ satisfies $1-u^2>u$, i.e. $u<\dfrac{\sqrt5-1}{2}$.
+
+Squaring, $g(u)=(1+u)^3(1-u)u^2=\dfrac{27}{64}$. Its logarithmic derivative $\dfrac{3}{1+u}-\dfrac{1}{1-u}+\dfrac{2}{u}$ vanishes only where $3u^2-u-1=0$, i.e. at $u=\dfrac{1+\sqrt{13}}{6}>\dfrac{\sqrt5-1}{2}$, so $g$ is increasing on $\left(0,\dfrac{\sqrt5-1}{2}\right)$ and there is at most one solution there. Now $u=\dfrac{1}{2}$ works: $\dfrac{3}{2}\cdot\dfrac{\sqrt3}{2}\cdot\dfrac{1}{2}=\dfrac{3\sqrt3}{8}$. So $\varphi=60^\circ$.
+
+Then $t=8$, $P=(4\sqrt3,8)$ (indeed $\dfrac{48}{24}+6=8$), $C=(12\sqrt3,0)$ and $B=\left(\dfrac{4\sqrt3}{3},0\right)$. Check: $BC=12\sqrt3-\dfrac{4\sqrt3}{3}=\dfrac{32\sqrt3}{3}$ and $6\cdot BC=64\sqrt3$. Finally
+\[AB^2=\dfrac{16}{3}+144=\dfrac{448}{3},\qquad\text{area of circle}=\pi\cdot\dfrac{AB^2}{4}=\dfrac{112}{3}\pi,\]
+so $m+n=112+3=\boxed{115}$.
+
+(The other solution of the area equation, $u\approx0.93$, puts $B$ and $P$ on opposite sides of the $y$-axis, which is why that condition is in the statement.)

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3641240_2024_pvmt_geometry_round__poolesville_math_tournament
+% Stable identity: aops-topic-3641240-q10
+The internal and external bisectors at $B$ are perpendicular; $BI_B$ is the internal bisector and $BI_C$ the external one (both $I_C$ and $I_A$ lie on the external bisector at $B$). So $\angle I_BBI_C=90^\circ$, and likewise $\angle I_BCI_C=90^\circ$. Hence $B$ and $C$ lie on the circle with diameter $I_BI_C$, and $B,C,I_B,I_C$ form a cyclic quadrilateral $BCI_BI_C$ (in this order around the circle). By Ptolemy's theorem,
+\[I_BI_C\cdot BC+BI_C\cdot CI_B=BI_B\cdot CI_C .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(8,0); real xx=(25-49+64)/16; pair A=(xx,sqrt(25-xx^2));
+real a=8,b=7,c=5;
+pair IB=(a*A-b*B+c*C)/(a-b+c), IC=(a*A+b*B-c*C)/(a+b-c);
+draw(A--B--C--cycle); draw(B--IB,blue); draw(C--IC,blue); draw(IB--IC,gray); draw(B--IC,red); draw(C--IB,red);
+draw(circle((IB+IC)/2,abs(IB-IC)/2),gray+dashed);
+dot(A);dot(B);dot(C);dot(IB);dot(IC);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$I_B$",IB,E);label("$I_C$",IC,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The tangent length from $B$ to the $B$-excircle is the semiperimeter $s=10$, so $BI_B=\dfrac{s}{\cos\dfrac {B}{2}}$, and similarly $CI_C=\dfrac{s}{\cos\dfrac {C}{2}}$. By the law of cosines,
+\[\cos B=\dfrac{25+64-49}{80}=\dfrac{1}{2},\qquad\cos C=\dfrac{64+49-25}{112}=\dfrac{11}{14},\]
+so $\cos\dfrac {B}{2}=\dfrac{\sqrt3}{2}$ and $\cos^2\dfrac {C}{2}=\dfrac{1+\dfrac{11}{14}}{2}=\dfrac{25}{28}$, $\cos\dfrac {C}{2}=\dfrac{5}{2\sqrt7}$. Therefore
+\[BI_B\cdot CI_C=\dfrac{10\cdot2}{\sqrt3}\cdot\dfrac{10\cdot2\sqrt7}{5}=\dfrac{80\sqrt7}{\sqrt3}=\dfrac{80\sqrt{21}}{3}=\dfrac{20\sqrt{336}}{3},\]
+and $x=\boxed{336}$.

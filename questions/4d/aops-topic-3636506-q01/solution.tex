@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3636506_area_of_inscribed_triangle_in__square_inequality_2023_germany_r2_94
+% Stable identity: aops-topic-3636506-q01
+Let the square have side $s$ and place it with sides horizontal and vertical. Label the vertices so that $Y$ has the middle height: the heights satisfy $y_X\le y_Y\le y_Z$. The horizontal line through $Y$ meets the opposite side $XZ$ at a point $Y'$ and cuts the triangle into two triangles $XYY'$ and $ZYY'$ with the common horizontal base $YY'$ (if $y_X=y_Y$ or $y_Y=y_Z$ one of them is degenerate).
+
+The base $YY'$ lies inside the square, so $YY'\le s$. The heights of the two triangles over this base are $h_1=y_Y-y_X$ and $h_2=y_Z-y_Y$, and $h_1+h_2=y_Z-y_X\le s$. Therefore
+\[[XYZ]=\dfrac{1}{2}\,YY'\,(h_1+h_2)\le\dfrac{1}{2}\,s\cdot s=\dfrac{s^2}{2},\]
+i.e. the area of the square is at least twice the area of the triangle. $\blacksquare$
+
+(Equality occurs, for example, when $XYZ=ABC$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(10,0),C=(10,10),D=(0,10); pair X=(1.5,1.2),Y=(8.5,3.5),Z=(3,8.6);
+draw(A--B--C--D--cycle,linewidth(1)); filldraw(X--Y--Z--cycle,lightblue,blue);
+pair Yp=(X.x+(Y.y-X.y)*(Z.x-X.x)/(Z.y-X.y),Y.y);
+draw((0,Y.y)--(10,Y.y),gray+dashed); draw(Y--Yp,red+linewidth(0.9));
+draw((0,X.y)--(10,X.y),gray+dotted); draw((0,Z.y)--(10,Z.y),gray+dotted);
+label("$X$",X,SW); label("$Y$",Y,E); label("$Z$",Z,N); label("$Y'$",Yp,NW);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+draw((10.6,X.y)--(10.6,Y.y),Arrows(4)); label("$h_1$",(10.6,(X.y+Y.y)/2),E);
+draw((10.6,Y.y)--(10.6,Z.y),Arrows(4)); label("$h_2$",(10.6,(Y.y+Z.y)/2),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

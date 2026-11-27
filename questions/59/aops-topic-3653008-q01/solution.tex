@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3653008_2024_smmt_warrior_p14__champion_p13_summer_mission_math_tournament
+% Stable identity: aops-topic-3653008-q01
+The lines $CH$ and $CO$ are isogonal: $\angle HCB=90^\circ-B$ and $\angle OCB=90^\circ-A$, so $\angle HCO=|A-B|$; similarly $\angle HBO=|A-C|$. Hence $|A-B|=|A-C|=22.5^\circ$, leaving three cases:
+\begin{itemize}
+\item $B=C$, $A=B+22.5^\circ$: $B=C=52.5^\circ$, $A=75^\circ$;
+\item $B=C$, $A=B-22.5^\circ$: $B=C=67.5^\circ$, $A=45^\circ$;
+\item $\{B,C\}=\{A+22.5^\circ,A-22.5^\circ\}$: $A=60^\circ$, $B,C=82.5^\circ,37.5^\circ$.
+\end{itemize}
+(All three triangles are acute.) By the law of sines $AC=2R\sin B$ and $AO=R$, so $\left(\dfrac{AC}{AO}\right)^2=4\sin^2B=2-2\cos2B$:
+\begin{itemize}
+\item $B=52.5^\circ$: $2-2\cos105^\circ=2+2\sin15^\circ=\dfrac{4+\sqrt6-\sqrt2}{2}$;
+\item $B=67.5^\circ$: $2-2\cos135^\circ=2+\sqrt2=\dfrac{4+\sqrt8}{2}$;
+\item $B=82.5^\circ$ or $37.5^\circ$: $2+2\cos15^\circ=\dfrac{4+\sqrt6+\sqrt2}{2}$ or $2-2\cos75^\circ=\dfrac{4-\sqrt6+\sqrt2}{2}$.
+\end{itemize}
+Square roots of distinct square-free integers are linearly independent over the rationals, so a number $\dfrac{a+\sqrt b-\sqrt c}{2}$ with square-free $b\ne c$ determines $a,b,c$. The value $2+\sqrt2$ has no such form ($\sqrt b-\sqrt c=\sqrt8$ is impossible), nor does $\dfrac{4+\sqrt6+\sqrt2}{2}$. The two remaining values give $(a,b,c)=(4,6,2)$ for $B=52.5^\circ$ and $(4,2,6)$ for $B=37.5^\circ$; in both cases $a+b+c=\boxed{12}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(4,0); real t=2*tan(radians(52.5)); pair A=(2,t);
+pair O=(2,(t*t-4)/(2*t)); pair H=(2,4/t);
+draw(A--B--C--cycle); draw(C--H,blue); draw(C--O,red); draw(B--H,blue); draw(B--O,red);
+dot(O); dot(H);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$O$",O,W); label("$H$",H,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

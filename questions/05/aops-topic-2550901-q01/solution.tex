@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2550901_intersection_of_planes
+% Stable identity: aops-topic-2550901-q01
+Take the intersection point as origin and write the lines in normal form $l_1:\ u_1x+v_1y=0$, $l_2:\ u_2x+v_2y=0$ with $u_i^2+v_i^2=1$. The distances are $|u_1x+v_1y|$ and $|u_2x+v_2y|$, so the locus is
+\[|u_1x+v_1y|=2|u_2x+v_2y|\iff u_1x+v_1y=\pm2(u_2x+v_2y).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+unitsize(1cm);
+real a=70;
+pair O=(0,0);
+draw((-2.6,0)--(2.6,0),linewidth(0.9)); draw(-2.4*dir(a)--2.4*dir(a),linewidth(0.9));
+real s1=2*Sin(a)/(1+2*Cos(a)), s2=-2*Sin(a)/(1-2*Cos(a));
+draw(-2.2*unit((1,s1))--2.2*unit((1,s1)),red+dashed+linewidth(0.9));
+draw(-2.3*unit((1,s2))--2.3*unit((1,s2)),red+dashed+linewidth(0.9));
+label("$l_1$",(2.6,0),E); label("$l_2$",2.4*dir(a),N);
+pair P=1.8*unit((1,s1)); dot(P,red); label("$P$",P,SE,red);
+pair F1=(P.x,0); pair F2=dot(P,dir(a))*dir(a);
+draw(P--F1,blue); draw(P--F2,blue);
+label("$2t$",(P+F1)/2,E,blue+fontsize(8pt)); label("$t$",(P+F2)/2,N,blue+fontsize(8pt));
+dot(O);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Each sign gives a linear equation $(u_1\mp2u_2)x+(v_1\mp2v_2)y=0$, whose coefficients are not both zero (otherwise $(u_1,v_1)=\pm2(u_2,v_2)$, impossible for unit vectors). So each is a line through the intersection point, and the two lines are distinct because $l_1,l_2$ are not parallel. The locus is a pair of straight lines through the intersection point: $\boxed{\text{(D)}}$.

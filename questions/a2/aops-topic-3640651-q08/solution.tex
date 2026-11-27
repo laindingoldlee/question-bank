@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3640651_5th_cabri_clubs_1997_finals_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640651-q08
+Use position vectors and let $S=A+B+C+D$. Then
+\[G_1=\dfrac{S-D}{3},\quad G_2=\dfrac{S-A}{3},\quad G_3=\dfrac{S-B}{3},\quad G_4=\dfrac{S-C}{3}.\]
+Adding, $G_1+G_2+G_3+G_4=\dfrac{4S-S}{3}=S$. Let $G=\dfrac {S}{4}$, the centroid of the four vertices; it is also the centroid of $G_1G_2G_3G_4$. Then
+\[D-G=S-3G_1-\dfrac {S}{4}=3\left(\dfrac {S}{4}-G_1\right)=-3(G_1-G),\]
+and in the same way $A-G=-3(G_2-G)$, $B-G=-3(G_3-G)$, $C-G=-3(G_4-G)$.
+
+So $ABCD$ is the image of $G_2G_3G_4G_1$ under the homothety with centre $G$ and ratio $-3$, and it is uniquely determined.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,-0.5),C=(6,3),D=(1.2,4);
+pair G1=(A+B+C)/3,G2=(B+C+D)/3,G3=(C+D+A)/3,G4=(D+A+B)/3,G=(A+B+C+D)/4;
+draw(A--B--C--D--cycle); draw(G1--G2--G3--G4--cycle,blue);
+draw(G1--D,red+dashed);draw(G2--A,red+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(G1);dot(G2);dot(G3);dot(G4);dot(G);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$G_1$",G1,SE);label("$G_2$",G2,NE);label("$G_3$",G3,NW);label("$G_4$",G4,SW);label("$G$",G,dir(80));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Construction.} Find $G$ as the intersection of the segments joining the midpoints of opposite sides of $G_1G_2G_3G_4$ (they bisect each other at the centroid $G$). On the ray from $G_2$ through $G$ mark $A$ with $GA=3\,GG_2$ (beyond $G$), and similarly $B$ from $G_3$, $C$ from $G_4$, $D$ from $G_1$. Equivalently, $D=G_2+G_3+G_4-2G_1$ and cyclically.
+
+\textbf{Check.} With these points, $A+B+C+D=4G\cdot4-3(G_1+G_2+G_3+G_4)=16G-12G=4G$, and $\dfrac{A+B+C}{3}=\dfrac{4G-D}{3}=\dfrac{4G-(4G-3G_1)}{3}=G_1$, and similarly for the others. $\blacksquare$

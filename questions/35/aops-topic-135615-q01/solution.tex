@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h135615_painting_bedrooms
+% Stable identity: aops-topic-135615-q01
+Each bedroom is a box of length $12$, width $10$ and height $8$; only the four side walls are painted.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair o=(0.45,0.3);
+pair p0=(0,0),p1=(12,0),p2=(12,8),p3=(0,8);
+draw(p0--p1--p2--p3--cycle,linewidth(0.8));
+draw(p1--p1+10*o--p2+10*o--p2); draw(p3--p3+10*o--p2+10*o);
+draw(p0--p0+10*o--p1+10*o,dashed); draw(p0+10*o--p3+10*o,dashed);
+label("$12$",(p0+p1)/2,S); label("$8$",(p0+p3)/2,W); label("$10$",p1+5*o,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Each bedroom has two walls of $12\times8$ and two walls of $10\times8$, total wall area $2(96+80)=352$ square feet. Removing doorways and windows leaves $352-60=292$ square feet per bedroom, so the three bedrooms need
+\[3\cdot292=\boxed{876}\]
+square feet, answer $\textbf{(E)}$.

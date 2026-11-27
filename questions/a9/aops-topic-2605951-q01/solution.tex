@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h2605951_function_of_common_area_china_hs_mathematics_league_2021
+% Stable identity: aops-topic-2605951-q01
+The condition $0\le y\le\min(2x,3-x)$ needs $2x\ge0$ and $3-x\ge0$, so $M$ is the triangle with vertices $(0,0)$, $(3,0)$ and $(1,2)$ (the lines $y=2x$ and $y=3-x$ meet at $(1,2)$). Its area is $\dfrac{1}{2}\cdot3\cdot2=3$.
+
+For $0\le t\le1$ the strip $N$ runs from $x=t\le1$ to $x=t+2\in[2,3]$, so it cuts off two corner pieces of $M$:
+\begin{itemize}
+\item on the left, the part with $0\le x\le t$, under $y=2x$: area $\displaystyle\int_0^t2x\,dx=t^2$;
+\item on the right, the part with $t+2\le x\le3$, under $y=3-x$: a right isosceles triangle with legs $1-t$, area $\dfrac{(1-t)^2}{2}$.
+\end{itemize}
+Hence
+\[f(t)=3-t^2-\dfrac{(1-t)^2}{2}=\boxed{-\dfrac{3}{2}t^2+t+\dfrac{5}{2}}\qquad(0\le t\le1).\]
+(Check: $f(0)=\dfrac{5}{2}$, $f(1)=2$.)
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), X=(3,0), T=(1,2);
+real t=0.4;
+fill((t,0)--(t,2*t)--T--(t+2,3-t-2)--(t+2,0)--cycle,paleblue);
+draw(O--X--T--cycle,black+linewidth(0.8));
+draw((t,-0.3)--(t,2.4),dashed+blue); draw((t+2,-0.3)--(t+2,2.4),dashed+blue);
+draw((-0.4,0)--(3.5,0),Arrow(6)); draw((0,-0.3)--(0,2.6),Arrow(6));
+label("$x$",(3.5,0),E); label("$y$",(0,2.6),N);
+label("$(1,2)$",T,N); label("$3$",X,S); label("$O$",O,SW);
+label("$x=t$",(t,2.4),N,blue); label("$x=t+2$",(t+2,2.4),N,blue);
+label("$y=2x$",(0.5,1),W); label("$y=3-x$",(2.2,0.8),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h1872890_circumcenter_excenter_and_vertex_collinear_singapore_junior_2012
+% Stable identity: aops-topic-1872890-q01
+Let $I$ be the incentre. At each vertex the internal and external bisectors are perpendicular, so $\angle IAD=90^\circ$ and $\angle IBD=90^\circ$. Hence $A$ and $B$ lie on the circle with diameter $ID$, which is therefore the circumcircle of $ABD$; its centre is the midpoint $X$ of $ID$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,0),C=(1.6,3.2);
+real a=abs(B-C),b0=abs(C-A),c=abs(A-B);
+pair I=(a*A+b0*B+c*C)/(a+b0+c), D=(a*A+b0*B-c*C)/(a+b0-c), X=(I+D)/2;
+draw(circle(X,abs(I-D)/2),deepgreen);
+draw(A--B--C--cycle);
+draw(C--D,blue+dashed);
+draw(A--D,red); draw(B--D,red);
+draw(A--(A+0.6*(A-D)),red+dotted); draw(B--(B+0.6*(B-D)),red+dotted);
+dot(A);dot(B);dot(C);dot(D);dot(I);dot(X,deepgreen);
+label("$A$",A,NW);label("$B$",B,NE);label("$C$",C,N);label("$D$",D,S);label("$I$",I,E);label("$X$",X,E,deepgreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Next, $D$ lies on the external bisector at $A$, so it is equidistant from lines $AB$ and $AC$; and on the external bisector at $B$, so it is equidistant from lines $BA$ and $BC$. Hence $D$ is equidistant from lines $CA$ and $CB$, so it lies on a bisector of angle $C$. As $D$ lies inside angle $ACB$ (it is the excentre opposite $C$, beyond side $AB$), it lies on the internal bisector $CI$.
+
+So $C$, $I$, $D$ are collinear, and the midpoint $X$ of $ID$ lies on the same line. Thus $X$, $C$, $D$ are collinear. $\blacksquare$

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h1562331_ellipse_and_conics
+% Stable identity: aops-topic-1562331-q01
+The point with eccentric angle $\theta$ is $(a\cos\theta,b\sin\theta)$ and the tangent there is
+\[\dfrac{x\cos\theta}{a}+\dfrac{y\sin\theta}{b}=1 .\]
+Solving the two tangent equations (for $\theta$ and $\varphi$) by Cramer's rule, with $\sin(\varphi-\theta)$ as determinant and the sum-to-product formulas, gives the intersection
+\[x=\dfrac{a\cos\dfrac{\theta+\varphi}{2}}{\cos\dfrac{\theta-\varphi}{2}},\qquad y=\dfrac{b\sin\dfrac{\theta+\varphi}{2}}{\cos\dfrac{\theta-\varphi}{2}} .\]
+(Check: this point satisfies $\dfrac{x\cos\theta}{a}+\dfrac{y\sin\theta}{b}=\dfrac{\cos\left(\dfrac{\theta+\varphi}{2}-\theta\right)}{\cos\dfrac{\theta-\varphi}{2}}=1$, and likewise for $\varphi$.) With $\dfrac{\theta+\varphi}{2}=\gamma$ fixed,
+\[\dfrac {y}{x}=\dfrac {b}{a}\tan\gamma ,\]
+so every intersection point lies on the fixed line $y=\dfrac{b\tan\gamma}{a}\,x$ through the centre (outside the ellipse, since tangents meet outside). The sketch shows $\gamma=50^\circ$, $\theta=90^\circ$, $\varphi=10^\circ$. The answer is \textbf{(d)}.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real a=3, bb=2, c=50;
+draw(scale(a,bb)*unitcircle,linewidth(0.9));
+real t1=90, t2=10;
+pair P1=(a*Cos(t1),bb*Sin(t1)), P2=(a*Cos(t2),bb*Sin(t2));
+pair T=(a*Cos(c)/Cos(40),bb*Sin(c)/Cos(40));
+draw((-3.6,-3.6*bb*Tan(c)/a)--(3.6,3.6*bb*Tan(c)/a),red+linewidth(0.9));
+draw(P1-0.4*(T-P1)--T+0.3*(T-P1),blue); draw(P2-0.4*(T-P2)--T+0.3*(T-P2),blue);
+draw((-3.6,0)--(4.2,0),gray); draw((0,-2.6)--(0,3.3),gray);
+dot(P1);dot(P2);dot(T,red);
+label("$\theta$",P1,NW); label("$\varphi$",P2,E); label("$T$",T,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

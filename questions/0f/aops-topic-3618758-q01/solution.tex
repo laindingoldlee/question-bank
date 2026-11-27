@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3618758_grade_12
+% Stable identity: aops-topic-3618758-q01
+Let the centre be $O$ and the points $P_1,P_2,P_3,Q$. With probability $1$, the vectors $\overrightarrow{OP_1},\overrightarrow{OP_2},\overrightarrow{OP_3}$ are linearly independent and $-\overrightarrow{OQ}$ lies on none of the planes spanned by two of them; we ignore this probability-zero set.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(circle((0,0),1));
+draw(xscale(1)*yscale(0.3)*arc((0,0),1,180,360));
+draw(xscale(1)*yscale(0.3)*arc((0,0),1,0,180),dashed);
+pair P1=(-0.75,-0.35),P2=(0.8,-0.3),P3=(0.15,0.95),Q=(0.1,-0.75);
+draw(P1--P2--P3--cycle,blue); draw(P1--Q--P2,blue); draw(Q--P3,blue+dashed);
+dot((0,0),red); label("$O$",(0,0),W);
+dot(P1);dot(P2);dot(P3);dot(Q);
+label("$P_1$",P1,W);label("$P_2$",P2,E);label("$P_3$",P3,N);label("$Q$",Q,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{When is $O$ inside?} $O$ is inside the tetrahedron exactly when $O=\lambda_0Q+\lambda_1P_1+\lambda_2P_2+\lambda_3P_3$ with all $\lambda_i>0$ and sum $1$. Measuring vectors from $O$, this says
+\[-\lambda_0\overrightarrow{OQ}=\lambda_1\overrightarrow{OP_1}+\lambda_2\overrightarrow{OP_2}+\lambda_3\overrightarrow{OP_3},\]
+that is, $-\overrightarrow{OQ}$ is a combination of $\overrightarrow{OP_1},\overrightarrow{OP_2},\overrightarrow{OP_3}$ with all three coefficients positive.
+
+\textbf{Pairing outcomes.} Write $-\overrightarrow{OQ}=\mu_1\overrightarrow{OP_1}+\mu_2\overrightarrow{OP_2}+\mu_3\overrightarrow{OP_3}$; all $\mu_i$ are nonzero. Replacing $P_i$ by its antipode changes the sign of $\mu_i$. Of the $8$ choices of $\pm P_1,\pm P_2,\pm P_3$, exactly one makes all three coefficients positive. Replacing a uniform random point by its antipode gives again a uniform random point, independent of the others, so the $8$ sign choices are equally likely. Hence the probability is $\boxed{\dfrac{1}{8}}$.

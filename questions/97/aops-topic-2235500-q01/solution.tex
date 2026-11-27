@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h2235500_similar_triangles_and_equal_segments_2006_denmark_mo__mohr_contest_p5
+% Stable identity: aops-topic-2235500-q01
+Since the triangle is acute, $D$ lies on segment $BC$, $E$ on $AB$ and $F$ on $AC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(5,0),A=(1.6,3.4);
+pair D=(A.x,0);
+pair proj(pair P,pair U,pair V){ return U+dot(P-U,V-U)/dot(V-U,V-U)*(V-U); }
+pair Ep=proj(D,A,B), Fp=proj(D,A,C);
+draw(A--B--C--cycle); draw(A--D,gray); draw(D--Ep,gray); draw(D--Fp,gray); draw(Ep--Fp,blue+1);
+dot(D);dot(Ep);dot(Fp);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,S);label("$E$",Ep,W);label("$F$",Fp,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(a) In the right triangle $ADB$ (right angle at $D$), $DE$ is the altitude to the hypotenuse, so $AE\cdot AB=AD^2$. Likewise in the right triangle $ADC$, $AF\cdot AC=AD^2$. Hence $AE\cdot AB=AF\cdot AC$, i.e.
+\[\dfrac{AF}{AB}=\dfrac{AE}{AC}.\]
+Triangles $AFE$ and $ABC$ share the angle at $A$, and the sides enclosing it are proportional, so they are similar (with $A\to A$, $F\to B$, $E\to C$) by SAS similarity. $\blacksquare$
+
+(b) Write $a=BC$, $b=CA$, $c=AB$ and let $K$ be the area of $ABC$. From (a),
+\[EF=BC\cdot\dfrac{AF}{AB}=a\cdot\dfrac{AD^2}{bc}.\]
+Since $AD=\dfrac{2K}{a}$, this gives $EF=a\cdot\dfrac{4K^2}{a^2bc}=\dfrac{4K^2}{abc}$. This expression is symmetric in $a$, $b$, $c$, so the segments constructed in the same way from $B$ and from $C$ also have length $\dfrac{4K^2}{abc}$. All three are equal. $\blacksquare$

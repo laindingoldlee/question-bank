@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h68223_ellipse_not_parallel_to_x_or_yaxis
+% Stable identity: aops-topic-68223-q01
+For every point $P$ of the ellipse, $PF_1+PF_2$ equals the major axis length $2a$, and for points outside it the sum is larger. The $x$-axis touches the ellipse at one point $T$ and otherwise lies outside, so $T$ minimises $PF_1+PF_2$ over the $x$-axis.
+
+Reflect $F_1=(9,20)$ in the $x$-axis to $F_1'=(9,-20)$. For $P$ on the axis, $PF_1+PF_2=PF_1'+PF_2\ge F_1'F_2$, with equality where segment $F_1'F_2$ crosses the axis. Hence
+\[2a=F_1'F_2=\sqrt{(49-9)^2+(55+20)^2}=\sqrt{1600+5625}=\sqrt{7225}=\boxed{85}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real sc=0.1;
+pair F1=(9,20)*sc, F2=(49,55)*sc, F1r=(9,-20)*sc;
+pair C=(F1+F2)/2; real a=42.5*sc, c=abs(F2-F1)/2, bb=sqrt(a^2-c^2);
+real ang=degrees(F2-F1);
+draw(shift(C)*rotate(ang)*scale(a,bb)*unitcircle,blue);
+draw((-0.5,0)--(8,0),Arrow); draw((0,-2.5)--(0,9.8),Arrow);
+real t=(0-F1r.y)/(F2.y-F1r.y); pair T=F1r+t*(F2-F1r);
+draw(F1r--F2,dashed); draw(F1--T);
+dot(F1);dot(F2);dot(F1r);dot(T);
+label("$F_1(9,20)$",F1,W); label("$F_2(49,55)$",F2,NE); label("$F_1'(9,-20)$",F1r,W); label("$T$",T,SE);
+label("$x$",(8,0),E); label("$y$",(0,9.8),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

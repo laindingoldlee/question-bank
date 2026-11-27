@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3881871_two_possible_configurations__help
+% Stable identity: aops-topic-3881871-q01
+\textbf{Position of the hexagon.} The lines $AB$ and $CD$ of a regular hexagon meet at an angle of $60^\circ$ beyond the side $BC$, forming an equilateral triangle with $BC$. Since these lines are $PQ$ and $QR$, their meeting point is $Q$ and $QB=QC=1$. Put $Q=(0,0)$ with $P$ on the positive $x$-axis. Then
+\[B=(1,0),\ A=(2,0),\ C=\left(\dfrac{1}{2},\dfrac{\sqrt3}{2}\right),\ D=(1,\sqrt3),\ E=(2,\sqrt3),\ F=\left(\dfrac{5}{2},\dfrac{\sqrt3}{2}\right).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real s3=sqrt(3);
+pair Q=(0,0), P=(1+s3,0), R=(2+s3)*dir(60);
+pair A=(2,0), B=(1,0), C=(0.5,s3/2), D=(1,s3), Ep=(2,s3), F=(2.5,s3/2);
+draw(P--Q--R--cycle,linewidth(0.9));
+filldraw(A--B--C--D--Ep--F--cycle,palecyan,blue+linewidth(0.8));
+pair dd=dir(105);
+draw((Ep-1.1*dd)--(Ep+1.6*dd),red+dashed);
+dot(F); dot(Ep,red);
+label("$Q$",Q,SW); label("$P$",P,SE); label("$R$",R,N);
+label("$A$",A,S); label("$B$",B,S); label("$C$",C,W); label("$D$",D,W); label("$E$",Ep,dir(160)); label("$F$",F,E);
+label("$60^\circ$",Q,dir(30)*3.2,fontsize(8)); label("$75^\circ$",P,dir(160)*3.2,fontsize(8));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Which vertex is on $RP$.} The side $RP$ makes an angle of $75^\circ$ with $PQ$, so its direction is fixed: its outward unit normal is $\vec n=(\cos15^\circ,\sin15^\circ)$. The hexagon lies inside the triangle exactly when every vertex $X$ satisfies $\vec n\cdot X\le\vec n\cdot P$, so the vertex on $RP$ must be the one with the largest value of $\vec n\cdot X$. Now
+\[\vec n\cdot F-\vec n\cdot E=\dfrac{1}{2}\cos15^\circ-\dfrac{\sqrt3}{2}\sin15^\circ=\cos75^\circ>0,\]
+so $F$ is farther out than $E$ (and similarly $\vec n\cdot F-\vec n\cdot A=\sin45^\circ>0$, $\vec n\cdot F-\vec n\cdot D=\sqrt3\cos45^\circ>0$; $B$ and $C$ are clearly lower). If the side $RP$ passed through $E$ (dashed red line), the vertex $F$ would stick out of the triangle, contradicting ``inside''. So the vertex on $RP$ is $F$.
+
+\textbf{The triangle.} The line through $F$ with direction $(\cos105^\circ,\sin105^\circ)$ meets the $x$-axis at
+\[x_P=\dfrac{5}{2}+\dfrac{\sqrt3}{2}\tan15^\circ=\dfrac{5}{2}+\dfrac{\sqrt3}{2}(2-\sqrt3)=1+\sqrt3,\]
+so $PQ=1+\sqrt3$. With $\angle R=45^\circ$, the law of sines gives
+\[QR=PQ\cdot\dfrac{\sin75^\circ}{\sin45^\circ}=(1+\sqrt3)\cdot\dfrac{1+\sqrt3}{2}=2+\sqrt3 .\]
+Hence
+\[[PQR]=\dfrac{1}{2}\,PQ\cdot QR\sin60^\circ=\dfrac{\sqrt3}{4}(1+\sqrt3)(2+\sqrt3)=\dfrac{\sqrt3}{4}(5+3\sqrt3)=\dfrac{9+5\sqrt3}{4} .\]
+So $a+b+c+d=9+5+3+4=\boxed{21}$.

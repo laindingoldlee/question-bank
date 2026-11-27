@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c3h3819289_shoelace_theorem
+% Stable identity: aops-topic-3819289-q01
+(a) \textbf{Step 1: one vertex at the origin.} Let $O=(0,0)$, $P=(p,q)$, $Q=(r,s)$ be non-collinear. Write $p=|OP|\cos\alpha$, $q=|OP|\sin\alpha$, $r=|OQ|\cos\beta$, $s=|OQ|\sin\beta$. Then
+\[ps-qr=|OP|\,|OQ|\,(\cos\alpha\sin\beta-\sin\alpha\cos\beta)=|OP|\,|OQ|\sin(\beta-\alpha),\]
+and $\left|\sin(\beta-\alpha)\right|=\sin\angle POQ$. So $[OPQ]=\dfrac{1}{2}|OP|\,|OQ|\sin\angle POQ=\dfrac{1}{2}|ps-qr|$.
+
+\textbf{Step 2: translate.} Moving $A$ to the origin does not change the area, so with $P=B-A$ and $Q=C-A$,
+\[[ABC]=\dfrac{1}{2}\left|(x_2-x_1)(y_3-y_1)-(x_3-x_1)(y_2-y_1)\right| .\]
+Expanding, the terms $x_1y_1$ cancel and
+\[(x_2-x_1)(y_3-y_1)-(x_3-x_1)(y_2-y_1)=x_1y_2-x_2y_1+x_2y_3-x_3y_2+x_3y_1-x_1y_3,\]
+which is the formula.
+
+\textbf{How to remember it.} List the vertices in order around the triangle and repeat the first one at the end. Multiply each $x$ by the $y$ of the \emph{next} vertex (the downward diagonal "laces") and subtract each $y$ times the $x$ of the next vertex; halve the absolute value. Going round in the opposite direction only changes the sign, which the absolute value removes, so the order of the variables cannot be mixed up as long as you go consistently round the polygon.
+
+(b)
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1,2),B=(4,7),C=(6,3);
+draw((-0.5,0)--(7,0),gray,Arrow); draw((0,-0.5)--(0,8),gray,Arrow);
+filldraw(A--B--C--cycle,paleblue+opacity(0.5),blue);
+dot(A);dot(B);dot(C);
+label("$A(1,2)$",A,W); label("$B(4,7)$",B,N); label("$C(6,3)$",C,E);
+label("$x$",(7,0),S); label("$y$",(0,8),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+With $(1,2),(4,7),(6,3)$:
+\[x_1y_2-x_2y_1=7-8=-1,\quad x_2y_3-x_3y_2=12-42=-30,\quad x_3y_1-x_1y_3=12-3=9,\]
+so the area is $\dfrac{1}{2}|-1-30+9|=\boxed{11}$.

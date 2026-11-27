@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c3h3830753_find_the_sum_of_the_perimeters_of_the_rectangles
+% Stable identity: aops-topic-3830753-q01
+Let the big rectangle be $w$ wide and $h$ tall, so $w+h=60$. The square has side $10$, so figure $2$ is $(w-10)\times10$ and figure $3$ is $10\times(h-10)$. Then $w-10=7(h-10)$, and with $(w-10)+(h-10)=40$ we get $h-10=5$, $w-10=35$:
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+for(int k=1;k<5;++k) draw((10,k)--(45,k),dashed+gray);
+draw((0,0)--(45,0)--(45,15)--(0,15)--cycle,linewidth(1)); draw((10,0)--(10,15)); draw((0,5)--(45,5));
+label("$1$",(5,10)); label("$2$",(27.5,10)); label("$3$",(5,2.5)); label("$4$",(27.5,2.5),UnFill);
+label("$10$",(5,15),N); label("$35$",(27.5,15),N); label("$10$",(0,10),W); label("$5$",(0,2.5),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Figure $4$ is $35$ wide and $5$ tall. Horizontal cuts into $k>1$ identical strips give $35\times\dfrac{5}{k}$ rectangles, and an integer height forces $k=5$: five $35\times1$ rectangles, each of perimeter $72$. The sum is $5\cdot72=\boxed{360}$.

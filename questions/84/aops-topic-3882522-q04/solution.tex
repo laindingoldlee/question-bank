@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3882522_sfmo_2026_individual_round
+% Stable identity: aops-topic-3882522-q04
+The triangle has area $\dfrac{\sqrt3}{4}x^2$. A regular octagon of side $y$ is a square of side $(1+\sqrt2)y$ with four corner triangles of legs $\dfrac{y}{\sqrt2}$ removed, so its area is
+\[(1+\sqrt2)^2y^2-y^2=2(1+\sqrt2)y^2 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real y=1; real R=y/(2*sin(pi/8));
+pair c=(0,0);
+path oct; for(int k=0;k<8;++k){ oct=oct--(c+R*dir(22.5+45k)); } oct=oct--cycle;
+draw(oct,blue+1);
+real x=y*sqrt(8*(1+sqrt(2))/sqrt(3));
+pair P=(2.0,-R*cos(pi/8)), Q=P+(x,0), T=P+x*dir(60);
+draw(P--Q--T--cycle,red+1);
+label("$y$",c+R*dir(22.5+45*6)+(0.25,-0.05),S); label("$x$",(P+Q)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Equating the areas,
+\[\dfrac{x^2}{y^2}=\dfrac{8(1+\sqrt2)}{\sqrt3}=\dfrac{8(\sqrt3+\sqrt6)}{3} .\]
+So $(a,b,c,d)=(8,3,6,3)$ and $a+b+c+d=\boxed{20}$.

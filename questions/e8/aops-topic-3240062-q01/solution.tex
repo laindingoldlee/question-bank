@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3240062_2007_mock_arml_ii_ind6_integer_triangle_has_area__sqrt4554
+% Stable identity: aops-topic-3240062-q01
+By Heron's formula, $16K^2=(a+b+c)(-a+b+c)(a-b+c)(a+b-c)$, so
+\[(a+b+c)(-a+b+c)(a-b+c)(a+b-c)=455=5\cdot7\cdot13 .\]
+All four factors are positive integers of the same parity (they differ by even amounts), so all are odd. Let $x=-a+b+c$, $y=a-b+c$, $z=a+b-c$; then $a+b+c=x+y+z$ and $(x+y+z)xyz=455$. Since $a<b<c$ we have $x>y>z\ge1$. Let $u=x+y+z$, so $u\cdot xyz=455$. Three different odd numbers have product at least $1\cdot3\cdot5=15$ and sum at least $9$, so $u\in\{13,35,65,91,455\}$ with $xyz=35,13,7,5,1$ respectively. Only $35=1\cdot5\cdot7$ is a product of three different odd numbers, and then $u=13=1+5+7$ indeed. So $(x,y,z)=(7,5,1)$. Then $a=\dfrac{y+z}{2}=3$, $b=\dfrac{x+z}{2}=4$, $c=\dfrac{x+y}{2}=6$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair P1=(0,0),P2=(6,0),P3=(43/12,sqrt(16-(43/12)^2));
+draw(P1--P2--P3--cycle,linewidth(1));
+label("$6$",(3,0),S);label("$4$",(P1+P3)/2,NW);label("$3$",(P2+P3)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Check: $13\cdot7\cdot5\cdot1=455$. So $(a,b,c)=\boxed{(3,4,6)}$.

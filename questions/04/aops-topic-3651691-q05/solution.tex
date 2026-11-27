@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3651691_2025_gmc__gunn_math_competition_guts_rounds_610_a_adv_b_starters
+% Stable identity: aops-topic-3651691-q05
+The largest inscribed sphere is the insphere, centred at the centre $O$ of the dodecahedron and touching each face at its centre $M$. For a vertex $V$ of a face, triangle $OMV$ is right-angled at $M$, so $r^2=R^2-\rho^2$, where $R=OV$ is the circumradius of the dodecahedron and $\rho=MV$ the circumradius of a face.
+
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),M=(0,-3),V=(2.6,-3);
+draw(O--M--V--cycle,linewidth(1)); draw(M+(0,0.3)--M+(0.3,0.3)--M+(0.3,0));
+dot(O); dot(M); dot(V); label("$O$",O,N); label("$M$",M,SW); label("$V$",V,SE);
+label("$r$",(O+M)/2,W); label("$\rho$",(M+V)/2,S); label("$R$",(O+V)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Face.} A regular pentagon with side $1$ has $\rho=\dfrac{1}{2\sin36^\circ}$. With $\sin^236^\circ=\dfrac{10-2\sqrt5}{16}$,
+\[\rho^2=\dfrac{4}{10-2\sqrt5}=\dfrac{2}{5-\sqrt5}=\dfrac{5+\sqrt5}{10}.\]
+\textbf{Circumradius.} Eight of the vertices of the dodecahedron form a cube whose edges are diagonals of the pentagonal faces, of length $\varphi=\dfrac{1+\sqrt5}{2}$. So $R$ is half the space diagonal of this cube: $R=\dfrac{\sqrt3}{2}\varphi$, and $R^2=\dfrac{3}{4}\varphi^2=\dfrac{3}{4}\cdot\dfrac{3+\sqrt5}{2}=\dfrac{9+3\sqrt5}{8}$.
+
+Therefore
+\[r^2=\dfrac{9+3\sqrt5}{8}-\dfrac{5+\sqrt5}{10}=\dfrac{45+15\sqrt5-20-4\sqrt5}{40}=\dfrac{25+11\sqrt5}{40},\]
+and $a+b+c+d=25+11+5+40=\boxed{81}$.

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3798512_roots_of_binary_polynomial_are_rou
+% Stable identity: aops-topic-3798512-q01
+Let $m=\min S$ and write $P_S(z)=z^mQ(z)$, where $Q(z)=\sum_{s\in S}z^{s-m}$ has constant term $1$, leading coefficient $1$ and degree $d=\max S-m\le5$. The condition says every root of $Q$ is a root of unity.
+
+\textbf{Necessity of symmetry.} Suppose all roots $\zeta_1,\dots,\zeta_d$ of $Q$ are roots of unity, so $Q(z)=\prod(z-\zeta_i)$. As $Q$ has real coefficients, its roots are closed under conjugation, and $\overline{\zeta}=\zeta^{-1}$ for a root of unity; so the multiset of roots is closed under $\zeta\mapsto\zeta^{-1}$. Hence
+\[z^dQ\left(\dfrac{1}{z}\right)=\prod(1-\zeta_iz)=\prod(-\zeta_i)\cdot\prod\left(z-\zeta_i^{-1}\right)=Q(0)\,Q(z)=Q(z),\]
+so $Q$ is palindromic: the exponent set $T=S-m$ satisfies $T=d-T$.
+
+\textbf{Sufficiency.} The palindromic $0$-$1$ polynomials with constant term $1$ and degree $d\le5$ are:
+\begin{itemize}
+\item $d=0$: $1$;
+\item $d=1$: $1+z$;
+\item $d=2$: $1+z^2$, $1+z+z^2$;
+\item $d=3$: $1+z^3$, $1+z+z^2+z^3=(1+z)(1+z^2)$;
+\item $d=4$: $1+z^4$, $1+z^2+z^4=\dfrac{z^6-1}{z^2-1}$, $1+z+z^3+z^4=(1+z)(1+z^3)$, $1+z+z^2+z^3+z^4=\dfrac{z^5-1}{z-1}$;
+\item $d=5$: $1+z^5$, $1+z+z^4+z^5=(1+z)(1+z^4)$, $1+z^2+z^3+z^5=(1+z^2)(1+z^3)$, $1+z+\dots+z^5=\dfrac{z^6-1}{z-1}$.
+\end{itemize}
+Every $1+z^k$ has only roots of unity as roots ($z^k=-1$), as does every factor $\dfrac{z^N-1}{z^j-1}$ (roots satisfy $z^N=1$); so all $13$ polynomials qualify.
+
+\textbf{Counting.} A polynomial $Q$ of degree $d$ comes from $6-d$ sets $S$ (choose $m=1,\dots,6-d$). The total is
+\[1\cdot6+1\cdot5+2\cdot4+2\cdot3+4\cdot2+4\cdot1=\boxed{37}.\]

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3629843_series_of_three_common_model_in_geometry
+% Stable identity: aops-topic-3629843-q07
+\emph{(a)} $\angle BFC=\angle BEC=90^\circ$, so $F$ and $E$ lie on the circle with diameter $BC$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair ft(pair P,pair A,pair B){pair d=B-A; return A+dot(P-A,d)/dot(d,d)*d;}
+pair cc(pair A,pair B,pair C){pair m1=(A+B)/2,m2=(A+C)/2; return extension(m1,m1+rotate(90)*(B-A),m2,m2+rotate(90)*(C-A));}
+pair sec(pair P,pair Q,pair O){pair d=Q-P; real t=-2*dot(P-O,d)/dot(d,d); return P+t*d;}
+pair B=(0,0),C=(4,0),A=(1.3,2.9);
+pair D=ft(A,B,C),Ep=ft(B,C,A),F=ft(C,A,B),H=extension(A,D,B,Ep),O=cc(A,B,C); real R=abs(A-O); pair M=(B+C)/2;
+
+pair Tp=2*O-A; pair Ip=ft(C,A,Tp);
+draw(circle(O,R),gray); draw(A--B--C--cycle,linewidth(1));draw(A--D,gray); draw(B--Ep,gray); draw(C--F,gray);draw(A--Tp,deepgreen); draw(C--Tp,deepgreen); draw(C--Ip,orange); draw(F--Ip,red); draw(Ep--F,blue); draw(A--O--C,purple+dashed);
+dot(A); label("$A$",A,N);dot(B); label("$B$",B,SW);dot(C); label("$C$",C,SE);dot(D); label("$D$",D,S);dot(Ep); label("$E$",Ep,NE);dot(F); label("$F$",F,W);dot(H); label("$H$",H,W);dot(O); label("$O$",O,NE);dot(Tp); label("$T$",Tp,S);dot(Ip); label("$I$",Ip,E);dot(M); label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{(b)} $\angle ADB=90^\circ=\angle ACT$ ($AT$ is a diameter), and $\angle ABD=\angle ABC=\angle ATC$ (inscribed angles on arc $AC$). So triangles $ADB$ and $ACT$ are similar. By (a), $\angle HEF=\angle BEF=\angle BCF=90^\circ-\angle B$, and $\angle AOC=2\angle B$ (central angle; $\angle B$ is acute). Hence $2\angle HEF+\angle AOC=180^\circ-2\angle B+2\angle B=180^\circ$.
+
+\emph{(c)} Use directed angles between lines, modulo $180^\circ$. Since $\angle AFC=\angle AIC=90^\circ$, the points $A,F,I,C$ lie on the circle with diameter $AC$, so
+\[\angle(FC,FI)=\angle(AC,AI)=\angle(AC,AT)=\angle(AC,CT)+\angle(CT,AT)=90^\circ+\angle(BC,BA),\]
+using $\angle(TC,TA)=\angle(BC,BA)$ ($A,B,C,T$ concyclic). On the other hand $MF=MC$ ($F$ lies on the circle with diameter $BC$), so
+\[\angle(FC,FM)=\angle(CM,CF)=\angle(CB,CF)=\angle(CB,BA)+\angle(BA,CF)=\angle(BC,BA)+90^\circ .\]
+Thus $\angle(FC,FI)=\angle(FC,FM)$, so lines $FI$ and $FM$ coincide: $F,M,I$ are collinear.

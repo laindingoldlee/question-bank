@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2774757_2018_smt_team_round__short_answers___stanford_math_tournament
+% Stable identity: aops-topic-2774757-q02
+Let the joined faces have area $X$ each (two of them per box: $2X$ in total) and the other four faces area $Y$ in total.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.4*y,z+0.3*y);}
+real a=1, bb=0.7, c=1.2;
+for(int i=0;i<4;++i){
+ real x0=i*a;
+ draw(pr(x0,0,0)--pr(x0+a,0,0)--pr(x0+a,0,c)--pr(x0,0,c)--cycle);
+ draw(pr(x0,0,c)--pr(x0,bb,c)--pr(x0+a,bb,c)--pr(x0+a,0,c));
+}
+draw(pr(4a,0,0)--pr(4a,bb,0)--pr(4a,bb,c)--pr(4a,0,c));
+label("$\ldots$",pr(4.3,0,0.6),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+A row of $n$ boxes has the two end faces ($2X$) and $n$ times the side faces ($nY$), so its surface area is $2X+nY$, while one box has $2X+Y$. From $2X+11Y=3(2X+Y)$ we get $8Y=4X$, i.e. $X=2Y$. Then $2X+nY=9(2X+Y)$ becomes $4Y+nY=45Y$, so $n=\boxed{41}$.

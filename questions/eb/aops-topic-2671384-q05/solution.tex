@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h2671384_indonesia_regional_mo_2002
+% Stable identity: aops-topic-2671384-q05
+(a) A $4\times4$ square can be tiled by four T-tetrominoes as shown, and the $8\times8$ board splits into four $4\times4$ squares, so $16$ T-tetrominoes suffice.
+
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+int[][] T={{0,0,0,1},{1,2,2,1},{3,2,1,1},{3,3,3,2}};
+pen[] col={lightred,lightblue,lightgreen,lightyellow};
+int[][] lab={{0,0,0,1},{2,0,1,1},{2,2,3,1},{2,3,3,3}};
+for(int i=0;i<4;++i) for(int j=0;j<4;++j) filldraw(shift(j,3-i)*unitsquare,col[lab[i][j]],black);
+draw(box((0,0),(4,4)),linewidth(1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(b) Colour the board like a chessboard: $50$ black and $50$ white cells. Every T-tetromino covers either $3$ black and $1$ white cell or $1$ black and $3$ white cells. If $x$ of the $25$ tiles are of the first kind, the number of black cells covered is $3x+(25-x)=2x+25$, which is odd, but it must be $50$. Contradiction. $\blacksquare$

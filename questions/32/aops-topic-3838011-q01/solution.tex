@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3838011_how_are_the_half_angle_formula_derived
+% Stable identity: aops-topic-3838011-q01
+\textbf{(a)} Suppose $(u+iv)^2=\cos\theta+i\sin\theta$ with $u,v$ real. Comparing real and imaginary parts and moduli,
+\[u^2-v^2=\cos\theta,\qquad 2uv=\sin\theta,\qquad u^2+v^2=|\cos\theta+i\sin\theta|=1 .\]
+Adding and subtracting the first and third equations: $u^2=\dfrac{1+\cos\theta}{2}$ and $v^2=\dfrac{1-\cos\theta}{2}$. Since $2uv=\sin\theta>0$, $u$ and $v$ have the same sign. So the two square roots are
+\[\pm\left(\sqrt{\dfrac{1+\cos\theta}{2}}+i\sqrt{\dfrac{1-\cos\theta}{2}}\right),\]
+and both do work (squaring gives back $\cos\theta+i\sin\theta$ using $2\sqrt{\dfrac{1-\cos^2\theta}{4}}=\sin\theta$).
+
+\textbf{(b)} By de Moivre, $\cos\dfrac{\theta}{2}+i\sin\dfrac{\theta}{2}$ is a square root of $\cos\theta+i\sin\theta$, so by (a) it is one of the two roots found. Since $0<\dfrac{\theta}{2}<\dfrac{\pi}{2}$, its real and imaginary parts are positive, so it is the root with the $+$ sign:
+\[\cos\dfrac{\theta}{2}=\sqrt{\dfrac{1+\cos\theta}{2}},\qquad \sin\dfrac{\theta}{2}=\sqrt{\dfrac{1-\cos\theta}{2}}.\]
+(For other $\theta$ the same argument gives $\cos^2\dfrac{\theta}{2}=\dfrac{1+\cos\theta}{2}$ and $\sin^2\dfrac{\theta}{2}=\dfrac{1-\cos\theta}{2}$, with the signs fixed by the quadrant of $\dfrac{\theta}{2}$.) In the figure, $z=\cos\theta+i\sin\theta$ and $w=\cos\dfrac{\theta}{2}+i\sin\dfrac{\theta}{2}$; the square roots of $z$ are $\pm w$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.2,0)--(1.2,0),gray); draw((0,-1.2)--(0,1.2),gray);
+pair Z=dir(110), H=dir(55);
+draw((0,0)--Z,blue); draw((0,0)--H,red); draw((0,0)--(-H),red+dashed);
+draw(arc((0,0),0.25,0,110),blue); draw(arc((0,0),0.4,0,55),red);
+dot(Z); dot(H); dot(-H);
+label("$z$",Z,NW); label("$w$",H,NE); label("$-w$",-H,SW);
+label("$\theta$",0.25*dir(80),N); label("$\dfrac{\theta}{2}$",0.42*dir(25),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3694929_2_angles_wanted_right_triangle_2025_argentina_oma_regional_r4_l1_p3
+% Stable identity: aops-topic-3694929-q01
+Write $\angle ABC=\beta$. In the right triangle $ADF$ (right angle at $D$), $\angle AFD=90^\circ-\angle A=\beta$, so $\angle CFE=\beta=\angle CBA$.
+
+Triangles $ECF$ and $ACB$ have right angles at $C$, equal angles $\angle CFE=\angle CBA$, and equal hypotenuses $EF=AB$. Hence they are congruent, giving $CF=CB$ and $CE=CA$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real t=tan(67.5*pi/180);
+pair C=(0,0),A=(1,0),B=(0,t),D=(A+B)/2,F=(-t,0),Ep=(0,1);
+draw(A--B--C--cycle); draw(F--C,dashed); draw(F--D); draw(F--B,blue);
+draw((0,0.18)--(0.18,0.18)--(0.18,0));
+dot(D);dot(Ep);dot(F);
+label("$C$",C,S);label("$A$",A,SE);label("$B$",B,N);label("$D$",D,NE);label("$E$",Ep,E);label("$F$",F,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $CF=CB$ and $\angle FCB=90^\circ$, triangle $FCB$ is an isosceles right triangle, so $\angle FBC=\boxed{45^\circ}$.
+
+Since $E$ lies on the perpendicular bisector of $AB$, $EA=EB$, so $\angle EAB=\angle EBA=\beta$ and the exterior angle of triangle $ABE$ at $E$ is $\angle AEC=2\beta$. But $CE=CA$ makes triangle $ACE$ an isosceles right triangle, so $\angle AEC=45^\circ$. Thus $\beta=22.5^\circ$ and $\angle BAC=90^\circ-22.5^\circ=\boxed{67.5^\circ}$.
+
+(The condition $BC>AC$ guarantees that $E$ lies on side $BC$, as used above.)

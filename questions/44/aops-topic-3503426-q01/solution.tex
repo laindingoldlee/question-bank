@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3503426_probability_on_subsets
+% Stable identity: aops-topic-3503426-q01
+Write $k_j=n-m+j$. We prove by induction on $j=0,1,\dots,m$: after the steps $k_1,\dots,k_j$, the set $S$ is a uniformly random $j$-element subset of $\{1,\dots,k_j\}$ (for $j=0$: $S=\varnothing$, a subset of $\{1,\dots,n-m\}$).
+
+The case $j=0$ is clear. Suppose the claim holds for $j-1$, and put $k=k_j$. Before the step, $S$ is a uniform $(j-1)$-subset of $\{1,\dots,k-1\}$, so $k\notin S$. In the step we add either $i\notin S$ or $k\notin S$, so $S$ gains exactly one new element of $\{1,\dots,k\}$ and becomes a $j$-subset. Fix a $j$-subset $T$ of $\{1,\dots,k\}$.
+\begin{itemize}
+\item If $k\in T$: the result is $T$ exactly when the old set is $T\setminus\{k\}$ and $i\in T$ (either $i=k$, or $i\in T\setminus\{k\}$, in which case $k$ is added). Probability $\dfrac{1}{\binom{k-1}{j-1}}\cdot\dfrac{j}{k}$.
+\item If $k\notin T$: the result is $T$ exactly when the old set is $T\setminus\{x\}$ for some $x\in T$ and $i=x$. There are $j$ choices of $x$, so the probability is $j\cdot\dfrac{1}{\binom{k-1}{j-1}}\cdot\dfrac{1}{k}$.
+\end{itemize}
+In both cases the probability is $\dfrac{j}{k\binom{k-1}{j-1}}=\dfrac{1}{\binom{k}{j}}$, which completes the induction. For $j=m$ we have $k_m=n$: $S$ is a uniformly random $m$-subset of $\{1,\dots,n\}$. $\blacksquare$
+
+(This is Floyd's sampling algorithm.)

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3316333_asdf1434_mock_aime_9
+% Stable identity: aops-topic-3316333-q01
+The minimum of $PQ$ is the distance between the two (skew) lines. Use coordinates
+\[A=(0,0,0),\ B=(1,0,0),\ C=\left(\dfrac{1}{2},\dfrac{\sqrt3}{2},0\right),\ D=\left(\dfrac{1}{2},\dfrac{\sqrt3}{6},\dfrac{\sqrt6}{3}\right),\ M=\dfrac{A+D}{2}=\left(\dfrac{1}{4},\dfrac{\sqrt3}{12},\dfrac{\sqrt6}{6}\right).\]
+Directions: $u=B-A=(1,0,0)$ and $v=M-C=\left(-\dfrac{1}{4},-\dfrac{5\sqrt3}{12},\dfrac{\sqrt6}{6}\right)$. A common normal is
+\[n=u\times v=\left(0,-\dfrac{\sqrt6}{6},-\dfrac{5\sqrt3}{12}\right),\qquad|n|^2=\dfrac{6}{36}+\dfrac{75}{144}=\dfrac{99}{144}.\]
+The distance is $\dfrac{|(C-A)\cdot n|}{|n|}$ with $(C-A)\cdot n=\dfrac{\sqrt3}{2}\cdot\left(-\dfrac{\sqrt6}{6}\right)=-\dfrac{\sqrt2}{4}$, so
+\[PQ^2_{\min}=\dfrac{\dfrac{1}{8}}{\dfrac{99}{144}}=\dfrac{144}{792}=\dfrac{2}{11},\]
+and $m+n=\boxed{13}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair f(real x,real y,real z){return (x+0.25*y, z+0.3*y);}
+real s3=sqrt(3), s6=sqrt(6);
+pair A=f(0,0,0), B=f(1,0,0), C=f(0.5,s3/2,0), D=f(0.5,s3/6,s6/3), M=(A+D)/2;
+draw(A--B--D--cycle); draw(B--C--D); draw(A--C,dashed);
+draw(A+0.25*(A-B)--B+0.25*(B-A),blue);
+draw(C+0.3*(C-M)--M+0.45*(M-C),red);
+dot(M);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,NE); label("$D$",D,N); label("$M$",M,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

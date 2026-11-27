@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h1813778_some_inequalities
+% Stable identity: aops-topic-1813778-q01
+Since $\sin A>0$ and $k>0$, $\cos B\cos C>0$; two angles of a triangle cannot both be obtuse, so $B$ and $C$ are acute. Put $x=\tan B>0$, $y=\tan C>0$. From $\sin A=\sin(B+C)=\sin B\cos C+\cos B\sin C$, dividing by $\cos B\cos C$ gives
+\[k=\tan B+\tan C=x+y.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(5,0), A=(1.6,2.6);
+draw(A--B--C--cycle);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$x$",B+0.5*dir(30),fontsize(8pt)); label("$y$",C+0.6*dir(170),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let $X=\cos^2B+\cos^2C$. The right-hand side is the positive root of $u^2-u-\dfrac{1}{k^2}=0$, whose other root is negative; since $X>0$ it suffices to prove $X(X-1)\le\dfrac{1}{k^2}$.
+
+Now $\cos^2B=\dfrac{1}{1+x^2}$ and $\cos^2C=\dfrac{1}{1+y^2}$. With $D=(1+x^2)(1+y^2)$,
+\[X=\dfrac{2+x^2+y^2}{D},\qquad X-1=\dfrac{2+x^2+y^2-D}{D}=\dfrac{1-x^2y^2}{D}.\]
+If $xy\ge1$ then $X\le1$ and $X(X-1)\le0<\dfrac{1}{k^2}$. Otherwise put $s=(x+y)^2$ and $t=1-xy\in(0,1]$. Then
+\[2+x^2+y^2=s+2t,\qquad 1-x^2y^2=t(2-t),\qquad D=(1-xy)^2+(x+y)^2=t^2+s,\]
+and the claim $X(X-1)\le\dfrac{1}{(x+y)^2}$ becomes $s(s+2t)\,t(2-t)\le(s+t^2)^2$. Expanding,
+\[(s+t^2)^2-s(s+2t)t(2-t)=s^2(1-t)^2-2st^2(1-t)+t^4=\bigl(s(1-t)-t^2\bigr)^2\ge0.\]
+This proves the inequality. Equality holds when $(x+y)^2xy=(1-xy)^2$.

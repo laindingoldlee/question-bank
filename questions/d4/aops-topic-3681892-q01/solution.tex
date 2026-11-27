@@ -1,0 +1,42 @@
+% Source: https://artofproblemsolving.com/community/c4h3681892_computational_geo_starting_with_a_square_2022_omerj_l35_brazil
+% Stable identity: aops-topic-3681892-q01
+Put $s=AP>1$ and let $\theta=\angle APD$, so $DP=\sqrt{1+s^2}$, $\cos\theta=\dfrac{s}{\sqrt{1+s^2}}$ and $\tan\theta=\dfrac{1}{s}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real s=1.6;
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1),P=(s,0);
+pair Q=(1,1-1/s);
+real a=length(Q-D),c=length(C-Q),d=1;
+pair I=(C*a+D*c+Q*d)/(a+c+d); real r=1-I.y;
+// G from BG = cos(theta)
+real ct=s/sqrt(1+s*s); pair G=(1,ct);
+pair dir=unit(P-D); pair perp=(dir.y,-dir.x);
+// H = G + t*perp with y=0
+real t=-G.y/perp.y; pair H=G+t*perp;
+draw(A--B--C--D--cycle,linewidth(0.9));
+draw(B--P); draw(D--P,blue); draw(P--G,blue); draw(circle(I,r),red);
+draw(G--H,deepgreen+linewidth(1));
+dot(A);dot(B);dot(C);dot(D);dot(P);dot(Q);dot(G);dot(H);
+label("$A$",A,SW);label("$B$",B,S);label("$C$",C,NE);label("$D$",D,NW);label("$P$",P,SE);
+label("$Q$",Q,NE);label("$G$",G,E);label("$H$",H,S);label("$\Gamma$",I+(-r,0),W,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Lengths on $BC$.} Since $Q$ lies on $DP$ at distance $1$ from $AD$, $CQ=\dfrac{1}{s}$ and $BQ=1-\dfrac{1}{s}$, so $PB=s-1=:t$ and
+\[PQ=\dfrac{t}{\cos\theta},\qquad DQ=\sqrt{1+\dfrac{1}{s^2}}=\dfrac{1}{\cos\theta}.\]
+Let $r$ be the radius of $\Gamma$. In the right triangle $CDQ$, $2r=CD+CQ-DQ$. The circle $\Gamma$ touches $BC$ at $T$ with $CT=r$, so $BT=1-r$ and $QT=CQ-r$.
+
+\textbf{$\Gamma$ is an excircle.} The lines $PQ$, $PG$ and $BC$ are tangent to $\Gamma$, and $\Gamma$ lies on the other side of $BC$ from $P$, so $\Gamma$ is the excircle of triangle $PQG$ opposite $P$; it touches segment $QG$ at $T$. For an excircle the tangent length from $P$ equals the semiperimeter $\sigma$ of $PQG$, and the tangent lengths from $Q$ and $G$ are $QT$ and $GT$. Hence
+\[\sigma=PQ+QT,\qquad PG=\sigma-GT .\]
+Write $x=BG$, so $GT=x-(1-r)$. Then
+\[\sqrt{t^2+x^2}=PG=PQ+QT-GT=\dfrac{t}{\cos\theta}+\left(\dfrac{1}{s}-r\right)-x+1-r=\dfrac{t}{\cos\theta}+DQ-x=\dfrac{t+1}{\cos\theta}-x,\]
+using $\dfrac{1}{s}+1-2r=DQ$. With $t+1=s$ and $\dfrac{s^2}{\cos^2\theta}=1+s^2$, squaring gives
+\[t^2+x^2=1+s^2-\dfrac{2sx}{\cos\theta}+x^2\quad\Longrightarrow\quad x=\dfrac{(1+s^2-t^2)\cos\theta}{2s}=\dfrac{2s\cos\theta}{2s}=\cos\theta .\]
+So $BG=\cos\theta$.
+
+\textbf{The segment $GH$.} $GH\perp DP$ and $GB\perp AP$, so the angle between $GH$ and $GB$ equals the angle between $DP$ and $AP$: $\angle BGH=\theta$. In the right triangle $HBG$,
+\[GH=\dfrac{BG}{\cos\theta}=\boxed{1},\]
+whatever the position of $P$.

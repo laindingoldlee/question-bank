@@ -1,0 +1,36 @@
+% Source: https://artofproblemsolving.com/community/c4h3548076_geometry_problem
+% Stable identity: aops-topic-3548076-q01
+Work in the complex plane. Since $DEF$ is oppositely similar to $ABC$ with ratio $\dfrac{1}{k}$, there is a map
+\[f(z)=\alpha\overline z+\beta,\qquad |\alpha|=\dfrac{1}{k},\]
+with $f(A)=D$, $f(B)=E$, $f(C)=F$. Consider
+\[g(z)=\dfrac{z+kf(z)}{1+k}.\]
+Then $L=\dfrac{A+kD}{1+k}=g(A)$, $K=\dfrac{C+kF}{1+k}=g(C)$, and the point $J_0=\dfrac{B+kE}{1+k}=g(B)$ is the point of segment $BE$ with $BJ_0:J_0E=k:1$.
+
+\textbf{$g$ maps the plane onto a line.} Since $|k\alpha|=1$, write $k\alpha=e^{2i\varphi}$. Then
+\[z+k\alpha\overline z=e^{i\varphi}\left(e^{-i\varphi}z+\overline{e^{-i\varphi}z}\right)=2e^{i\varphi}\,\mathrm{Re}\left(e^{-i\varphi}z\right),\]
+so
+\[g(z)=\dfrac{k\beta}{1+k}+\dfrac{2\,\mathrm{Re}\left(e^{-i\varphi}z\right)}{1+k}\,e^{i\varphi}.\]
+This always lies on the line through $\dfrac{k\beta}{1+k}$ with direction $e^{i\varphi}$. Hence $L$, $K$ and $J_0$ are collinear.
+
+\textbf{Conclusion.} The point $J_0$ lies on line $LK$ and on segment $BE$. Line $LK$ meets line $BE$ in the single point $J$ (as in the configuration of the statement, the lines are distinct and not parallel), so $J=J_0$, and $BJ:JE=k:1$. $\blacksquare$
+
+(The figure shows $k=2$.)
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(1.6,2.4), C=(4.2,0.3);
+pair al=0.5*dir(25), be=(1.2,-3.6);
+pair f(pair z){return (al.x*z.x+al.y*z.y, al.y*z.x-al.x*z.y)+be;}
+pair D=f(A), Ep=f(B), F=f(C);
+real k=2;
+pair L=(A+k*D)/(1+k), K=(C+k*F)/(1+k), J=(B+k*Ep)/(1+k);
+draw(A--B--C--cycle,blue); draw(D--Ep--F--cycle,red);
+draw(A--D,gray); draw(C--F,gray); draw(B--Ep,gray);
+draw(L+1.4*(L-K)--K+0.4*(K-L),dashed);
+dot(L);dot(K);dot(J);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,E);
+label("$D$",D,W); label("$E$",Ep,S); label("$F$",F,E);
+label("$L$",L,W); label("$K$",K,E); label("$J$",J,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

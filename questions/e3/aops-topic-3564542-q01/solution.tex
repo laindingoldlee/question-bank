@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3564542_four_point_lie_on_circle
+% Stable identity: aops-topic-3564542-q01
+Use coordinates with $Q$ at the origin and $d$ as the $x$-axis, so $O=(0,h)$, $D=(d_0,0)$, $E=(e_0,0)$, $P=\left(\dfrac{d_0+e_0}{2},0\right)$, $A=(a_1,a_2)$ with $a_2\ne0$. The circumcircle $\omega$ is $x^2+y^2-2hy=k$ with $k=R^2-h^2$.
+
+For a real $\nu$ let $\Gamma_\nu:\ x^2+y^2-\dfrac{d_0+e_0}{2}x+\nu y=0$; every $\Gamma_\nu$ is a circle through $Q$ and $P$. We find $\nu$ with $M,N\in\Gamma_\nu$.
+
+\emph{Condition for $M$.} With $B=(b_1,b_2)$ and $M=\left(\dfrac{b_1+d_0}{2},\dfrac{b_2}{2}\right)$, multiplying by $4$ the condition $M\in\Gamma_\nu$ reads $(b_1+d_0)(b_1-e_0)+b_2^2+2\nu b_2=0$. Using $b_1^2+b_2^2=k+2hb_2$ (as $B\in\omega$) and putting $y_0=2(h+\nu)$, $T=(d_0,y_0)$, this becomes
+\[k-e_0^2+(d_0-e_0)(b_1-e_0)+y_0b_2=0\iff (T-E)\cdot(B-E)=e_0^2-k .\]
+Now $e_0^2-k=|OE|^2-R^2$ is the power of $E$ with respect to $\omega$, which equals $(A-E)\cdot(B-E)$ because $A,E,B$ are collinear with $A,B\in\omega$. So the condition is $(T-A)\cdot(B-E)=0$, i.e. (since $B\ne E$) $TA\perp AB$, i.e. $(T-A)\cdot(E-A)=0$:
+\[(d_0-a_1)(e_0-a_1)-a_2(y_0-a_2)=0. \tag{1}\]
+\emph{Condition for $N$.} In the same way, with $T'=(e_0,y_0)$, $N\in\Gamma_\nu$ is equivalent to $T'A\perp AC$, i.e. $(T'-A)\cdot(D-A)=0$:
+\[(e_0-a_1)(d_0-a_1)-a_2(y_0-a_2)=0. \tag{2}\]
+Equations (1) and (2) are the same! Choose $y_0=a_2+\dfrac{(d_0-a_1)(e_0-a_1)}{a_2}$ and $\nu=\dfrac{y_0}{2}-h$. Then $\Gamma_\nu$ passes through $Q$, $P$, $M$ and $N$, so the four points are concyclic. (If $Q=P$, the circle is tangent to $d$ at $P$; this is the case $OD=OE$ of IMO 2009 Problem 2.)
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=(-0.7765,2.8978), B=(-2.7189,-1.2679), C=(2.7189,-1.2679), Ep=(-1.2621,1.8564), D=(0.9712,0.8150), M=(-0.8738,-0.2264), Nn=(0.7284,0.2943), P=(-0.1454,1.3357), Q=(0.4856,1.0414), K=(-0.1941,0.4075); real rho=0.9295;
+draw(circle(O,3.0000),gray);
+draw(A--B--C--cycle,black+linewidth(0.8));
+draw(Ep+1.25*(Ep-D)--D+0.6*(D-Ep),black); draw(B--D,gray); draw(C--Ep,gray);
+draw(O--Q,dashed);
+draw(circle(K,rho),blue);
+dot(O); dot(M,blue); dot(Nn,blue); dot(P,blue); dot(Q,red);
+label("$O$",O,S); label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$E$",Ep,W); label("$D$",D,NE); label("$M$",M,S); label("$N$",Nn,S); label("$P$",P,N); label("$Q$",Q,NE);
+label("$d$",D+0.6*(D-Ep),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

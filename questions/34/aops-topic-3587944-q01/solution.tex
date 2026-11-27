@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3587944_sum_of_primitive_roots_of_unity
+% Stable identity: aops-topic-3587944-q01
+We use two facts.
+
+\textbf{Fact 1.} For a positive integer $m$, $\displaystyle\sum_{j=1}^{m}e^{\dfrac{2\pi ij}{m}}$ equals $1$ if $m=1$ and $0$ if $m>1$ (for $m>1$ it is a geometric series with ratio $w=e^{\dfrac{2\pi i}{m}}\ne1$ and $w^m=1$).
+
+\textbf{Fact 2.} $\displaystyle\sum_{d\mid\gcd(k,n)}\mu(d)$ equals $1$ if $\gcd(k,n)=1$ and $0$ otherwise. (If $g=\gcd(k,n)>1$ has $r\ge1$ distinct prime factors, the squarefree divisors of $g$ contribute $\sum_{j}\dbinom rj(-1)^j=(1-1)^r=0$.)
+
+\textbf{Proof.} By Fact 2 the condition $\gcd(k,n)=1$ can be replaced by a weight:
+\[\sum_{\gcd(k,n)=1}\zeta^k=\sum_{k=1}^{n}\zeta^k\sum_{d\mid\gcd(k,n)}\mu(d)=\sum_{d\mid n}\mu(d)\sum_{\substack{1\le k\le n\\ d\mid k}}\zeta^k .\]
+(This exchange of the two sums is the step that is often skipped: the pair $(k,d)$ runs over all $k\le n$ and all $d$ dividing both $k$ and $n$, and we may list these pairs by $d$ first.) For fixed $d\mid n$ write $k=dj$ with $1\le j\le\dfrac {n}{d}$; then $\zeta^{dj}=\left(e^{\dfrac{2\pi id}{n}}\right)^{j}$, and $e^{\dfrac{2\pi id}{n}}$ is a primitive $m$th root of unity with $m=\dfrac {n}{d}$. By Fact 1 the inner sum is $1$ if $d=n$ and $0$ otherwise. Hence the whole sum is $\mu(n)$.
+
+\textbf{A proof without M\"obius inversion.} Let $R(n)$ be the sum of the primitive $n$th roots of unity. Every $n$th root of unity is a primitive $d$th root of unity for exactly one $d\mid n$ (its order), so by Fact 1
+\[\sum_{d\mid n}R(d)=\begin{cases}1,&n=1,\\0,&n>1.\end{cases}\]
+By Fact 2 with $k=n$, the function $\mu$ satisfies the same relations: $\sum_{d\mid n}\mu(d)$ is $1$ for $n=1$ and $0$ for $n>1$. Both relations determine their function recursively ($R(n)$ is $[n=1]$ minus the sum of $R(d)$ over proper divisors $d$), and $R(1)=\mu(1)=1$, so by strong induction on $n$, $R(n)=\mu(n)$ for every $n$.

@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3483212_farml_2015__team_event_10_problems
+% Stable identity: aops-topic-3483212-q05
+Let $\angle A=3\alpha$ and $\angle B=180^\circ-3\alpha=3\beta$, so $\alpha+\beta=60^\circ$.
+
+In triangle $ABF$ (where $AF$ is the trisector next to $AB$): $\angle BAF=\alpha$, $\angle ABF=3\beta=180^\circ-3\alpha$, so $\angle AFB=2\alpha$. By the law of sines,
+\[BF=\dfrac{12\sin\alpha}{\sin2\alpha}=\dfrac{6}{\cos\alpha},\qquad\text{so}\qquad\cos\alpha=\dfrac{6}{7},\quad\sin\alpha=\dfrac{\sqrt{13}}{7}.\]
+In triangle $ABP$ (where $BP$ is the trisector next to $BA$): $\angle ABP=\beta$, $\angle BAP=3\alpha=180^\circ-3\beta$, so $\angle APB=2\beta$ and in the same way $AP=\dfrac{6}{\cos\beta}$. Now
+\[\cos\beta=\cos(60^\circ-\alpha)=\dfrac{1}{2}\cdot\dfrac{6}{7}+\dfrac{\sqrt3}{2}\cdot\dfrac{\sqrt{13}}{7}=\dfrac{6+\sqrt{39}}{14},\]
+so
+\[AP=\dfrac{84}{6+\sqrt{39}}=\dfrac{84(\sqrt{39}-6)}{39-36}=\boxed{28\sqrt{39}-168}\approx6.86 .\]
+(This is less than $12$, so $P$ is indeed on side $AD$; here $\angle A\approx93^\circ$.)
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real al=acos(6/7); real A3=3*al;
+pair A=(0,0), B=(12,0), D=12*dir(degrees(A3)), C=B+D;
+pair F=extension(A,A+dir(degrees(al)),B,C);
+pair G=extension(A,A+dir(2*degrees(al)),C,D);
+real bb=(pi-A3)/3;
+pair P=extension(B,B+dir(180-degrees(bb)),A,D);
+pair Q=extension(B,B+dir(180-2*degrees(bb)),C,D);
+draw(A--B--C--D--cycle,linewidth(0.9));
+draw(A--F,blue); draw(A--G,blue); draw(B--P,red); draw(B--Q,red);
+draw(P--A,linewidth(1.6)+red);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$F$",F,E); label("$G$",G,N); label("$P$",P,W); label("$Q$",Q,N);
+label("$7$",(B+F)/2,E,fontsize(8pt)); label("$12$",(A+B)/2,S,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

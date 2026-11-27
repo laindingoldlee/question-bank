@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3565625_concurrent_in_a_pyramid
+% Stable identity: aops-topic-3565625-q01
+Since the diagonals of a parallelogram bisect each other, $S$ is the midpoint of both $AC$ and $BD$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(5.4,1.6),D=(1.4,1.6);
+pair Sp=(A+C)/2,T=Sp+(0,4.2);
+pair Mc=(C+T)/2,Md=(D+T)/2,Ma=(A+T)/2,Mb=(B+T)/2;
+pair P=T+2/3*(Sp-T);
+draw(A--B--C);draw(C--D--A,dashed);draw(A--C,dashed);draw(B--D,dashed);
+draw(T--A);draw(T--B);draw(T--C);draw(T--D,dashed);draw(T--Sp,gray+dashed);
+draw(A--Mc,blue);draw(C--Ma,blue);draw(B--Md,red);draw(D--Mb,red);
+dot(Mc);dot(Md);dot(Ma);dot(Mb);dot(P);dot(Sp);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,E);label("$D$",D,W);label("$T$",T,N);label("$S$",Sp,S);label("$P$",P,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{(a)} In triangle $TAC$, the segments from $A$ to the midpoint of $TC$ and from $C$ to the midpoint of $TA$ are medians, as is $TS$. They meet at the centroid $G_1$ of $TAC$, which lies on $TS$ with $TG_1=\dfrac{2}{3}TS$.
+
+Similarly, in triangle $TBD$ the lines from $B$ to the midpoint of $TD$ and from $D$ to the midpoint of $TB$ are medians, meeting at the centroid $G_2$ of $TBD$, which also lies on the median $TS$ with $TG_2=\dfrac{2}{3}TS$.
+
+So $G_1=G_2$ (the same point of segment $TS$), and all four lines pass through $P=G_1=G_2$.
+
+\textbf{(b)} $TP=\dfrac{2}{3}TS$, so $\dfrac{TS}{TP}=\boxed{\dfrac{3}{2}}$.

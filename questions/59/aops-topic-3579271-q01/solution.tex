@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3579271_23rd_pmo_qualifying_stage_15
+% Stable identity: aops-topic-3579271-q01
+Since $BC$ is a diameter, $\angle BDC=90^\circ$, so $CD\perp AB$. Let $\theta=\angle DCB$. The central angle on the arc $DB$ is twice the inscribed angle on it: $\angle DOB=2\theta$, so $\angle ACD=2\theta$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair Dp=(0,0),A=(-9,0),B=(4,0),C=(0,12),O=(B+C)/2; real r=length(B-O);
+pair Ep=A+(39/75)*(C-A);
+draw(arc(O,r,degrees(C-O),degrees(B-O)+360),gray);
+draw(A--B--C--cycle); draw(C--Dp,blue); draw(O--Dp,red); draw(O--B,red); draw(B--C,gray);
+dot(O); dot(Dp); dot(Ep);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",Dp,S); label("$E$",Ep,NW); label("$O$",O,NE);
+label("$9$",(A+Dp)/2,S); label("$4$",(Dp+B)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let $h=CD$. In the right triangles $CDB$ and $CDA$,
+\[\tan\theta=\dfrac{4}{h},\qquad \tan2\theta=\dfrac{9}{h}.\]
+By the double angle formula $\dfrac{9}{h}=\dfrac{\dfrac{8}{h}}{1-\dfrac{16}{h^2}}$, so $9\left(1-\dfrac{16}{h^2}\right)=8$, giving $h^2=144$ and $h=12$.
+
+Then $AC=\sqrt{9^2+12^2}=15$. By the power of the point $A$ with respect to the circle,
+\[AE\cdot AC=AD\cdot AB=9\cdot13=117,\qquad AE=\dfrac{117}{15}=\boxed{\dfrac{39}{5}}.\]

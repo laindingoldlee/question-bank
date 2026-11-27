@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3636085_pmo20_qualis_ii4_inradius_of_17_triangle
+% Stable identity: aops-topic-3636085-q04
+Let the other leg be $b$ and the hypotenuse $c$. Then $c^2-b^2=17^2$, so $(c-b)(c+b)=289=17^2$. Since $17$ is prime and $0<c-b<c+b$, we must have $c-b=1$, $c+b=289$, so $b=144$ and $c=145$.
+
+The inradius of a right triangle is $r=\dfrac{a+b-c}{2}$ (the tangent lengths from the right-angle vertex equal $r$), so
+\[r=\dfrac{17+144-145}{2}=\boxed{8},\]
+answer $\text{(a)}$. (Check with $r=\dfrac{\text{area}}{s}$: $\dfrac{\dfrac{1}{2}\cdot17\cdot144}{153}=\dfrac{1224}{153}=8$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),A=(0,3),B=(6,0); real r=(3+6-sqrt(45))/2;
+draw(A--B--C--cycle,linewidth(1)); draw(circle((r,r),r),blue); dot((r,r)); draw((r,r)--(r,0),blue+dashed);
+draw((0,0.25)--(0.25,0.25)--(0.25,0));
+label("$17$",(A+C)/2,W); label("$144$",(B+C)/2,S); label("$145$",(A+B)/2,NE); label("$r$",(r,r/2),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3586690_regular_graph_theory
+% Stable identity: aops-topic-3586690-q01
+Write $N(v)$ for the set of neighbours of $v$ and $d(v)=|N(v)|$.
+
+\emph{Step 1: non-adjacent vertices have equal degrees.} Let $u,v$ be non-adjacent with common neighbour $c$. Take $x\in N(u)$, $x\ne c$. Then $x$ is not adjacent to $v$ (otherwise $x$ would be a second common neighbour), so $x$ and $v$ have a unique common neighbour $y(x)\in N(v)$. We have $y(x)\ne c$: otherwise $u,x,c$ would form a triangle. And $y(x)$ is not adjacent to $u$: otherwise $y(x)$ would be a common neighbour of $u,v$ different from $c$. If $y(x)=y(x')$ for $x\ne x'$, the non-adjacent vertices $u$ and $y(x)$ would have two common neighbours $x,x'$, which is impossible. So $x\mapsto y(x)$ is an injection from $N(u)\setminus\{c\}$ into $N(v)\setminus\{c\}$, giving $d(u)\le d(v)$; by symmetry $d(u)=d(v)$.
+
+\emph{Step 2: adjacent vertices have equal degrees.} Let $u,v$ be adjacent, $A=N(u)\setminus\{v\}$, $B=N(v)\setminus\{u\}$. There is no triangle, so $A\cap B=\varnothing$ and $u\notin B$, $v\notin A$.
+\begin{itemize}
+\item If some vertex $w$ is adjacent to neither $u$ nor $v$, Step 1 gives $d(u)=d(w)=d(v)$.
+\item Otherwise every vertex other than $u,v$ lies in $A$ or $B$. Since no degree is $n-1$, both $A$ and $B$ are non-empty (if $B=\varnothing$ then $d(u)=n-1$). Each $a\in A$ is not adjacent to $v$ (no triangle), so $d(a)=d(v)$; similarly $d(b)=d(u)$ for each $b\in B$. If some $a\in A$, $b\in B$ are non-adjacent, Step 1 gives $d(a)=d(b)$, hence $d(u)=d(v)$. If instead every $a\in A$ is adjacent to every $b\in B$, pick $a\in A$, $b\in B$: then $u$ and $b$ are non-adjacent but have the two common neighbours $v$ and $a$, a contradiction.
+\end{itemize}
+
+Any two vertices are either adjacent or not, so all degrees are equal: the graph is regular. $\blacksquare$

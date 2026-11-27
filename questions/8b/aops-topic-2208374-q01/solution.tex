@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h2208374_2020_anime_14_pop_ftw
+% Stable identity: aops-topic-2208374-q01
+Let $a=BC=13$, $b=CA$, $c=AB$.
+
+\emph{Chord lengths.} By power of the point $L$, $LA'\cdot LN=LB\cdot LC=36$, so $LA'=12$. Triangles $LNC$ and $LBA'$ are similar (vertical angles at $L$ and $\angle LNC=\angle A'NC=\angle A'BC$), so $\dfrac{NC}{BA'}=\dfrac{LN}{LB}=\dfrac{1}{3}$. Likewise triangles $LNB$ and $LCA'$ are similar, so $\dfrac{NB}{CA'}=\dfrac{LN}{LC}=\dfrac{3}{4}$. Since $AA'\parallel BC$, $ABCA'$ is an isosceles trapezoid (symmetric in the perpendicular bisector of $BC$), so $BA'=CA=b$ and $CA'=AB=c$. Hence $NC=\dfrac {b}{3}$ and $NB=\dfrac{3c}{4}$.
+
+\emph{The median chord.} Since $M$ is the midpoint of $BC$, $[ABN]=[ACN]$; as $\angle ABN+\angle ACN=180^\circ$, this gives $AB\cdot BN=AC\cdot CN$, i.e. $\dfrac{3c^2}{4}=\dfrac{b^2}{3}$, so $b=\dfrac{3c}{2}$, $NC=\dfrac {c}{2}$, $NB=\dfrac{3c}{4}$.
+
+\emph{Ptolemy} in $ABNC$: $AN\cdot13=c\cdot\dfrac {c}{2}+\dfrac{3c}{2}\cdot\dfrac{3c}{4}=\dfrac{13c^2}{8}$, so $AN=\dfrac{c^2}{8}$. With $m=AM$, the median formula gives $4m^2=2b^2+2c^2-a^2=\dfrac{13c^2}{2}-169$, and $MN=\dfrac{MB\cdot MC}{m}=\dfrac{169}{4m}$, so
+\[AN=m+\dfrac{169}{4m}=\dfrac{4m^2+169}{4m}=\dfrac{13c^2}{8m}.\]
+Comparing with $AN=\dfrac{c^2}{8}$ gives $m=13$, then $c^2=130$ and $b^2=\dfrac{585}{2}$ (the triangle is acute: $b^2<a^2+c^2$).
+
+\emph{Area.} $16K^2=2(a^2b^2+b^2c^2+c^2a^2)-(a^4+b^4+c^4)=\dfrac{351351}{4}$, so $K^2=\dfrac{351351}{64}=\dfrac{3^3\cdot7\cdot11\cdot13^2}{64}$ and $K=\dfrac{39\sqrt{231}}{8}$. The answer is $39+231+8=\boxed{278}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(-6.5,0),C=(6.5,0),M=(0,0); real k=5.55969182; pair O=(0,k); real R=abs(B-O);
+pair A=(-6.25,11.39901312), Ap=(6.25,11.39901312);
+real tt=42.25/(A.x^2+A.y^2); pair Nn=-tt*A; pair L=(2.5,0);
+draw(circle(O,R),gray); draw(A--B--C--cycle); draw(A--Ap,dashed); draw(A--Nn,blue); draw(Ap--Nn,red);
+dot(M); dot(L);
+label("$A$",A,NW); label("$A'$",Ap,NE); label("$B$",B,W); label("$C$",C,E); label("$M$",M,NW); label("$N$",Nn,S); label("$L$",L,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3694401_angle_bisector_of_acb____de_if_abac_2025_estonia_open_junior_25
+% Stable identity: aops-topic-3694401-q01
+Because $AB=AC$, the bisector $AD$ is also the altitude and median: $D$ is the midpoint of $BC$ and $AD\perp BC$. Set up coordinates with $D=(0,0)$, $B=(-1,0)$, $C=(1,0)$ and $A=(0,h)$, $h>0$. Let $\beta=\angle ABC=\angle ACB$, so $h=\tan\beta$.
+
+The bisectors meet at the incentre $I$, which lies on $AD$, so $I=(0,\rho)$ with $\rho=\tan\dfrac{\beta}{2}$ (the bisector from $B$ makes angle $\dfrac{\beta}{2}$ with $BC$).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair B=(-3,0),C=(3,0),D=(0,0),A=(0,5);
+real r=3*tan(atan(5/3)/2); pair I=(0,r);
+pair Ep=extension(B,I,(0,2.5),(1,2.5));
+draw(A--B--C--cycle,linewidth(1)); draw(A--D,dashed);
+draw((-2.2,2.5)--(2.2,2.5),dotted); draw(B--Ep,blue); draw(C--(C+1.9*(I-C)),red); draw(D--Ep,red+linewidth(1));
+dot(I); dot(Ep);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,NE); label("$I$",I,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The perpendicular bisector of $AD$ is the line $y=\dfrac {h}{2}$. The bisector from $B$ is the line through $(-1,0)$ with slope $\rho$, so it meets $y=\dfrac {h}{2}$ at
+\[E=\left(-1+\dfrac{h}{2\rho},\ \dfrac {h}{2}\right).\]
+The bisector from $C$ has direction $\overrightarrow{CI}=(-1,\rho)$. Then
+\[\overrightarrow{DE}\cdot\overrightarrow{CI}=1-\dfrac {h}{2\rho}+\dfrac{\rho h}{2}=\dfrac{2\rho-h\left(1-\rho^2\right)}{2\rho}.\]
+By the double-angle formula, $h=\tan\beta=\dfrac{2\rho}{1-\rho^2}$ (note $\rho<1$ since $\dfrac{\beta}{2}<45^\circ$), so $h\left(1-\rho^2\right)=2\rho$ and the dot product is $0$. Hence $DE\perp CI$, i.e. the bisector of $\angle ACB$ is perpendicular to $DE$. $\blacksquare$

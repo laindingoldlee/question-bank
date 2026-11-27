@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3811342_geometry
+% Stable identity: aops-topic-3811342-q01
+Let the side be $s$ and use coordinates $A=(0,0)$, $B=(s,0)$, $C=(s,s)$, $D=(0,s)$. Then $Z=\left(\dfrac{2s}{3},s\right)$, $C'=(s-1,0)$ and $Z'=\left(\dfrac {s}{3},t\right)$ for some $t$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real s=1+2^(1/3);
+pair A=(0,0), B=(s,0), C=(s,s), D=(0,s);
+pair P=(s/3,0), Q=(s/3,s), R=(2s/3,0), Z=(2s/3,s);
+pair Cp=(s-1,0), Zp=(s/3,(s-1)/s);
+pair M1=(C+Cp)/2, u=rotate(90)*(C-Cp);
+pair F1=extension(M1,M1+u,A,D), F2=extension(M1,M1+u,B,C);
+draw(A--B--C--D--cycle,linewidth(0.8));
+draw(P--Q,gray); draw(R--Z,gray);
+draw(F1--F2,red+dashed);
+draw(C--Cp,blue+dotted); draw(Z--Zp,blue+dotted);
+draw(Cp--Zp,blue+linewidth(0.9)); draw(C--Z,blue+linewidth(0.9));
+dot(A);dot(B);dot(C);dot(D);dot(P);dot(Q);dot(R);dot(Z);dot(Cp);dot(Zp);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$P$",P,S); label("$R$",R,S); label("$Q$",Q,N); label("$Z$",Z,N);
+label("$C'$",Cp,S); label("$Z'$",Zp,W);
+label("$1$",(Cp+B)/2,N,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The fold is the reflection in a line $\ell$, so $\ell$ is the perpendicular bisector of both $CC'$ and $ZZ'$.
+\begin{itemize}
+\item $CC'$ and $ZZ'$ are both perpendicular to $\ell$, hence parallel: $C-C'=(1,s)$ and $Z-Z'=\left(\dfrac {s}{3},s-t\right)$ give $1\cdot(s-t)-s\cdot\dfrac {s}{3}=0$, i.e. $t=s-\dfrac{s^2}{3}$.
+\item The midpoints of $CC'$ and $ZZ'$ both lie on $\ell$, so their difference $\left(\dfrac{s-1}{2},\,-\dfrac {t}{2}\right)$ is perpendicular to $(1,s)$: $\dfrac{s-1}{2}-\dfrac{st}{2}=0$, i.e. $t=\dfrac{s-1}{s}$.
+\end{itemize}
+Equating, $s-\dfrac{s^2}{3}=\dfrac{s-1}{s}$, i.e. $3s^2-s^3=3s-3$, i.e.
+\[s^3-3s^2+3s-1=2,\qquad (s-1)^3=2 .\]
+So $s=1+\sqrt[3]2$, and $AC'=s-1=\boxed{\sqrt[3]{2}}$. (Then $t=\dfrac{\sqrt[3]2}{1+\sqrt[3]2}\in(0,s)$, so $Z'$ does lie on segment $PQ$; the two conditions also force $C'Z'=CZ=\dfrac {s}{3}$, as a reflection must.)

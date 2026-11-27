@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3729222_2025_stanford_math_tournament_guts_rounds_15
+% Stable identity: aops-topic-3729222-q14
+A unit circle lies inside $T$ exactly when its centre is at distance at least $1$ from each side. The inradius of $T$ is $\dfrac{6+8-10}{2}=2$, so these centres form the triangle $K$ obtained from $T$ by the homothety at the incentre with ratio $\dfrac{2-1}{2}=\dfrac{1}{2}$: a right triangle with legs $3$ and $4$, area $6$ and perimeter $12$.
+
+A point $P$ lies on some such circle iff $|PQ|=1$ for some $Q\in K$. As $K$ is connected, the distance $|PQ|$ takes every value between $\min_{Q\in K}|PQ|$ and $\max_{Q\in K}|PQ|$; so the condition is
+\[\min_{Q\in K}|PQ|\le1\le\max_{Q\in K}|PQ| .\]
+The second inequality always holds: two vertices of $K$ are $3$ apart, so no point is within $1$ of all of $K$. Hence $\mathcal P$ is the set of points within distance $1$ of $K$, i.e. the union of all the unit discs centred in $K$ (shaded $K$ plus a strip of width $1$ along its sides and quarter-type arcs at the corners).
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(8,0),C=(0,6);
+pair a=(1,1),bb=(5,1),c=(1,4);
+path K=a--bb--c--cycle;
+path Pb=arc(a,1,180,270)--arc(bb,1,270,413.13)--arc(c,1,53.13,180)--cycle;
+fill(Pb,rgb(1,0.88,0.88)); fill(K,rgb(0.85,0.9,1));
+draw(A--B--C--cycle,linewidth(1)); draw(K,blue); draw(Pb,red);
+draw(circle((2.2,1.9),1),dashed); dot((2.2,1.9));
+label("$8$",(4,0),S); label("$6$",(0,3),W); label("$10$",(4,3),NE);
+label("$K$",(2.0,2.3),blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Its area is $[K]+(\text{perimeter of }K)\cdot1+\pi\cdot1^2=6+12+\pi=\boxed{18+\pi}$ (the rectangles on the sides and the three corner sectors, whose angles add up to $360^\circ$).

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2749904_regular_octagon_from_a_square__2016_bmt_team_2
+% Stable identity: aops-topic-2749904-q01
+Each cut removes a right isosceles triangle with legs $t$; its hypotenuse is a side of the octagon, of length $t\sqrt2$. The part of a side of the square that remains is also a side of the octagon, of length $1-2t$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real t=1-1/sqrt(2);
+draw((0,0)--(1,0)--(1,1)--(0,1)--cycle,gray+dashed);
+draw((t,0)--(1-t,0)--(1,t)--(1,1-t)--(1-t,1)--(t,1)--(0,1-t)--(0,t)--cycle,blue);
+fill((0,0)--(t,0)--(0,t)--cycle,lightgray);
+label("$t$",(t/2,0),S);label("$t$",(0,t/2),W);
+label("$1-2t$",(0.5,0),S);label("$t\sqrt2$",(t/2,t/2),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For a regular octagon all sides are equal:
+\[t\sqrt2=1-2t\quad\Longrightarrow\quad t=\dfrac{1}{2+\sqrt2},\]
+so the side length is
+\[t\sqrt2=\dfrac{\sqrt2}{2+\sqrt2}=\dfrac{\sqrt2\left(2-\sqrt2\right)}{2}=\boxed{\sqrt2-1}.\]

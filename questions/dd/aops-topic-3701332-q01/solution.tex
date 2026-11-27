@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3701332_angle_chasing_in_808020_triangle_2022_germany_r4_86
+% Stable identity: aops-topic-3701332-q01
+The base angles are $\angle BAC=\angle BCA=80^\circ$. Let $AC=1$.
+
+In triangle $AEC$: $\angle EAC=50^\circ$, $\angle ACE=80^\circ$, so $\angle AEC=50^\circ$ and the triangle is isosceles with $CE=CA=1$.
+
+In triangle $ADC$: $\angle DAC=80^\circ$, $\angle ACD=60^\circ$, so $\angle ADC=40^\circ$, and by the law of sines
+\[CD=\dfrac{\sin80^\circ}{\sin40^\circ}=2\cos40^\circ .\]
+In triangle $DCE$: $\angle DCE=80^\circ-60^\circ=20^\circ$, $CE=1$, $CD=2\cos40^\circ$. Consider a triangle with angles $30^\circ$ at $D$, $20^\circ$ at $C$ and $130^\circ$ at $E$: by the law of sines its sides satisfy $\dfrac{CD}{CE}=\dfrac{\sin130^\circ}{\sin30^\circ}=2\sin50^\circ=2\cos40^\circ$. So it has the same angle at $C$ and the same ratio of the adjacent sides as triangle $DCE$; by SAS similarity the two triangles are similar, and
+\[\angle EDC=\boxed{30^\circ}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), C=(1,0), B=(0.5,0.5*Tan(80));
+pair D=extension(C,C+dir(120),A,B), Ep=extension(A,A+dir(50),B,C);
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--D); draw(A--Ep); draw(D--Ep,blue+linewidth(1));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$D$",D,W); label("$E$",Ep,E);
+label("$20^\circ$",B,(0,-5),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

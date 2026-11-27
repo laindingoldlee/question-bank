@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3645059_equation
+% Stable identity: aops-topic-3645059-q01
+Put $t=\dfrac {x}{2}$; the equation is $\tan2t\tan3t\tan4t=\tan t$, where all four tangents must be defined.
+
+Case $\tan3t=0$, i.e.\ $\sin3t=0$: the equation reads $\tan t=0$, so $t=k\pi$, i.e.\ $x=2k\pi$; these indeed satisfy it ($0=0$).
+
+Case $\tan3t\ne0$: the equation is $\tan2t\tan4t=\dfrac{\tan t}{\tan3t}$. Using product-to-sum formulas,
+\[\tan2t\tan4t=\dfrac{\cos2t-\cos6t}{\cos2t+\cos6t},\qquad\dfrac{\tan t}{\tan3t}=\dfrac{\sin t\cos3t}{\cos t\sin3t}=\dfrac{\sin4t-\sin2t}{\sin4t+\sin2t}.\]
+The denominators are non-zero ($\cos2t+\cos6t=2\cos4t\cos2t$, $\sin4t+\sin2t=2\sin3t\cos t$). From $\dfrac{u-v}{u+v}=\dfrac{p-q}{p+q}$ we get $uq=vp$, here
+\[\cos2t\sin2t=\cos6t\sin4t\iff\sin4t\left(\dfrac{1}{2}-\cos6t\right)=0 .\]
+If $\sin4t=0$ (with $\tan4t$ defined) the left side of the original is $0$, forcing $\tan t=0$, which is the first case. Otherwise $\cos6t=\dfrac{1}{2}$, $6t=\pm\dfrac{\pi}{3}+2k\pi$, $x=2t=\pm\dfrac{\pi}{9}+\dfrac{2k\pi}{3}$. For these $x$ the angles $\dfrac {x}{2},x,\dfrac{3x}{2},2x$ are, modulo $\pi$, among $10^\circ,20^\circ,30^\circ,40^\circ,70^\circ,140^\circ,150^\circ,160^\circ,\dots$ and never $90^\circ$, and $\tan\dfrac{3x}{2}\ne0$, so all are genuine solutions (e.g.\ $x=20^\circ$).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.2,0)--(1.2,0),gray); draw((0,-1.2)--(0,1.2),gray);
+real[] s={0,20,140,260,-20,100,220};
+for(int i=0;i<s.length;++i){ dot(dir(s[i]),red); }
+label("$0^\circ$",dir(0),E); label("$20^\circ$",dir(20),NE); label("$-20^\circ$",dir(-20),SE);
+label("$100^\circ$",dir(100),N); label("$140^\circ$",dir(140),NW); label("$220^\circ$",dir(220),SW); label("$260^\circ$",dir(260),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Answer:
+\[\boxed{x=2k\pi\quad\text{or}\quad x=\pm\dfrac{\pi}{9}+\dfrac{2k\pi}{3}\qquad(k\in\mathbb Z)},\]
+in degrees $x=360^\circ k$ or $x=\pm20^\circ+120^\circ k$; the figure marks the solutions in one turn.

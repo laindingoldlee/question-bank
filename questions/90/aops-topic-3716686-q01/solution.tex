@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3716686_bx__cy___k_ax_ay__2025_spain_oma_andalusia_p4
+% Stable identity: aops-topic-3716686-q01
+Write $AX=p\cdot AB$ and $AY=q\cdot AC$ with $0<p,q\le1$. In vectors from $A$, $G=\dfrac{1}{3}(\vec{AB}+\vec{AC})=\dfrac{1}{3p}\vec{AX}+\dfrac{1}{3q}\vec{AY}$, and $G$ lies on line $XY$ exactly when the coefficients add to $1$:
+\[\dfrac{1}{p}+\dfrac{1}{q}=3 .\]
+Since $q\le1$ this forces $p\ge\dfrac{1}{2}$, and similarly $q\ge\dfrac{1}{2}$. Now
+\[\dfrac{BX\cdot CY}{AX\cdot AY}=\dfrac{(1-p)(1-q)}{pq}=\dfrac{1}{pq}-\left(\dfrac{1}{p}+\dfrac{1}{q}\right)+1=\dfrac{1}{pq}-2 .\]
+By AM-GM, $3=\dfrac{1}{p}+\dfrac{1}{q}\ge\dfrac{2}{\sqrt{pq}}$, so $pq\ge\dfrac{4}{9}$ and the ratio is at most $\dfrac{9}{4}-2=\dfrac{1}{4}$, with equality when $p=q=\dfrac{2}{3}$, i.e. when $XY\parallel BC$. Hence the smallest $k$ is $\boxed{\dfrac{1}{4}}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.6),B=(0,0),C=(5,0);
+pair G=(A+B+C)/3;
+pair X=A+0.75*(B-A); pair Y=extension(X,G,A,C);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(X--Y,blue); draw(A--(B+C)/2,gray+dashed);
+dot(G); dot(X); dot(Y);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$G$",G,SE); label("$X$",X,W); label("$Y$",Y,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

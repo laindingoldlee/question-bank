@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3514062_pmo26_qualifying_ii15_corner_to_interior
+% Stable identity: aops-topic-3514062-q01
+Take side length $1$ with $A=(0,0)$, $B=(1,0)$, $C=(1,1)$, $D=(0,1)$, and $E=(x,y)$ with $x,y>0$. Let $\alpha=\angle EAB$, so $\tan\alpha=\dfrac {y}{x}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(5,0), C=(5,5), D=(0,5), Ep=(2,1);
+draw(A--B--C--D--cycle);
+draw(arc((0,2.5),2.5,-90,90),gray+dashed);
+draw(A--Ep--D,blue); draw(B--Ep,red);
+dot(Ep);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$E$",Ep,SE);
+label("$9\sqrt2$",(A+Ep)/2,NW,blue); label("$\alpha$",A,dir(13)*4.5);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\angle ABC=90^\circ$, $\angle EBA=90^\circ-\angle EBC=45^\circ-\alpha$, and $\tan\angle EBA=\dfrac{y}{1-x}$. So
+\[\dfrac{y}{1-x}=\tan(45^\circ-\alpha)=\dfrac{1-\tan\alpha}{1+\tan\alpha}=\dfrac{x-y}{x+y},\]
+which gives $y(x+y)=(x-y)(1-x)$, i.e. $x^2+y^2=x-y$.
+
+The condition $\angle AED=90^\circ$ means $E$ lies on the circle with diameter $AD$: $x^2+y(y-1)=0$, i.e. $x^2+y^2=y$. Comparing, $x-y=y$, so $x=2y$, and then $5y^2=y$ gives $y=\dfrac{1}{5}$, $x=\dfrac{2}{5}$.
+
+Hence $AE^2=\dfrac{4}{25}+\dfrac{1}{25}=\dfrac{1}{5}$ and $BE^2=\dfrac{9}{25}+\dfrac{1}{25}=\dfrac{2}{5}$, so $\dfrac{BE}{AE}=\sqrt2$ (independent of the scale). With $AE=9\sqrt2$ we get $BE=\boxed{18}$, answer (c).

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3705508_analytic_geometry_problem_has_no_proof_in_key_step_of_the_solution
+% Stable identity: aops-topic-3705508-q01
+Completing the squares, the curves are the circles
+\[(x+3)^2+(y-4)^2=25\quad\text{and}\quad(x-7)^2+(y+5)^2=9,\]
+with centres $O_1=(-3,4)$, $O_2=(7,-5)$ and radii $5$ and $3$. The distance between the centres is $O_1O_2=\sqrt{10^2+9^2}=\sqrt{181}\approx13.45$, which is greater than $5+3=8$, so the circles lie outside each other.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O1=(-3,4),O2=(7,-5); real r1=5,r2=3;
+draw(circle(O1,r1),blue); draw(circle(O2,r2),deepgreen); draw(O1--O2,dashed);
+pair P=O1+r1*unit(O2-O1),Q=O2+r2*unit(O1-O2);
+draw(P--Q,red+linewidth(1.2)); dot(O1); dot(O2); dot(P); dot(Q);
+label("$O_1(-3,4)$",O1,N); label("$O_2(7,-5)$",O2,S); label("$P$",P,NE); label("$Q$",Q,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Lower bound.} For any $P$ on the first circle and $Q$ on the second, the triangle inequality (for the path $O_1\to P\to Q\to O_2$) gives
+\[\sqrt{181}=O_1O_2\le O_1P+PQ+QO_2=5+PQ+3,\]
+so $PQ\ge\sqrt{181}-8$.
+
+\textbf{It is attained.} Take $P$ and $Q$ on segment $O_1O_2$ with $O_1P=5$ and $O_2Q=3$; since $5+3<\sqrt{181}$ these points are in the order $O_1,P,Q,O_2$, and $PQ=\sqrt{181}-8$.
+
+Hence the minimum distance is $\boxed{\sqrt{181}-8}$. This is exactly the theorem the solution uses without proof: the closest points lie on the line of centres, because the path through the centres can only be shortened when it is straight.

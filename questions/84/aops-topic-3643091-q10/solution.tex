@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3643091_2022_ramc_hs_tiebreaker_round__rochester_area_math_competition
+% Stable identity: aops-topic-3643091-q10
+After $30$ seconds $n=8^i27^j$, where $i$ and $j$ count the factors $8$ and $27$ chosen and $i+j\le30$; a given $(i,j)$ arises in $\dfrac{30!}{i!\,j!\,(30-i-j)!}$ of the $3^{30}$ equally likely sequences. Since $2021=43\cdot47$, we need $8^i27^j\equiv1$ modulo $43$ and $47$.
+
+\textbf{Modulo 43.} $2^7=128=3\cdot43-1\equiv-1$, so $2$ has order $14$, and so does $8=2^3$. Also $8\cdot27=216=5\cdot43+1$, so $27\equiv8^{-1}$. The condition becomes $8^{i-j}\equiv1$, i.e. $14\mid i-j$.
+
+\textbf{Modulo 47.} $8^4=4096=87\cdot47+7$ and $7\cdot27=189=4\cdot47+1$, so $27\equiv8^{-4}$. Since $2^{23}\equiv1\pmod{47}$ ($2$ is a quadratic residue mod $47$) and $8\ne1$, $8$ has order $23$. The condition becomes $23\mid i-4j$.
+
+\textbf{Solving.} Write $i=j+14m$; since $0\le i,j$ and $i+j\le30$, $|m|\le2$. Then $23\mid14m-3j$, i.e. $j\equiv14m\cdot3^{-1}\equiv14m\cdot8\equiv20m\pmod{23}$.
+\begin{itemize}
+\item $m=0$: $j\in\{0,23\}$, $i=j$; only $(0,0)$ has $i+j\le30$.
+\item $m=1$: $j\equiv20$, $j=20$, $i=34$: too big. \quad $m=2$: $j\equiv17$, $j=17$, $i=45$: too big.
+\item $m=-1$: $j\equiv3$: $j=3$ gives $i<0$; $j=26$ gives $i=12$, $i+j=38$: too big.
+\item $m=-2$: $j\equiv6$: $j=6$ gives $i<0$; $j=29$ gives $i=1$, $i+j=30$: valid.
+\end{itemize}
+So $(i,j)\in\{(0,0),(1,29)\}$, contributing $1$ and $\dfrac{30!}{1!\,29!\,0!}=30$ sequences. The probability is $\dfrac{31}{3^{30}}$, already in lowest terms, so $ab=31\cdot30=\boxed{930}$.

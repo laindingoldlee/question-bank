@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3588731_computing_area_of_a_triangle_with_length_angle_and_tangency_conditions
+% Stable identity: aops-topic-3588731-q01
+The hypotenuse is a diameter, so $O$ is the midpoint of $AC$ and the radius is $5$. By the inscribed angle theorem $\angle BOC=2\angle BAC=30^\circ$ and $\angle AOB=150^\circ$.
+
+Two tangents from a point are symmetric about the line joining it to the centre, so $OE$ bisects $\angle AOB$ and $OF$ bisects $\angle BOC$. Hence
+\[\angle EOF=\dfrac{150^\circ+30^\circ}{2}=90^\circ,\]
+and from the right triangles $OAE$ and $OCF$,
+\[OE=\dfrac{5}{\cos75^\circ},\qquad OF=\dfrac{5}{\cos15^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),A=(-5,0),C=(5,0),B=5*dir(30);
+pair Ep=(-5,(5+5*Cos(30))/Sin(30)), F=(5,(5-5*Cos(30))/Sin(30));
+draw(circle(O,5),gray); draw(A--B--C--cycle);
+draw((-5,-1)--(-5,19.5),gray); draw((5,-1)--(5,5),gray); draw(Ep--F,gray);
+fill(O--Ep--F--cycle,paleblue+opacity(0.5)); draw(O--Ep--F--cycle,blue);
+dot(O);dot(Ep);dot(F);
+label("$A$",A,SW);label("$B$",B,NE);label("$C$",C,SE);label("$O$",O,S);label("$E$",Ep,W);label("$F$",F,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\cos75^\circ\cos15^\circ=\sin15^\circ\cos15^\circ=\dfrac{1}{2}\sin30^\circ=\dfrac{1}{4}$,
+\[[OEF]=\dfrac{1}{2}\cdot OE\cdot OF=\dfrac{1}{2}\cdot\dfrac{25}{\cos75^\circ\cos15^\circ}=\boxed{50}.\]

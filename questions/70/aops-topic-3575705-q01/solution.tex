@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3575705_system_of_equations
+% Stable identity: aops-topic-3575705-q01
+Consider the points $P_a=(a,a^2)$, $P_b=(b,b^2)$, $P_c=(c,c^2)$ on the parabola $y=x^2$. Then
+\[P_aP_b^2=(a-b)^2+\left(a^2-b^2\right)^2=85,\qquad P_bP_c^2=75,\]
+and the requested quantity is $P_aP_c^2$. The given data force $a,b,c$ to be distinct (otherwise a distance would be $0$), so the slopes are defined: the slope of $P_aP_b$ is $\dfrac{a^2-b^2}{a-b}=a+b$ and that of $P_bP_c$ is $b+c$. Their product is $-1$, so $P_aP_b\perp P_bP_c$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real fpar(real x){return x^2;}
+draw(graph(fpar,-4.2,4.25),gray);
+draw((-4.6,0)--(4.8,0),gray,Arrow);draw((0,-0.5)--(0,19),gray,Arrow);
+real aa=1.7683,bb=-3.2915,cc=3.9480;
+pair PA=(aa,aa^2),PB=(bb,bb^2),PC=(cc,cc^2);
+draw(PA--PB--PC--cycle,blue);
+pair d1=unit(PA-PB),d2=unit(PC-PB);
+draw(PB+0.9*d1--PB+0.9*d1+0.9*d2--PB+0.9*d2);
+dot(PA);dot(PB);dot(PC);
+label("$P_a(a,a^2)$",PA,SE);label("$P_b(b,b^2)$",PB,W);label("$P_c(c,c^2)$",PC,E);
+label("$\sqrt{85}$",(PA+PB)/2,SW,blue);label("$\sqrt{75}$",(PB+PC)/2,NW,blue);label("$\sqrt{160}$",(PA+PC)/2,E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By Pythagoras in the right triangle $P_aP_bP_c$,
+\[(a-c)^2+\left(a^2-c^2\right)^2=P_aP_c^2=85+75=\boxed{160}.\]
+(Such real numbers exist: for example $a\approx1.768$, $b\approx-3.292$, $c\approx3.948$ satisfy all three equations, as a numerical solution of the system shows.)

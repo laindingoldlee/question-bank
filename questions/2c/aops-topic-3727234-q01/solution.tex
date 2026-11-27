@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3727234_a_geometry_contest_problem
+% Stable identity: aops-topic-3727234-q01
+Since $C$ is the midpoint of $BD$ in the equilateral triangle, $AC\perp BC$, $\angle B=60^\circ$ and $\angle A=30^\circ$. Take $C=(0,0)$, $B=(1,0)$, $A=(0,\sqrt3)$; then $\Gamma$ has diameter $AB$, centre $O=\left(\dfrac{1}{2},\dfrac{\sqrt3}{2}\right)$ and radius $1$.
+
+\emph{The points.} The inradius of the right triangle is $r=\dfrac{1+\sqrt3-2}{2}=\dfrac{\sqrt3-1}{2}$ and $I=(r,r)$. A circle touching both legs has centre $M=(\rho,\rho)$ and radius $\rho$; internal tangency to $\Gamma$ means $OM=1-\rho$:
+\[\left(\rho-\dfrac{1}{2}\right)^2+\left(\rho-\dfrac{\sqrt3}{2}\right)^2=(1-\rho)^2\iff\rho^2+(1-\sqrt3)\rho=0\iff\rho=\sqrt3-1 .\]
+The tangency point is $X=O+\dfrac{M-O}{|M-O|}$; since $M-O=(2-\sqrt3)\left(\dfrac{\sqrt3}{2},-\dfrac{1}{2}\right)$, we get $X=\left(\dfrac{\sqrt3+1}{2},\dfrac{\sqrt3-1}{2}\right)$. The point $N=\left(\dfrac{1}{2},\dfrac{\sqrt3}{2}-1\right)$ satisfies $NB^2=NC^2=NI^2=2-\sqrt3$ (e.g.\ $NI^2=\left(\dfrac{2-\sqrt3}{2}\right)^2+\dfrac{1}{4}=2-\sqrt3$), so it is the centre of circle $BIC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real s3=sqrt(3); real r=(s3-1)/2, rho=s3-1;
+pair C=(0,0),B=(1,0),A=(0,s3),O=(A+B)/2,I=(r,r),M=(rho,rho),X=((s3+1)/2,(s3-1)/2),Nn=(1/2,s3/2-1),T=(s3/2,s3-3/2);
+draw(circle(O,1),gray); draw(circle(M,rho),blue); draw(circle(Nn,abs(B-Nn)),heavygreen); draw(circle(I,abs(C-I)),red);
+draw(A--B--C--cycle,linewidth(1)); draw(C--X,dashed); draw(O--X,dotted);
+dot(A);dot(B);dot(C);dot(O);dot(I);dot(M);dot(X);dot(Nn);dot(T,linewidth(4));
+label("$A$",A,N); label("$B$",B,SE); label("$C$",C,SW); label("$O$",O,NE); label("$I$",I,W); label("$M$",M,N); label("$X$",X,E); label("$N$",Nn,S); label("$T$",T,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{The common point.} Let $T=\left(\dfrac{\sqrt3}{2},\ \sqrt3-\dfrac{3}{2}\right)$.
+\begin{itemize}
+\item $T$ is on $AB$ (the line $x+\dfrac {y}{\sqrt3}=1$): $\dfrac{\sqrt3}{2}+1-\dfrac{\sqrt3}{2}=1$.
+\item $T$ is on $CX$: $T=\dfrac{3-\sqrt3}{2}X$, as $\dfrac{3-\sqrt3}{2}\cdot\dfrac{\sqrt3+1}{2}=\dfrac{\sqrt3}{2}$ and $\dfrac{3-\sqrt3}{2}\cdot\dfrac{\sqrt3-1}{2}=\dfrac{4\sqrt3-6}{4}=\sqrt3-\dfrac{3}{2}$.
+\item $T$ is on circle $BIC$: $TN^2=\left(\dfrac{\sqrt3-1}{2}\right)^2+\left(\dfrac{\sqrt3-1}{2}\right)^2=2-\sqrt3=NB^2$.
+\item $T$ is on circle $CNM$: the centre of this circle is $I$, because $IC^2=IM^2=2r^2=2-\sqrt3$ and $IN^2=2-\sqrt3$. And $TI^2=\left(\dfrac{1}{2}\right)^2+\left(\dfrac{\sqrt3-2}{2}\right)^2=\dfrac{1+7-4\sqrt3}{4}=2-\sqrt3$.
+\end{itemize}
+So all four pass through $T$. $\blacksquare$

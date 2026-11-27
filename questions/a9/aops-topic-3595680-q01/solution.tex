@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3595680_atcoder_beginner_contest_360_problem_e
+% Stable identity: aops-topic-3595680-q01
+Let $q_k$ be the probability that the black ball is in position $1$ after $k$ operations. In one operation the black ball, wherever it is, moves to a specific other position with probability $\dfrac{2}{N^2}$ (the ordered pairs $(a,b)$ and $(b,a)$), so it moves at all with probability $\dfrac{2(N-1)}{N^2}$. Hence
+\[q_{k+1}=q_k\left(1-\dfrac{2(N-1)}{N^2}\right)+(1-q_k)\dfrac{2}{N^2}=\left(1-\dfrac{2}{N}\right)q_k+\dfrac{2}{N^2},\]
+so $q_k-\dfrac{1}{N}=\left(1-\dfrac{2}{N}\right)^k\left(q_0-\dfrac{1}{N}\right)$ with $q_0=1$:
+\[q_K=\dfrac{1}{N}+\dfrac{N-1}{N}\left(\dfrac{N-2}{N}\right)^K .\]
+By symmetry, every position other than $1$ is equally likely at every stage (the rule treats positions $2,\dots,N$ alike), so given $x\ne1$ the expected position is $\dfrac{2+N}{2}$. Therefore
+\[E[x]=q_K+(1-q_K)\dfrac{N+2}{2}=\dfrac{N+2}{2}-\dfrac {N}{2}q_K=\boxed{\dfrac{N+1}{2}-\dfrac{N-1}{2}\left(\dfrac{N-2}{N}\right)^K}.\]
+Checks: $K=0$ gives $1$, and as $K\to\infty$ the value tends to $\dfrac{N+1}{2}$, the uniform average.

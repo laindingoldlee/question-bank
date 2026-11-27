@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3523416_prove_that_its_impossible_to_make_a_4_venn_diagram_using_circles
+% Stable identity: aops-topic-3523416-q01
+\emph{Claim: $n$ circles divide the plane into at most $n^2-n+2$ regions.} We add the circles one at a time. One circle gives $2$ regions. Suppose $k-1$ circles have been drawn and we add a $k$-th circle $C$, different from the previous ones. Two distinct circles meet in at most $2$ points, so $C$ meets the earlier circles in $m\le2(k-1)$ points.
+\begin{itemize}
+\item If $m=0$, $C$ lies inside one region and splits it into two (Jordan curve theorem): one new region.
+\item If $m\ge1$, the $m$ points cut $C$ into $m$ arcs. The interior of each arc meets no earlier circle, so it lies in a single old region, and an arc joining two boundary points of a region splits it into at most two parts. So at most $m$ new regions appear.
+\end{itemize}
+Thus each new circle adds at most $\max(1,2(k-1))$ regions, and $n$ circles give at most $2+\sum_{k=2}^{n}2(k-1)=n^2-n+2$ regions.
+
+\emph{Conclusion.} For $n=4$ this gives at most $14$ regions. A Venn diagram for $4$ sets needs at least $16$ regions, one for each inside/outside pattern (different patterns give disjoint sets, and each must be a non-empty region). Since $14<16$, four circles cannot form a Venn diagram. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw(circle((0,0),1),red); draw(circle((1,0),1),blue); draw(circle((0.5,0.85),1),deepgreen); draw(circle((0.5,0.25),0.75),orange);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

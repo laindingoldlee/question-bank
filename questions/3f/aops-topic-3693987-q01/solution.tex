@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3693987_a_if_abac_bea_or_bec_is_isosceles_2022_estonia_open_junior_22
+% Stable identity: aops-topic-3693987-q01
+Let $\angle BAC=\theta$, so $\angle ACB=90^\circ-\dfrac{\theta}{2}<90^\circ$. Both triangles $BEA$ and $BEC$ (when non-degenerate) have a right angle at $E$, so they are isosceles only if they are isosceles right triangles, i.e. their acute angles are $45^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(10cm);
+defaultpen(fontsize(10pt));
+void tri(real th,pair o,string s){pair A=o,C=o+(2.4,0),B=o+2.4*dir(th); pair Ep=(B.x,o.y);
+draw(A--B--C--cycle); draw(B--Ep,dashed); if(th>90) draw(Ep--A,dashed);
+dot(Ep); label("$A$",A,(th>90)?S:SW);label("$C$",C,SE);label("$B$",B,N);
+if(th!=90) label("$E$",Ep,S); label(s,o+(1.2,-0.7));}
+tri(45,(0,0),"$45^\circ$"); tri(90,(3.6,0),"$90^\circ,\ E=A$"); tri(135,(8.4,0),"$135^\circ$");
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item Triangle $BEC$: here $E\ne C$, and $\angle BCE=\angle ACB=90^\circ-\dfrac{\theta}{2}$. It is isosceles iff this angle is $45^\circ$, i.e. $\theta=90^\circ$. (Then $E=A$ and $BEC$ is triangle $BAC$ itself.)
+\item Triangle $BEA$ (non-degenerate, so $\theta\ne90^\circ$): if $\theta<90^\circ$, $E$ lies on segment $AC$ and $\angle BAE=\theta$, so $\theta=45^\circ$. If $\theta>90^\circ$, $E$ lies on the extension of $CA$ beyond $A$ and $\angle BAE=180^\circ-\theta$, so $\theta=135^\circ$.
+\end{itemize}
+All three values occur (see the figure), so $\angle BAC\in\boxed{\{45^\circ,\ 90^\circ,\ 135^\circ\}}$.

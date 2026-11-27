@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3731060_6th_cabri_clubs_1997_round_2_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731060-q06
+Use vectors with origin $A$, and write $\vec b,\vec c$ for the position vectors of $B,C$. Reflection of $X$ in $Y$ is $2Y-X$, so
+\[A_B=2\vec b,\quad A_C=2\vec c,\quad B_C=2\vec c-\vec b,\quad C_B=2\vec b-\vec c,\]
+and
+\[O=\dfrac{2\vec b+2\vec c+(2\vec c-\vec b)+(2\vec b-\vec c)}{4}=\dfrac{3\vec b+3\vec c}{4}.\]
+Hence
+\[A_B-O=\dfrac{5\vec b-3\vec c}{4},\qquad A_C-O=\dfrac{5\vec c-3\vec b}{4}.\]
+Writing $\vec u\times\vec v$ for the cross product (so that the area of a triangle spanned by $\vec u,\vec v$ is $\dfrac{1}{2}|\vec u\times\vec v|$), and using $\vec b\times\vec b=\vec c\times\vec c=0$, $\vec c\times\vec b=-\vec b\times\vec c$,
+\[(5\vec b-3\vec c)\times(5\vec c-3\vec b)=25\,\vec b\times\vec c+9\,\vec c\times\vec b=16\,\vec b\times\vec c .\]
+Therefore
+\[[OA_BA_C]=\dfrac{1}{2}\cdot\dfrac{16\,|\vec b\times\vec c|}{16}=\dfrac{1}{2}|\vec b\times\vec c|=[ABC].\qquad\blacksquare\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(1,2.2),B=(0,0),C=(3,0);
+pair CB=2B-C,BC=2C-B,AB=2B-A,AC=2C-A; pair O=(AB+AC+BC+CB)/4;
+fill(A--B--C--cycle,lightblue); fill(O--AB--AC--cycle,palered);
+draw(A--B--C--cycle); draw(O--AB--AC--cycle,red);
+draw(CB--BC,gray); draw(A--AB,gray+dashed); draw(A--AC,gray+dashed);
+dot(A);dot(B);dot(C);dot(CB);dot(BC);dot(AB);dot(AC);dot(O);
+label("$A$",A,N);label("$B$",B,NW);label("$C$",C,NE);label("$C_B$",CB,N);label("$B_C$",BC,N);
+label("$A_B$",AB,SW);label("$A_C$",AC,SE);label("$O$",O,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3493916_mimimum_value
+% Stable identity: aops-topic-3493916-q01
+First find the possible values of $t=x-y$. Substituting $y=x-t$ into $4x^2-7y^2=28$:
+\[4x^2-7(x-t)^2=28\iff 3x^2-14tx+7t^2+28=0 .\]
+This quadratic in $x$ has a real root iff its discriminant is non-negative:
+\[196t^2-12(7t^2+28)=112t^2-336\ge0\iff t^2\ge3 .\]
+So $x-y$ takes exactly the values with $|x-y|\ge\sqrt3$; the lines $x-y=\pm\sqrt3$ are tangent to the hyperbola, and lines of slope $1$ strictly between them miss it.
+
+Now $A=|t+1|$. If $t\ge\sqrt3$, $A\ge1+\sqrt3$. If $t\le-\sqrt3$, then $t+1\le1-\sqrt3<0$ and $A=-(t+1)\ge\sqrt3-1$. Hence
+\[A_{\min}=\boxed{\sqrt3-1},\]
+attained at $t=-\sqrt3$, where the double root is $x=\dfrac{14t}{6}=-\dfrac{7}{\sqrt3}$ and $y=x+\sqrt3=-\dfrac{4}{\sqrt3}$ (the tangency point $T$; check: $\dfrac{49}{21}-\dfrac{16}{12}=\dfrac{7}{3}-\dfrac{4}{3}=1$).
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph;
+real a=sqrt(7), bb=2;
+pair hr(real t){return (a*cosh(t),bb*sinh(t));}
+pair hl(real t){return (-a*cosh(t),bb*sinh(t));}
+draw((-7.5,0)--(7.5,0),gray,Arrow); draw((0,-6)--(0,6),gray,Arrow);
+draw(graph(hr,-1.75,1.75),blue); draw(graph(hl,-1.75,1.75),blue);
+draw((-7.5,-7.5+sqrt(3))--(4.2,4.2+sqrt(3)),red);
+draw((-4.2,-4.2-sqrt(3))--(7.5,7.5-sqrt(3)),red+dashed);
+pair T=(-7/sqrt(3),-4/sqrt(3)); dot(T);
+label("$T$",T,NW);
+label("$x-y=-\sqrt{3}$",(2.6,4.6),W,red);
+label("$x-y=\sqrt{3}$",(6.2,4.2),SE,red);
+label("$x$",(7.5,0),S);label("$y$",(0,6),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

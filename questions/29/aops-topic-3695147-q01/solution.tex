@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3695147_amx__ax__mx__mc__my__by_2024_polish_jmo_r1_p2
+% Stable identity: aops-topic-3695147-q01
+Since $MX=MY=MC$, the point $C$ lies on the circle with diameter $XY$, so $\angle XCY=90^\circ$. Let $\theta=\angle MXC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real th=35; pair C=(0,0),X=(2*Cos(th),0),Y=(0,2*Sin(th)),M=(X+Y)/2,A=(2*Cos(th)+1,0),B=(0,2*Sin(th)+1);
+draw(A--B--C--cycle,linewidth(1)); draw(X--Y); draw(M--C,dashed); draw(A--M--B,blue);
+dot(X);dot(Y);dot(M);
+label("$C$",C,SW); label("$A$",A,SE); label("$B$",B,NW); label("$X$",X,S); label("$Y$",Y,W); label("$M$",M,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $MXC$ is isosceles ($MX=MC$), so $\angle MCX=\theta$, and then $\angle MCY=90^\circ-\theta=\angle MYC$ (triangle $MYC$ is isosceles too).
+
+In triangle $AXM$, $AX=XM$ and the angle at $X$ is $180^\circ-\theta$, so $\angle XMA=\dfrac{\theta}{2}$. In triangle $BYM$, $BY=YM$ and the angle at $Y$ is $180^\circ-(90^\circ-\theta)=90^\circ+\theta$, so $\angle YMB=\dfrac{90^\circ-\theta}{2}$.
+
+The rays $MA$ and $MB$ lie in the same half-plane of line $XY$ (the one not containing $C$), so the angles at $M$ along the line $XY$ give
+\[\angle AMB=180^\circ-\dfrac{\theta}{2}-\dfrac{90^\circ-\theta}{2}=\boxed{135^\circ}.\]

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3784361_2025_elmocounts_team_round
+% Stable identity: aops-topic-3784361-q01
+Place $O=(0,0)$, $N=(34,0)$, $K=(34,14)$, $X=(0,14)$, and $R=(34,r)$, $B=(t,14)$ with $0\le r\le14$, $0\le t\le34$. From $OR=OB$: $34^2+r^2=t^2+14^2$, i.e. $t=\sqrt{960+r^2}$ (and $t\le34$ holds for $r\le14$). Then
+\[RB^2=(34-t)^2+(14-r)^2 .\]
+As $r$ increases, $t$ increases, so both $34-t\ge0$ and $14-r\ge0$ decrease. Hence $RB$ is largest at $r=0$ (i.e. $R=N$), $t=\sqrt{960}$:
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), Nn=(34,0), K=(34,14), X=(0,14);
+real bx=sqrt(960);
+pair R=Nn, B=(bx,14);
+draw(O--Nn--K--X--cycle,linewidth(0.8));
+draw(O--R,blue); draw(O--B,blue); draw(R--B,red+linewidth(0.9));
+dot(O);dot(Nn);dot(K);dot(X);dot(B);
+label("$O$",O,SW); label("$N=R$",Nn,SE); label("$K$",K,NE); label("$X$",X,NW); label("$B$",B,N);
+label("$34$",(17,0),S,fontsize(8pt)); label("$14$",(0,7),W,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[RB=\sqrt{\left(34-\sqrt{960}\right)^2+196}\approx\sqrt{9.10+196}\approx\boxed{14.32}.\]

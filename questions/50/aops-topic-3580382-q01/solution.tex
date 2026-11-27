@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3580382_number_of_real_roots
+% Stable identity: aops-topic-3580382-q01
+Let $F(\theta)=2\sin\theta\cos3\theta\sin5\theta$, a continuous function with period $2\pi$.
+
+$F(0)=0>-1$. At $\theta=\dfrac{7\pi}{10}$: $\sin\dfrac{7\pi}{10}=\cos\dfrac{\pi}{5}$, $\cos\dfrac{21\pi}{10}=\cos\dfrac{\pi}{10}$, $\sin\dfrac{7\pi}{2}=-1$, so
+\[F\left(\dfrac{7\pi}{10}\right)=-2\cos\dfrac{\pi}{5}\cos\dfrac{\pi}{10}<-2\cdot0.8\cdot0.95<-1\]
+(as $\cos\dfrac{\pi}{5}=\dfrac{1+\sqrt5}{4}>0.8$ and $\cos\dfrac{\pi}{10}>\cos\dfrac{\pi}{6}>0.86$). By the intermediate value theorem $F(\theta)=-1$ has a root $\theta_0\in\left(0,\dfrac{7\pi}{10}\right)$, and then every $\theta_0+2m\pi$ ($m\in\mathbb Z$) is a root. So the equation has $\boxed{\text{infinitely many}}$ real roots.
+\begin{asy}
+usepackage("amsmath");
+size(10cm,4cm,IgnoreAspect);
+defaultpen(fontsize(10pt));
+import graph;
+real F(real t){return 2*sin(t)*cos(3t)*sin(5t);}
+draw((0,0)--(6.6,0),gray,Arrow(4)); draw((0,-1.9)--(0,1.9),gray,Arrow(4));
+draw(graph(F,0,2pi,600),blue);
+draw((0,-1)--(2pi,-1),red+dashed); label("$y=-1$",(2pi,-1),E,red);
+dot((7pi/10,F(7pi/10))); label("$\dfrac{7\pi}{10}$",(7pi/10,F(7pi/10)),S);
+draw((7pi/10,0)--(7pi/10,F(7pi/10)),dotted);
+label("$2\pi$",(2pi,0),SE); label("$\theta$",(6.6,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

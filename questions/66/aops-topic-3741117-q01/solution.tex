@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3741117_2011_omk_muda_part_a_malaysia_intermediate
+% Stable identity: aops-topic-3741117-q01
+\emph{British flag theorem.} For any point $K$ and rectangle $ABCD$, $KA^2+KC^2=KB^2+KD^2$. Proof: put $A=(0,0)$, $B=(w,0)$, $C=(w,h)$, $D=(0,h)$, $K=(x,y)$; both sides equal $x^2+y^2+(w-x)^2+(h-y)^2$.
+
+So the four distances split into two pairs of opposite vertices with equal sums of squares. The partner of $d$ is one of $6,7,9$:
+\[d^2=7^2+9^2-6^2=94,\qquad d^2=6^2+9^2-7^2=68,\qquad d^2=6^2+7^2-9^2=4.\]
+Only $4$ is a perfect square, so $d=\boxed{2}$.
+
+This really occurs: with $w=1+\sqrt{46}$, $h=\sqrt{35}+\sqrt3$ and $K=(\sqrt{46},\sqrt{35})$ inside, $KA=9$, $KB=6$, $KC=2$, $KD=7$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real w=1+sqrt(46), h=sqrt(35)+sqrt(3);
+pair A=(0,0), B=(w,0), C=(w,h), D=(0,h), K=(sqrt(46),sqrt(35));
+draw(A--B--C--D--cycle);
+draw(K--A,dashed); draw(K--B,dashed); draw(K--C,dashed); draw(K--D,dashed);
+dot(K);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$K$",K,dir(10));
+label("$9$",(A+K)/2,NW); label("$6$",(B+K)/2,E); label("$2$",(C+K)/2,NW); label("$7$",(D+K)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

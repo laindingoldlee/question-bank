@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3478243_2025_troll
+% Stable identity: aops-topic-3478243-q01
+\emph{Trailing zeros.} $v_5(2025!)=405+81+16+3=505$ and $v_2(2025!)=1012+506+253+126+63+31+15+7+3+1=2017$. So $2025!=10^{505}N$ with $N$ not divisible by $10$, and $N$ contains $2^{2017-505}$, hence $N\equiv0\pmod8$.
+
+\emph{$N$ modulo $125$.} Let $P(n)$ be the product of the integers in $[1,n]$ not divisible by $5$. Then $n!=P(n)\cdot5^{\left\lfloor \dfrac {n}{5}\right\rfloor}\cdot\left\lfloor \dfrac {n}{5}\right\rfloor!$, and iterating,
+\[2025!=5^{505}\,P(2025)P(405)P(81)P(16)P(3).\]
+Every block $(5j+1)(5j+2)(5j+3)(5j+4)$ is $\equiv24\pmod{125}$: with $u=25(j^2+j)$, the block equals $(u+4)(u+6)=u^2+10u+24\equiv24$, because $u^2$ and $10u=250(j^2+j)$ are multiples of $125$. Also $24^2\equiv76$, $24^4\equiv26$, $24^5\equiv-1$ and $24^{10}\equiv1\pmod{125}$. Hence
+\begin{itemize}
+\item $P(2025)\equiv24^{405}=\left(24^{10}\right)^{40}24^5\equiv-1$;
+\item $P(405)\equiv24^{81}\equiv24$;
+\item $P(81)\equiv24^{16}\cdot81\equiv(-24)\cdot81=-1944\equiv56$;
+\item $P(16)\equiv24^3\cdot16\equiv74\cdot16\equiv59$;
+\item $P(3)=6$.
+\end{itemize}
+The product is $\equiv-(24\cdot56\cdot59\cdot6)\equiv-26\equiv99\pmod{125}$. Thus $2^{505}N\equiv99$. Since $2^{100}\equiv1\pmod{125}$, $2^{-505}\equiv2^{-5}=32^{-1}\equiv43$ (as $32\cdot43=1376\equiv1$), so $N\equiv99\cdot43=4257\equiv7\pmod{125}$.
+
+\emph{Combine.} $N\equiv7\pmod{125}$ and $N\equiv0\pmod 8$: among $7,132,257,382,507,632,757,882$ the only multiple of $8$ is $632$. The last three digits are $\boxed{632}$.

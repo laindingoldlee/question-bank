@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3703689_circle_moving_in_an_equilateral_2005_czech_and_slovak_juniors_p2_iii_z9
+% Stable identity: aops-topic-3703689-q01
+The inradius of the triangle is $\dfrac{4\sqrt3}{2\sqrt3}=2$ cm; let $I$ be the incentre. The disc has radius $\dfrac{1}{2}$, and because it always touches a side, its centre moves along the triangle of points at distance $\dfrac{1}{2}$ from the sides (dotted in the figure). The disc therefore sweeps out the strip of width $1$ along each side, except near the corners. Two regions are never covered (shaded):
+
+\textbf{The inner triangle} of points at distance more than $1$ from every side. It is similar to the original with inradius $2-1=1$, so its side is $2\sqrt3$ and its area is $\dfrac{\sqrt3}{4}\cdot12=3\sqrt3$.
+
+\textbf{Three corner pieces.} In a corner the disc can at best touch both sides. Its centre is then on the angle bisector at distance $\dfrac{1}{2\sin30^\circ}=1$ from the vertex, and the tangent segments from the vertex have length $\dfrac{1}{2}\cot30^\circ=\dfrac{\sqrt3}{2}$. The kite formed by the vertex, the two points of tangency and the centre has area $2\cdot\dfrac{1}{2}\cdot\dfrac{1}{2}\cdot\dfrac{\sqrt3}{2}=\dfrac{\sqrt3}{4}$, and it contains a sector of the disc with angle $180^\circ-60^\circ=120^\circ$, of area $\dfrac{1}{3}\cdot\pi\cdot\dfrac{1}{4}=\dfrac{\pi}{12}$. Each corner piece has area $\dfrac{\sqrt3}{4}-\dfrac{\pi}{12}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real q=sqrt(3);
+pair V1=(-2q,0),V2=(2q,0),V3=(0,6),I=(0,2);
+pair c=(-1.5q,0.5);
+path cor=arc(c,0.5,150,270)--V1--cycle;
+fill(cor,gray(0.6)); fill(rotate(120,I)*cor,gray(0.6)); fill(rotate(240,I)*cor,gray(0.6));
+fill((-q,1)--(q,1)--(0,4)--cycle,gray(0.6));
+draw(V1--V2--V3--cycle,linewidth(1));
+draw(circle(c,0.5),blue); draw(circle((0,0.5),0.5),blue+dashed); draw(circle(rotate(120,I)*c,0.5),blue+dashed);
+draw((-1.5q,0.5)--(1.5q,0.5)--(0,5)--cycle,dotted+blue);
+dot(I); label("$I$",I,E);
+label("$4\sqrt3$",(0,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Total area never covered:
+\[3\sqrt3+3\left(\dfrac{\sqrt3}{4}-\dfrac{\pi}{12}\right)=\boxed{\dfrac{15\sqrt3-\pi}{4}\text{ cm}^2}\approx5.71\text{ cm}^2 .\]

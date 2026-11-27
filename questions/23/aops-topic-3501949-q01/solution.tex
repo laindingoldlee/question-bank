@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3501949_pmo24_qualifying_i3_lattice_points
+% Stable identity: aops-topic-3501949-q01
+The displacement is $(20,180)$, and $\gcd(20,180)=20$. The points of the segment are $(2002+t,\;2022+9t)$ for $0\le t\le20$ (since $\dfrac{180}{20}=9$), and such a point has integer coordinates exactly when $t$ is an integer: if $2002+t$ is an integer, so is $t$. So there are $20+1=21$ lattice points, choice $\boxed{\text{(b)}}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real k=0.1;
+pair P(int t){return (t,9*t*k);}
+draw(P(0)--P(20),blue);
+for(int t=0;t<=20;++t) dot(P(t),red+2.5);
+label("$(2002,2022)$",P(0),SW); label("$(2022,2202)$",P(20),NE);
+draw(P(0)--(20,0)--P(20),gray+dashed);
+label("$20$",(10,0),S,gray); label("$180$",(20,9),E,gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In general a segment between lattice points with displacement $(p,q)$ contains $\gcd(|p|,|q|)+1$ lattice points.

@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3492314_mock_junior_inamo_p45_d1
+% Stable identity: aops-topic-3492314-q01
+All vertices of a regular polygon lie on its circumcircle, so first find the circle through $A$, $B$, $C$. A point $O(x,y)$ equidistant from $A$ and $C$ and from $A$ and $B$ satisfies
+\[OA^2=OB^2:\ (x+3)^2+(y-1)^2=(x-\sqrt3)^2+(y+\sqrt3)^2,\qquad OA^2=OC^2:\ (x+3)^2+(y-1)^2=(x-2\sqrt3+3)^2+(y-3)^2,\]
+which solve to $O=\left(\sqrt3-2,\ 2-\sqrt3\right)$. Computing squared distances, $OA^2=OB^2=OC^2=8$, so the circumradius is $R=2\sqrt2$, and
+\[AB^2=16+8\sqrt3,\qquad BC^2=24,\qquad CA^2=16 .\]
+A chord of length $\ell$ in a circle of radius $R$ subtends the central angle $\theta$ with $\ell^2=2R^2(1-\cos\theta)=16(1-\cos\theta)$. Hence
+\[CA^2=16\Rightarrow\cos\theta=0,\ \theta=90^\circ;\qquad BC^2=24\Rightarrow\cos\theta=-\dfrac{1}{2},\ \theta=120^\circ;\qquad AB^2=16+8\sqrt3\Rightarrow\cos\theta=-\dfrac{\sqrt3}{2},\ \theta=150^\circ,\]
+and indeed $90^\circ+120^\circ+150^\circ=360^\circ$: going round the circle the arcs are $AC=90^\circ$, $CB=120^\circ$, $BA=150^\circ$.
+
+In a regular $N$-gon the vertices cut the circle into arcs of $\dfrac{360^\circ}{N}$, so every arc between two vertices is a multiple of $\dfrac{360^\circ}{N}$. Thus $\dfrac{360^\circ}{N}$ divides $\gcd(90^\circ,120^\circ,150^\circ)=30^\circ$, i.e. $12\mid N$. Conversely the regular $12$-gon inscribed in this circle with a vertex at $A$ has vertices every $30^\circ$, so it contains $B$ and $C$. The smallest value is $N=\boxed{12}$.
+
+Its side subtends $30^\circ$: $s^2=16(1-\cos30^\circ)=16-8\sqrt3=\left(2\sqrt3-2\right)^2$, so $s=2\sqrt3-2$ and the perimeter is
+\[12\left(2\sqrt3-2\right)=\boxed{24\sqrt3-24}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(sqrt(3)-2,2-sqrt(3)); real R=2*sqrt(2);
+pair A=(-3,1), B=(sqrt(3),-sqrt(3)), C=(2*sqrt(3)-3,3);
+draw(circle(O,R),gray);
+path g; for(int k=0;k<12;++k){ g=g--(O+R*dir(165+30*k)); } g=g--cycle;
+draw(g,dashed+blue);
+for(int k=0;k<12;++k) dot(O+R*dir(165+30*k),blue);
+draw(A--B--C--cycle);
+dot(O); label("$O$",O,SE);
+dot(A); dot(B); dot(C);
+label("$A$",A,W); label("$B$",B,SE); label("$C$",C,N);
+draw(O--A,gray+linewidth(0.4)); draw(O--C,gray+linewidth(0.4));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

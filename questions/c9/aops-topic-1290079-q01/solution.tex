@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h1290079_ball_rolling_on_coordinate_grid
+% Stable identity: aops-topic-1290079-q01
+The centre of the ball stays $3$ inches above the floor, directly above the point $(t,3t)$ of the line $y=3x$. The ball touches the wall when the horizontal distance from $(t,3t)$ to the line $x+y=20$ equals the radius $3$:
+\[\dfrac{20-(t+3t)}{\sqrt2}=3\quad\Longrightarrow\quad 4t=20-3\sqrt2\quad\Longrightarrow\quad t=5-\dfrac{3\sqrt2}{4}.\]
+The point of contact with the wall is at the height of the centre, and it is the point of the wall closest to the centre, so it lies directly above the foot of the perpendicular from $(t,3t)$ to the line $x+y=20$. That foot is obtained by moving $3$ units in the unit normal direction $\left(\dfrac{1}{\sqrt2},\dfrac{1}{\sqrt2}\right)$:
+\[x=t+\dfrac{3}{\sqrt2}=5-\dfrac{3\sqrt2}{4}+\dfrac{3\sqrt2}{2}=\boxed{5+\dfrac{3\sqrt2}{4}}\approx6.06 .\]
+(Check: $y=3t+\dfrac{3\sqrt2}{2}=15-\dfrac{3\sqrt2}{4}$, and $x+y=20$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real t=5-3*sqrt(2)/4;
+pair Ct=(t,3*t), F=Ct+3*dir(45);
+draw((-1,0)--(21,0),Arrow); draw((0,-1)--(0,21),Arrow);
+label("$x$",(21,0),S); label("$y$",(0,21),W);
+draw((0,0)--(7,21),blue); draw((0,20)--(20,0),linewidth(1.2));
+draw(circle(Ct,3),dashed); draw(Ct--F,red);
+dot((0,0)); dot(Ct); dot(F);
+label("$y=3x$",(7,21),E,blue); label("wall $x+y=20$",(16,4),NE);
+label("$(t,3t)$",Ct+(-3,0),W); draw(Ct+(-3,0)--Ct,gray+0.3); label("$3$",(Ct+F)/2,SE,red); label("foot",F,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

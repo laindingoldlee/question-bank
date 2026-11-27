@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3704042_areas_square_rhombus_2018_czech_and_slovak_juniors_p4_iii_z9
+% Stable identity: aops-topic-3704042-q01
+Since $AB=BC=AC=4$, triangle $ABC$ is equilateral, so $\angle ABC=60^\circ$ and $\angle BCD=120^\circ$. In triangle $KCD$ we have $KC=2$, $CD=4$ and $\angle KCD=120^\circ$, so by the law of cosines
+\[KD^2=2^2+4^2-2\cdot2\cdot4\cos120^\circ=4+16+8=28 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real q=sqrt(3);
+pair B=(0,0),C=(4,0),A=(2,2q),D=(6,2q),K=(2,0);
+pair L=K+rotate(-90)*(D-K),M=L+(D-K);
+fill(K--L--M--D--cycle,rgb(0.85,0.9,1));
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,dashed);
+draw(K--L--M--D--cycle,blue+linewidth(1));
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,S); label("$D$",D,N); label("$K$",K,S); label("$L$",L,S); label("$M$",M,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$KD$ is a side of the square $KLMD$, so its area is $KD^2=\boxed{28\text{ cm}^2}$. (In coordinates $B=(0,0)$, $C=(4,0)$, $D=(6,2\sqrt3)$, $K=(2,0)$: $KD^2=16+12=28$.)

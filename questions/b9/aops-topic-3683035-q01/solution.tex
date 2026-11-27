@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3683035_compgeo_in_right_triangle_2020_zhautykov_city_viii_p2
+% Stable identity: aops-topic-3683035-q01
+Let $AC=5k$ and $BC=6k$. Then $25k^2+36k^2=122^2$, so $61k^2=14884$ and $k^2=244$. In a right triangle the leg is the geometric mean of the hypotenuse and its projection (triangles $CBD$ and $ABC$ are similar), so
+\[BD=\dfrac{BC^2}{AB}=\dfrac{36\cdot244}{122}=\boxed{72}.\]
+(Similarly $AD=\dfrac{25\cdot244}{122}=50$, and $50+72=122$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(6,0),A=(0,5);
+pair D=A+dot(C-A,B-A)/dot(B-A,B-A)*(B-A);
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--D,blue);
+draw((0,0.35)--(0.35,0.35)--(0.35,0));
+pair u=unit(B-A),v=unit(C-D); draw(D+0.35*v--D+0.35*v-0.35*u--D-0.35*u);
+dot(A);dot(B);dot(C);dot(D);
+label("$C$",C,SW);label("$B$",B,SE);label("$A$",A,N);label("$D$",D,NE);
+label("$72$",(D+B)/2,NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

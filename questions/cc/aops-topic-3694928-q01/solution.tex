@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3694928_angles_of_monp_wanted_2024_argentina_oma_regional_r4_l1_p3
+% Stable identity: aops-topic-3694928-q01
+$KM$ and $LN$ are perpendicular bisectors of $BC$ and $CA$, so $O$ is the circumcentre, inside the acute triangle, with $O$ between $K$ and $M$ and between $L$ and $N$.
+
+\textbf{At $O$.} Quadrilateral $CKOL$ has right angles at $K$ and $L$, so $\angle KOL=180^\circ-\angle C=130^\circ$, and $\angle MON=\angle KOL=130^\circ$ (vertical angles).
+
+\textbf{At $M$.} $M$ is on the perpendicular bisector of $BC$, so $MB=MC$ and $\angle MBC=\angle C=50^\circ$. In the right triangle $MKB$, $\angle KMB=40^\circ$, so $\angle OMP=40^\circ$ (ray $MO$ is ray $MK$, ray $MP$ is ray $MB$).
+
+\textbf{At $N$.} Similarly $NA=NC$, $\angle NAC=50^\circ$, and in the right triangle $NLA$, $\angle LNA=40^\circ$, so $\angle ONP=40^\circ$.
+
+\textbf{At $P$.} The angle sum gives $\angle MPN=360^\circ-130^\circ-40^\circ-40^\circ=150^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(Sin(50),0),C=Sin(60)*dir(70); pair K=(B+C)/2,L=(A+C)/2;
+pair M=extension(K,K+rotate(90)*(C-B),A,C), N=extension(L,L+rotate(90)*(C-A),B,C), O=extension(K,M,L,N), P=extension(A,N,B,M);
+draw(A--B--C--cycle,linewidth(1)); draw(K--M,blue); draw(L--N,blue); draw(A--N,red); draw(B--M,red);
+fill(M--O--N--P--cycle,rgb(0.85,0.9,1)); draw(M--O--N--P--cycle,linewidth(0.8));
+dot(K);dot(L);dot(M);dot(N);dot(O);dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$K$",K,E); label("$L$",L,W); label("$M$",M,W); label("$N$",N,E); label("$O$",O,N); label("$P$",P,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The angles are $\boxed{\angle M=40^\circ,\ \angle O=130^\circ,\ \angle N=40^\circ,\ \angle P=150^\circ}$.

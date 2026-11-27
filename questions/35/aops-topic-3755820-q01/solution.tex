@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3755820_sum_fi100_across_i_le_100_otis_mock_aime_20269
+% Stable identity: aops-topic-3755820-q01
+\emph{Step 1: $f(a,b)=f(d,d)$ for $a,b\ge1$, where $d=\gcd(a,b)$.} If $a>b\ge1$, then $f(a,b)=f\bigl((a-b)+b,b\bigr)=f(a-b,b)$ (the rule applies since $a-b\ge1$), and by symmetry the same holds with the roles swapped. Repeated subtraction (the Euclidean algorithm) keeps both entries positive and ends at the pair $(d,d)$, and the gcd never changes.
+
+\emph{Step 2: $g(d)=f(d,d)$.} For $x=1$: $g(1)=f(0,0)+1=1$. For $x=d\ge2$, both $d^2-1$ and $d^3-1$ are positive, and
+\[\gcd(d^2-1,d^3-1)=(d-1)\gcd(d+1,d^2+d+1)=d-1,\]
+because $d^2+d+1=d(d+1)+1$ is coprime to $d+1$. By Step 1, $f(d^2-1,d^3-1)=g(d-1)$, so $g(d)=g(d-1)+d$ and hence $g(d)=1+2+\cdots+d=\dfrac{d(d+1)}{2}$. (Conversely $f(x,y)=\dfrac{d(d+1)}{2}$ with $d=\gcd(x,y)$ satisfies all the conditions, so such an $f$ exists.)
+
+\emph{Step 3: the sum.} We need $\sum_{i=1}^{100}T(\gcd(i,100))$ with $T(d)=\dfrac{d(d+1)}{2}$. The number of $i\le100$ with $\gcd(i,100)=d$ is $\varphi\!\left(\dfrac{100}{d}\right)$:
+\[\begin{array}{c|ccccccccc}d&1&2&4&5&10&20&25&50&100\\\hline \varphi\!\left(\dfrac{100}{d}\right)&40&20&10&8&4&2&4&2&1\\ T(d)&1&3&10&15&55&210&325&1275&5050\end{array}\]
+The sum is $40+60+100+120+220+420+1300+2550+5050=8455$, so the remainder is $\boxed{455}$.

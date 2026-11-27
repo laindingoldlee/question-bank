@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3483360_farml_2016__team_event_10_problems
+% Stable identity: aops-topic-3483360-q03
+An ellipse with axes parallel to the coordinate axes, tangent to $y=20$ and $y=-16$, has centre height $y_0=2$ and vertical semi-axis $18$. Tangent to $x=20$ and $x=a$, its centre has $x_0=\dfrac{20+a}{2}$ and horizontal semi-axis $p=\dfrac{|20-a|}{2}$. Passing through the origin:
+\[\dfrac{x_0^2}{p^2}+\dfrac{4}{324}=1\quad\Longrightarrow\quad\dfrac{|x_0|}{p}=\sqrt{\dfrac{80}{81}}=\dfrac{4\sqrt5}{9}=:k<1 .\]
+If $a>20$ then $x_0>p>0$, impossible since $k<1$. So $a<20$, $p=\dfrac{20-a}{2}$, and $|20+a|=k(20-a)$:
+\begin{itemize}
+\item $20+a=k(20-a)$ gives $a=\dfrac{20(k-1)}{k+1}\approx-0.062$;
+\item $-(20+a)=k(20-a)$ gives $a=-\dfrac{20(1+k)}{1-k}$, which is far more negative.
+\end{itemize}
+The smallest value is
+\[a=-20\cdot\dfrac{9+4\sqrt5}{9-4\sqrt5}=-20\left(9+4\sqrt5\right)^2=\boxed{-3220-1440\sqrt5}\]
+(using $(9-4\sqrt5)(9+4\sqrt5)=1$). For it the centre is far to the left and the origin lies near the right end of the ellipse.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+// schematic, not to scale
+real x0=-12, p=30, q=18;
+pair Op=(x0+p*sqrt(1-4/324),0);
+draw(shift(x0,2)*xscale(p)*yscale(q)*unitcircle,blue);
+draw((-45,0)--(26,0),gray); draw((Op.x,-20)--(Op.x,24),gray);
+draw((-45,20)--(26,20)); draw((-45,-16)--(26,-16));
+draw((x0+p,-20)--(x0+p,24)); draw((x0-p,-20)--(x0-p,24));
+dot(Op); label("$O$",Op,SW);
+label("$y=20$",(-25,20),N); label("$y=-16$",(-25,-16),S);
+label("$x=20$",(x0+p,24),N); label("$x=a$",(x0-p,24),N);
+label("not to scale",(x0,-22),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

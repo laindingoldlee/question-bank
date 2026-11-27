@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h2598507_bc_1ac_wanted_abbk_bdad_midpoint__2014_kharkiv_lyceum_no_27_84
+% Stable identity: aops-topic-2598507-q01
+Use coordinates with $A=(0,0)$, $D=(d,0)$ and $B=(p,q)$, $q>0$. Then $C=B+D-A=(p+d,q)$.
+
+Since $BA=BK$ and $K$ lies on line $AD$ (the $x$-axis), $K$ is the reflection of $A$ in the foot $(p,0)$ of the perpendicular from $B$, so $K=(2p,0)$. Then
+\[C_1=2K-C=(4p-p-d,\,-q)=(3p-d,\,-q).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real d=3; pair A=(0,0),D=(d,0); pair B=D+3*dir(135); pair C=B+(D-A); pair K=(2*B.x,0); pair C1=2*K-C;
+draw(A--B--C--D--cycle,linewidth(1)); draw(B--D); draw(B--K,blue); draw(C--C1,gray);
+draw(B--C1,red+linewidth(0.9)); draw(A--C,red+dashed+linewidth(0.9));
+dot(K); dot(C1);
+label("$A$",A,SW); label("$B$",B,NW); label("$C$",C,NE); label("$D$",D,SE); label("$K$",K,S+0.4*E); label("$C_1$",C1,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Now
+\[BC_1^2=(2p-d)^2+(2q)^2,\qquad AC^2=(p+d)^2+q^2,\]
+so
+\[BC_1^2-AC^2=3p^2-6pd+3q^2=3\left((p-d)^2+q^2-d^2\right)=3\left(BD^2-AD^2\right)=0 .\]
+Hence $BC_1=AC$. $\blacksquare$

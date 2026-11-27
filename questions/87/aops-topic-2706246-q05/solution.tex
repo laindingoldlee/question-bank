@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h2706246_indonesia_juniors_2004_day_2_osn_smp
+% Stable identity: aops-topic-2706246-q05
+\textbf{(a)} Every positive integer has a unique representation as a sum of distinct powers of $2$ (its binary representation). Card $A$ has corner number $1=2^0$ and contains exactly the numbers whose binary representation uses $2^0$; card $B$ has corner number $2=2^1$ and contains exactly the numbers that use $2^1$; card $C$ (corner $4=2^2$) those that use $2^2$, and so on. Saying on which cards a number appears is the same as saying which powers of $2$ occur in its binary representation, and adding the corner numbers of those cards rebuilds the number. Uniqueness of the binary representation means that different numbers give different sets of cards, so the guess is always right. For example, $3=1+2$ is on $A$ and $B$ only, and $7=1+2+4$ on $A$, $B$, $C$ only.
+
+\textbf{(b)} Every number from $1$ to $15$ is a sum of distinct numbers from $\{1,2,4,8\}$, so four cards suffice; the card with corner $2^j$ lists the numbers whose binary digit for $2^j$ is $1$:
+\begin{itemize}
+\item Card $A$ (corner $1$): $1,3,5,7,9,11,13,15$;
+\item Card $B$ (corner $2$): $2,3,6,7,10,11,14,15$;
+\item Card $C$ (corner $4$): $4,5,6,7,12,13,14,15$;
+\item Card $D$ (corner $8$): $8,9,10,11,12,13,14,15$.
+\end{itemize}
+\begin{asy}
+usepackage("amsmath");
+size(11cm);
+defaultpen(fontsize(10pt));
+string[] rows={"1 3 5 7","9 11 13 15"};
+string[] nm={"A","B","C","D"};
+string[][] cards={{"1","3","5","7","9","11","13","15"},{"2","3","6","7","10","11","14","15"},{"4","5","6","7","12","13","14","15"},{"8","9","10","11","12","13","14","15"}};
+for(int c=0;c<4;++c){
+  real x0=c*3.4;
+  draw(box((x0,0),(x0+3,2.6)));
+  label("Card "+nm[c],(x0+1.5,3.0));
+  for(int k=0;k<8;++k){
+    int r=quotient(k,4); int q=k%4;
+    pen p=(k==0)?red:black;
+    label("$"+cards[c][k]+"$",(x0+0.4+0.73*q,2.0-0.9*r),p);
+  }
+}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For example, $13=8+4+1$ appears on $D$, $C$ and $A$ only.

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3547449_a_rather_difficult_question
+% Stable identity: aops-topic-3547449-q01
+Answer: $f(x)=x^2+x+1$.
+
+\emph{Check.} With $h(x)=x^2+x+1$, both sides expand to $x^2y^2+x^2y+xy^2+x^2+y^2+xy+x+y+2$: indeed $1+h(x)h(y)$ equals that, and $h(x+y)+h(xy)+xy(x+y-2)=(x+y)^2+(x+y)+1+x^2y^2+xy+1+x^2y+xy^2-2xy$ gives the same.
+
+\emph{Uniqueness.} Let $P(x,y)$ denote the equation. $P(0,0)$: $1+f(0)^2=2f(0)$, so $f(0)=1$. Let $c=f(1)$ and $d=f(-1)$.
+
+$P(x,1)$: $1+cf(x)=f(x+1)+f(x)+x^2-x$, i.e.
+\[f(x+1)=(c-1)f(x)+1+x-x^2 .\qquad(\ast)\]
+$P(1,-1)$: $1+cd=f(0)+f(-1)+2$, so $(c-1)d=2$; in particular $d\ne0$ and $c=1+\dfrac{2}{d}$.
+
+$P(-1,-1)$: $1+d^2=f(-2)+c-4$, so $f(-2)=d^2+5-c$. And $(\ast)$ at $x=-2$: $d=(c-1)f(-2)-5$. Substituting $c-1=\dfrac{2}{d}$ and $f(-2)=d^2+4-\dfrac{2}{d}$:
+\[d=\dfrac{2}{d}\left(d^2+4-\dfrac{2}{d}\right)-5\iff d^3-5d^2+8d-4=0\iff(d-1)(d-2)^2=0 .\]
+If $d=2$, then $c=2$ and $(\ast)$ gives $f(2)=3$, $f(3)=2$, $f(4)=-3$; but $P(2,2)$ says $1+f(2)^2=2f(4)+8$, i.e. $10=2$, a contradiction. Hence $d=1$ and $c=3$.
+
+Now let $g=f-h$. Since $h$ satisfies $(\ast)$ with $c=3$ (that is, $h(x+1)=2h(x)+1+x-x^2$), subtracting gives $g(x+1)=2g(x)$ for all $x$. With $g(0)=0$ this gives $g(n)=0$ for every integer $n$, and $g(x+n)=2^ng(x)$ for all integers $n$.
+
+Subtracting the equation for $h$ from $P(x,y)$:
+\[h(x)g(y)+g(x)h(y)+g(x)g(y)=g(x+y)+g(xy).\]
+Take $y=-1$: $g(-1)=0$ and $h(-1)=1$, so $g(x)=g(x-1)+g(-x)=\dfrac{g(x)}{2}+g(-x)$, i.e. $g(-x)=\dfrac{g(x)}{2}$ for all $x$. Applying this twice, $g(x)=g(-(-x))=\dfrac{g(-x)}{2}=\dfrac{g(x)}{4}$, so $g(x)=0$.
+
+Therefore $f(x)=x^2+x+1$ is the only solution.

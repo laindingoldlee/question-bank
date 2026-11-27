@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3767445_invariant_till_i_die_christmas_2025_mock_aime_11
+% Stable identity: aops-topic-3767445-q01
+Containment means the sorted dimensions are $\le$ coordinatewise; distinct sorted triples in a chain have strictly increasing sums, from at least $3$ to at most $72$, so the chain is $(1,1,1)=H_1,\dots,H_{70}=(24,24,24)$ with one coordinate increasing by $1$ at each step.
+
+\emph{One step.} Placing the inner box in the outer one (oriented $X,Y,Z$), the total slack is $1$, so exactly one axis has slack $1$, and it must be an axis whose outer length $v$ is the value that was decreased. With $m$ such axes there are $2m$ placements. So $M=2^{69}\cdot3^{A}\cdot2^{B}$, where $A$ is the number of steps with $m=3$ (arrivals at a cube $(k,k,k)$, $k\ge2$) and $B$ the number of steps with $m=2$.
+
+\emph{Range.} Tie steps are $i$-increases landing on $i=j$ and $j$-increases landing on $j=k$: at most $23+23$, so $A+B\le46$. Between consecutive cube visits the $k$-coordinate grows, so $j$ must later catch up with $k$, a $j$-tie; hence $B\ge A$. Also $A\ge1$ (the final cube).
+
+\emph{Construction.} A segment from cube $(a,a,a)$ to $(a+L,a+L,a+L)$ with no cube in between can have any number $\beta\in[1,2L-1]$ of $m=2$ ties: do $k^{L-u}j^{L-u}i^{L-u-1}$ (one tie), then $u$ blocks each either $kij$ (two ties) or $kji$ (one tie), then a final $i$; this gives every $\beta\in[1+u,1+2u]$ for $0\le u\le L-1$. Choosing $A$ segments with lengths summing to $23$ realises every $B$ with $A\le B\le46-A$.
+
+So the values correspond to pairs with $1\le A\le23$, $A\le B\le46-A$: $\sum_{A=1}^{23}(47-2A)=\boxed{529}$. (Confirmed by dynamic programming over all chains.)

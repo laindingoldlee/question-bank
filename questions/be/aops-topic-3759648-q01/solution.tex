@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3759648_how_to_prove_this
+% Stable identity: aops-topic-3759648-q01
+Choose coordinates with $m$ as the $x$-axis, $\mathcal P_1$ the plane $z=0$ and $\mathcal P_2$ the plane $y=0$; this is possible because the planes are perpendicular and meet in $m$. Let $O=(p,q,r)$.
+
+The foot of the perpendicular from $O$ to $z=0$ is $P_1=(p,q,0)$, and to $y=0$ is $P_2=(p,0,r)$. The foot of the perpendicular from any point $(x,y,z)$ to the $x$-axis is $(x,0,0)$. Hence
+\[M=(p,0,0)=N .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair o=(0,0); pair u=(4,0), v=(1.4,1.1), z=(0,3);
+draw(o--u--u+v--v--cycle); draw(o--u--u+z--z--cycle);
+label("$\mathcal{P}_1$",u+v,E); label("$\mathcal{P}_2$",u+z,E); label("$m$",u,SE);
+pair Mp=(2.2,0); pair Op=Mp+0.7*v+1.8*z/3*1.5;
+pair P1=Mp+0.7*v, P2=Mp+0.9*z;
+pair O=Mp+0.7*v+0.9*z;
+dot(O); dot(P1); dot(P2); dot(Mp,red);
+draw(O--P1^^O--P2,dashed); draw(P1--Mp^^P2--Mp,blue);
+label("$O$",O,NE); label("$P_1$",P1,E); label("$P_2$",P2,W); label("$M=N$",Mp,S,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Geometrically: $O$, $P_1$, $P_2$ and $M$ all lie in the plane through $O$ perpendicular to $m$, where $OP_1MP_2$ is a rectangle. $\blacksquare$

@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3744567_knmt_upper_combo_p5
+% Stable identity: aops-topic-3744567-q01
+Let $H$ be the graph of enmities. A super group is a set of people with no enmities inside that cannot be enlarged, i.e. a maximal independent set of $H$. Let $g(n)$ be the largest number of maximal independent sets in a graph on $n$ vertices, with $g(0)=1$.
+
+Upper bound. Let $v$ be a vertex of minimum degree $d$. Every maximal independent set $I$ contains a vertex of the closed neighbourhood $N[v]$ (otherwise $v$ could be added to $I$). For a vertex $u$, the map $I\mapsto I\setminus\{u\}$ sends maximal independent sets containing $u$ injectively to maximal independent sets of $H-N[u]$, which has $n-1-\deg u\le n-1-d$ vertices. Since $g$ is non-decreasing (add isolated vertices), $g(n)\le(d+1)g(n-1-d)$ for some $d\ge0$. Define $h(0)=1$, $h(1)=1$, $h(2)=2$, $h(3k)=3^k$, $h(3k+1)=4\cdot3^{k-1}$ $(k\ge1)$, $h(3k+2)=2\cdot3^k$. One checks $t\,h(n-t)\le h(n)$ for all $1\le t\le n$: for $t=1,2,3,4$ from the ratios $\dfrac{h(m)}{h(m-1)}\ge\dfrac{4}{3}$ and $h(m)=3h(m-3)$ $(m\ge4)$ together with the small values, and for $t\ge5$ by induction, $h(n)\ge3h(n-3)\ge3(t-3)h(n-t)\ge t\,h(n-t)$. Hence by induction on $n$, $g(n)\le h(n)$.
+
+Construction. Split $2026=3\cdot674+4$ people into $674$ groups of $3$ and one group of $4$; two people are enemies exactly when they are in the same group. A super group takes exactly one person from each group, so there are $3^{674}\cdot4$ of them.
+
+So $N=h(2026)=4\cdot3^{674}=2^2\cdot3^{674}$ (the Moon--Moser bound), which has $3\cdot675=\boxed{2025}$ divisors.

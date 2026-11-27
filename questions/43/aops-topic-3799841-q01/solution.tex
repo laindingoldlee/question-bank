@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3799841_incentercircumcenter_onmas_2008
+% Stable identity: aops-topic-3799841-q01
+Let $O$ be the common point, $\angle C=2\gamma$ (so $\angle BCD=\gamma$) and $\angle B=\beta$. As the incentre of $BCD$, $O$ lies inside triangle $BCD$, hence inside triangle $ABC$; so $ABC$ is acute and $\angle OBC=\angle OCB=90^\circ-\angle A$ (isosceles triangle $OBC$ with apex angle $2\angle A$). As the incentre of $BCD$, $O$ lies on the bisectors of $\angle DBC=\beta$ and $\angle BCD=\gamma$:
+\[\dfrac{\beta}{2}=90^\circ-\angle A=\dfrac{\gamma}{2} .\]
+So $\beta=\gamma$ and $\angle A=90^\circ-\dfrac{\gamma}{2}$. The angle sum gives $90^\circ-\dfrac{\gamma}{2}+\gamma+2\gamma=180^\circ$, so $\gamma=36^\circ$:
+\[\angle A=\boxed{72^\circ},\qquad\angle B=\boxed{36^\circ},\qquad\angle C=\boxed{72^\circ}.\]
+Conversely, in this triangle the circumcentre $O$ satisfies $\angle OBC=\angle OCB=18^\circ=\dfrac{\beta}{2}=\dfrac{\gamma}{2}$, so $O$ lies on the bisectors at $B$ and $C$ of triangle $BCD$ and is its incentre:
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real A_=72,B_=36,C_=72; pair A=(0,0),B=(1,0); pair C=(Sin(B_)/Sin(C_))*dir(A_);
+real ca=length(C-A),cb=length(C-B); pair D=A+(B-A)*ca/(ca+cb);
+pair O=(0.5,0.5*Tan(90-C_));  // circumcentre: perpendicular bisector of AB, angle AOB=2C
+real x=length(C-D),y=length(B-D),z=length(B-C); pair I=(x*B+y*C+z*D)/(x+y+z);
+draw(A--B--C--cycle,linewidth(1)); draw(C--D,blue); draw(circle(O,length(O-A)),gray);
+real rr=abs((C-B).x*(I-B).y-(C-B).y*(I-B).x)/length(C-B); draw(circle(I,rr),red);
+dot(I); label("$O$",I,SW); label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

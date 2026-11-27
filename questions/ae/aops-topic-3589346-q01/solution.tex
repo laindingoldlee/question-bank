@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3589346_mathira_2024_t72_concurrent_cevians_with_integer_lengths
+% Stable identity: aops-topic-3589346-q01
+For cevians through an interior point $P$, the ratios $\dfrac{PD}{AD}$, $\dfrac{PE}{BE}$, $\dfrac{PF}{CF}$ equal $\dfrac{[PBC]}{[ABC]}$, $\dfrac{[PCA]}{[ABC]}$, $\dfrac{[PAB]}{[ABC]}$ (triangles on a common base, heights in that ratio), so they add up to $1$. Here $BE=24$ and $CF=40$, so
+\[\dfrac{PD}{24}+\dfrac{9}{24}+\dfrac{10}{40}=1\quad\Longrightarrow\quad PD=9,\ AP=15 .\]
+Thus $[PBC]:[PCA]:[PAB]=\dfrac{3}{8}:\dfrac{3}{8}:\dfrac{1}{4}=3:3:2$, which means (barycentric coordinates)
+\[8\vec P=3\vec A+3\vec B+2\vec C .\]
+Put $P$ at the origin and write $\vec a=\vec{PA}$, $\vec b=\vec{PB}$, $\vec c=\vec{PC}$, so $|\vec a|=|\vec b|=15$, $|\vec c|=30$ and $3\vec a+3\vec b+2\vec c=\vec 0$. Then $|\vec a+\vec b|=\dfrac{2}{3}|\vec c|=20$, so
+\[400=|\vec a|^2+|\vec b|^2+2\,\vec a\cdot\vec b=450+2\,\vec a\cdot\vec b,\qquad \vec a\cdot\vec b=-25 .\]
+Hence $[PAB]=\dfrac{1}{2}\sqrt{|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2}=\dfrac{1}{2}\sqrt{50625-625}=50\sqrt5$, and since $[PAB]=\dfrac{1}{4}[ABC]$,
+\[[ABC]=\boxed{200\sqrt5}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair P=(0,0); pair a=(15,0); pair bb=15*dir(aCos(-1/9)); pair c=-(3*a+3*bb)/2;
+pair A=a,B=bb,C=c;
+pair D=(3*B+2*C)/5, Ep=(3*A+2*C)/5, F=(A+B)/2;
+draw(A--B--C--cycle);
+draw(A--D,blue); draw(B--Ep,blue); draw(C--F,blue);
+dot(P);dot(D);dot(Ep);dot(F);
+label("$A$",A,E);label("$B$",B,N);label("$C$",C,SW);label("$P$",P,NW);
+label("$D$",D,W);label("$E$",Ep,S);label("$F$",F,NE);
+label("$15$",(P+A)/2,S);label("$15$",(P+B)/2,E);label("$30$",(P+C)/2,SE);label("$9$",(P+D)/2,N);label("$9$",(P+Ep)/2,W);label("$10$",(P+F)/2,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

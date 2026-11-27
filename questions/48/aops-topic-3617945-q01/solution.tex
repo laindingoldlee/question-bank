@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3617945_find_the_minimum_area
+% Stable identity: aops-topic-3617945-q01
+Let $BM=m$ and $BK=k$, with $0\le m,k\le12$. By the law of cosines in triangles $MBK$, $ABK$ and $CBM$ (all with the $60^\circ$ angle at $B$),
+\[KM^2=m^2+k^2-mk=96,\qquad AK^2=144+k^2-12k,\qquad CM^2=144+m^2-12m.\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(12,0), A=(6,6*sqrt(3));
+real m=6.19, k=11.30;
+pair M=m*dir(60), K=(k,0);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(A--K,blue); draw(C--M,red); draw(M--K,deepgreen);
+dot(M); dot(K);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$M$",M,W); label("$K$",K,S);
+label("$4\sqrt6$",(M+K)/2,SW,deepgreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For a triangle with squared sides $x,y,z$, Heron's formula reads $16[\,\cdot\,]^2=2(xy+yz+zx)-x^2-y^2-z^2$. Substituting and expanding gives
+\[16\,\text{Area}^2=3\left(k^2m^2-8km(k+m)+144(k^2+m^2)-96km\right).\]
+Put $s=k+m$ and $p=km$. The constraint is $s^2-3p=96$, so $144(k^2+m^2)=144(s^2-2p)=13824+432p$ and
+\[16\,\text{Area}^2=3\left(p^2-8ps+48p+13824\right).\]
+Write $p=\dfrac{s^2-96}{3}$. A direct expansion shows
+\[9\left(p^2-8ps+48p+13824\right)-110592=\left(s^2-12s-96\right)^2\ge0,\]
+so $16\,\text{Area}^2\ge 3\cdot\dfrac{110592}{9}=36864$, i.e. $\text{Area}\ge48$.
+
+Equality needs $s^2-12s-96=0$, $s=6+2\sqrt{33}$, and then $p=\dfrac{s^2-96}{3}=24+8\sqrt{33}$. The numbers $m,k$ are the roots of $z^2-sz+p=0$; the discriminant $s^2-4p=72-8\sqrt{33}$ is positive and the roots are about $11.30$ and $6.19$, both in $[0,12]$. So the minimum is attained, and the minimum area is $\boxed{48}$.

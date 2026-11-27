@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3543567_the_six_faces_of_a_cube_are_painted_in_a_manner_that_no_two_adjacent_faces_have
+% Stable identity: aops-topic-3543567-q01
+\emph{Colouring.} A face is adjacent to four others, so its colour can be repeated only on the opposite face. With $6$ faces and $3$ colours, each colour is used on a pair of opposite faces; say red is on top and bottom.
+
+\emph{Position of the big cubes.} $32\cdot1+4\cdot8=64=4^3$, so the cube has edge $4$. A big cube with no red face cannot touch the top or bottom layer, so it lies in the middle two layers, a $4\times4\times2$ slab, and four $2\times2\times2$ cubes fill that slab exactly. Hence the $32$ unit cubes form the top and bottom layers ($16$ each).
+
+\emph{Counting.} In the top layer, a unit cube on the border of the $4\times4$ square also has a side face painted; only the central $2\times2$ cubes have exactly one painted face (the red one). The same holds for the bottom layer, giving $8$ cubes. Each big cube sits in a corner of the slab and has two painted faces (blue and green), so it does not count. The answer is $\boxed{8}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+// front view (cross-section) of the cut cube: top and bottom rows unit cubes, middle 2x2 blocks
+for(int i=0;i<4;++i){ filldraw(shift(i,3)*unitsquare,(i==1||i==2)?lightblue:white,black); filldraw(shift(i,0)*unitsquare,(i==1||i==2)?lightblue:white,black);}
+draw(shift(0,1)*scale(2)*unitsquare,linewidth(1)); draw(shift(2,1)*scale(2)*unitsquare,linewidth(1));
+draw((0,4)--(4,4),red+linewidth(2)); draw((0,0)--(4,0),red+linewidth(2));
+label("red",(2,4),N,red); label("red",(2,0),S,red);
+label("big cube",(1,2)); label("big cube",(3,2));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

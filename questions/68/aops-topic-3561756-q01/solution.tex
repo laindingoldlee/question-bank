@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3561756_f_nxsum_sinnxn
+% Stable identity: aops-topic-3561756-q01
+We use induction on $n$. For $n=1$, $F_1(x)=\sin x>0$ on $(0,\pi)$.
+
+Let $n\ge2$ and assume $F_{n-1}>0$ on $(0,\pi)$.
+
+\textbf{Critical points.} Using $2\sin\dfrac {x}{2}\cos kx=\sin\left(k+\dfrac{1}{2}\right)x-\sin\left(k-\dfrac{1}{2}\right)x$ and telescoping, for $x\in(0,\pi)$
+\[F_n'(x)=\sum_{k=1}^n\cos kx=\dfrac{\sin\left(n+\dfrac{1}{2}\right)x-\sin\dfrac {x}{2}}{2\sin\dfrac {x}{2}}.\]
+So if $F_n'(x_0)=0$, then $\sin\left(n+\dfrac{1}{2}\right)x_0=\sin\dfrac{x_0}{2}$, which means either
+\begin{itemize}
+\item $\left(n+\dfrac{1}{2}\right)x_0=\dfrac{x_0}{2}+2\pi m$, i.e. $nx_0=2\pi m$, so $\sin nx_0=0$; or
+\item $\left(n+\dfrac{1}{2}\right)x_0=\pi-\dfrac{x_0}{2}+2\pi m$, i.e. $(n+1)x_0=(2m+1)\pi$, so $\sin nx_0=\sin\big((2m+1)\pi-x_0\big)=\sin x_0>0$.
+\end{itemize}
+In both cases $\sin nx_0\ge0$, and therefore
+\[F_n(x_0)=F_{n-1}(x_0)+\dfrac{\sin nx_0}{n}\ge F_{n-1}(x_0)>0 .\]
+So $F_n$ is positive at every critical point in $(0,\pi)$.
+
+\textbf{Conclusion.} $F_n$ is continuous on $[0,\pi]$ with $F_n(0)=F_n(\pi)=0$. Suppose $F_n(x_1)\le0$ for some $x_1\in(0,\pi)$. Since $F_n'(0)=n>0$, $F_n$ is positive just to the right of $0$; so the minimum of $F_n$ on $[0,\pi]$ is $\le0$ and, if it equals $0$, it is also attained at the interior point $x_1$; if it is negative, it is attained at an interior point. Either way the minimum is attained at some interior point, which is a critical point where $F_n\le0$, contradicting the previous paragraph. Hence $F_n>0$ on $(0,\pi)$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real F(real x){real s=0; for(int k=1;k<=5;++k) s+=sin(k*x)/k; return s;}
+real G(real x){real s=0; for(int k=1;k<=2;++k) s+=sin(k*x)/k; return s;}
+draw((0,0)--(3.4,0),gray,Arrow); draw((0,-0.1)--(0,2.1),gray,Arrow);
+draw(graph(G,0,pi,200),red);
+draw(graph(F,0,pi,300),blue+linewidth(1));
+label("$\pi$",(pi,0),S);label("$x$",(3.4,0),E);
+label("$F_5$",(0.55,F(0.55)),N,blue);label("$F_2$",(2.2,G(2.2)),NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(This is the Fejer--Jackson--Gronwall inequality; the figure shows $F_2$ and $F_5$.)

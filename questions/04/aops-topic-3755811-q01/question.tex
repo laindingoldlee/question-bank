@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3755811_rectangle_count_otis_mock_aime_20264
+% Stable identity: aops-topic-3755811-q01
+The cells of an $8\times8$ grid are labelled $1,2,\dots,64$ row by row: the top row is $1,\dots,8$ from left to right, the second row is $9,\dots,16$, and so on.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<=8;++i){draw((i,0)--(i,-8)); draw((0,-i)--(8,-i));}
+for(int r=0;r<8;++r) for(int c=0;c<8;++c){
+  int v=8*r+c+1;
+  if(v%9==0) fill(shift(c,-r-1)*unitsquare,lightgray);
+}
+for(int i=0;i<=8;++i){draw((i,0)--(i,-8)); draw((0,-i)--(8,-i));}
+for(int r=0;r<8;++r) for(int c=0;c<8;++c){
+  int v=8*r+c+1;
+  label(string(v),(c+0.5,-r-0.5),fontsize(8pt));
+}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Compute the number of rectangles $\mathcal R$ that can be drawn in the grid such that the edges of $\mathcal R$ lie along the gridlines and at least one cell of $\mathcal R$ is labelled with a multiple of $9$. For example, one such rectangle is formed by the cells labelled $9,10,11,17,18,19$.

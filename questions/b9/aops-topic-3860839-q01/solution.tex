@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3860839_geometry_problem_from_challenging_problems_in_geometry
+% Stable identity: aops-topic-3860839-q01
+Let $\alpha=\angle BAD$, so $\angle CAD=2\alpha$ and $3\alpha<180^\circ$; $E$ exists since $\alpha<90^\circ$.
+
+(a) Let $M$ be the midpoint of the hypotenuse $AE$ of the right triangle $ABE$. Then $MA=MB=ME$, so $\angle MBA=\alpha$ and the exterior angle $\angle BME=2\alpha$. Drop perpendiculars $BB_1$ and $CC_1$ to line $AE$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real al=20;
+real ac=1, ab=2*Cos(al);
+pair A=(0,0), B=ab*dir(-al), C=ac*dir(2al);
+pair D=(B+C)/2;
+pair Ep=(ab/Cos(al),0);
+pair M=Ep/2;
+pair B1=(B.x,0), C1=(C.x,0);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(A--Ep,linewidth(0.8)); draw(B--Ep,blue);
+draw(B--M,red); draw(B--B1,dashed); draw(C--C1,dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(M,red);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,N); label("$D$",D,dir(75)); label("$E$",Ep,E); label("$M$",M,S,red);
+label("$B_1$",B1,N,fontsize(8pt)); label("$C_1$",C1,S,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $D$ is the midpoint of $BC$ and lies on line $AE$, the right triangles $BB_1D$ and $CC_1D$ are congruent (equal hypotenuses, vertical angles at $D$), so $BB_1=CC_1$. Now the right triangles $MB_1B$ and $AC_1C$ have equal legs $BB_1=CC_1$ and equal angles $\angle BMB_1=2\alpha=\angle CAC_1$, so they are congruent and $MB=AC$. Hence $AE=2MB=2AC$.
+
+(b) If $\alpha=30^\circ$, then $\angle BAC=90^\circ$, so $D$ is the circumcentre of $ABC$ and $DA=DB=DC$. Then $\angle DBA=30^\circ$, so $\angle DBE=60^\circ$, and $\angle BED=90^\circ-30^\circ=60^\circ$: triangle $DBE$ is equilateral and $DE=DB=DC$.
+
+Conversely, if $DE=DC=DB$, then in triangle $DBE$, $\angle DBE=\angle DEB$, hence $\angle DBA=90^\circ-\angle DBE=90^\circ-\angle DEB=\angle DAB$, so $DA=DB$. Thus $DA=DB=DC$, $D$ is the circumcentre, $\angle BAC=90^\circ$ and $3\alpha=90^\circ$, $\alpha=30^\circ$.

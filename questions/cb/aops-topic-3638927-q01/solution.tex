@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3638927_funny_trigonometry_maths_problem
+% Stable identity: aops-topic-3638927-q01
+\textbf{Constraints.} The angle $\angle BAC$ lies strictly between $0$ and $\pi$, so $\dfrac{7\pi}{2}<x<\dfrac{9\pi}{2}$, and all three sides must be positive: $\sin2x>0$, $\cos2x>0$, $\cos x>0$.
+
+\textbf{The equation.} Since $\cos\left(\dfrac{9\pi}{2}-x\right)=\cos\left(\dfrac{\pi}{2}-x\right)=\sin x$, the law of cosines gives
+\[\cos^2x=\sin^22x+\cos^22x-2\sin2x\cos2x\sin x=1-4\sin^2x\cos x\cos2x .\]
+So $\sin^2x=4\sin^2x\cos x\cos2x$. As $\sin2x>0$ we have $\sin x\ne0$, hence, with $c=\cos x$,
+\[1=4c\left(2c^2-1\right),\qquad 8c^3-4c-1=0,\qquad (2c+1)\left(4c^2-2c-1\right)=0 .\]
+Thus $c\in\left\{-\dfrac{1}{2},\dfrac{1-\sqrt5}{4},\dfrac{1+\sqrt5}{4}\right\}$. Only $\dfrac{1+\sqrt5}{4}=\cos\dfrac{\pi}{5}$ is positive, so $x=\pm\dfrac{\pi}{5}+2k\pi$; the condition $\sin2x>0$ leaves $x=\dfrac{\pi}{5}+2k\pi$ (then $\cos2x=\cos\dfrac{2\pi}{5}>0$ as well), and $\dfrac{7\pi}{2}<x<\dfrac{9\pi}{2}$ forces $k=2$:
+\[x=\boxed{\dfrac{21\pi}{5}}.\]
+Then $\angle BAC=\dfrac{9\pi}{2}-\dfrac{21\pi}{5}=\dfrac{3\pi}{10}$, and $AB=\sin72^\circ\approx0.951$, $AC=\cos72^\circ\approx0.309$, $BC=\cos36^\circ\approx0.809$; indeed $0.951^2+0.309^2-2(0.951)(0.309)\cos54^\circ\approx0.654\approx0.809^2$.
+
+\textbf{The error.} The posted algebra is right (its quintic is $(c^2-1)(8c^3-4c-1)$), but it ignores that $ABC$ is a triangle. The roots $\cos x=\pm1$ give $AB=\sin2x=0$, a degenerate triangle, and $\cos x=-\dfrac{1}{2}$ gives $BC=\cos x<0$; none of the posted values is admissible. Moreover the post discards exactly the root $\cos x=\dfrac{1+\sqrt5}{4}$, which is the only valid one, and forgets that $\angle BAC\in(0,\pi)$ pins down $x$ uniquely. (The similar triangle $DEF$ in the original post plays no role.)
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(0.951,0), C=0.309*dir(54);
+draw(A--B--C--cycle);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("$\sin 2x$",(A+B)/2,S); label("$\cos 2x$",(A+C)/2,NW); label("$\cos x$",(B+C)/2,NE);
+draw(arc(A,0.09,0,54)); label("$54^\circ$",A+0.1*dir(27),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

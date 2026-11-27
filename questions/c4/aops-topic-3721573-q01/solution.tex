@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c3h3721573_pemnas_2025_for_elementary_problem_3
+% Stable identity: aops-topic-3721573-q01
+Let $AB=7k$, $BC=6k$, $CD=2k$. The diagonal $AC$ is the hypotenuse of both right triangles $ABC$ and $ADC$:
+\[AC^2=(7k)^2+(6k)^2=85k^2,\qquad AD^2=AC^2-CD^2=85k^2-4k^2=81k^2,\]
+so $AD=9k$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), A=(0,3.8500), C=(3.3000,0), D=(3.9600,0.8800);
+draw(A--B--C--D--cycle,linewidth(0.8)); draw(A--C,dashed+gray);
+draw(B+(0.25,0)--B+(0.25,0.25)--B+(0,0.25));
+pair p1=D+0.25*unit(A-D), p2=D+0.25*unit(C-D);
+draw(p1--p1+p2-D--p2);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE);
+label("$7k$",(A+B)/2,W); label("$6k$",(B+C)/2,S); label("$2k$",(C+D)/2,E); label("$9k$",(A+D)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The diagonal $AC$ splits $ABCD$ into the two right triangles, so
+\[[ABCD]=\dfrac{7k\cdot6k}{2}+\dfrac{2k\cdot9k}{2}=21k^2+9k^2=30k^2=120,\]
+giving $k=2$. The perimeter is $(7+6+2+9)k=24k=\boxed{48}$ cm.

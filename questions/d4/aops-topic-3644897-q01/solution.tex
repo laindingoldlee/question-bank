@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3644897_ioqm_2025_p17
+% Stable identity: aops-topic-3644897-q01
+Let $MT=x$, $MI=\dfrac{1}{x}$ and $\theta=\angle TMI$. The area is $MT\cdot MI\sin\theta=\sin\theta=\dfrac{40}{41}$, so $\cos\theta=\pm\dfrac{9}{41}$. Since $\vec{MA}=\vec{MT}+\vec{MI}$,
+\[MA^2=x^2+\dfrac{1}{x^2}+2\cos\theta\ \ge\ 2+2\cos\theta,\]
+by AM-GM ($x^2+x^{-2}\ge2$, with equality at $x=1$). The angle $\theta$ may be acute or obtuse; $MA$ is shorter when it is obtuse, $\cos\theta=-\dfrac{9}{41}$, giving
+\[d^2=2-\dfrac{18}{41}=\dfrac{64}{41},\]
+attained by the rhombus with side $1$. So $a=64$, $b=41$ and $|a-b|=\boxed{23}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real t=acos(-9/41);
+pair M=(0,0), T=(1,0), I=dir(degrees(t)), A=T+I;
+draw(M--T--A--I--cycle,linewidth(0.9));
+draw(M--A,red+linewidth(0.9)); draw(I--T,dashed);
+draw(arc(M,0.18,0,degrees(t)));
+label("$\theta$",0.3*dir(78));
+dot(M);dot(T);dot(A);dot(I);
+label("$M$",M,SW);label("$T$",T,SE);label("$A$",A,NE);label("$I$",I,NW);
+label("$x$",(M+T)/2,S);label("$\dfrac{1}{x}$",(M+I)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

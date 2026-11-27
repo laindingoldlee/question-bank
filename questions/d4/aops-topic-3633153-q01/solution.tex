@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3633153_vimc_2025_b2_equilateral_triangle_problems_are_not_necessarily_easy
+% Stable identity: aops-topic-3633153-q01
+Scale so that the side is $2$: $A=(0,\sqrt3)$, $B=(-1,0)$, $C=(1,0)$, centre $\left(0,\dfrac{\sqrt3}{3}\right)$, radius $\dfrac{2}{\sqrt3}$. Line $PQ$ is $y=\dfrac{\sqrt3}{2}$, and it meets the circle where
+\[x^2+\left(\dfrac{\sqrt3}{2}-\dfrac{\sqrt3}{3}\right)^2=\dfrac{4}{3}\iff x^2=\dfrac{4}{3}-\dfrac{1}{12}=\dfrac{5}{4},\]
+so $R=\left(\dfrac{\sqrt5}{2},\dfrac{\sqrt3}{2}\right)$ (beyond $Q$) and $S=\left(-\dfrac{\sqrt5}{2},\dfrac{\sqrt3}{2}\right)$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,sqrt(3)),B=(-1,0),C=(1,0),O=(0,sqrt(3)/3);
+real R=2/sqrt(3);
+pair P=(A+B)/2,Q=(A+C)/2,Rr=(sqrt(5)/2,sqrt(3)/2),Sx=(-sqrt(5)/2,sqrt(3)/2);
+draw(circle(O,R),gray); draw(A--B--C--cycle,linewidth(1));
+draw(Sx--Rr,blue); draw(A--Rr,red); draw(B--Rr,red); draw(C--Rr,dashed);
+dot(P);dot(Q);dot(Rr);dot(Sx);dot(O);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,S); label("$O$",O,S);
+label("$P$",P,NW); label("$Q$",Q,NE); label("$R$",Rr,E); label("$S$",Sx,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $AR^2=\dfrac{5}{4}+\dfrac{3}{4}=2$ and $BR^2=\left(\dfrac{\sqrt5}{2}+1\right)^2+\dfrac{3}{4}=3+\sqrt5$, so
+\[\dfrac{BR}{AR}=\sqrt{\dfrac{3+\sqrt5}{2}}=\dfrac{1+\sqrt5}{2},\]
+because $\left(\dfrac{1+\sqrt5}{2}\right)^2=\dfrac{3+\sqrt5}{2}$. Hence $BR=10\cdot\dfrac{1+\sqrt5}{2}=\boxed{5+5\sqrt5}$ cm $\approx16.18$ cm.
+
+(Ptolemy's theorem in the cyclic quadrilateral $ARCB$ gives the same: $AR\cdot BC+RC\cdot AB=BR\cdot AC$, i.e. $BR=AR+RC$.)

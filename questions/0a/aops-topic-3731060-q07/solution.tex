@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3731060_6th_cabri_clubs_1997_round_2_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731060-q07
+Let the side of the square be $1$.
+
+Symmetry. The reflection in the diagonal $BD$ fixes $B$, swaps $A$ and $C$, and maps the square to itself. It maps triangle $ABE$ (angles $15^\circ$ at $A$, $30^\circ$ at $B$, outside the square) to a triangle on $BC$ with angles $15^\circ$ at $C$ and $30^\circ$ at $B$, outside the square; that is triangle $CBF$. So $F$ is the reflection of $E$, and line $AF$ is the reflection of line $CE$ in $BD$. If $CE$ meets $BD$ at $X$, then $AF$ passes through the reflection of $X$, which is $X$ itself. So the three lines are concurrent at $X$.
+
+The angle between $CE$ and $BD$. In triangle $ABE$ the angle at $E$ is $135^\circ$, so by the law of sines
+\[AE=\dfrac{AB\sin30^\circ}{\sin135^\circ}=\dfrac{1}{\sqrt2}=\dfrac{AC}{2}.\]
+Also $\angle EAC=\angle EAB+\angle BAC=15^\circ+45^\circ=60^\circ$. A triangle with an angle of $60^\circ$ between sides $AE$ and $AC=2AE$ is a $30$-$60$-$90$ triangle: by the law of cosines $CE^2=2+\dfrac{1}{2}-1=\dfrac{3}{2}$, and $AE^2+CE^2=2=AC^2$, so $\angle AEC=90^\circ$ and $\angle ACE=30^\circ$. Since $AC\perp BD$, line $CE$ makes an angle of $90^\circ-30^\circ=60^\circ$ with $BD$.
+
+By the symmetry, $AF$ also makes $60^\circ$ with $BD$, on the other side of $BD$. So the three lines through $X$ have directions $60^\circ$ apart: the angle between $CE$ and $AF$ is $180^\circ-60^\circ-60^\circ=60^\circ$. Three concurrent lines pairwise at $60^\circ$ divide the full angle at $X$ into six angles of $60^\circ$.$\qquad\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r=1/sqrt(2);
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1);
+pair Ep=r*dir(-15); pair F=(1-Ep.y,1-Ep.x);
+pair X=extension(C,Ep,B,D);
+draw(A--B--C--D--cycle); draw(A--Ep--B,gray); draw(B--F--C,gray);
+draw(B--D,blue); draw(C--Ep,red); draw(A--F,red);
+dot(X);
+label("$A$",A,W);label("$B$",B,S);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,S);label("$F$",F,E);label("$X$",X,NW);
+label("$15^\circ$",A,8*dir(-6),fontsize(7pt));label("$30^\circ$",B,7*dir(200),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

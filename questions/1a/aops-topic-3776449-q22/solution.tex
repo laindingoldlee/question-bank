@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3776449_2026_kazakhstan_district_olympiad_for_rural_schools_9_grade_q1625
+% Stable identity: aops-topic-3776449-q22
+Take $P=(0,0)$, $Q=(2,0)$, $R=(0,2\sqrt3)$; then $M=(1,0)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair P=(0,0), Q=(2,0), R=(0,2*sqrt(3)), Mq=(1,0);
+pair L=Q+dot(P-Q,unit(R-Q))*unit(R-Q);
+pair Fp=extension(P,L,R,Mq);
+draw(P--Q--R--cycle,linewidth(0.8));
+draw(P--L,blue); draw(R--Mq,red);
+draw(L+0.18*unit(Q-L)--L+0.18*unit(Q-L)+0.18*unit(P-L)--L+0.18*unit(P-L));
+draw((0.18,0)--(0.18,0.18)--(0,0.18));
+dot(P);dot(Q);dot(R);dot(Mq);dot(L);dot(Fp);
+label("$P$",P,SW); label("$Q$",Q,SE); label("$R$",R,N); label("$M$",Mq,S); label("$L$",L,NE); label("$F$",Fp,W);
+label("$2\sqrt3$",(P+R)/2,W,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The direction of $QR$ is $(-2,2\sqrt3)$, so the altitude from $P$ has direction $(\sqrt3,1)$: points $s(\sqrt3,1)$. Line $RM$: $(u,\ 2\sqrt3(1-u))$. Equating, $u=s\sqrt3$ and $s=2\sqrt3(1-s\sqrt3)=2\sqrt3-6s$, so $s=\dfrac{2\sqrt3}{7}$. Then
+\[PF=s\cdot|(\sqrt3,1)|=2s=\dfrac{4\sqrt3}{7},\]
+answer $\boxed{\textbf{(A)}}$.

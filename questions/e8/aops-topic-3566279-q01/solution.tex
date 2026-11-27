@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3566279_incircle_concurrency
+% Stable identity: aops-topic-3566279-q01
+Take the incircle as the unit circle centred at the origin, with $D=(0,-1)$, so $BC$ is the line $y=-1$ and $T=(0,1)$. Let $A=(p,q)$; since $AB\ne AC$, $A$ is not on the line $DT$, i.e. $p\ne0$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real p=1.8,q=2.4;
+pair I=(0,0),D=(0,-1),T=(0,1),A=(p,q);
+real d2=p^2+q^2; pair mid=A/d2; pair nrm=(-q,p)/sqrt(d2); real hl=sqrt(1-1/d2);
+pair F=mid+hl*nrm,Ep=mid-hl*nrm;
+pair B=extension(A,F,(0,-1),(1,-1)),C=extension(A,Ep,(0,-1),(1,-1));
+pair H=T+dot(D-T,unit(A-T))*unit(A-T);
+pair J=extension(D,H,Ep,F);
+draw(A--B--C--cycle);draw(unitcircle);
+draw(D--T,gray);draw(A--H,blue);draw(D--J,red);draw(F--Ep,heavygreen);draw(J--F,heavygreen+dashed);
+draw(J--A,dashed);
+dot(I);dot(D);dot(T);dot(H);dot(J);dot(Ep);dot(F);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$I$",I,E);label("$D$",D,S);label("$T$",T,NW);
+label("$H$",H,W);label("$J$",J,NW);label("$E$",Ep,E);label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The line $EF$.} $E$ and $F$ are the points of contact of the tangents from $A$, so $EF$ is the polar of $A$: the line $px+qy=1$. (Indeed a point $X$ of the unit circle has tangent $X\cdot Y=1$, and this passes through $A$ iff $X\cdot A=1$.)
+
+\textbf{The line $DH$.} Since $DT$ is a diameter, $\angle DHT=90^\circ$, so $DH\perp AT$: $DH$ is the line through $D$ perpendicular to $AT$. (If $H=T$, the line $AT$ is tangent at $T$, and then $DH=DT$ is still perpendicular to $AT$.)
+
+\textbf{The point $J$.} Let $J'=\left(\dfrac{1-q^2}{p},\ q\right)$. It lies on $EF$, since $p\cdot\dfrac{1-q^2}{p}+q\cdot q=1$. Also
+\[\left(J'-D\right)\cdot\left(A-T\right)=\left(\dfrac{1-q^2}{p},\,q+1\right)\cdot\left(p,\,q-1\right)=1-q^2+q^2-1=0,\]
+so $J'$ lies on the line through $D$ perpendicular to $AT$, which is $DH$. The lines $DH$ and $EF$ are not parallel (otherwise $EF\perp AT$, i.e. $A$ and $T$ would both lie on the line through the origin perpendicular to $EF$, which is the line $OA$; then $A$ would lie on $DT$, contradicting $p\ne0$). Hence $J=J'$.
+
+\textbf{Conclusion.} $J$ and $A$ both have $y$-coordinate $q$, so $AJ$ is horizontal, i.e. $AJ\parallel BC$. $\blacksquare$

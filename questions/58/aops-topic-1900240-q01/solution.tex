@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h1900240_2017_prermo_p27_circle_lies_on_interior_of_another_circle_radius_wanted
+% Stable identity: aops-topic-1900240-q01
+Let $R$ be the radius of $\Omega_1$ and $r$ that of $\Omega_2$. Since $AB$ is a diameter, $\angle AA_1B=90^\circ$, so $BA_1$ is the distance from $B$ to line $AA_1$. The distances from points of segment $AB$ to the line $AA_1$ (through $A$) are proportional to their distances from $A$, so
+\[r=\text{dist}(P,AA_1)=\dfrac{AP}{AB}\cdot BA_1=\dfrac{5\,AP}{2R}.\]
+Similarly $\angle AB_1B=90^\circ$ and $r=\text{dist}(P,BB_1)=\dfrac{BP}{AB}\cdot AB_1=\dfrac{15\,BP}{2R}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=20, r=15/4; pair O=(0,0),A=(-20,0),B=(20,0),P=(10,0);
+pair A1=(20-25/40, sqrt(400-(20-25/40)^2)), B1=(-20+225/40,-sqrt(400-(-20+225/40)^2));
+draw(circle(O,R)); draw(circle(P,r),blue); draw(A--B);
+draw(A--A1,red); draw(B--B1,heavygreen); draw(A1--B,gray+dashed); draw(A--B1,gray+dashed);
+dot(O);dot(A);dot(B);dot(P);dot(A1);dot(B1);
+label("$O$",O,S);label("$A$",A,W);label("$B$",B,E);label("$P$",P,N);label("$A_1$",A1,NE);label("$B_1$",B1,SW);
+label("$\Omega_1$",dir(135)*R,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Equating, $5\,AP=15\,BP$, so $AP=3\,BP$. With $AP+BP=2R$ this gives $BP=\dfrac {R}{2}$, so $OP=R-\dfrac {R}{2}=\dfrac {R}{2}=10$ and $R=\boxed{20}$. (Then $r=\dfrac{15}{4}<PB=10$, so $\Omega_2$ is indeed inside $\Omega_1$.)

@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3620105_geometry_problem
+% Stable identity: aops-topic-3620105-q01
+By the tangent-chord angle in $\omega_1$ and $\omega_2$,
+\[\angle QMN=\angle QPM,\qquad \angle QNM=\angle QPN .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair M=(-2,0),Nn=(2,0),Q=(0.25,sqrt(15)/4),P=(1,sqrt(15));
+real r1=6/(sqrt(15)/2), r2=4/(sqrt(15)/2);
+draw(circle((-2,r1),r1),gray); draw(circle((2,r2),r2),gray);
+draw((-3.5,0)--(3.5,0));
+draw(M--P--Nn,blue); draw(M--Q--Nn,red); draw(P--Q,dashed);
+dot(M);dot(Nn);dot(P);dot(Q);
+label("$M$",M,S);label("$N$",Nn,S);label("$P$",P,NE);label("$Q$",Q,NW);
+label("$\omega_1$",(-2-r1*0.7,r1+r1*0.75),NW);label("$\omega_2$",(2+r2*0.75,r2+r2*0.7),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $MN=PN$, triangle $PNM$ is isosceles and $\angle NPM=\angle NMP$. Now
+\[\angle NMP=\angle NMQ+\angle QMP=\angle QPM+\angle QMP,\]
+and $\angle NPM=\angle QPM+\angle QPN$, so $\angle QMP=\angle QPN=\angle QNM$.
+
+So triangles $QPM$ and $QMN$ have $\angle QPM=\angle QMN$ and $\angle QMP=\angle QNM$; they are similar, with $Q\to Q$, $P\to M$, $M\to N$. Hence
+\[\dfrac{QP}{QM}=\dfrac{QM}{QN},\qquad QM^2=QP\cdot QN=3\cdot2=6,\]
+and $QM=\boxed{\sqrt6}$.
+
+(Check: with $T$ the midpoint of $MN$ on line $PQ$, one finds $TQ=1$, $TM=TN=2$, $MN=PN=4$ and $PM=2\sqrt6$; the configuration exists.)

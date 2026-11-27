@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3893718_ioqm_2025_28th_september_q14
+% Stable identity: aops-topic-3893718-q01
+Take $A=(0,0)$, $B=(1,0)$, $C=(1,1)$, $D=(0,1)$. The centre $O$ of $S$ lies on the perpendicular bisector $x=\dfrac{1}{2}$ of the chord $AB$; write $O=\left(\dfrac{1}{2},k\right)$, so the radius satisfies $r^2=OA^2=\dfrac{1}{4}+k^2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1),O=(0.5,-1.5);
+real r=sqrt(2.5);
+draw(circle(O,r),blue); draw(A--B--C--D--cycle,linewidth(1));
+pair[] T=intersectionpoints(circle(O,r),circle(C,2));
+pair K=(T[0].x>T[1].x)?T[0]:T[1];
+draw(C--K,red); draw(O--K,dashed); dot(O); dot(K);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$K$",K,E); label("$O$",O,S); label("$2$",(C+K)/2,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the power of the point $C$,
+\[CK^2=OC^2-r^2=\dfrac{1}{4}+(1-k)^2-\dfrac{1}{4}-k^2=1-2k .\]
+So $1-2k=4$, $k=-\dfrac{3}{2}$ and $r^2=\dfrac{1}{4}+\dfrac{9}{4}=\dfrac{5}{2}$. Then $d^2=4r^2=\boxed{10}$.
+
+Check that $CD$ misses $S$: the highest point of $S$ has $y=-\dfrac{3}{2}+\sqrt{\dfrac{5}{2}}<0.1<1$.

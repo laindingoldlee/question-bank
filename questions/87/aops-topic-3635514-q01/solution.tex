@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3635514_circle_tangent_to_square__2021_germany_r3_92
+% Stable identity: aops-topic-3635514-q01
+Put $A=(0,0)$, $B=(1,0)$, $C=(1,1)$, $D=(0,1)$ and $E=(0,e)$. The circle $k$ has centre $\left(\dfrac{1}{2},\dfrac {e}{2}\right)$ and radius $\dfrac{1}{2}|BE|=\dfrac{1}{2}\sqrt{1+e^2}$. It touches the line $CD$, $y=1$, so
+\[1-\dfrac {e}{2}=\dfrac{1}{2}\sqrt{1+e^2}\iff(2-e)^2=1+e^2\iff e=\dfrac{3}{4} .\]
+So $AE=\boxed{\dfrac{3}{4}}$.
+
+Since $BE$ is a diameter, $\angle BSE=90^\circ$, so $S$ is the foot of the perpendicular from $E$ to $BD$ (the line $x+y=1$). The distance from $E$ to $BD$ is $ES=\dfrac{\left|0+\dfrac{3}{4}-1\right|}{\sqrt2}=\dfrac{1}{4\sqrt2}$, and $BS=\sqrt{BE^2-ES^2}=\sqrt{\dfrac{25}{16}-\dfrac{1}{32}}=\sqrt{\dfrac{49}{32}}=\dfrac{7}{4\sqrt2}$. (Indeed $S=\left(\dfrac{1}{8},\dfrac{7}{8}\right)$.) Therefore
+\[[EBS]=\dfrac{1}{2}\cdot BS\cdot ES=\dfrac{1}{2}\cdot\dfrac{7}{4\sqrt2}\cdot\dfrac{1}{4\sqrt2}=\boxed{\dfrac{7}{64}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1),Ep=(0,0.75),Sp=(1/8,7/8),O=(B+Ep)/2;
+draw(A--B--C--D--cycle); draw(B--D,gray); draw(circle(O,length(B-Ep)/2),blue);
+fill(Ep--B--Sp--cycle,lightgray); draw(Ep--B--Sp--cycle);
+dot(Ep);dot(Sp);dot((0.5,1));
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,W);label("$S$",Sp,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

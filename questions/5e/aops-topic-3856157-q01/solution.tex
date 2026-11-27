@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3856157_geometry_problem
+% Stable identity: aops-topic-3856157-q01
+Since $\angle HDC=\angle HEC=90^\circ$, the quadrilateral $CDHE$ has two opposite right angles, so it is cyclic (the circle with diameter $CH$ passes through $D$ and $E$). Opposite angles of a cyclic quadrilateral are supplementary, so
+\[\angle DHE=180^\circ-\angle C .\]
+Because the triangle is acute, $H$ lies inside it, between $A$ and $D$ on the altitude, so $\angle AHE$ and $\angle DHE$ are supplementary angles on the line $AD$:
+\[\angle AHE=180^\circ-\angle DHE=\angle C .\]
+(Alternatively: in right triangle $AHE$, $\angle AHE=90^\circ-\angle HAE=90^\circ-\angle DAC=\angle C$, using right triangle $ADC$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(6,0), A=(2,4.5);
+pair D=(A.x,0);
+pair Ep=A+dot(B-A,C-A)/dot(C-A,C-A)*(C-A);
+pair H=extension(A,D,B,Ep);
+draw(A--B--C--cycle); draw(A--D,blue); draw(B--Ep,blue);
+draw(D+(0,0.3)--D+(0.3,0.3)--D+(0.3,0),gray);
+pair u=unit(C-A), w=unit(B-Ep);
+draw(Ep-0.3*u--Ep-0.3*u+0.3*w--Ep+0.3*w,gray);
+draw(arc(H,0.45,degrees(A-H),degrees(Ep-H)),red);
+draw(arc(C,0.6,degrees(A-C),180),red);
+dot(H);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,NE); label("$H$",H,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

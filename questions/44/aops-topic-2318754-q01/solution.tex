@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2318754_mmaths_2020_problem_7_given_de__ec
+% Stable identity: aops-topic-2318754-q01
+Place $B=(0,0)$, $A=(0,6)$, $C=(12,0)$, $D=(d,0)$. Line $AC$ is $y=6-\dfrac {x}{2}$. Since $DE=EC$, $E$ lies on the perpendicular bisector of $DC$, so $E=\left(\dfrac{d+12}{2},\dfrac{12-d}{4}\right)$. The right angle at $D$ gives
+\[(A-D)\cdot(E-D)=-d\cdot\dfrac{12-d}{2}+6\cdot\dfrac{12-d}{4}=\dfrac{(12-d)(3-d)}{2}=0,\]
+so $d=3$ and $E=\left(\dfrac{15}{2},\dfrac{9}{4}\right)$. Then
+\[EC=\sqrt{\left(\dfrac{9}{2}\right)^2+\left(\dfrac{9}{4}\right)^2}=\dfrac{9}{4}\sqrt{4+1}=\dfrac{9\sqrt5}{4},\]
+and $a+b+c=9+5+4=\boxed{18}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,6),C=(12,0),D=(3,0),Ep=(7.5,2.25);
+draw(A--B--C--cycle); draw(A--D--Ep); draw(Ep--(7.5,0),dashed);
+draw((0,0.5)--(0.5,0.5)--(0.5,0));
+pair u=unit(A-D),v=unit(Ep-D); draw(D+0.5*u--D+0.5*(u+v)--D+0.5*v);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,NE);
+label("$6$",(0,3),W); label("$12$",(6,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

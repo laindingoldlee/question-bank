@@ -1,0 +1,39 @@
+% Source: https://artofproblemsolving.com/community/c4h3761780_2025_knmt_geometry_r2_upper_p6
+% Stable identity: aops-topic-3761780-q01
+Let $\Gamma$ be the circumcircle, $\varphi=\dfrac{\angle B}{2}$, $a=BC$, $c=AB$, and let $I_B$ be the $B$-excentre, with exradius $r_B$.
+
+\textbf{Step 1: which ratios $\dfrac{XI}{XB}$ occur for $X\in\Gamma$.} Let $\Phi$ be the inversion centred at $B$ with radius $\sqrt{ac}$ followed by reflection in the bisector $BI$. It swaps $A$ and $C$, maps $\Gamma$ to line $AC$, and maps $I$ to $I_B$ (the classical fact $BI\cdot BI_B=ac$, with $I,I_B$ on the bisector). For $X\in\Gamma$ with image $X'$ on line $AC$, the inversion distance formula gives
+\[XI=\dfrac{ac\cdot X'I_B}{BX'\cdot BI_B},\qquad XB=\dfrac{ac}{BX'},\qquad\text{so}\qquad\dfrac{XI}{XB}=\dfrac{X'I_B}{BI_B}.\]
+As $X'$ runs over line $AC$, this takes exactly the values $\ge\dfrac{r_B}{BI_B}=\sin\varphi$ (the minimum at the point $T$ where the excircle touches $AC$; $r_B$ is also the distance from $I_B$ to line $BA$).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), A=(5,0), C=4.2*dir(70);
+real a=abs(B-C), c=abs(A-B), bb=abs(A-C);
+pair I=(a*A+bb*B+c*C)/(a+bb+c);
+pair IB=(-a*A+bb*B-c*C)/(-a+bb-c);
+pair T=A+dot(IB-A,unit(C-A))*unit(C-A);
+real k=a*c; pair Tp=B+k/abs(T-B)^2*(T-B);
+pair u=unit(I-B); pair D=2*dot(Tp,u)*u-Tp;
+pair O0=(0,0);
+// circumcentre
+pair mAB=(A+B)/2, mBC=(B+C)/2; pair Oc=extension(mAB,mAB+rotate(90)*(A-B),mBC,mBC+rotate(90)*(C-B));
+draw(circle(Oc,abs(Oc-A)),gray); draw(A--B--C--cycle,linewidth(0.8));
+draw(B--IB,gray+dashed); draw(IB--T,heavygreen); draw((A+0.3*(A-C))--(C+0.2*(C-A)),gray);
+draw(I--D,red); draw(B--D,blue);
+dot(A);dot(B);dot(C);dot(I);dot(IB);dot(T);dot(D);
+label("$A$",A,SE); label("$B$",B,SW); label("$C$",C,N); label("$I$",I,NW); label("$I_B$",IB,E); label("$T$",T,SW); label("$D$",D,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So a point $D$ with $\dfrac{ID}{BD}=\dfrac{3}{5}$ exists iff $\sin\varphi\le\dfrac{3}{5}$; such a $D$ is the image of a point of segment $AC$ (where $X'I_B$ is smallest), so it lies on arc $AC$ not containing $B$ and $ABCD$ is a genuine cyclic quadrilateral.
+
+\textbf{Step 2: $AC$ in terms of $\varphi$.} Let $M$ be the midpoint of arc $AC$; then $B,I,M$ are collinear and $MA=MI=MC=m$ (incentre-excentre lemma). The law of cosines in triangle $ABM$ ($AB=26$, $BM=20+m$, $AM=m$, $\angle ABM=\varphi$) gives, with $t=\cos\varphi$,
+\[m=\dfrac{269-260t}{13t-10}\quad\left(t>\dfrac{10}{13}\right),\qquad AC=2m\cos\varphi=g(t)=\dfrac{2t(269-260t)}{13t-10},\]
+using that triangle $AMC$ is isosceles with apex angle $180^\circ-2\varphi$. Here $g'(t)$ has numerator $-6760t^2+10400t-5380<0$ (negative discriminant), so $AC$ grows as $\varphi$ grows.
+
+\textbf{Step 3.} The largest allowed $\varphi$ has $\sin\varphi=\dfrac{3}{5}$, $\cos\varphi=\dfrac{4}{5}$: then $m=\dfrac{61}{0.4}=\dfrac{305}{2}$ and
+\[AC=2\cdot\dfrac{305}{2}\cdot\dfrac{4}{5}=\boxed{244}.\]
+(Here the triangle has $\angle B\approx73.7^\circ$, $\angle A\approx100.4^\circ$, $\angle C\approx5.9^\circ$, and $D$ is the image of $T$.)

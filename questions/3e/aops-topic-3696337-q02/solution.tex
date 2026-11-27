@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3696337_combo_geo_from_latvia_open_mo_grades_68_1994__1999__results
+% Stable identity: aops-topic-3696337-q02
+\textbf{Answer:} $7$, $8$, $9$, $10$ or $11$.
+
+\textbf{Bound.} Let the original polygon have $n$ vertices and let the cut be the segment $XY$. Every vertex of a piece is a vertex of the original polygon or an endpoint of the cut, and every vertex of the original other than $X,Y$ is a vertex of exactly one piece. An endpoint lying inside a side of the original is a vertex of both pieces (adds $2$); an endpoint at a vertex of the original adds $1$ if it is a vertex of both pieces, or $0$ if in one piece the angle there is a straight angle. So
+\[5+6=n+e_X+e_Y,\qquad e_X,e_Y\in\{0,1,2\},\]
+giving $7\le n\le11$.
+
+\textbf{Examples.} $n=7$: cut a convex heptagon from a point inside one side to a point inside another side, with three vertices on one side of the cut ($3+2=5$ and $4+2=6$). $n=8$: cut a convex octagon $V_1\ldots V_8$ from $V_1$ to a point $X$ inside side $V_5V_6$ (pieces $V_1\ldots V_5X$ and $XV_6V_7V_8V_1$). $n=9$: cut a convex $9$-gon $V_1\ldots V_9$ along the diagonal $V_1V_5$. $n=10$ and $n=11$: glue a pentagon onto part of a side of a hexagon, as in the figure. For $n=11$ the hexagon $(0,0),(10,0),(10,3),(7,5),(3,5),(0,3)$ and the pentagon $(3,0),(7,0),(8,-2),(5,-4),(2,-2)$ form an $11$-gon; the cut is the segment from $(3,0)$ to $(7,0)$, whose endpoints are reflex vertices of the $11$-gon but not vertices of the hexagon. For $n=10$ use the pentagon $(3,0),(10,0),(9,-3),(6,-4),(2,-2)$ instead: the union is a $10$-gon cut along $(3,0)$--$(10,0)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+path H=(0,0)--(10,0)--(10,3)--(7,5)--(3,5)--(0,3)--cycle;
+path P11=(3,0)--(7,0)--(8,-2)--(5,-4)--(2,-2)--cycle;
+fill(H,rgb(0.85,0.9,1)); fill(P11,rgb(1,0.88,0.8));
+draw((0,0)--(3,0)--(2,-2)--(5,-4)--(8,-2)--(7,0)--(10,0)--(10,3)--(7,5)--(3,5)--(0,3)--cycle,linewidth(1));
+draw((3,0)--(7,0),red+dashed+linewidth(1));
+label("$n=11$",(5,6));
+picture q;
+path P10=(3,0)--(10,0)--(9,-3)--(6,-4)--(2,-2)--cycle;
+fill(q,H,rgb(0.85,0.9,1)); fill(q,P10,rgb(1,0.88,0.8));
+draw(q,(0,0)--(3,0)--(2,-2)--(6,-4)--(9,-3)--(10,0)--(10,3)--(7,5)--(3,5)--(0,3)--cycle,linewidth(1));
+draw(q,(3,0)--(10,0),red+dashed+linewidth(1));
+label(q,"$n=10$",(5,6));
+add(shift(13,0)*q);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

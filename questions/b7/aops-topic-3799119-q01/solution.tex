@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3799119_many_isosceles_triangles
+% Stable identity: aops-topic-3799119-q01
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), K=dir(52), L=(1,0);
+real kl=abs(K-L);
+pair M=(1+kl,0);
+real km=abs(K-M);
+pair C=(1+kl+km,0);
+pair A=extension(B,B+dir(52),C,C+dir(108));
+draw(A--B--C--cycle,linewidth(0.8));
+draw(K--L,blue); draw(K--M,red); draw(K--C,deepgreen);
+dot(A);dot(B);dot(C);dot(K);dot(L);dot(M);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$K$",K,NW); label("$L$",L,S); label("$M$",M,S);
+label("$52^\circ$",B+0.33*dir(26),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item Triangle $BKL$ is isosceles with apex $B$: $\angle BLK=\angle BKL=\dfrac{180^\circ-52^\circ}{2}=64^\circ$.
+\item Triangle $KLM$ has $LK=LM$ and $\angle KLM=180^\circ-64^\circ=116^\circ$, so $\angle LMK=\angle LKM=32^\circ$.
+\item Triangle $KMC$ has $MK=MC$ and $\angle KMC=180^\circ-32^\circ=148^\circ$, so $\angle MCK=\angle MKC=16^\circ$.
+\item In triangle $KBC$ the exterior angle at $K$ is $\angle AKC=\angle KBC+\angle KCB=52^\circ+16^\circ=68^\circ$.
+\item Triangle $AKC$ has $KA=KC$, so $\angle KAC=\angle KCA=\dfrac{180^\circ-68^\circ}{2}=56^\circ$.
+\end{itemize}
+Hence $\angle BAC=\boxed{56^\circ}$. (Check: $\angle ACB=16^\circ+56^\circ=72^\circ$ and $56^\circ+52^\circ+72^\circ=180^\circ$.)

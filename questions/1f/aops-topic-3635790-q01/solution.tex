@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3635790_ratio_of_areas__inside_a___2004_germany_r2_94
+% Stable identity: aops-topic-3635790-q01
+a) The half-turn about the centre of $ABCD$ maps $A\mapsto C$, $B\mapsto D$, and the midpoint $E$ of $BC$ to the midpoint $G$ of $DA$, and $F\mapsto H$. Hence it maps the line $AE$ to $CG$ and $BF$ to $DH$. A half-turn maps a line to a parallel line, so $AE\parallel CG$ and $BF\parallel DH$. Therefore $KLMN$, bounded by two pairs of parallel lines, is a parallelogram.
+
+b) Use vectors with $A$ as origin, $\vec{AB}=\mathbf u$, $\vec{AD}=\mathbf v$; areas scale by the factor $[ABCD]=|\mathbf u\times\mathbf v|$, so we may compute in coordinates $\mathbf u=(1,0)$, $\mathbf v=(0,1)$ (an affine map preserves ratios of areas). Then $E=\left(1,\dfrac{1}{2}\right)$, $F=\left(\dfrac{1}{2},1\right)$, $G=\left(0,\dfrac{1}{2}\right)$, $H=\left(\dfrac{1}{2},0\right)$.
+
+The line $AE$ is $y=\dfrac {x}{2}$ and $BF$ is $y=2(1-x)$; they meet at $K=\left(\dfrac{4}{5},\dfrac{2}{5}\right)$. The line $DH$ is $y=1-2x$, meeting $AE$ at $N=\left(\dfrac{2}{5},\dfrac{1}{5}\right)$. So $NK=\left(\dfrac{2}{5},\dfrac{1}{5}\right)$ has length $\dfrac{\sqrt5}{5}$ and lies on $AE$, while the distance between the parallel lines $BF$ and $DH$ ($2x+y=2$ and $2x+y=1$) is $\dfrac{1}{\sqrt5}$. Since $AE\perp BF$ in these coordinates, $KLMN$ is a rectangle there with sides $\dfrac{\sqrt5}{5}$ and $\dfrac{1}{\sqrt5}$, area $\dfrac{1}{5}$. Hence
+\[\dfrac{[KLMN]}{[ABCD]}=\boxed{\dfrac{1}{5}}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),D=(2,4),C=B+D;
+pair Ep=(B+C)/2,F=(C+D)/2,G=(D+A)/2,H=(A+B)/2;
+pair K=extension(A,Ep,B,F),L=extension(B,F,C,G),M=extension(C,G,D,H),Nn=extension(D,H,A,Ep);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--Ep,gray); draw(B--F,gray); draw(C--G,gray); draw(D--H,gray);
+filldraw(K--L--M--Nn--cycle,lightblue,blue+linewidth(0.9));
+dot(Ep); dot(F); dot(G); dot(H);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$E$",Ep,E); label("$F$",F,N); label("$G$",G,W); label("$H$",H,S);
+label("$K$",K,SE,fontsize(8pt)); label("$L$",L,NE,fontsize(8pt)); label("$M$",M,NW,fontsize(8pt)); label("$N$",Nn,SW,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

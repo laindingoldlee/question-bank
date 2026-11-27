@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h2921005_argentina_nmo_round_3_zonal_geo__level_2_1995__2005
+% Stable identity: aops-topic-2921005-q01
+Let $M$ be the midpoint of $AB$. Then $\angle B=63^\circ$, and $MC=MB$ (the midpoint of the hypotenuse is the circumcentre), so $\angle MCB=63^\circ$. Since $\angle MCP=90^\circ>63^\circ$, the point $P$ lies on the extension beyond $B$, with $\angle BCP=90^\circ-63^\circ=27^\circ$. In triangle $PBC$, $\angle PBC=180^\circ-63^\circ=117^\circ$, so
+\[\angle BPC=180^\circ-117^\circ-27^\circ=36^\circ=\angle APC ,\]
+and the bisector makes $\angle CPS=18^\circ$. In triangle $PCS$, $\angle PCS=\angle PCB+\angle BCA=27^\circ+90^\circ=117^\circ$, hence
+\[\angle CSR=\angle CSP=180^\circ-117^\circ-18^\circ=45^\circ .\]
+Triangle $CRS$ has a right angle at $C$, so $\angle CRS=45^\circ$ as well:
+\[\boxed{\angle CRS=\angle CSR=45^\circ}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), A=(5,0), B=(0,5*Tan(27)), M=(A+B)/2;
+pair P=extension(C,C+rotate(90)*(M-C),A,B);
+pair w=unit(A-P)+unit(C-P);
+pair R=extension(P,P+w,B,C), Sx=extension(P,P+w,A,C);
+draw(A--B--C--cycle,linewidth(1)); draw(B--P,dashed); draw(C--M,blue); draw(C--P,blue);
+draw(P--Sx,red);
+dot(M); dot(P); dot(R); dot(Sx);
+label("$A$",A,SE); label("$B$",B,W); label("$C$",C,SW); label("$M$",M,NE); label("$P$",P,N);
+label("$R$",R,W); label("$S$",Sx,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

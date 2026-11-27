@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3633029_usa_tst_for_vimc_2025_a8_soli_deo_gloria_skull
+% Stable identity: aops-topic-3633029-q01
+Take the lines as coordinate axes and the points $(x_1,y_1)$, $(-x_2,y_2)$, $(-x_3,-y_3)$, $(x_4,-y_4)$ with all $x_i,y_i>0$; then $\{x_1,\dots,y_4\}=\{1,\dots,8\}$. The quadrilateral contains the origin, and splitting it into four triangles at the origin (shoelace formula),
+\[[\,\cdot\,]=\dfrac{1}{2}\left(x_1y_2+x_2y_1+x_2y_3+x_3y_2+x_3y_4+x_4y_3+x_4y_1+x_1y_4\right)=\dfrac{1}{2}\left(PQ+RS\right),\]
+where $P=x_1+x_3$, $Q=y_2+y_4$, $R=x_2+x_4$, $S=y_1+y_3$. These are sums of four disjoint pairs of $\{1,\dots,8\}$, so $P+Q+R+S=36$.
+
+Let $t=R+S$, a sum of four distinct numbers from $1$ to $8$, so $10\le t\le26$. By AM-GM, $PQ\le\dfrac{(36-t)^2}{4}$ and $RS\le\dfrac{t^2}{4}$, so
+\[PQ+RS\le\dfrac{t^2+(36-t)^2}{4}.\]
+This is a convex function of $t$, symmetric about $18$, so on $[10,26]$ it is largest at the endpoints: at most $\dfrac{100+676}{4}=194$. Hence the area is at most $97$.
+
+Equality: $R=S=13$ from $\{5,6,7,8\}$ and $P=Q=5$ from $\{1,2,3,4\}$, e.g. the points $(1,5)$, $(-7,3)$, $(-4,-8)$, $(6,-2)$: here $x_1+x_3=1+4$, $y_2+y_4=3+2$, $x_2+x_4=7+6$, $y_1+y_3=5+8$, and the area is $\dfrac{25+169}{2}$. The maximum area is $\boxed{97}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+draw((-9,0)--(8,0),gray,Arrow(4));draw((0,-9)--(0,7),gray,Arrow(4));
+pair A=(1,5),B=(-7,3),C=(-4,-8),D=(6,-2);
+fill(A--B--C--D--cycle,lightblue+opacity(0.5));
+draw(A--B--C--D--cycle,blue);
+dot(A);dot(B);dot(C);dot(D);
+label("$(1,5)$",A,NE);label("$(-7,3)$",B,NW);label("$(-4,-8)$",C,SW);label("$(6,-2)$",D,SE);
+draw((0,0)--A,dashed+gray);draw((0,0)--B,dashed+gray);draw((0,0)--C,dashed+gray);draw((0,0)--D,dashed+gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

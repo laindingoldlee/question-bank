@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3681530_r__r4_2021_alberta_hs_mc_r2_p5
+% Stable identity: aops-topic-3681530-q01
+Let $a=BC$, $b=CA$, $c=AB$, $h$ the altitude from $A$ and $K$ the area. Put $B=(0,0)$, $C=(a,0)$ and $A=(x_0,h)$ with $h>0$.
+
+The circle $C_B$ has centre $(0,\rho_B)$; passing through $A$ means $x_0^2+(h-\rho_B)^2=\rho_B^2$, so $\rho_B=\dfrac{x_0^2+h^2}{2h}=\dfrac{c^2}{2h}$. Similarly $\rho_C=\dfrac{b^2}{2h}$. The small circle has centre $(t,r)$ with $0<t<a$; external tangency to $C_B$ gives $t^2+(\rho_B-r)^2=(\rho_B+r)^2$, i.e. $t=2\sqrt{r\rho_B}$, and similarly $a-t=2\sqrt{r\rho_C}$. Adding,
+\[a=2\sqrt r\left(\sqrt{\rho_B}+\sqrt{\rho_C}\right)=2\sqrt r\cdot\dfrac{b+c}{\sqrt{2h}}\quad\Longrightarrow\quad r=\dfrac{a^2h}{2(b+c)^2}.\]
+With $R=\dfrac{abc}{4K}=\dfrac{bc}{2h}$, the claim $r\le\dfrac {R}{4}$ becomes
+\[\dfrac{a^2h}{2(b+c)^2}\le\dfrac{bc}{8h}\iff4a^2h^2\le bc(b+c)^2\iff16K^2\le bc(b+c)^2 .\]
+Now $16K^2=4b^2c^2\sin^2A\le4b^2c^2\le bc(b+c)^2$, using $4bc\le(b+c)^2$. Equality holds iff $\sin A=1$ and $b=c$: the triangle is right-angled and isosceles with the right angle at $A$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(6,0),A=(2.2,3.2);
+real h=A.y; real rb=(A.x^2+h^2)/(2h), rc=((6-A.x)^2+h^2)/(2h);
+real r=(36*h)/(2*(abs(A-C)+abs(A-B))^2); real t=2*sqrt(r*rb);
+draw(circle((0,rb),rb),gray); draw(circle((6,rc),rc),gray);
+draw(circle((t,r),r),blue);
+draw((-1.5,0)--(7.5,0)); draw(A--B--C--cycle,linewidth(0.9));
+dot(A);dot(B);dot(C);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$C_B$",(-rb*0.7,rb*1.7),W);label("$C_C$",(6+rc*0.75,rc*1.65),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

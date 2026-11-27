@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3538166_2025_usc_math_comp_scmc_individual_round
+% Stable identity: aops-topic-3538166-q06
+Measure directions of lines from the direction of $\overrightarrow{AB}$. The sides have directions $\overrightarrow{AB}:0^\circ$, $\overrightarrow{BC}:60^\circ$, $\overrightarrow{CD}:120^\circ$, $\overrightarrow{DE}:180^\circ$, $\overrightarrow{EF}:240^\circ$, $\overrightarrow{FA}:300^\circ$. The ray leaves $A$ in direction $45^\circ$. Reflection in a line of direction $\varphi$ sends direction $\theta$ to $2\varphi-\theta$. After $CD$ ($\varphi=120^\circ$): $195^\circ$. After $AF$ (also $\varphi\equiv120^\circ$, since $AF\parallel CD$): $240^\circ-195^\circ=45^\circ$. So $HI$ is parallel to $AG$, travelling in direction $45^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<6;++k) V.push(dir(120+60*k));
+pair A=V[0],B=V[1],C=V[2],D=V[3],Ep=V[4],F=V[5];
+draw(A--B--C--D--Ep--F--cycle,linewidth(1));
+pair d=dir(degrees(B-A)+45);
+pair G=extension(A,A+d,C,D); pair d2=dir(2*degrees(D-C)-degrees(d)); pair H=extension(G,G+d2,F,A); pair I=extension(H,H+d,D,Ep);
+draw(A--G--H--I,red);
+label("$A$",A,NW); label("$B$",B,W); label("$C$",C,SW); label("$D$",D,SE); label("$E$",Ep,E); label("$F$",F,NE); label("$G$",G,SW); label("$H$",H,SW); label("$I$",I,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+At $I$ on $DE$, the ray $\overrightarrow{IH}$ has direction $225^\circ$ and $\overrightarrow{IE}$ has direction $180^\circ$ (that of $\overrightarrow{DE}$). Hence $\angle HIE=\boxed{45^\circ}$.

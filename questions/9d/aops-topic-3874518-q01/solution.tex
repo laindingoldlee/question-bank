@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3874518_solvefire_silver_round_24_problem_5
+% Stable identity: aops-topic-3874518-q01
+If $X>7$ then $X^2>49>9$, so the first condition always holds and the second is vacuous. If $X<7$ we need $|X-Y|>2$. ($X=7$ has probability $0$.) So the probability is
+\[\dfrac{30+\text{Area}\{(x,y):0\le x<7,\ 0\le y\le10,\ |x-y|>2\}}{100}.\]
+In the strip $0\le x\le7$, the set $|x-y|\le2$ has, for each $x$, a $y$-interval of length $x+2$ for $0\le x\le2$ and $4$ for $2\le x\le7$; its area is $\displaystyle\int_0^2(x+2)\,dx+5\cdot4=6+20=26$. So the favourable area in the strip is $70-26=44$ and the probability is
+\[\dfrac{30+44}{100}=\dfrac{37}{50},\qquad m+n=\boxed{87}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+fill((7,0)--(10,0)--(10,10)--(7,10)--cycle,lightblue);
+fill((2,0)--(7,0)--(7,5)--cycle,lightblue);
+fill((0,2)--(0,10)--(7,10)--(7,9)--cycle,lightblue);
+draw((0,0)--(10,0)--(10,10)--(0,10)--cycle,linewidth(0.9));
+draw((7,0)--(7,10),dashed);
+draw((0,2)--(8,10),gray); draw((2,0)--(10,8),gray);
+label("$0$",(0,0),SW); label("$10$",(10,0),S); label("$7$",(7,0),S); label("$2$",(2,0),S); label("$2$",(0,2),W); label("$10$",(0,10),W);
+label("$X$",(10.9,0)); label("$Y$",(0,10.9));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

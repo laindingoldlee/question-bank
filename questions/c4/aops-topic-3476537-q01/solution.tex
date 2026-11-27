@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3476537_circle_geometry
+% Stable identity: aops-topic-3476537-q01
+Let $r$ be the radius. For a chord through $P$, let $F$ be the foot of the perpendicular from $O$ to the chord and $d=OF$. The perpendicular from the centre bisects the chord, so by Pythagoras its length is
+\[2\sqrt{r^2-d^2}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),Pp=(0.45,0.2);
+draw(unitcircle);
+pair u=unit(Pp-O), v=(-u.y,u.x);
+real h=sqrt(1-abs(Pp)^2);
+pair X1=Pp+h*v, X2=Pp-h*v;
+draw(X1--X2,blue+1);
+pair w=unit(dir(70)); real s1,s2;
+// another chord through P
+real bq=dot(Pp,w), cq=abs(Pp)^2-1; s1=-bq+sqrt(bq^2-cq); s2=-bq-sqrt(bq^2-cq);
+pair Y1=Pp+s1*w, Y2=Pp+s2*w;
+draw(Y1--Y2,gray+dashed);
+real bt=dot(O-Pp,w); pair Fp=Pp+bt*w;
+draw(O--Fp,gray+dotted);
+draw(O--Pp);
+dot(O);dot(Pp);dot(Fp);
+label("$O$",O,SW); label("$P$",Pp,SE); label("$F$",Fp,W);
+label("$X$",X1,NE); label("$Y$",X2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $F$ is the foot of the perpendicular from $O$ to a line through $P$, $d=OF\le OP$, with equality exactly when $F=P$, i.e. when the chord is perpendicular to $OP$. So the length $2\sqrt{r^2-d^2}$ is smallest, equal to $2\sqrt{r^2-OP^2}$, precisely for the chord $XY$ perpendicular to $OP$ at $P$. For that chord the foot of the perpendicular from $O$ is $P$ itself, so $P$ is its midpoint. Conversely, if $P$ is the midpoint of a chord, then $OP$ is perpendicular to it (as $P\ne O$). So the shortest chord is exactly the one bisected by $P$. $\blacksquare$
+
+\textbf{Construction.} Draw the segment $OP$ and the line through $P$ perpendicular to $OP$; it meets the circle at the ends $X$, $Y$ of the required chord.

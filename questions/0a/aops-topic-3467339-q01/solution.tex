@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3467339_geometry_problem
+% Stable identity: aops-topic-3467339-q01
+Let $R$ be the radius. A chord of length $\ell$ subtends a central angle $2\theta$ with $\ell=2R\sin\theta$. Let the three sides of length $15$ subtend $2\alpha$ each; the side $20$ subtends the remaining arc $2\pi-6\alpha$, so
+\[15=2R\sin\alpha,\qquad20=2R\sin(\pi-3\alpha)=2R\sin3\alpha .\]
+Let $s=\sin\alpha$. Then $\dfrac{\sin3\alpha}{\sin\alpha}=\dfrac{20}{15}$, and $\sin3\alpha=3s-4s^3$ gives $3-4s^2=\dfrac{4}{3}$, so $s^2=\dfrac{5}{12}$. Hence
+\[R^2=\dfrac{225}{4s^2}=\dfrac{225}{\dfrac{5}{3}}=135 .\]
+(Here $\alpha\approx40.2^\circ$, so $6\alpha<360^\circ$ and the configuration exists.) The circumscribed square has side $2R$, so its area is $4R^2=\boxed{540}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=sqrt(135); real al=aSin(15/(2*R));
+pair P0=R*dir(90+3*al), P1=R*dir(90+al), P2=R*dir(90-al), P3=R*dir(90-3*al);
+draw(box((-R,-R),(R,R))); draw(circle((0,0),R));
+draw(P0--P1--P2--P3--cycle,blue);
+dot(P0);dot(P1);dot(P2);dot(P3); dot((0,0));
+label("$15$",(P0+P1)/2,SE); label("$15$",(P1+P2)/2,S); label("$15$",(P2+P3)/2,SW); label("$20$",(P3+P0)/2,N);
+label("$R$",(0,0)--P2,E); draw((0,0)--P2,dashed);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

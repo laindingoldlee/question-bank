@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c3h3725686_consecutive_songs_in_a_shuffled_playlist
+% Stable identity: aops-topic-3725686-q01
+Number the songs $1,\ldots,n$ in their original order, $n=108$. A \emph{succession} in a shuffled order is a place where $i$ is immediately followed by $i+1$. We count the orders with no succession by inclusion-exclusion over the $n-1$ possible successions $i\to i+1$.
+
+If a set of $k$ prescribed successions must all occur, glue each $i,i+1$ together; the songs form $n-k$ blocks, which can be ordered in $(n-k)!$ ways. Hence the number of orders with no succession is
+\[Q_n=\sum_{k=0}^{n-1}(-1)^k\dbinom{n-1}{k}(n-k)! ,\]
+and the required probability is
+\[P=1-\dfrac{Q_n}{n!}=\sum_{k=1}^{n-1}(-1)^{k+1}\dbinom{n-1}{k}\dfrac{(n-k)!}{n!}=\sum_{k=1}^{n-1}(-1)^{k+1}\dfrac{n-k}{n\cdot k!},\]
+using $\dbinom{n-1}{k}\dfrac{(n-k)!}{n!}=\dfrac{(n-1)!\,(n-k)!}{k!\,(n-1-k)!\,n!}=\dfrac{n-k}{n\cdot k!}$. For $n=108$:
+\[P=\boxed{\dfrac{1}{108}\sum_{k=1}^{107}(-1)^{k+1}\dfrac{108-k}{k!}}\approx0.6287 .\]
+(Equivalently $P=1-\dfrac{D_{108}+D_{107}}{108!}$, where $D_m$ is the number of derangements of $m$ objects, since $Q_n=D_n+D_{n-1}$.)
+
+For the approximation, $\sum_{k\ge1}(-1)^{k+1}\dfrac{1}{k!}=1-e^{-1}$ and $\sum_{k\ge1}(-1)^{k+1}\dfrac{k}{k!}=e^{-1}$; the tail beyond $k=107$ is negligible, so
+\[P\approx\dfrac{108(1-e^{-1})-e^{-1}}{108}=1-e^{-1}-\dfrac{1}{108e}\approx0.6321-0.0034=0.6287 .\]

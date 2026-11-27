@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3625523_geometry_circle
+% Stable identity: aops-topic-3625523-q01
+Let $R>r$ be the radii, $d$ the distance from the common centre $O$ to the chord, and $XA=AB=BY=2m$. The foot of the perpendicular from $O$ is the midpoint of both $XY$ and $AB$, so by Pythagoras
+\[R^2=d^2+(3m)^2,\qquad r^2=d^2+m^2 .\]
+Hence $R^2-r^2=8m^2$, and since $m^2=r^2-d^2\le r^2$, we get $R^2\le9r^2$, i.e. $R\le3r$, with equality exactly when $d=0$ (the chord is a diameter).
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real R=13.5, r=4.5;
+draw(circle((0,0),R),linewidth(0.9)); draw(circle((0,0),r),linewidth(0.9));
+pair X=(-R,0),Y=(R,0),A=(-r,0),B=(r,0);
+draw(X--Y,blue); dot(X);dot(Y);dot(A);dot(B);dot((0,0));
+label("$X$",X,W); label("$Y$",Y,E); label("$A$",A,SW); label("$B$",B,SE); label("$O$",(0,0),N);
+pair X2=(-12*0.8,-12*0.6)+(0,0);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+With $r=18-R$ this says $R\le3(18-R)$, so $R\le\dfrac{27}{2}$. The value $R=\dfrac{27}{2}$ is attained when $XY$ is a diameter: then $r=\dfrac{9}{2}$, and indeed $XA=AB=BY=9$.
+
+So the largest possible radius of the larger circle is $\boxed{\dfrac{27}{2}\text{ cm}}$; then the smaller circle has radius $\dfrac{9}{2}$ cm and area $\pi\left(\dfrac{9}{2}\right)^2=\dfrac{81\pi}{4}$ cm$^2$.

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3280238_polynomial
+% Stable identity: aops-topic-3280238-q01
+$P\equiv0$ always works; look for nonzero $P$ of degree $n$, $P(x)=px^n+qx^{n-1}+\cdots$ with $p\ne0$.
+
+\textbf{Case $b=d$.} The identity becomes $(c-a)P(x-b)=0$, so: if $a=c$, \emph{every} polynomial works; if $a\ne c$, only $P\equiv0$.
+
+\textbf{Case $b\ne d$.} Compare the coefficients of $x^n$. Since $P(x-b)=px^n+(q-npb)x^{n-1}+\cdots$,
+\[q-npb-ap=q-npd-cp\iff n(b-d)=c-a .\]
+So a nonzero solution needs $n=\dfrac{c-a}{b-d}$ to be a non-negative integer. Put $y=x-b$, $h=b-d$, $\gamma=c-b$ and $\alpha=a-b=\gamma-nh$; the identity reads
+\[(y-\gamma+nh)P(y)=(y-\gamma)P(y+h).\]
+Put $y=\gamma-kh$ for $k=0,1,\dots,n-1$: the left side is $(n-k)h\,P(\gamma-kh)$ and the right side is $-kh\,P(\gamma-(k-1)h)$. For $k=0$ this gives $P(\gamma)=0$, and inductively $P(\gamma-kh)=0$ for $k=0,\dots,n-1$. These are $n$ distinct roots of a degree-$n$ polynomial, so
+\[P(y)=\lambda\prod_{k=0}^{n-1}\left(y-\gamma+kh\right).\]
+Conversely this works: $(y-\gamma)P(y+h)=\lambda\prod_{k=0}^{n}(y-\gamma+kh)=(y-\gamma+nh)P(y)$.
+
+\textbf{Answer.} Returning to the variable of $P$ ($y-\gamma+kh=t+b-c+k(b-d)$ with $t$ the argument):
+\begin{itemize}
+\item if $b=d$ and $a=c$: all polynomials $P$;
+\item if $b=d$ and $a\ne c$: only $P\equiv0$;
+\item if $b\ne d$ and $n=\dfrac{c-a}{b-d}$ is a non-negative integer:
+\[P(t)=\lambda\prod_{k=0}^{n-1}\bigl(t+b-c+k(b-d)\bigr),\qquad\lambda\in\mathbb R\]
+(for $n=0$, i.e. $a=c$, the constants);
+\item otherwise: only $P\equiv0$.
+\end{itemize}
+Example: $a=0$, $b=1$, $c=2$, $d=0$ gives $n=2$ and $P(t)=\lambda(t-1)t$; indeed $x(x-2)(x-1)=(x-2)(x-1)x$.

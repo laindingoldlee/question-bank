@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3893138_minimum_area
+% Stable identity: aops-topic-3893138-q01
+Write $A=(a^2,2a)$ and $B=(b^2,2b)$ with $a,b>0$, $a\ne b$. Since $AO=AC$ and $C\ne O$ is on the $x$-axis, $C$ is the reflection of $O$ in the vertical through $A$: $C=(2a^2,0)$; similarly $D=(2b^2,0)$.
+
+A circle $x^2+y^2+ux+vy+w=0$ through $C$ and $D$ meets the $x$-axis where $x^2+ux+w=(x-2a^2)(x-2b^2)$, so $u=-2(a^2+b^2)$ and $w=4a^2b^2$. It passes through $A$ iff
+\[a^4+4a^2-2(a^2+b^2)a^2+2av+4a^2b^2=0\iff v=\dfrac{a^3-4a-2ab^2}{2},\]
+and through $B$ iff $v=\dfrac{b^3-4b-2a^2b}{2}$. Equating, $(a-b)(a^2+ab+b^2-4+2ab)=0$, so the condition is
+\[a^2+3ab+b^2=4 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return 2*sqrt(x);}
+real s=sqrt(52/15), p=8/15; real a=(s+sqrt(s^2-4p))/2, bb=(s-sqrt(s^2-4p))/2;
+draw(graph(f,0,2.6),blue); draw((-0.2,0)--(3.6,0),Arrow); draw((0,-0.3)--(0,3.5),Arrow);
+pair O=(0,0),A=(a^2,2a),B=(bb^2,2bb),C=(2a^2,0),D=(2bb^2,0);
+draw(O--A--C,gray); draw(O--B--D,gray); filldraw(O--A--B--cycle,lightred+opacity(0.5),red);
+pair[] pts={A,B,C,D}; for(pair z:pts) dot(z);
+label("$O$",O,SW); label("$A$",A,N); label("$B$",B,W); label("$C$",C,S); label("$D$",D,SE); label("$y=2\sqrt x$",(2.6,f(2.6)),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area is $[AOB]=\dfrac{1}{2}\left|a^2\cdot2b-b^2\cdot2a\right|=ab|a-b|$. With $p=ab$ we have $(a+b)^2=4-p$ and $(a-b)^2=4-5p$, so $0<p<\dfrac{4}{5}$ and
+\[[AOB]^2=p^2(4-5p).\]
+On $\left(0,\dfrac{4}{5}\right)$ the function $p^2(4-5p)$ has derivative $8p-15p^2$, zero at $p=\dfrac{8}{15}$, where it is maximal: $[AOB]^2=\dfrac{64}{225}\cdot\dfrac{4}{3}=\dfrac{256}{675}$. Such $a,b$ exist ($a+b=\sqrt{\dfrac{52}{15}}$, $ab=\dfrac{8}{15}$, real and distinct). The maximum area is
+\[\boxed{\dfrac{16\sqrt3}{45}}.\]

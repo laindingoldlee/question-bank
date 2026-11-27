@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3799134_aligned_tangent_circles
+% Stable identity: aops-topic-3799134-q01
+Let the centres be $O_1,O_2,O_3$. Then $AO_2=3r$ and $AO_3=5r$. Let $M$ be the foot of the perpendicular from $O_2$ to line $AD$; it is the midpoint of chord $BC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+path ra(pair Q, pair u, pair v, real s){ return Q+s*unit(u)--Q+s*unit(u)+s*unit(v)--Q+s*unit(v); }
+
+real r=1;
+pair O1=(-2,0), O2=(0,0), O3=(2,0), A=(-3,0);
+real th=asin(1/5); pair u=dir(degrees(th));
+pair D=A+sqrt(24)*u, Mm=A+3*cos(th)*u;
+pair Bp=A+(3*cos(th)-0.8)*u, Cp=A+(3*cos(th)+0.8)*u;
+draw(circle(O1,r)); draw(circle(O2,r)); draw(circle(O3,r));
+draw(A--O3+(1,0),gray);
+draw(A--D,blue+linewidth(0.8));
+draw(O2--Mm,dashed); draw(O3--D,dashed); draw(O2--Bp,dotted);
+draw(ra(Mm,O2-Mm,D-Mm,0.12)); draw(ra(D,O3-D,A-D,0.12));
+dot(A);dot(O1);dot(O2);dot(O3);dot(D);dot(Bp);dot(Cp);dot(Mm);
+label("$A$",A,W); label("$O_1$",O1,S); label("$O_2$",O2,S); label("$O_3$",O3,S);
+label("$D$",D,N); label("$B$",Bp,NW); label("$C$",Cp,N); label("$M$",Mm,N);
+label("$\mathcal{C}_1$",O1+dir(235),SW); label("$\mathcal{C}_2$",O2+dir(250),S); label("$\mathcal{C}_3$",O3+dir(305),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangles $AMO_2$ and $ADO_3$ are right triangles sharing the angle at $A$, so they are similar:
+\[\dfrac{O_2M}{O_3D}=\dfrac{AO_2}{AO_3}=\dfrac{3r}{5r},\qquad O_2M=\dfrac{3r}{5}.\]
+Then $BM=\sqrt{r^2-\dfrac{9r^2}{25}}=\dfrac{4r}{5}$, and
+\[BC=2BM=\boxed{\dfrac{8r}{5}}.\]

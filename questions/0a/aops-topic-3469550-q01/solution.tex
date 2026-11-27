@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3469550_product_of_number_of_binary_ones
+% Stable identity: aops-topic-3469550-q01
+The number of trailing binary zeros of $N$ is the exponent of $2$ in $N$, i.e. $\sum_{k=1}^{200}v_2(s(k))$. Since $200<256$, every $k\le200$ has at most $8$ binary digits, and $s(k)\le7$ (only $255$ has eight ones). So only $s(k)\in\{2,4,6\}$ contribute, with $v_2=1,2,1$:
+\[\text{answer}=n_2+2n_4+n_6,\qquad n_j=\#\{1\le k\le200:\ s(k)=j\}.\]
+Write $200=11001000_2$ and split $0\le k\le200$ by binary prefix:
+\begin{itemize}
+\item $0\le k\le127$ (seven free bits): $\dbinom7j$ numbers with $j$ ones;
+\item $128\le k\le191$ ($10$ followed by six free bits): $\dbinom6{j-1}$;
+\item $192\le k\le199$ ($11000$ followed by three free bits): $\dbinom3{j-2}$;
+\item $k=200$: $s=3$.
+\end{itemize}
+Hence
+\[n_2=21+6+1=28,\qquad n_4=35+20+3=58,\qquad n_6=7+6+0=13,\]
+and the answer is $28+2\cdot58+13=\boxed{157}$.

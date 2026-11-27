@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c3h3815737_i_dont_know_how_to_do
+% Stable identity: aops-topic-3815737-q01
+A vertical line through $P$ is $x=20$, which misses $\Gamma$. Any other line through $P$ is $y=m(x-20)$, i.e.\ $mx-y-20m=0$. It is tangent to $\Gamma$ exactly when its distance from the centre $(0,0)$ equals the radius:
+\[\dfrac{|-20m|}{\sqrt{m^2+1}}=5\iff 400m^2=25(m^2+1)\iff m^2=\dfrac{1}{15}\iff m=\pm\dfrac{1}{\sqrt{15}}=\pm\dfrac{\sqrt{15}}{15}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real r=5; pair O=(0,0),P=(20,0),T1=(1.25,5*sqrt(15)/4),T2=(1.25,-5*sqrt(15)/4);
+draw((-7,0)--(23,0),gray,Arrow); draw((0,-8)--(0,8),gray,Arrow);
+draw(circle(O,r),blue);
+draw(P--(P+1.25*(T1-P)),red); draw(P--(P+1.25*(T2-P)),red);
+draw(O--T1,dashed); draw(O--T2,dashed);
+dot(O); dot(P); dot(T1); dot(T2);
+label("$O$",O,SW); label("$P(20,0)$",P,S); label("$T_1$",T1,N); label("$T_2$",T2,S); label("$5$",(O+T1)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the tangent lines are
+\[\boxed{y=\dfrac{\sqrt{15}}{15}(x-20)\ \text{ and }\ y=-\dfrac{\sqrt{15}}{15}(x-20)},\]
+equivalently $x+\sqrt{15}\,y=20$ and $x-\sqrt{15}\,y=20$. They touch $\Gamma$ at $T_{1,2}=\left(\dfrac{5}{4},\pm\dfrac{5\sqrt{15}}{4}\right)$. Check for $T_1$: $\overrightarrow{OT_1}\cdot\overrightarrow{PT_1}=\dfrac{5}{4}\left(\dfrac{5}{4}-20\right)+\dfrac{75}{16}=\dfrac{25-400+375}{16}=0$, so the radius is perpendicular to the line, and $T_1$ lies on $x+\sqrt{15}\,y=\dfrac{5}{4}+\dfrac{75}{4}=20$.

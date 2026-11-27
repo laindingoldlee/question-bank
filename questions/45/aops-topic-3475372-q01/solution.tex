@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3475372_range_of_complex_number_z
+% Stable identity: aops-topic-3475372-q01
+$\left|z+\dfrac{1}{2}\right|$ is the distance from $z$ to $-\dfrac{1}{2}$, and $z$ ranges over the closed annulus $\dfrac{1}{4}\le|z|\le4$ (shaded below).
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+filldraw(circle((0,0),4),paleblue,gray); filldraw(circle((0,0),0.25),white,gray);
+pair Z=(-0.5,0);
+draw((-5,0)--(5,0),Arrow); draw((0,-4.6)--(0,4.6),Arrow);
+dot(Z); dot((4,0));
+draw(Z--(4,0),red+1);
+label("$-\dfrac{1}{2}$",(-1.4,-0.9)); label("$4$",(4.3,-0.6));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Lower bound.} The distance is at least $0$, and $0$ is attained at $z=-\dfrac{1}{2}$, which is allowed since $\left|-\dfrac{1}{2}\right|=\dfrac{1}{2}\in\left[\dfrac{1}{4},4\right]$.
+
+\textbf{Upper bound.} By the triangle inequality, $\left|z+\dfrac{1}{2}\right|\le|z|+\dfrac{1}{2}\le\dfrac{9}{2}$, with equality at $z=4$.
+
+\textbf{All values in between.} For $0\le v\le\dfrac{7}{2}$ take $z=-\dfrac{1}{2}-v$: then $|z|=\dfrac{1}{2}+v\in\left[\dfrac{1}{2},4\right]$ and $\left|z+\dfrac{1}{2}\right|=v$. For $\dfrac{3}{4}\le v\le\dfrac{9}{2}$ take $z=v-\dfrac{1}{2}$: then $|z|=v-\dfrac{1}{2}\in\left[\dfrac{1}{4},4\right]$ and $\left|z+\dfrac{1}{2}\right|=v$. These two ranges cover $\left[0,\dfrac{9}{2}\right]$.
+
+So the set of values is $\boxed{\left[0,\dfrac{9}{2}\right]}$.

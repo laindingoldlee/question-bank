@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3497791_january_2025_mock_aime_15__very_kawaii_nt_problem
+% Stable identity: aops-topic-3497791-q01
+We have $10006=2\cdot5003$ with $5003$ prime. Since $10007\equiv7\pmod8$, $2$ is a quadratic residue, so $2^{5003}\equiv1$ and the order of $2$ is exactly $5003$ (it is not $1$ or $2$). In particular $2,2^2,\dots,2^{13}$ are distinct and different from $1$.
+
+\emph{Reduction.} Suppose $\langle a\rangle$ has order $m$ and contains $2$, say $2\equiv a^t$ with $1\le t<m$. Then $2^j\equiv a^{jt}$ first appears at the position $p_j\in\{1,\dots,m\}$ with $p_j\equiv jt\pmod m$, so $\sigma(a)$ is the ordering of the fractional parts $\{j\alpha\}$, $j=1,\dots,13$, where $\alpha=\dfrac {t}{m}$. As $\langle a\rangle\supseteq\langle2\rangle$, $m\in\{5003,10006\}$, and $\alpha$ has the form $\dfrac{s}{5003}$ with $1\le s\le5002$ (if $m=10006$, $t$ is even because $2$ is a square). Conversely every such $\alpha$ occurs: for $m=5003$ take $a=2^{u}$ with $us\equiv1\pmod{5003}$; then $a^s=2$. So the attainable $\alpha$ are exactly $\dfrac{s}{5003}$, $1\le s\le5002$; none of them has denominator at most $13$.
+
+\emph{Where the ordering can change.} The order of $\{i\alpha\}$ and $\{j\alpha\}$ ($i<j\le13$) can change only where one of them jumps (at $i\alpha$ or $j\alpha\in\mathbb Z$) or where they are equal ($(j-i)\alpha\in\mathbb Z$). Hence the ordering is constant on each open interval between consecutive terms of the Farey sequence $F_{13}$ (reduced fractions in $[0,1]$ with denominator at most $13$).
+
+\emph{Different intervals give different orderings.} For $2\le j\le13$, $\{j\alpha\}=\{(j-1)\alpha\}+\{\alpha\}-c_j$ with a carry $c_j\in\{0,1\}$, and $c_j=1$ exactly when $\{j\alpha\}<\{(j-1)\alpha\}$. Since $\lfloor\alpha\rfloor=0$, $\lfloor j\alpha\rfloor=c_2+\dots+c_j$. So the ordering determines $\lfloor q\alpha\rfloor$ for every $q\le13$, i.e. for every $q$ the interval $\left[\dfrac {p}{q},\dfrac{p+1}{q}\right)$ containing $\alpha$, and these together determine the Farey interval containing $\alpha$.
+
+\emph{Count.} $F_{13}$ has $1+\displaystyle\sum_{q=1}^{13}\varphi(q)$ terms, so the number of intervals is
+\[\sum_{q=1}^{13}\varphi(q)=1+1+2+2+4+2+6+4+6+4+10+4+12=58 .\]
+Each interval has length at least $\dfrac{1}{13\cdot12}>\dfrac{1}{5003}$, so it contains an attainable $\alpha$. Hence there are $\boxed{58}$ distinct permutations.

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3637660_geometry
+% Stable identity: aops-topic-3637660-q01
+Let the line through $G$ be parallel to $BC$ and meet $AB$, $AC$ at $X$, $Y$, and let $M$ be the midpoint of $BC$. The centroid lies on the median $AM$ with $AG=\dfrac{2}{3}AM$.
+
+Since $XY\parallel BC$, the homothety centred at $A$ that maps line $BC$ to line $XY$ maps $M$ to $G$, so its ratio is $\dfrac{AG}{AM}=\dfrac{2}{3}$; thus $\triangle AXY\sim\triangle ABC$ with ratio $\dfrac{2}{3}$ and
+\[[AXY]=\left(\dfrac{2}{3}\right)^2[ABC]=\dfrac{4}{9}[ABC],\qquad [XBCY]=\dfrac{5}{9}[ABC].\]
+So the two parts are in the ratio $4:5$. The same argument applies to each side. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,4),B=(0,0),C=(6,0); pair G=(A+B+C)/3;
+pair X=A+(2/3)*(B-A), Y=A+(2/3)*(C-A);
+filldraw(A--X--Y--cycle,lightblue,blue); draw(A--B--C--cycle,linewidth(1)); draw(A--(B+C)/2,gray+dashed); dot(G);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$G$",G,NE); label("$X$",X,W); label("$Y$",Y,E); label("$M$",(B+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

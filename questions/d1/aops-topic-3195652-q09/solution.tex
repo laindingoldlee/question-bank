@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3195652_2018_mmaths_mixer_round__math_majors_of_america_tournament_for_high_schools
+% Stable identity: aops-topic-3195652-q09
+Since $\angle A+\angle B=90^\circ$, the lines $AD$ and $BC$ meet at a point $P$ with $\angle APB=90^\circ$, on the same side of $AB$ as the quadrilateral. Let $PA=u_0=40\cos20^\circ$, $PB=v_0=40\sin20^\circ$, $AD=BC=x$, and $u=PD=u_0-x$, $v=PC=v_0-x$ (positive for the convex quadrilateral). Then $CD^2=u^2+v^2=900$ and $u-v=u_0-v_0$.
+
+The area is $[ABP]-[DCP]=\dfrac{1}{2}\left(u_0v_0-uv\right)$. Now
+\[uv=\dfrac{(u^2+v^2)-(u-v)^2}{2}=\dfrac{900-(u_0-v_0)^2}{2},\qquad (u_0-v_0)^2=u_0^2+v_0^2-2u_0v_0=1600-2u_0v_0 .\]
+So $uv=\dfrac{900-1600}{2}+u_0v_0=u_0v_0-350$, and the area is $\dfrac{1}{2}\cdot350=\boxed{175}$.
+
+(In general the area is $400-\dfrac{CD^2}{4}$.)
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(40,0);
+real x=8.1096;
+pair D=A+x*dir(20), C=B+x*dir(110), P=extension(A,D,B,C);
+draw(A--B--C--D--cycle);
+draw(D--P--C,dashed);
+draw(P+2*dir(200)--P+2*dir(200)+2*dir(290)--P+2*dir(290));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,N);
+label("$40$",(20,0),S); label("$30$",(C+D)/2,N);
+label("$20^\circ$",A,8*dir(10)); label("$70^\circ$",B,8*dir(145));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3233951_2022_marble___mock_arml_i__4_2_right_triangles_outside_triangles
+% Stable identity: aops-topic-3233951-q01
+Let $H$ be the foot of the altitude from $C$ to $AB$. We show that $H$ lies on the circle with diameter $DE$.
+
+Since $\angle ADC=\angle AHC=90^\circ$, the points $D$ and $H$ lie on the circle with diameter $AC$, so $\angle DHA=\angle DCA=90^\circ-20^\circ=70^\circ$ (both subtend chord $DA$). Similarly $E$ and $H$ lie on the circle with diameter $BC$, so $\angle EHB=\angle ECB=20^\circ$. As $D$ and $E$ are on the same side of $AB$ as $C$,
+\[\angle DHE=180^\circ-70^\circ-20^\circ=90^\circ,\]
+so $H$ is on the circle with diameter $DE$, i.e. $H$ is one of $X_1,X_2$.
+\begin{asy}
+usepackage("amsmath");
+size(7.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(7,0), C=(44/7,20*sqrt(3)/7);
+pair D=(3.95994,6.39002), Ep=(8.50693,0.80846), H=(44/7,0), X1=(6.18116,0);
+pair M=(D+Ep)/2; real r=abs(D-Ep)/2;
+draw(circle(M,r),heavygreen);
+draw((-0.8,0)--(7.4,0),gray); draw(A--B--C--cycle);
+draw(A--D--C,blue); draw(C--Ep--B,blue); draw(D--Ep,dashed+heavygreen);
+draw(C--H,red); draw(D--H--Ep,dotted);
+dot(A); dot(B); dot(C); dot(D); dot(Ep); dot(H); dot(X1);
+label("$A$",A,SW); label("$B$",B,E); label("$C$",C,NE); label("$D$",D,N); label("$E$",Ep,E);
+label("$H$",H,SE); label("$X_1$",X1,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Every point $X$ of line $AB$ satisfies $CX\ge CH$, so $\min(CX_1,CX_2)=CH$ (in the figure $H=X_2$).
+
+By the law of cosines, $\cos A=\dfrac{7^2+8^2-5^2}{2\cdot7\cdot8}=\dfrac{88}{112}=\dfrac{11}{14}$, so $\sin A=\dfrac{\sqrt{196-121}}{14}=\dfrac{5\sqrt3}{14}$ and
+\[CH=AC\sin A=8\cdot\dfrac{5\sqrt3}{14}=\boxed{\dfrac{20\sqrt3}{7}}.\]

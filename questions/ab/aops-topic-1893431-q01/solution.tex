@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h1893431_trigonometry_and_triangles
+% Stable identity: aops-topic-1893431-q01
+Since $0^\circ<A,B<180^\circ$, $\sin A\sin B>0$, so
+\[\cos A\cos B+\sin A\sin B\sin kC\le\cos A\cos B+\sin A\sin B=\cos(A-B)\le1 .\]
+Equality throughout needs $\sin kC=1$ and $\cos(A-B)=1$, i.e.\ $A=B$ (as $|A-B|<180^\circ$) and $kC=90^\circ$ (the only value in $(0^\circ,360^\circ]$ with sine $1$). Conversely these make the expression $\cos^2A+\sin^2A=1$.
+
+So $C$ is a divisor of $90$, and $A=B=\dfrac{180-C}{2}$ must be an integer, so $C$ is even. The even divisors of $90$ are $2,6,10,18,30,90$, each giving one isosceles triangle. There are $\boxed{6}$ triangles.
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(2,0), C=(1,Tan(75));
+draw(A--B--C--cycle);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+draw(arc(A,0.35,0,75)); draw(arc(B,0.35,105,180)); draw(arc(C,0.6,-105,-75));
+label("$75^\circ$",A+0.6*dir(30),fontsize(8pt)); label("$75^\circ$",B+0.6*dir(150),fontsize(8pt)); label("$30^\circ$",C+1.15*dir(-90),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

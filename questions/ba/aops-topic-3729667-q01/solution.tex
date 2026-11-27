@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3729667_heptagon_irregular
+% Stable identity: aops-topic-3729667-q01
+Walk around the closed path. At each vertex the direction turns through the exterior angle $180^\circ-\theta_i$, where $\theta_i$ is the angle at that point of the star. Each step goes from a vertex to the one four places further on (equivalently, three places back), so as we walk once around the path the direction rotates in total through $3$ full turns: the path winds $3$ times around any point of the small central heptagon, and this winding number does not change when the convex heptagon is deformed. Hence
+\[\sum_{i=1}^7\left(180^\circ-\theta_i\right)=3\cdot360^\circ,\qquad\sum\theta_i=7\cdot180^\circ-1080^\circ=\boxed{180^\circ}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] P={dir(90),dir(140),dir(200),dir(250),dir(300),dir(350),dir(30)};
+string[] L={"$A$","$B$","$C$","$D$","$E$","$F$","$G$"};
+int[] ord={0,4,1,5,2,6,3,0};
+for(int i=0;i<7;++i){draw(P[ord[i]]--P[ord[i+1]],blue+linewidth(0.9)); dot(P[i]); label(L[i],P[i],P[i]);}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For a regular heptagon each point of this star has angle $\dfrac{180^\circ}{7}$, which agrees.

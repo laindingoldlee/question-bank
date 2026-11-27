@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3648001_2024_moaa_gunga_bowl_sets_13___math_open_at_andover
+% Stable identity: aops-topic-3648001-q07
+$ABCD$ is cyclic. The lines meet beyond $A$ and $B$ (see below), and triangles $EAB$ and $ECD$ are similar (common angle at $E$, and $\angle EAB=180^\circ-\angle DAB=\angle BCD$), with ratio $\dfrac{AB}{CD}=\dfrac{3}{4}$:
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(6,0),A=(0.1579,2.9958),D=(5.0769,3.8920); pair Ep=extension(D,A,B,C);
+draw(circle((3,1.3439),3.2873),gray); draw(A--B--C--D--cycle,linewidth(1)); draw(Ep--B,dashed); draw(Ep--A,dashed); filldraw(Ep--A--B--cycle,paleblue+opacity(0.4),blue);
+label("$A$",A,N); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep,W);
+label("$3$",(A+B)/2,E); label("$6$",(B+C)/2,S); label("$4$",(C+D)/2,E); label("$5$",(D+A)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+With $EA=x$, $EB=y$: $EC=y+6$, $ED=x+5$, and
+\[\dfrac {x}{y+6}=\dfrac{3}{4},\qquad\dfrac {y}{x+5}=\dfrac{3}{4}\]
+give $4x=3y+18$, $4y=3x+15$, so $x=\dfrac{117}{7}$, $y=\dfrac{114}{7}$. (Trying $E$ beyond $D$ and $C$ instead leads to negative lengths.) The perimeter is $3+\dfrac{231}{7}=\boxed{36}$.

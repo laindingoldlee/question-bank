@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3213563_2021_treemath_mock_aime_14_1___100_through_2_operations
+% Stable identity: aops-topic-3213563-q01
+For each $n$ let $w(n)$ be the number of move sequences from $1$ to $n$ and $s(n)$ the total number of swaps in them. A swap $\overline{ba}\to\overline{ab}$ requires $a>b\ge1$. So a number $\overline{ab}$ with $a>b\ge1$ is reached from $\overline{ab}-1$ or by a swap from $\overline{ba}$, and every other number only from $n-1$:
+\[w(\overline{ab})=w(\overline{ab}-1)+w(\overline{ba}),\qquad s(\overline{ab})=s(\overline{ab}-1)+s(\overline{ba})+w(\overline{ba}).\]
+Consider the decade $10d,\dots,10d+9$. Swaps land on $10d+b$ only for $1\le b\le d-1$, so $w$ and $s$ are constant on $10d+(d-1),\dots,10d+9$; call these final values $E_d$, $T_d$. A swap source $\overline{bd}$ with $b<d$ lies in decade $b$ at a position $d\ge b+1>b-1$, so $w(\overline{bd})=E_b$ and $s(\overline{bd})=T_b$. Hence, with $E_1=1$, $T_1=0$ (the numbers $1$ to $19$ are reached in one way, without swaps),
+\[E_d=E_{d-1}+\sum_{b=1}^{d-1}E_b,\qquad T_d=T_{d-1}+\sum_{b=1}^{d-1}\left(T_b+E_b\right).\]
+This gives
+\[\begin{array}{c|ccccccccc}
+d&1&2&3&4&5&6&7&8&9\\\hline
+E_d&1&2&5&13&34&89&233&610&1597\\
+T_d&0&1&5&19&65&210&654&1985&5911
+\end{array}\]
+Finally $100$ is reached only from $99$, so $N=T_9=5911$ and the remainder is $\boxed{911}$. (There are $E_9=1597$ sequences in all.)

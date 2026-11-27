@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3890952_amsp_admission_test_2008_c6_difference_of_areas_in_a_semicircle
+% Stable identity: aops-topic-3890952-q01
+Let $d=AB$. Angles $AMB$ and $ANB$ are right (Thales). Since $AN-BN>AM-BM$, $N$ is nearer to $B$, so the points are in the order $A,M,N,B$ on the semicircle and the chords $AN$, $BM$ do meet at $P$ inside both triangles $ABM$ and $ABN$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(-6.5,0), B=(6.5,0), O=(0,0);
+pair[] XN=intersectionpoints(circle(A,12),circle(B,5)); pair Nn=(XN[0].y>0)?XN[0]:XN[1];
+real am=(3+sqrt(329))/2, bm=am-3;
+pair[] XM=intersectionpoints(circle(A,am),circle(B,bm)); pair M=(XM[0].y>0)?XM[0]:XM[1];
+pair P=extension(A,Nn,B,M);
+fill(A--M--P--cycle,paleblue); fill(B--Nn--P--cycle,palered);
+draw(arc(O,6.5,0,180),gray); draw(A--B,gray);
+draw(A--M--B,black); draw(A--Nn--B,black);
+dot(A);dot(B);dot(M);dot(Nn);dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$M$",M,N); label("$N$",Nn,NE); label("$P$",P,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $[AMP]=[ABM]-[ABP]$ and $[BNP]=[ABN]-[ABP]$, so $[AMP]-[BNP]=[ABM]-[ABN]$.
+
+From $AM^2+BM^2=d^2$ and $(AM-BM)^2=9$: $2\,AM\cdot BM=d^2-9$, so $[ABM]=\dfrac{AM\cdot BM}{2}=\dfrac{d^2-9}{4}$. Likewise $[ABN]=\dfrac{d^2-49}{4}$. Therefore
+\[[AMP]-[BNP]=\dfrac{(d^2-9)-(d^2-49)}{4}=\boxed{10},\]
+independent of the size of the semicircle.

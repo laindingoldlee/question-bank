@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3686521_2025_el_salvador_correspondence__qualifying_nmo_xxv
+% Stable identity: aops-topic-3686521-q05
+Since $\angle AED=\angle AFD=90^\circ$, the points $E$ and $F$ lie on the circle with diameter $AD$, whose centre is $G$. So $GE=GF$, and the central angle is twice the inscribed angle at $A$: $\angle EGF=2\angle EAF=120^\circ$ (it is $2\cdot60^\circ$ whether or not the feet lie on the sides, since the inscribed angle at $A$ subtending $EF$ is $60^\circ$ or $120^\circ$, and in the latter case the central angle on the other arc is $360^\circ-240^\circ=120^\circ$).
+
+The line through $E$ perpendicular to $GF$ and the line through $F$ perpendicular to $GE$ are two altitudes of triangle $GEF$, so $H$ is its orthocentre.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,0),C=4*dir(60);
+pair D=(B+C)/2,G=D/2; pair u=dir(60);
+pair F=(D.x,0),Ep=dot(D,u)*u;
+pair H=extension(Ep,Ep+rotate(90)*(F-G),F,F+rotate(90)*(Ep-G));
+draw(A--B--C--cycle,linewidth(1)); draw(A--D,gray); draw(D--Ep,dashed); draw(D--F,dashed);
+draw(circle(G,abs(D-G)),gray+dotted);
+draw(G--Ep); draw(G--F); draw(Ep--F--H--cycle,red+linewidth(1));
+dot(D); dot(G);
+label("$A$",A,NW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,NE); label("$G$",G,N);
+label("$E$",Ep,NW); label("$F$",F,S); label("$H$",H,SE); label("$60^\circ$",A,(3.2,1.0),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $GEF$ is isosceles with apex angle $120^\circ$, so it is symmetric about the bisector of angle $EGF$, and its orthocentre $H$ lies on this axis; hence $HE=HF$. The altitude from $E$ is perpendicular to $GF$, and $\angle GFE=30^\circ$; so this altitude makes an angle $90^\circ-30^\circ=60^\circ$ with $EF$. Hence $\angle HEF=60^\circ$, and by symmetry $\angle HFE=60^\circ$. So triangle $EHF$ has two angles of $60^\circ$ and is equilateral. $\blacksquare$

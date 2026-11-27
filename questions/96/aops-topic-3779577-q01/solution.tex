@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3779577_median_and_angle_bisectors_in_abc__find_efdp
+% Stable identity: aops-topic-3779577-q01
+By the angle bisector theorem in triangles $ABD$ and $CBD$,
+\[\dfrac{AE}{EB}=\dfrac{DA}{DB},\qquad\dfrac{CF}{FB}=\dfrac{DC}{DB}=\dfrac{DA}{DB},\]
+because $DA=DC$. Hence $\dfrac{AE}{EB}=\dfrac{CF}{FB}$ and $EF\parallel AC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), C=(8,0), B=(2.5,5), D=(A+C)/2;
+real t=abs(A-D)/(abs(A-D)+abs(B-D));
+pair Ep=A+t*(B-A), F=C+t*(B-C);
+pair P=extension(Ep,F,B,D);
+draw(A--B--C--cycle,linewidth(0.8)); draw(B--D); draw(D--Ep,blue); draw(D--F,blue); draw(Ep--F,red);
+draw(D+0.35*unit(Ep-D)--D+0.35*unit(Ep-D)+0.35*unit(F-D)--D+0.35*unit(F-D));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(P);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,W); label("$F$",F,E); label("$P$",P,dir(60));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The homothety with centre $B$ taking $AC$ to $EF$ takes the midpoint $D$ of $AC$ to the point where $BD$ meets $EF$, so $P$ is the midpoint of $EF$. Also
+\[\angle EDF=\dfrac{1}{2}\angle ADB+\dfrac{1}{2}\angle BDC=\dfrac{1}{2}\cdot180^\circ=90^\circ .\]
+In the right triangle $EDF$, the median to the hypotenuse is half the hypotenuse: $DP=\dfrac{EF}{2}$. Therefore $\dfrac{EF}{DP}=\boxed{2}$.

@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3502914_intriguing_optimization_and_divisibility_problem
+% Stable identity: aops-topic-3502914-q01
+We need $v_3(P_m)\ge33$ and $v_{11}(P_m)\ge33$.
+
+\textbf{The prime $11$.} Modulo $11$, $19\equiv8$ and $92\equiv4$, so $19^k+92^k\equiv4^k\left(2^k+1\right)$. The order of $2$ modulo $11$ is $10$ and $2^5\equiv-1$, so $11\mid19^k+92^k$ iff $2^k\equiv-1$ iff $k\equiv5\pmod{10}$. For such $k$ write $k=5j$ with $j$ odd, and let $x=19^5$, $y=92^5$. Then $11\mid x+y$ and $11\nmid xy$, so by the lifting-the-exponent lemma $v_{11}\left(x^j+y^j\right)=v_{11}(x+y)+v_{11}(j)$. Now $19^5+92^5=6593291331=121\cdot54490011$ and $11\nmid54490011$, so $v_{11}(x+y)=2$. Hence
+\[v_{11}\left(19^k+92^k\right)=\begin{cases}2+v_{11}\left(\dfrac {k}{5}\right)&k\equiv5\pmod{10},\\0&\text{otherwise.}\end{cases}\]
+The values $k=5,15,25,\dots$ contribute $2$ each, except $k=55$ (where $\dfrac {k}{5}=11$) which contributes $3$; the next extra factor is at $k=605$. After $k=5,15,\dots,145$ (fifteen terms, one of them $55$) we have $31$; the term $k=155$ brings the total to $33$. So $v_{11}(P_m)\ge33$ iff $m\ge155$.
+
+\textbf{The prime $3$.} Modulo $3$, $19\equiv1$ and $92\equiv-1$, so $3\mid19^k+92^k$ iff $k$ is odd, and then by LTE $v_3\left(19^k+92^k\right)=v_3(111)+v_3(k)=1+v_3(k)$. Already the $78$ odd $k\le155$ give $v_3(P_{155})\ge78\ge33$.
+
+Therefore the least $m$ is $\boxed{155}$.
+
+(The approach in the post is right in outline, but two details are off: $9\mid19^k+92^k$ exactly when $k$ is an odd multiple of $3$, not when $k\equiv1\pmod 6$; and counting $2$ factors of $11$ from each $k\equiv5\pmod{10}$ while forgetting the extra factor at $k=55$ leads to $165$ instead of $155$.)

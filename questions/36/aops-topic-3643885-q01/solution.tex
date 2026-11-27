@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3643885_2024_cubrmc_team_10_moving_vertices_of_a_regular_n1gon
+% Stable identity: aops-topic-3643885-q01
+Identify the plane with $\mathbb C$, put $N=n+1=2025$, $\omega=e^{\dfrac{2\pi i}{N}}$ and $A_m=\omega^m$ initially.
+
+\textbf{A linear recurrence.} Let $s_k$ be the position assigned at second $k$, and set $s_{m-N}=A_m$ for $1\le m\le n$ (the initial positions, thought of as assigned at times $-n,\ldots,-1$). At second $k$ the point $A_{k+i}$ ($1\le i\le n$) was last moved at time $k+i-N$, so
+\[s_k=\sum_{i=1}^{n}w_i\,s_{k+i-N}=\sum_{j=1}^{n}a_j\,s_{k-j},\qquad a_j=w_{N-j}.\]
+\textbf{An invariant.} Let $c_j=a_j+a_{j+1}+\cdots+a_n$ (so $c_1=1$) and $\Phi_k=\sum_{j=1}^{n}c_js_{k-j}$. Then
+\[\Phi_{k+1}=c_1s_k+\sum_{j=1}^{n-1}c_{j+1}s_{k-j}=\sum_{j=1}^{n}(a_j+c_{j+1})s_{k-j}=\Phi_k\quad(c_{n+1}=0).\]
+\textbf{Convergence.} The characteristic polynomial is $x^n-\sum a_jx^{n-j}$. If $|x|\ge1$, then $\left|\sum a_jx^{n-j}\right|\le\sum a_j|x|^{n-j}\le|x|^{n-1}<|x|^n$ unless $|x|=1$ and all $x^{n-j}$ point in the same direction, which forces $x=1$. So $1$ is the only root with $|x|\ge1$, and it is simple (the derivative at $1$ is $n-\sum(n-j)a_j>0$). Hence $s_k$ converges to some $L$, every point tends to $L$, and $d=|L|$. Letting $k\to\infty$ in the invariant,
+\[L\sum_{j=1}^{n}c_j=\Phi_0=\sum_{j=1}^{n}c_j\,s_{-j}.\]
+\textbf{Computing.} $c_j=\sum_{m=1}^{N-j}w_m=\dfrac{2^{N-j}-1}{2^n-1}$ and $s_{-j}=A_{N-j}$, so with $m=N-j$,
+\[\Phi_0=\dfrac{1}{2^n-1}\sum_{m=1}^{n}(2^m-1)\omega^m,\qquad\sum_jc_j=\dfrac{1}{2^n-1}\sum_{m=1}^{n}(2^m-1)=\dfrac{2^N-N-1}{2^n-1}.\]
+Since $\sum_{m=1}^{n}\omega^m=-1$ and $\sum_{m=1}^{n}(2\omega)^m=\dfrac{(2\omega)^N-1}{2\omega-1}-1=\dfrac{2^N-1}{2\omega-1}-1$,
+\[\sum_{m=1}^{n}(2^m-1)\omega^m=\dfrac{2^N-1}{2\omega-1},\qquad L=\dfrac{2^N-1}{(2\omega-1)(2^N-N-1)}.\]
+Finally $|2\omega-1|^2=5-4\cos\dfrac{2\pi}{N}$, so
+\[d^{-1}=\dfrac{2^{2025}-2026}{2^{2025}-1}\sqrt{5-4\cos\dfrac{2\pi}{2025}}.\]

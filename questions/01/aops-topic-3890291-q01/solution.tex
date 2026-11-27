@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3890291_amsp_admission_test_2006_a9_inscribed_equilateral
+% Stable identity: aops-topic-3890291-q01
+\emph{The ratio.} $\angle BPA=\angle BCA=60^\circ$ and $\angle APC=\angle ABC=60^\circ$ (inscribed angles), so $PD$ bisects the angle $BPC=120^\circ$. By the angle bisector theorem in triangle $BPC$,
+\[\dfrac{BD}{DC}=\dfrac{BP}{CP}=\dfrac{21}{28}=\boxed{\dfrac{3}{4}}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); pair A=dir(90), B=dir(210), C=dir(330), P=dir(260.57);
+pair D=extension(A,P,B,C);
+draw(unitcircle,gray); draw(A--B--C--cycle,black+1); draw(A--P,blue); draw(B--P--C,red);
+dot(A);dot(B);dot(C);dot(P);dot(D);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$P$",P,S); label("$D$",D,NE);
+label("$21$",(B+P)/2,SW); label("$28$",(C+P)/2,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{The length.} Split triangle $BPC$ by $PD$ into two triangles with $60^\circ$ angles at $P$:
+\[\dfrac{1}{2}\cdot21\cdot28\sin120^\circ=\dfrac{1}{2}\cdot21\cdot PD\sin60^\circ+\dfrac{1}{2}\cdot28\cdot PD\sin60^\circ .\]
+As $\sin120^\circ=\sin60^\circ$, this gives $588=49\,PD$, so $PD=\boxed{12}$.

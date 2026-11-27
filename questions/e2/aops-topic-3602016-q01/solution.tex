@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3602016_original_expected_value_geom_problem
+% Stable identity: aops-topic-3602016-q01
+Place the centre $O$ of $\omega$ at the origin and use vectors. For a triangle inscribed in a circle centred at the origin, the orthocentre is the sum of the vertex vectors: $H=A+B+C$ (Sylvester's relation; e.g. $(H-A)\cdot(B-C)=(B+C)\cdot(B-C)=|B|^2-|C|^2=0$, and similarly for the other altitudes). So $H=A+B+C$, $H'=D+B+C$, and
+\[HH'=|A-D|.\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=dir(100), B=dir(205), C=dir(-20), D=dir(-75);
+pair H=A+B+C, H2=D+B+C;
+draw(unitcircle); draw(A--B--C--cycle); draw(D--B,gray); draw(D--C,gray);
+draw(A--D,blue); draw(H--H2,red+linewidth(1)); draw(A--H,dashed+gray); draw(D--H2,dashed+gray);
+dot(O);dot(A);dot(B);dot(C);dot(D);dot(H,red);dot(H2,red);
+label("$O$",O,E); label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$D$",D,SW);
+label("$H$",H,NW,red); label("$H'$",H2,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(So $ADH'H$ is a parallelogram.) Therefore
+\[\mathbb E\left[HH'^2\right]=\mathbb E\left[|A|^2+|D|^2-2A\cdot D\right]=256+256-2A\cdot\mathbb E[D]=512,\]
+since $D$ is uniform on the circle and so $\mathbb E[D]=O$. The answer is $\boxed{512}$. (Degenerate choices with coinciding points have probability $0$.)

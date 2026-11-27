@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3644905_ioqm_2025_p23
+% Stable identity: aops-topic-3644905-q01
+Since $\angle DCN=90^\circ$ and $C,D,M,N$ are concyclic with $N\ne C$, $DN$ is a diameter, so $\angle DMN=90^\circ$. Thus triangle $DMN$ is a right isosceles triangle ($MD=MN$).
+
+Then $\angle AMD+\angle BMN=90^\circ=\angle AMD+\angle ADM$, so $\angle ADM=\angle BMN$; with $MD=NM$ and the right angles at $A$ and $B$, triangles $DAM$ and $MBN$ are congruent. Hence $MB=DA=BC$.
+
+Let $BC=h$ and $AB=CD=w$. Then $MB=h$ and $MC^2=MB^2+BC^2=2h^2$. The condition $MC=CD$ gives $w^2=2h^2$, so $\left(\dfrac{AB}{BC}\right)^2=2=\dfrac{2}{1}$ and $m+n=\boxed{3}$.
+
+(The condition $N\ne C$ excludes the degenerate solution $N=C$ with triangle $MCD$ equilateral, which would give $\dfrac{4}{3}$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real h=2, w=2*sqrt(2), m=w-h;
+pair A=(0,0), B=(w,0), C=(w,h), D=(0,h), M=(m,0), N=(w,m);
+draw(A--B--C--D--cycle);
+draw(D--M--N); draw(M--C,dashed);
+pair O=(D+N)/2; draw(circle(O,abs(D-O)),gray);
+draw(M+0.2*dir(M--D)--M+0.2*dir(M--D)+0.2*dir(M--N)--M+0.2*dir(M--N));
+dot(M); dot(N);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$M$",M,S); label("$N$",N,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

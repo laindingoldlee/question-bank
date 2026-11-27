@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3644433_farml_2024__team_event_10_problems
+% Stable identity: aops-topic-3644433-q08
+Let $AE=e$, $BF=f$, $AG=g$, $BH=k$. Parallel segments have the same length $L=\sqrt{40^2+\delta^2}$, where $\delta=f-e=k-g$. Then $g-e=k-f=:\dfrac {u}{2}$, the middle quadrilateral is a parallelogram of area $40\cdot\dfrac {u}{2}=20u$, and the perimeters are
+\[40+e+f+L,\qquad u+2L,\qquad 40+(90-g)+(90-k)+L .\]
+Their sum is $260+4L$, so each equals $\dfrac{260+4L}{3}$, and $u+2L=\dfrac{260+4L}{3}$ gives $u=\dfrac{260-2L}{3}$, area $20u=\dfrac{20(260-2L)}{3}$.
+
+The first perimeter gives $e+f=\dfrac{140+L}{3}$; with $f-e=\pm\sqrt{L^2-1600}$, $e,f\ge0$ needs $\sqrt{L^2-1600}\le\dfrac{140+L}{3}$, i.e. $L^2-35L-4250\le0$, i.e. $L\le85$; by symmetry the same bound comes from the top piece. At $L=85$ the outer pieces degenerate ($E=A$ and $H=C$), so non-degeneracy needs $40\le L<85$, giving area in $(600,1200]$, and every value in this range occurs (the area is continuous in $L$). The least integer value is $\boxed{601}$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(40,0),C=(40,90),D=(0,90);
+real L=60, dl=sqrt(L^2-1600), e=((140+L)/3-dl)/2, u=(260-2*L)/3;
+pair Ep=(0,e),F=(40,e+dl),G=(0,e+u/2),H=(40,e+dl+u/2);
+draw(A--B--C--D--cycle); fill(Ep--F--H--G--cycle,lightgray); draw(Ep--F,blue); draw(G--H,blue);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$E$",Ep,W); label("$F$",F,E); label("$G$",G,W); label("$H$",H,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

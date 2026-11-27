@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3793103_cyclic_quadrilateral_construction
+% Stable identity: aops-topic-3793103-q01
+Label the vertices $V_1V_2V_3V_4$ with $V_1V_2=50$, $V_2V_3=78$, $V_3V_4=104$, $V_4V_1=120$. Since $50^2+120^2=130^2=78^2+104^2$, the triangles $V_2V_1V_4$ and $V_2V_3V_4$ both have a right angle opposite $V_2V_4=130$; so $V_2V_4$ is a diameter and $R=65$. (The quadrilateral with these sides and this diagonal is cyclic, and it is the unique cyclic quadrilateral with these sides.)
+
+A chord of length $L$ is at distance $d=\sqrt{R^2-\dfrac{L^2}{4}}$ from the centre: $d=60,52,39,25$ for $L=50,78,104,120$. A square of side $s$ standing on a chord, on the side away from the centre, has its outer vertices on the circle when
+\[\left(\dfrac {s}{2}\right)^2+(d+s)^2=R^2,\]
+by symmetry about the perpendicular bisector of the chord. The square lies in the circular segment, hence outside the quadrilateral. The solution $s$ decreases as $d$ increases, so the largest square stands on the side $120$ with $d=25$:
+\[\dfrac{5}{4}s^2+50s+625=4225\ \Longrightarrow\ s^2+40s-2880=0\ \Longrightarrow\ s=-20+4\sqrt{205}.\]
+(Its base $s\approx37.3$ fits on the side of length $120$.) Then
+\[s^2=400+3280-160\sqrt{205}=160\left(23-\sqrt{205}\right),\]
+with $205=5\cdot41$ squarefree, so $a+b+c=160+23+205=\boxed{388}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real R=65; pair V2=(-65,0),V4=(65,0),V1=(-65+250/13,600/13),V3=(-65+234/5,-312/5);
+draw(circle((0,0),R)); draw(V1--V2--V3--V4--cycle,linewidth(0.9)); draw(V2--V4,dashed);
+pair Mi=(V1+V4)/2, n=unit(Mi), t=unit(V4-V1); real s=-20+4*sqrt(205);
+pair P1=Mi-s/2*t,P2=Mi+s/2*t,P3=P2+s*n,P4=P1+s*n;
+filldraw(P1--P2--P3--P4--cycle,paleblue,blue); draw((0,0)--Mi,red); dot((0,0)); dot(Mi);
+label("$O$",(0,0),S); label("$25$",0.5*Mi,E,red);
+label("$50$",(V1+V2)/2,NW); label("$78$",(V2+V3)/2,SW); label("$104$",(V3+V4)/2,SE); label("$120$",V4+0.3*(V1-V4),S);
+label("$s$",(P1+P4)/2,NW,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

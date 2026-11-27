@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3862349_2026_lynbrook_math_open_online_p7
+% Stable identity: aops-topic-3862349-q07
+Let $R$ be the circumradius, $\beta=\angle B$, $\gamma=\angle C$, so $\beta+\gamma=120^\circ$, and $AC<AB$ gives $\beta<\gamma$. The vertices of the inscribed equilateral triangle are $120^\circ$ of arc apart. Going around the circle from $A$ through $C$: arc $AC=2\beta<120^\circ$, so the order is $A,C,Y,B,X$ with arcs $CY=120^\circ-2\beta$, $YB=2\beta$, $BX=120^\circ-2\beta$, and arc $XC$ (through $A$) $=120^\circ+2\beta$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real c=sqrt(202), bb=sqrt(6);
+pair A=(0,0), B=(c,0), C=bb*dir(60);
+pair O=(c/2,(2*bb-c)/(2*sqrt(3)));
+pair X=rotate(120,O)*A, Y=rotate(-120,O)*A;
+draw(circle(O,abs(A-O)),gray);
+draw(A--B--C--cycle,linewidth(0.7));
+draw(A--X--Y--cycle,blue);
+filldraw(B--Y--C--X--cycle,red+opacity(0.15),red+linewidth(0.8));
+dot(A);dot(B);dot(C);dot(X);dot(Y);dot(O,gray);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,N); label("$X$",X,dir(X-O)); label("$Y$",Y,dir(Y-O)); label("$O$",O,S,gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area of an inscribed polygon is $\dfrac{R^2}{2}\sum\sin(\text{central angles})$:
+\[[BYCX]=\dfrac{R^2}{2}\left[\sin2\beta+2\sin(120^\circ-2\beta)+\sin(120^\circ+2\beta)\right]=\dfrac{3R^2}{4}\left(\sin2\beta+\sqrt3\cos2\beta\right)=\dfrac{3R^2}{2}\sin(2\beta+60^\circ).\]
+Since $2\beta+60^\circ=180^\circ-(\gamma-\beta)$, this is $\dfrac{3R^2}{2}\sin(\gamma-\beta)$. On the other hand
+\[AB^2-AC^2=4R^2(\sin^2\gamma-\sin^2\beta)=4R^2\sin(\gamma-\beta)\sin(\gamma+\beta)=2\sqrt3R^2\sin(\gamma-\beta).\]
+Therefore
+\[[BYCX]=\dfrac{\sqrt3}{4}\left(AB^2-AC^2\right)=\dfrac{\sqrt3}{4}(202-6)=49\sqrt3,\]
+and $m+n=49+3=\boxed{52}$.

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3668514_angle_chasing
+% Stable identity: aops-topic-3668514-q01
+In triangle $BEC$, $\angle BEC=180^\circ-70^\circ=110^\circ$, so $\angle C=180^\circ-110^\circ-30^\circ=40^\circ$. Let $x=\angle BAC$; then $\angle ABE=110^\circ-x$. The law of sines in triangles $ABE$ and $BEC$ gives
+\[AE=\dfrac{BE\sin(110^\circ-x)}{\sin x},\qquad BC=\dfrac{BE\sin110^\circ}{\sin40^\circ},\]
+so $AE=BC$ means $\dfrac{\sin(110^\circ-x)}{\sin x}=\dfrac{\sin70^\circ}{\sin40^\circ}$. The left side equals $\sin110^\circ\cot x-\cos110^\circ$, which is strictly decreasing on $(0^\circ,110^\circ)$, so there is at most one solution; and $x=40^\circ$ works, since $\sin70^\circ$ appears on both sides. Hence $\angle BAC=\boxed{40^\circ}$.
+
+Geometrically: then triangle $ABC$ has $\angle A=\angle C=40^\circ$, so $BA=BC=AE$, and triangle $ABE$ is isosceles with $\angle ABE=\angle AEB=70^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), C=(2*cos(radians(40))*1,0); pair B=(C.x/2, C.x/2*tan(radians(40)));
+real s=length(B-A); pair Ep=(s,0);
+draw(A--B--C--cycle); draw(B--Ep,blue);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$E$",Ep,S);
+label("$70^\circ$",Ep+0.17*dir(150),fontsize(8pt)); label("$30^\circ$",B+0.28*dir(-62),fontsize(8pt)); label("$40^\circ$",A+0.25*dir(14),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

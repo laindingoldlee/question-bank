@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3684135_concyclic__2023_kazakstan_juniors_finals_8th_p2
+% Stable identity: aops-topic-3684135-q01
+Let $D$ be the foot of the altitude from $A$ and $H$ the orthocentre. Let $\omega$ be the circle $BEN$ and $\Gamma$ the circle through $A$, $D$, $M$. (If $D=M$, i.e. $AB=AC$, take for $\Gamma$ the circle through $A$ tangent to $BC$ at $M$; everything below goes through.) We show that the line $CF$ is the radical axis of $\omega$ and $\Gamma$.
+
+\textbf{Power of $C$.} The line $CA$ meets $\omega$ at $E$ and $N$, and the line $CB$ meets $\Gamma$ at $D$ and $M$. In the acute triangle all these points lie on the sides, so
+\[\operatorname{pow}_\omega(C)=CE\cdot CN=a\cos C\cdot\dfrac {b}{2},\qquad \operatorname{pow}_\Gamma(C)=CD\cdot CM=b\cos C\cdot\dfrac {a}{2},\]
+which are equal.
+
+\textbf{Power of $H$.} The line $BE$ through $H$ meets $\omega$ at $B$ and $E$, and the line $AD$ through $H$ meets $\Gamma$ at $A$ and $D$, with $H$ inside both segments. So $\operatorname{pow}_\omega(H)=-HB\cdot HE$ and $\operatorname{pow}_\Gamma(H)=-HA\cdot HD$. These are equal because $A,B,D,E$ lie on the circle with diameter $AB$ (right angles at $D$ and $E$), so $HA\cdot HD=HB\cdot HE$ by the intersecting chords theorem.
+
+The circles are different ($\Gamma$ meets line $BC$ only at $D$ and $M$, both different from $B$, while $\omega$ passes through $B$), so the points of equal power form a line, their radical axis. It contains $C$ and $H$, hence it is the line $CH=CF$.
+
+Finally $X$ and $Y$ lie on $\omega$ and on $CF$, so their power with respect to $\omega$ is $0$, hence also their power with respect to $\Gamma$ is $0$: $X,Y\in\Gamma$. So $A$, $M$, $X$, $Y$ (and $D$) lie on the circle $\Gamma$. $\blacksquare$
+
+(The hypothesis $BA\neq BC$ ensures $E\neq N$, so that the circle $BEN$ exists.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.4), B=(0,0), C=(5,0);
+pair ft(pair X, pair U, pair V){ return U+dot(X-U,V-U)/dot(V-U,V-U)*(V-U); }
+pair cc(pair P, pair Q, pair R){ return extension((P+Q)/2,(P+Q)/2+rotate(90)*(Q-P),(Q+R)/2,(Q+R)/2+rotate(90)*(R-Q)); }
+pair Ep=ft(B,A,C), F=ft(C,A,B), D=ft(A,B,C), M=(B+C)/2, Nn=(C+A)/2;
+pair O1=cc(B,Ep,Nn), O2=cc(A,D,M);
+path w=circle(O1,abs(O1-B)), g=circle(O2,abs(O2-A));
+pair[] I=intersectionpoints(w,(C+3*(F-C))--(C-0.5*(F-C)));
+draw(A--B--C--cycle);
+draw(B--Ep,gray); draw(C--(C+1.6*(F-C)),gray); draw(A--D,gray);
+draw(w,blue); draw(g,red);
+dot(A);dot(B);dot(C);dot(Ep);dot(F);dot(D);dot(M);dot(Nn);
+for(pair p: I) dot(p,red);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$E$",Ep,NE); label("$F$",F,SE); label("$D$",D,S); label("$M$",M,S); label("$N$",Nn,NE);
+if(I.length>1){ label("$X$",I[0],NW); label("$Y$",I[1],NW); }
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

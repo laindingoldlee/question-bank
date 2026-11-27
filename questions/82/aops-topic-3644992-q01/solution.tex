@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3644992_2025_gim_tiebreaker_round_girls_in_math_at_yale
+% Stable identity: aops-topic-3644992-q01
+Unfold the reflections: the beam becomes the straight ray $t(65,63,91)$ (the direction $\left(\dfrac{5}{7},\dfrac{9}{13},1\right)$ scaled by $91$) through a grid of unit cubes. It reaches a lattice point (a vertex) first at $t=1$, the point $(65,63,91)$, because $\gcd(65,63,91)=1$.
+
+Before that it crosses $64$ planes $x=\text{integer}$, $62$ planes $y=\text{integer}$ and $90$ planes $z=\text{integer}$. A crossing of two planes at once is a hit on an edge, which counts as one reflection. Simultaneous $x$ and $z$ crossings happen at $t=\dfrac {k}{13}$, $k=1,\ldots,12$ (as $\gcd(65,91)=13$); $y$ and $z$ at $t=\dfrac {k}{7}$, $k=1,\ldots,6$ ($\gcd(63,91)=7$); $x$ and $y$ never ($\gcd(65,63)=1$), and never all three. So the number of reflections is
+\[64+62+90-12-6=\boxed{198}.\]
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair pr(triple p){ return (p.x+0.45*p.y, p.z+0.3*p.y); }
+triple[] V={(0,0,0),(1,0,0),(1,1,0),(0,1,0),(0,0,1),(1,0,1),(1,1,1),(0,1,1)};
+int[][] Ed={{0,1},{1,2},{2,3},{3,0},{4,5},{5,6},{6,7},{7,4},{0,4},{1,5},{2,6},{3,7}};
+for(int[] e: Ed) draw(pr(V[e[0]])--pr(V[e[1]]),gray);
+pair O=pr((0,0,0)), H=pr((5/7,9/13,1));
+draw(O--H,blue,Arrow(5)); dot(O); dot(H);
+label("$O$",O,SW); label("$\left(\dfrac{5}{7},\dfrac{9}{13},1\right)$",H,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

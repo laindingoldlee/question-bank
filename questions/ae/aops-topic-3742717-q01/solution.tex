@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3742717_perimeter_of_def_2016_omk_muda_b1_malaysia_intermediate
+% Stable identity: aops-topic-3742717-q01
+Let $AD=BC=h$. Since $\angle DEF=90^\circ$, $\angle AED+\angle BEF=90^\circ=\angle AED+\angle ADE$, so $\angle ADE=\angle BEF$ and the right triangles $DAE$ and $EBF$ are similar:
+\[\dfrac{AD}{AE}=\dfrac{EB}{BF}\ \Rightarrow\ BF=\dfrac{15\cdot48}{h}=\dfrac{720}{h} .\]
+Then $h=BF+FC=\dfrac{720}{h}+16$, so $h^2-16h-720=0$, $(h-36)(h+20)=0$, $h=36$ and $BF=20$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(63,0),C=(63,36),D=(0,36),Ep=(15,0),F=(63,20);
+draw(A--B--C--D--cycle,linewidth(1)); fill(D--Ep--F--cycle,rgb(0.8,0.88,1)); draw(D--Ep--F--cycle,blue+linewidth(1));
+pair u=unit(D-Ep),v=unit(F-Ep); draw(Ep+3u--Ep+3u+3v--Ep+3v);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,S);label("$F$",F,E);
+label("$15$",(7.5,0),S);label("$48$",(39,0),S);label("$16$",(63,28),E);label("$20$",(63,10),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Now $DE=\sqrt{36^2+15^2}=39$, $EF=\sqrt{48^2+20^2}=52$, $DF=\sqrt{63^2+16^2}=65$ (check: $39^2+52^2=65^2$). The perimeter is $39+52+65=\boxed{156}$.

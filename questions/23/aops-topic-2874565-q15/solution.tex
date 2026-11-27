@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2874565_2022_smt_team_round__stanford_math_tournament
+% Stable identity: aops-topic-2874565-q15
+Put the origin at $G$ and write $a,b,c$ for the position vectors of $A,B,C$, so $a+b+c=0$. A point $Z$ is equidistant from $G$ and $A$ iff $Z\cdot a=\dfrac{|a|^2}{2}$, and similarly for $B$, $C$. Hence
+\[K\cdot a=\dfrac{|a|^2}{2},\ K\cdot b=\dfrac{|b|^2}{2};\qquad J\cdot a=\dfrac{|a|^2}{2},\ J\cdot c=\dfrac{|c|^2}{2}.\]
+$Y$ lies on line $KJ$, which is the perpendicular bisector of $AG$, and on the line through $I$ and the midpoint of $BC$, which is the perpendicular bisector of $BC$ (both points are equidistant from $B$ and $C$). So $Y$ is determined by $Y\cdot a=\dfrac{|a|^2}{2}$ and $2Y\cdot(c-b)=|c|^2-|b|^2$.
+
+\emph{$Y$ is the midpoint of $KJ$.} The midpoint $Y_0=\dfrac{K+J}{2}$ satisfies the first condition. For the second, use $c=-a-b$ and $b=-a-c$: $K\cdot c=-\dfrac{|a|^2+|b|^2}{2}$ and $J\cdot b=-\dfrac{|a|^2+|c|^2}{2}$, so
+\[(K+J)\cdot(c-b)=K\cdot c+J\cdot c-K\cdot b-J\cdot b=-\dfrac{|a|^2+|b|^2}{2}+\dfrac{|c|^2}{2}-\dfrac{|b|^2}{2}+\dfrac{|a|^2+|c|^2}{2}=|c|^2-|b|^2 .\]
+So $Y_0$ satisfies both conditions, and $Y=Y_0$.
+
+\emph{Length $KJ$.} Let $X$ be the midpoint of $AG$; then $KX=\sqrt{25-9}=4$ and $JX=\sqrt{64-9}=\sqrt{55}$. $K$ and $J$ lie on opposite sides of $AG$: put $A=(0,0)$, $G=(6,0)$, so the midpoint of $BC$ is $(9,0)$ and $C$ is the reflection of $B$ in it. If $K=(3,4)$ and $J$ were on the same side, $J=(3,\sqrt{55})$, then $B$ would lie on the circle of radius $5$ about $(3,4)$ and on the reflection of the circle of radius $8$ about $J$ through $(9,0)$, centred at $(15,-\sqrt{55})$. These centres are $\sqrt{144+(4+\sqrt{55})^2}\approx16.6>13=5+8$ apart, so the circles do not meet. Hence $KJ=4+\sqrt{55}$ (and such triangles exist: the circles about $(3,4)$ and $(15,\sqrt{55})$ do meet).
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),G=(6,0),B=(7.981986,3.575954),C=(10.018014,-3.575954);
+pair K=(3,4),J=(3,-sqrt(55)),Y=(K+J)/2,Mb=(B+C)/2;
+draw(A--B--C--cycle); draw(A--Mb,gray);
+draw(circle(K,5),blue+0.5); draw(circle(J,8),heavygreen+0.5);
+draw((3,6)--(3,-9.5),gray+dashed); draw(Mb--Y,red);
+dot(A);dot(B);dot(C);dot(G);dot(K,blue);dot(J,heavygreen);dot(Y,red);dot(Mb);
+label("$A$",A,W); label("$B$",B,NE); label("$C$",C,SE); label("$G$",G,S); label("$K$",K,W,blue); label("$J$",J,W,heavygreen); label("$Y$",Y,SW,red); label("$M$",Mb,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Therefore $KY=\dfrac{KJ}{2}=\boxed{2+\dfrac{\sqrt{55}}{2}}$.

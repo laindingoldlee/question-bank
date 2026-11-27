@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c3h3898683_sin_intergration_problem
+% Stable identity: aops-topic-3898683-q01
+(a) $\displaystyle\int_0^x\sin a\,da=\bigl[-\cos a\bigr]_0^x=1-\cos x$. The claimed identity would say $\sin(x+11)=-\cos x$ for all $x$. At $x=0$ this needs $\sin11=-1$, but $\sin 11\ne-1$ (that would require $11=\dfrac{3\pi}{2}+2\pi k$, i.e.\ $\pi=\dfrac{22}{4k+3}$, a rational number). So it is \emph{not} an identity.
+
+(b) $1-\cos x=\sin(x+c)+1$ for all $x$ means $\sin(x+c)=-\cos x=\sin\left(x+\dfrac{3\pi}{2}\right)$ for all $x$, which holds exactly when $c=\dfrac{3\pi}{2}+2k\pi$ for an integer $k$ (put $x=0$ and $x=\dfrac{\pi}{2}$: $\sin c=-1$ and $\cos c=0$). The nearest such value to $11$ is $\dfrac{7\pi}{2}\approx10.99557$, so $11$ is off by $\delta=11-\dfrac{7\pi}{2}\approx0.00443$, which is why the graphs look the same.
+
+The vertical distance is
+\[\left|\sin(x+11)-\sin\left(x+\dfrac{7\pi}{2}\right)\right|=2\left|\sin\dfrac{\delta}{2}\right|\left|\cos\left(x+\dfrac{7\pi}{2}+\dfrac{\delta}{2}\right)\right|,\]
+whose maximum is $\boxed{2\sin\dfrac{\delta}{2}\approx0.0044}$ with $\delta=11-\dfrac{7\pi}{2}$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm,3.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return 1-cos(x);}
+real g(real x){return sin(x+11)+1;}
+draw((0,0)--(13,0),gray,Arrow); draw((0,0)--(0,2.4),gray,Arrow);
+draw(graph(f,0,12.6),blue+linewidth(1.6));
+draw(graph(g,0,12.6),red+dashed);
+label("$y=1-\cos x$",(0.5,2.3),E,blue);
+label("$y=\sin(x+11)+1$",(7.5,2.3),E,red);
+label("$x$",(13,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

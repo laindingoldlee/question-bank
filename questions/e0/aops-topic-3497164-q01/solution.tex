@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3497164_pmo23_qualifying_i11_interesting_geometry_problem
+% Stable identity: aops-topic-3497164-q01
+The angle at $C$ is $360^\circ-90^\circ-45^\circ-105^\circ=120^\circ$. Place $B=(0,0)$, $A=(L,0)$ with $L=AB$, and $C=(0,1+\sqrt2)$. The ray $AD$ makes $45^\circ$ with $AB$, and $\dfrac{2+\sqrt6}{\sqrt2}=\sqrt2+\sqrt3$, so
+\[D=\left(L-\sqrt2-\sqrt3,\ \sqrt2+\sqrt3\right).\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real L=3+sqrt(2);
+pair B=(0,0), A=(L,0), C=(0,1+sqrt(2)), D=(L-sqrt(2)-sqrt(3),sqrt(2)+sqrt(3));
+draw(A--B--C--D--cycle,linewidth(0.9));
+draw((0,0.25)--(0.25,0.25)--(0.25,0));
+draw(C--(C.x+1.2,C.y),dashed);
+label("$A$",A,SE); label("$B$",B,SW); label("$C$",C,W); label("$D$",D,N);
+label("$45^\circ$",A,10*dir(160),fontsize(8pt)); label("$30^\circ$",C,9*dir(15),fontsize(8pt));
+label("$1+\sqrt2$",(B+C)/2,W); label("$2+\sqrt6$",(A+D)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\angle BCD=120^\circ$ and $CB$ points straight down, the segment $CD$ rises at $30^\circ$ above the horizontal. Its rise is $(\sqrt2+\sqrt3)-(1+\sqrt2)=\sqrt3-1$, so its run is $\sqrt3(\sqrt3-1)=3-\sqrt3$:
+\[L-\sqrt2-\sqrt3=3-\sqrt3\quad\Longrightarrow\quad AB=L=\boxed{\textbf{(C)}\ 3+\sqrt2}.\]
+(Then the angle at $D$ is automatically $105^\circ$, as the angles sum to $360^\circ$.)

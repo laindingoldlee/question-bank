@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3804617_minimum_of_angle_qrc
+% Stable identity: aops-topic-3804617-q01
+Let $\angle A=3\alpha$ and $\angle C=3\gamma$, so $3\alpha+3\gamma=90^\circ$, i.e.\ $\alpha+\gamma=30^\circ$. Then $\angle RAC=\alpha$, $\angle RCA=\gamma$, and $\angle QCA=3\gamma-\gamma=2\gamma$.
+
+In triangle $ARC$, $\angle ARC=180^\circ-\alpha-\gamma=150^\circ$, and by the law of sines
+\[AR=\dfrac{AC\sin\gamma}{\sin150^\circ}=2AC\sin\gamma .\]
+In triangle $AQC$, $\angle QAC=3\alpha$ and $\angle QCA=2\gamma$, so $\angle AQC=180^\circ-3\alpha-2\gamma=90^\circ+\gamma$, and
+\[AQ=\dfrac{AC\sin2\gamma}{\sin(90^\circ+\gamma)}=\dfrac{2AC\sin\gamma\cos\gamma}{\cos\gamma}=2AC\sin\gamma .\]
+So $AQ=AR$. Triangle $AQR$ is isosceles with apex angle $\angle QAR=3\alpha-\alpha=2\alpha$, hence $\angle ARQ=90^\circ-\alpha$.
+
+The rays $RA$, $RQ$, $RC$ around $R$: $Q$ lies on side $AB$, beyond line $AR$ from $C$, so the angle $ARC=150^\circ$ does not contain ray $RQ$, and
+\[\angle QRC=360^\circ-\angle ARC-\angle ARQ=360^\circ-150^\circ-(90^\circ-\alpha)=120^\circ+\alpha .\]
+As $\angle A$ ranges over $(0^\circ,90^\circ)$, $\alpha$ ranges over $(0^\circ,30^\circ)$, so $\angle QRC$ takes every value in $(120^\circ,150^\circ)$ but never $120^\circ$. The smallest integer value is $\boxed{121^\circ}$, attained for $\alpha=1^\circ$, i.e.\ $\angle A=3^\circ$, $\angle C=87^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real Ad=36; real Ar=Ad*pi/180, Cr=pi/2-Ar;
+pair B=(0,0), A=(0,4), C=(4*tan(Ar),0);
+pair Q=(0,C.x*tan(Cr/3));
+pair dA=rotate(-Ad/3)*unit(C-A), dC=rotate((90-Ad)/3)*unit(A-C);
+pair R=extension(A,A+dA,C,C+dC);
+pair P=(4*tan(Ar/3),0);
+draw(A--B--C--cycle);
+draw(A--P,gray+dashed); draw(C--Q,gray+dashed);
+draw(A--R,blue); draw(C--R,blue); draw(Q--R,red);
+draw((0,0.35)--(0.35,0.35)--(0.35,0));
+dot(P); dot(Q); dot(R);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$P$",P,S); label("$Q$",Q,W); label("$R$",R,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

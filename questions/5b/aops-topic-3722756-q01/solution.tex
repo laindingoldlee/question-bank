@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3722756_how_to_approach_this
+% Stable identity: aops-topic-3722756-q01
+Let $K$ and $L$ be the midpoints of $AD$ and $BD$. By the midline theorem in triangle $ABD$, $OK\parallel BD$, $OK=\dfrac{BD}{2}=LD$, and $OL\parallel AD$, $OL=\dfrac{AD}{2}=KD$; so $OKDL$ is a parallelogram and $\angle OKD=\angle OLD$.
+
+In the right triangle $APD$ (right angle at $P$), $K$ is the midpoint of the hypotenuse, so $KP=KA=KD=\dfrac{AD}{2}$, and the exterior angle at $K$ of the isosceles triangle $AKP$ gives $\angle PKD=2\angle PAD=2\angle DAC$. Likewise $LQ=LB=LD=\dfrac{BD}{2}$ and $\angle QLD=2\angle DBC$. Since $\angle DAC=\angle DBC$, we get $\angle PKD=\angle QLD$. With $D$ inside the triangle, $P$ and $Q$ lie on the sides, and both angles are measured away from the parallelogram, so
+\[\angle OKP=\angle OKD+\angle DKP=\angle OLD+\angle DLQ=\angle OLQ .\]
+Now triangles $OKP$ and $QLO$ have $OK=LQ\left(=\dfrac{BD}{2}\right)$, $KP=LO\left(=\dfrac{AD}{2}\right)$ and equal included angles, so they are congruent (SAS). Hence $OQ=OP=\boxed{10}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), C=(7,0), B=(2.2,5);
+real th=18;
+pair dA=rotate(th)*(C-A), dB=rotate(-th)*(C-B);
+pair D=extension(A,A+dA,B,B+dB);
+pair P=(D.x,0);
+pair u=unit(C-B); pair Q=B+dot(D-B,u)*u;
+pair O=(A+B)/2, K=(A+D)/2, L=(B+D)/2;
+draw(A--B--C--cycle,linewidth(0.9));
+draw(A--D--B); draw(D--P); draw(D--Q);
+draw(O--P,blue); draw(O--Q,blue);
+draw(O--K--D--L--cycle,gray+dashed);
+draw(K--P,red); draw(L--Q,red);
+dot(A);dot(B);dot(C);dot(D);dot(P);dot(Q);dot(O);dot(K);dot(L);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$D$",D,E);
+label("$P$",P,S); label("$Q$",Q,NE); label("$O$",O,W); label("$K$",K,NW); label("$L$",L,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

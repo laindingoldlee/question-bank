@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3738475_max_aexh_xfcg_rectangle_abcd__1980_czech_and_slovak_nmo_juniors_z_iii_s1
+% Stable identity: aops-topic-3738475-q01
+Place $A=(0,0)$, $B=(w,0)$, $C=(w,h)$, $D=(0,h)$. A point of $BD$ is $X=\big(w(1-t),\,ht\big)$ with $0\le t\le1$ ($t=0$ at $B$, $t=1$ at $D$). Then $E=(w(1-t),0)$, $H=(0,ht)$, $F=(w,ht)$, $G=(w(1-t),h)$, and
+\[[AEXH]=w(1-t)\cdot ht,\qquad [XFCG]=wt\cdot h(1-t).\]
+The sum is
+\[2wh\,t(1-t)=2wh\left(\dfrac{1}{4}-\left(t-\dfrac{1}{2}\right)^2\right)\le\dfrac{wh}{2},\]
+with equality exactly when $t=\dfrac{1}{2}$. So the sum is greatest when $X$ is the \textbf{midpoint of $BD$} (the centre of the rectangle), and the greatest sum is $\boxed{\dfrac{1}{2}[ABCD]}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real w=5, h=3, t=0.35;
+pair A=(0,0), B=(w,0), C=(w,h), D=(0,h), X=(w*(1-t),h*t);
+pair Ep=(X.x,0), F=(w,X.y), G=(X.x,h), H=(0,X.y);
+fill(A--Ep--X--H--cycle,palegreen); fill(X--F--C--G--cycle,lightcyan);
+draw(A--B--C--D--cycle); draw(B--D,gray);
+draw(Ep--G,dashed); draw(H--F,dashed);
+dot(X);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$X$",X,NE); label("$E$",Ep,S); label("$F$",F,E); label("$G$",G,N); label("$H$",H,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

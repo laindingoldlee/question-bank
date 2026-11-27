@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3570092_geomettry_ez
+% Stable identity: aops-topic-3570092-q01
+Because $CD$ is a common external tangent meeting the line of centres at $S$, the point $S$ is the external centre of similitude of the two circles: the homothety $h$ with centre $S$ and ratio $k=\dfrac{r'}{r}\ne1$ (where $r,r'$ are the radii) maps $(O)$ onto $(O')$. Indeed $h$ maps $O$ to $O'$ (as $SO':SO=r':r$ by the similar right triangles $SOC$, $SO'D$) and multiplies the radius by $k$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),Op=(2.5,0),Sp=(-2.5,0),C=(-0.4,0.91651514),D=(1.7,1.83303028),A=(0.65,0.75993421),Ep=(-0.925,0.3799671);
+draw(circle(O,1));draw(circle(Op,2));
+draw(Sp--(4.6,0),gray);
+draw(Sp--(D+0.25*(D-C)),blue);
+draw(Sp--A,gray+dashed);
+draw(Ep--C,red);draw(A--D,red);
+dot(O);dot(Op);dot(Sp);dot(C);dot(D);dot(A);dot(Ep);
+label("$O$",O,S);label("$O'$",Op,S);label("$S$",Sp,S);label("$C$",C,NW);label("$D$",D,N);label("$A$",A,SE);label("$E$",Ep,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{$h(C)=D$.} The tangent line $SCD$ passes through the centre $S$, so $h$ maps it to itself. A line tangent to $(O)$ at $C$ is mapped to a line tangent to $h((O))=(O')$ at $h(C)$; since the image is the same line $SD$, which touches $(O')$ only at $D$, we get $h(C)=D$.
+
+\textbf{$h(E)=A$.} The line $SA$ also passes through $S$, so $h$ maps it to itself, and maps the two points $A,E$ where it meets $(O)$ to the two points where it meets $(O')$. One of these is $A$ itself. Now $h(A)\ne A$, because the only fixed point of a homothety with ratio $k\ne1$ is its centre $S$, and $A\ne S$ (the point $S$ lies outside both circles). Hence $h(A)$ is the second intersection point of line $SA$ with $(O')$, and therefore $h(E)=A$.
+
+A homothety maps every segment to a parallel segment. Since $h$ maps the segment $EC$ to the segment $AD$, we conclude $EC\parallel AD$. $\blacksquare$

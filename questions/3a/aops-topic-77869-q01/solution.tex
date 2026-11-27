@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h77869_small_square
+% Stable identity: aops-topic-77869-q01
+Let the unit square be $A(0,0)$, $B(1,0)$, $C(1,1)$, $D(0,1)$. The segment from $A$ goes to $P=\left(1,1-\dfrac{1}{n}\right)$ and the segment from $B$ goes to $\left(\dfrac{1}{n},1\right)$, and so on by rotation; consecutive segments are perpendicular, so they bound a square.
+
+The lines from $A$ and from $C$ are parallel (images of each other under the half-turn about the centre), and the side of the small square is the distance between them. The line $AP$ is $(n-1)x-ny=0$; $C=(1,1)$ is at distance
+\[\dfrac{|(n-1)-n|}{\sqrt{(n-1)^2+n^2}}=\dfrac{1}{\sqrt{2n^2-2n+1}}\]
+from it. Hence the small square has area $\dfrac{1}{2n^2-2n+1}$, and $2n^2-2n+1=1985$ gives $n^2-n-992=0$, $(n-32)(n+31)=0$, so $n=\boxed{32}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+int n=5;
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1);
+draw(A--B--C--D--cycle);
+pair pB=(1,1-1/n), pC=(1/n,1), pD=(0,1/n), pA=(1-1/n,0);
+draw(A--pB,blue);draw(B--pC,blue);draw(C--pD,blue);draw(D--pA,blue);
+pair X=extension(A,pB,B,pC), Y=extension(B,pC,C,pD), Z=extension(C,pD,D,pA), V=extension(D,pA,A,pB);
+fill(X--Y--Z--V--cycle,lightred);draw(X--Y--Z--V--cycle,red);
+dot(pB);dot(pC);dot(pD);dot(pA);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$P$",pB,SE);
+label("$\dfrac{1}{n}$",(1,1-0.5/n),E,fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

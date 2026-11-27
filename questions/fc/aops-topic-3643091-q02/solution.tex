@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3643091_2022_ramc_hs_tiebreaker_round__rochester_area_math_competition
+% Stable identity: aops-topic-3643091-q02
+In a right triangle the leg is the geometric mean of the hypotenuse and its projection: $AN^2=BN\cdot MN=17^3\cdot MN$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+real m=145,j=144; // AN=17^2*m, AM=17*m*j, MN=17*m^2 (scaled)
+pair A=(0,0),Nn=(1,0),M=(0,2.2); // schematic, not to scale
+pair B=A+dot(Nn-A,unit(M-Nn))*0+Nn+dot(A-Nn,unit(M-Nn))*unit(M-Nn);
+draw(M--A--Nn--cycle,linewidth(1)); draw(A--B,blue);
+draw((0,0.12)--(0.12,0.12)--(0.12,0));
+label("$A$",A,SW); label("$N$",Nn,SE); label("$M$",M,N); label("$B$",B,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $AN^2$ is a perfect square divisible by $17^3$, $17\mid MN$; write $MN=17s$. Then $AN^2=17^4s$, so $s$ is a perfect square, $s=m^2$, giving $MN=17m^2$ and $AN=17^2m$. Then
+\[AM^2=MN^2-AN^2=17^2m^2\left(m^2-17^2\right),\]
+so $m^2-289=j^2$ for a positive integer $j$, i.e. $(m-j)(m+j)=289=17^2$. As $m-j<m+j$, we get $m-j=1$, $m+j=289$, so $m=145$, $j=144$. Then $AM=17mj$ and
+\[\tan\angle MNA=\dfrac{AM}{AN}=\dfrac{17mj}{17^2m}=\dfrac{j}{17}=\boxed{\dfrac{144}{17}}.\]
+(The triangle is $MN=17\cdot145^2$, $AN=17^2\cdot145$, $AM=17\cdot145\cdot144$, a multiple of the $17$-$144$-$145$ triangle.)

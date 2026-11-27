@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3683029_one_angle_bisector_is_twice_than_another_2020_zhautykov_city_vii_p10
+% Stable identity: aops-topic-3683029-q01
+Let $\angle ABC=\angle ACB=\beta$. The bisector $AM$ of the apex angle is also the altitude and median, so $BM=\dfrac{BC}{2}$ and $AM=\dfrac{BC}{2}\tan\beta$.
+
+In triangle $BDC$, $\angle DBC=\dfrac{\beta}{2}$ and $\angle C=\beta$, so $\angle BDC=180^\circ-\dfrac{3\beta}{2}$, and by the law of sines
+\[BD=\dfrac{BC\sin\beta}{\sin\dfrac{3\beta}{2}} .\]
+The condition $BD=2AM$ becomes
+\[\dfrac{BC\sin\beta}{\sin\dfrac{3\beta}{2}}=BC\cdot\dfrac{\sin\beta}{\cos\beta},\qquad\text{i.e.}\qquad \sin\dfrac{3\beta}{2}=\cos\beta=\sin\left(90^\circ-\beta\right).\]
+With $0<\beta<90^\circ$, either $\dfrac{3\beta}{2}=90^\circ-\beta$, giving $\beta=36^\circ$, or $\dfrac{3\beta}{2}=90^\circ+\beta$, giving $\beta=180^\circ$, impossible. Hence $\angle ABC=\boxed{36^\circ}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real t=36;
+pair B=(-1,0),C=(1,0),A=(0,tan(t*pi/180)),M=(0,0);
+real ba=abs(A-B),bc=2;
+pair D=(bc*A+ba*C)/(ba+bc);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--M,blue); draw(B--D,red);
+dot(A);dot(B);dot(C);dot(M);dot(D);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$M$",M,S);label("$D$",D,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

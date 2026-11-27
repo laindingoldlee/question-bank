@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3485042_equilateral_triangle_otis_mock_aime_2025_ii_8
+% Stable identity: aops-topic-3485042-q01
+Since $AP=630>600$, the point $P$ lies on the arc $BC$ not containing $A$, and $\angle APB=\angle ACB=60^\circ$, $\angle APC=\angle ABC=60^\circ$. By Ptolemy, $PB+PC=PA=630$.
+
+Work with vectors from $P$ and let $\mathbf u$ be the unit vector from $P$ towards $B$. Write $D=P+\lambda\mathbf u$. The condition $MD\perp AP$ is
+\[(D-M)\cdot(A-P)=0\iff\lambda\,\mathbf u\cdot(A-P)=(M-P)\cdot(A-P).\]
+Because $\angle APB=60^\circ$, $\mathbf u\cdot(A-P)=630\cos60^\circ=315$. Also $M-P=\dfrac{1}{2}\bigl((B-P)+(C-P)\bigr)$ and
+\[(B-P)\cdot(A-P)=PB\cdot630\cos60^\circ=315\,PB,\qquad (C-P)\cdot(A-P)=315\,PC,\]
+so $(M-P)\cdot(A-P)=\dfrac{315}{2}(PB+PC)=\dfrac{315\cdot630}{2}$. Therefore $\lambda=\dfrac{630}{2}=315$, and $D$ lies on ray $PB$ with
+\[PD=\boxed{315}=\dfrac{PA}{2}.\]
+(The condition $PB>PC$ only fixes which of the two symmetric points is $P$.)
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real s=6; pair A=(0,s*sqrt(3)/2),B=(-s/2,0),C=(s/2,0),O=(0,s*sqrt(3)/6); real R=s/sqrt(3);
+pair[] X=intersectionpoints(circle(O,R),circle(A,6.3));
+pair P=(abs(X[0]-B)>abs(X[1]-B))?X[0]:X[1];
+pair M=(B+C)/2; pair D=extension(B,P,M,M+rotate(90)*(P-A));
+draw(circle(O,R),gray);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--P,blue); draw(B--P); draw(M--D,red);
+pair Fq=extension(M,D,A,P); draw(Fq+0.25*unit(D-M)--Fq+0.25*unit(D-M)+0.25*unit(P-A)--Fq+0.25*unit(P-A));
+dot(A);dot(B);dot(C);dot(P);dot(M);dot(D);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$P$",P,S);label("$M$",M,NW);label("$D$",D,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

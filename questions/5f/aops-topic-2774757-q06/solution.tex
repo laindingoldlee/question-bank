@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2774757_2018_smt_team_round__short_answers___stanford_math_tournament
+% Stable identity: aops-topic-2774757-q06
+All vertices lie on the circumcircle, and an inscribed triangle is right iff one of its sides is a diameter (Thales).
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+int n=16;
+pair V(int k){return dir(90+360*k/n);}
+for(int k=0;k<n;++k) dot(V(k),gray);
+draw(circle((0,0),1),gray);
+draw(V(0)--V(8),red); draw(V(0)--V(3)--V(8),blue);
+dot(V(0));dot(V(8));dot(V(3));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+There are $1009$ diameters joining opposite vertices, and each can be completed by any of the other $2016$ vertices, giving distinct right triangles (a triangle contains at most one diameter). So the probability is
+\[\dfrac{1009\cdot2016}{\dbinom{2018}{3}}=\dfrac{1009\cdot2016\cdot6}{2018\cdot2017\cdot2016}=\boxed{\dfrac{3}{2017}}.\]

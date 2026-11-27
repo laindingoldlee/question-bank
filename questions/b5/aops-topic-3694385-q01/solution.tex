@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3694385_collinearity_2_parallelograms_2_circumcircles_2024_estonia_open_junior_15
+% Stable identity: aops-topic-3694385-q01
+We use directed angles between lines, taken modulo $180^\circ$, so the argument does not depend on the configuration.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair cc(pair A,pair B,pair C){pair b=B-A,c=C-A;real d=2*(b.x*c.y-b.y*c.x);return A+((c.y*dot(b,b)-b.y*dot(c,c))/d,(b.x*dot(c,c)-c.x*dot(b,b))/d);}
+pair sec(pair O,pair P,pair Q){pair u=unit(Q-P);return P-2*dot(P-O,u)*u;}
+pair refl(pair P,pair A,pair B){pair u=unit(B-A);return 2*(A+dot(P-A,u)*u)-P;}
+pair A=(1.6,3),B=(0,0),C=(6,0),D=(2.4,0); pair P=B+D-A, Q=C+D-A;
+pair O1=cc(B,D,P), O2=cc(C,D,Q); pair R=refl(D,O1,O2);
+draw(A--B--P--D--cycle); draw(A--C--Q--D--cycle); draw(B--C);
+draw(circle(O1,abs(B-O1)),blue); draw(circle(O2,abs(C-O2)),red);
+draw(P--Q,dashed); dot(R);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$D$",D,NE);label("$P$",P,SW);label("$Q$",Q,SE);label("$R$",R,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In parallelogram $ABPD$ we have $BP\parallel AD$, and in $ACQD$ we have $CQ\parallel AD$. Since $B,D,P,R$ are concyclic,
+\[\angle(RP,RD)=\angle(BP,BD)=\angle(AD,BC).\]
+Since $C,D,Q,R$ are concyclic,
+\[\angle(RQ,RD)=\angle(CQ,CD)=\angle(AD,BC).\]
+Hence $\angle(RP,RD)=\angle(RQ,RD)$, so the lines $RP$ and $RQ$ make the same angle with $RD$ and therefore coincide. Thus $P$, $Q$, $R$ are collinear. (In fact the line is parallel to $BC$, since $\vec{PQ}=\vec{BC}$.)

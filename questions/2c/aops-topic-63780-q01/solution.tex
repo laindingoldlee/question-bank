@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h63780_splitting_circle_areas
+% Stable identity: aops-topic-63780-q01
+Any line through $(17,76)$ bisects the circle centred there, so the line must split the other two circles into equal total areas on both sides. The circles at $(14,92)$ and $(19,84)$ are symmetric about their midpoint $M=(16.5,88)$, and so is any line through $M$; the point reflection in $M$ swaps the two sides of such a line and swaps the two circles, so the line splits their total area equally. (The two circles are $\sqrt{25+64}>6$ apart, so they do not overlap.) This line is the only one: seen from $(17,76)$, the two circles fill one unbroken range of directions (their angular ranges overlap), a line through $(17,76)$ outside that range leaves both circles on the same side, and as the line turns about $(17,76)$ within the range, the area on a fixed side changes strictly monotonically.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(14,92),B=(17,76),C=(19,84),M=(A+C)/2;
+for(pair P : new pair[]{A,B,C}) draw(circle(P,3),blue+linewidth(0.8));
+dot(A);dot(B);dot(C);dot(M,red);
+label("$(14,92)$",A,W); label("$(17,76)$",B,E); label("$(19,84)$",C,E); label("$M$",M,W,red);
+draw(A--C,gray+dashed);
+pair U=(17-(97-76)/24.0,97), L=(17+(76-71)/24.0,71); draw(L--U,red+linewidth(1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The slope of the line through $(17,76)$ and $(16.5,88)$ is $\dfrac{88-76}{16.5-17}=-24$, so the answer is $\boxed{24}$.

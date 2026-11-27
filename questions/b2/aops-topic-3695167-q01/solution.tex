@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3695167_right_angle_wanted_in_cuboid_2025_polish_jmo_r1_p6
+% Stable identity: aops-topic-3695167-q01
+Put $A$ at the origin with $AB=a$ along the $x$-axis, $AD=b$ along the $y$-axis and $AA'=c$ along the $z$-axis. Then $B=(a,0,0)$, $B'=(a,0,c)$, $C'=(a,b,c)$. The condition $AC'=a+b$ gives
+\[a^2+b^2+c^2=(a+b)^2,\qquad c^2=2ab .\]
+Since $AP=a$ and $AC'=a+b$, $P=tC'=(ta,tb,tc)$ with $t=\dfrac {a}{a+b}$, $1-t=\dfrac {b}{a+b}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.55*y,z+0.35*y);}
+real a=2,bb=1,c=2; pair A=pr(0,0,0),B=pr(a,0,0),C=pr(a,bb,0),D=pr(0,bb,0),A1=pr(0,0,c),B1=pr(a,0,c),C1=pr(a,bb,c),D1=pr(0,bb,c);
+pair P=pr(2*a/3,2*bb/3,2*c/3);
+draw(A--B--B1--A1--cycle); draw(B--C--C1--B1); draw(A1--D1--C1); draw(A--D,dashed); draw(D--C,dashed); draw(D--D1,dashed);
+draw(A--C1,blue); draw(B--P--B1,red+linewidth(1)); dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,E); label("$D$",D,NW); label("$A'$",A1,NW); label("$B'$",B1,NW); label("$C'$",C1,NE); label("$D'$",D1,N); label("$P$",P,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $\overrightarrow{PB}=\left(a(1-t),-tb,-tc\right)$ and $\overrightarrow{PB'}=\left(a(1-t),-tb,c(1-t)\right)$, so
+\[\overrightarrow{PB}\cdot\overrightarrow{PB'}=a^2(1-t)^2+t^2b^2-t(1-t)c^2=\dfrac{a^2b^2+a^2b^2-ab\cdot2ab}{(a+b)^2}=0,\]
+using $c^2=2ab$. Hence $\angle BPB'=90^\circ$. $\blacksquare$

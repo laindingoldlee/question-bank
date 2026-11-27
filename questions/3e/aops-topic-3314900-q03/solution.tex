@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3314900_2024_indonesia_regional_mo_short_answer_section
+% Stable identity: aops-topic-3314900-q03
+By Heron's formula ($s=16$) the area of $ABC$ is $\sqrt{16\cdot1\cdot3\cdot12}=24$, so the distance from $C$ to $AB$ is $h=\dfrac{48}{15}=\dfrac{16}{5}$.
+
+Since $PQ\parallel AB$, triangle $CPQ$ is similar to $CBA$ with ratio $\lambda=\dfrac{PQ}{AB}$, so $PQ=15\lambda$ and the line $PQ$ is at distance $(1-\lambda)h$ from $AB$. The vertex $R$ is on $AB$, so this distance is the height of the equilateral triangle:
+\[\dfrac{\sqrt3}{2}\cdot15\lambda=(1-\lambda)\dfrac{16}{5}\quad\Longrightarrow\quad\lambda\left(75\sqrt3+32\right)=32\quad\Longrightarrow\quad\lambda=\dfrac{32}{32+75\sqrt3}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real k=0.35;
+pair B=(0,0), C=(4*k,0), A=(9*k,12*k);
+real l=32/(32+75*sqrt(3));
+pair P=C+l*(B-C), Q=C+l*(A-C);
+pair R=(P+Q)/2+rotate(90)*(Q-P)*sqrt(3)/2;
+draw(A--B--C--cycle,linewidth(0.9));
+fill(P--Q--R--cycle,palered); draw(P--Q--R--cycle,red);
+dot(P);dot(Q);dot(R);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$P$",P,S); label("$Q$",Q,E); label("$R$",R,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The foot of the height from $R$ is the projection of the midpoint of $PQ$, which lies inside $AB$, so $R$ is on the side $AB$.) Thus $(a,b,c,d)=(32,32,75,3)$ and $a+b+c+d=\boxed{142}$.

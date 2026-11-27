@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3644338_farml_2019__team_event_10_problems
+% Stable identity: aops-topic-3644338-q03
+The reflected graph passes through $(20,19)$ exactly when the reflection of $(20,19)$ across $y=x+c$ lies on $y=x^2-x$. Reflection across $y=x+c$ maps $(x,y)$ to $(y-c,\,x+c)$, so the image is $(19-c,\,20+c)$. With $u=19-c$, the condition is $39-u=u^2-u$, so $u^2=39$ and $c=19\mp\sqrt{39}$. The smallest value is $\boxed{19-\sqrt{39}}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return x^2-x;}
+real c=19-sqrt(39);
+draw(graph(f,-2,6.6)); draw((-2,-2+c)--(21,21+c),blue);
+pair P=(20,19), Q=(sqrt(39),39-sqrt(39));
+dot(P); dot(Q); draw(P--Q,dashed);
+label("$(20,19)$",P,SE); label("image",Q,W);
+label("$y=x+c$",(21,21+c),N,blue); label("$y=x^2-x$",(-2,f(-2)),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

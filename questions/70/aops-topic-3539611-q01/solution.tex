@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3539611_geo_mock_8
+% Stable identity: aops-topic-3539611-q01
+By the law of cosines in $\triangle AOB$, $AB^2=25+64+40=129$, so $AM=\dfrac{\sqrt{129}}{2}$. The median $OM$ of $\triangle AOB$ satisfies
+\[OM^2=\dfrac{2\cdot25+2\cdot64-129}{4}=\dfrac{49}{4},\qquad OM=\dfrac{7}{2} .\]
+Let $\mu=\angle AMO=\angle AMC$. In $\triangle AMO$,
+\[\cos\mu=\dfrac{AM^2+OM^2-AO^2}{2\cdot AM\cdot OM}=\dfrac{\dfrac{129}{4}+\dfrac{49}{4}-25}{\dfrac{7\sqrt{129}}{2}}=\dfrac{39}{7\sqrt{129}},\qquad \sin\mu=\sqrt{1-\dfrac{1521}{6321}}=\dfrac{40\sqrt3}{7\sqrt{129}} .\]
+In $\triangle AMC$, $\angle MAC=60^\circ$ and $\angle ACM=120^\circ-\mu$, with
+\[\sin(60^\circ+\mu)=\dfrac{\sqrt3}{2}\cdot\dfrac{39}{7\sqrt{129}}+\dfrac{1}{2}\cdot\dfrac{40\sqrt3}{7\sqrt{129}}=\dfrac{79\sqrt3}{14\sqrt{129}} .\]
+By the law of sines,
+\[CM=\dfrac{AM\sin60^\circ}{\sin(120^\circ-\mu)}=\dfrac{\dfrac{\sqrt{129}}{2}\cdot\dfrac{\sqrt3}{2}}{\dfrac{79\sqrt3}{14\sqrt{129}}}=\dfrac{129\cdot14}{4\cdot79}=\boxed{\dfrac{903}{158}}\approx5.72 .\]
+Since $CM>OM$, $O$ indeed lies on segment $CM$, and the angles of $ABC$ are about $60^\circ$, $30.4^\circ$, $89.6^\circ$, so the triangle is acute.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=(5,0), B=8*dir(120); pair M=(A+B)/2; pair C=M+129/79*(O-M);
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--M,blue); draw(A--O--B,red);
+dot(O); dot(M);
+label("$A$",A,E); label("$B$",B,NW); label("$C$",C,S); label("$M$",M,N); label("$O$",O,SW);
+label("$5$",(A+O)/2,N,red); label("$8$",(B+O)/2,SW,red);
+draw(arc(O,0.6,0,120),red); label("$120^\circ$",1.0*dir(60),NE,red);
+draw(arc(A,0.8,degrees(B-A),degrees(C-A)),deepgreen); label("$60^\circ$",A+1.25*dir((degrees(B-A)+degrees(C-A))/2),deepgreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

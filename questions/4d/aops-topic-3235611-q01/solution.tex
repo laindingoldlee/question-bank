@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3235611_convex_pentagon_abcde_otis_mock_aime_2024_5
+% Stable identity: aops-topic-3235611-q01
+Let $O$ be the centre and $R$ the radius. Since $AE=CD$, the chords $AE$ and $CD$ cut off equal arcs, so $ACDE$ is an isosceles trapezoid with $AC\parallel DE$. Since $AB=BC$, $B$ is the midpoint of arc $AC$, so the line through $B$ and $O$ is perpendicular to $AC$, hence also to $DE$. The feet of the perpendiculars from $B$ to $AC$ and to $DE$ both lie on this diameter, at distances $144$ and $864$ from $B$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real R=6.48; pair O=(0,0),B=(0,R),A=(-sqrt(R^2-5.04^2),5.04),C=(sqrt(R^2-5.04^2),5.04),D=(sqrt(R^2-2.16^2),-2.16),Ep=(-sqrt(R^2-2.16^2),-2.16);
+draw(circle(O,R)); draw(A--B--C--D--Ep--cycle,linewidth(1)); draw(A--C,dashed);
+draw(B--(0,-2.16),red); dot(O); dot((0,5.04)); dot((0,-2.16));
+label("$A$",A,NW); label("$B$",B,N); label("$C$",C,NE); label("$D$",D,SE); label("$E$",Ep,SW); label("$O$",O,E);
+label(scale(0.7)*"$144$",(0.1,5.65),E,red); label("$864$",(0,1.5),W,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For a chord at distance $d$ from $B$ along this diameter, its distance from $O$ is $|R-d|$, so its half-length $\ell$ satisfies $\ell^2=R^2-(R-d)^2=2Rd-d^2$. Hence
+\[\left(\dfrac{AC}{2}\right)^2=288R-144^2,\qquad \left(\dfrac{DE}{2}\right)^2=1728R-864^2 .\]
+The condition $9\cdot AC^2=4\cdot DE^2$ gives
+\[9\left(288R-20736\right)=4\left(1728R-746496\right)\ \Longrightarrow\ 4320R=2799360\ \Longrightarrow\ R=\boxed{648}.\]
+Check: $\left(\dfrac{AC}{2}\right)^2=165888$ and $\left(\dfrac{DE}{2}\right)^2=373248$, both positive, with ratio $\dfrac{4}{9}$; $AC$ is $504$ above $O$ and $DE$ is $216$ below it, so $A,B,C,D,E$ are in convex order.

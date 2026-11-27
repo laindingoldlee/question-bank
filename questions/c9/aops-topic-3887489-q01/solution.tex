@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3887489_trigonometry
+% Stable identity: aops-topic-3887489-q01
+Let $t=\tan x$ (we need $\cos x\ne0$ and $x+\dfrac{\pi}{4}\ne\dfrac{\pi}{2}+m\pi$, i.e. $t\ne1$). Then $\tan\left(x+\dfrac{\pi}{4}\right)=\dfrac{1+t}{1-t}$ and
+\[t+\dfrac{1+t}{1-t}=1\iff t(1-t)+1+t=1-t\iff3t-t^2=0\iff t\in\{0,3\}.\]
+So $x=m\pi$ or $x=\alpha+m\pi$ with $\alpha=\arctan3$, giving four points on the circle: $(\pm1,0)$ and $\pm\left(\dfrac{1}{\sqrt{10}},\dfrac{3}{\sqrt{10}}\right)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real al=aTan(3); pair X=(1,0),Y=(-1,0),U=dir(al),V=-dir(al);
+draw(circle((0,0),1),gray); draw((-1.3,0)--(1.3,0),gray,Arrow(4)); draw((0,-1.3)--(0,1.3),gray,Arrow(4));
+filldraw(X--U--Y--V--cycle,paleblue,blue+linewidth(1));
+draw(X--Y,red+dashed); draw(U--V,red+dashed);
+dot(X);dot(Y);dot(U);dot(V);
+label("$x=0$",X,SE); label("$x=\pi$",Y,SW); label("$x=\alpha$",U,NE); label("$x=\alpha+\pi$",V,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The quadrilateral has two diameters as diagonals, so it is a rectangle with diagonals of length $2$ meeting at angle $\alpha$. Its area is
+\[\dfrac{1}{2}\cdot2\cdot2\cdot\sin\alpha=2\cdot\dfrac{3}{\sqrt{10}}=\boxed{\dfrac{3\sqrt{10}}{5}}.\]

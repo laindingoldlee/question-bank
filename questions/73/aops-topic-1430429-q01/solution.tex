@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h1430429_infinite_sum
+% Stable identity: aops-topic-1430429-q01
+Partial fractions: $\dfrac{1}{(2n-1)(3n-1)}=\dfrac{2}{2n-1}-\dfrac{3}{3n-1}$. Using $\dfrac{1}{m}=\displaystyle\int_0^1t^{m-1}\,dt$, the partial sum up to $N$ is
+\[S_N=\int_0^1\sum_{n=1}^{N}\left(2t^{2n-2}-3t^{3n-2}\right)dt=\int_0^1\left(\dfrac{2\left(1-t^{2N}\right)}{1-t^2}-\dfrac{3t\left(1-t^{3N}\right)}{1-t^3}\right)dt .\]
+Split it as $S_N=I-J_N$ with
+\[I=\int_0^1\left(\dfrac{2}{1-t^2}-\dfrac{3t}{1-t^3}\right)dt,\qquad J_N=\int_0^1\left(\dfrac{2t^{2N}}{1-t^2}-\dfrac{3t^{3N+1}}{1-t^3}\right)dt .\]
+
+\textbf{The integral $I$.} Over the common denominator,
+\[\dfrac{2}{1-t^2}-\dfrac{3t}{1-t^3}=\dfrac{2(1+t+t^2)-3t(1+t)}{(1-t)(1+t)(1+t+t^2)}=\dfrac{2+t}{(1+t)(1+t+t^2)}=\dfrac{1}{1+t}+\dfrac{1-t}{t^2+t+1},\]
+so
+\[I=\ln2+\left[-\dfrac{1}{2}\ln(t^2+t+1)+\sqrt3\arctan\dfrac{2t+1}{\sqrt3}\right]_0^1=\ln2-\dfrac{1}{2}\ln3+\dfrac{\pi\sqrt3}{6}.\]
+
+\textbf{The correction $J_N$.} The two parts of $J_N$ do not vanish separately, because both integrands blow up at $t=1$. Write $\dfrac{2}{1-t^2}=\dfrac{1}{1-t}+\dfrac{1}{1+t}$ and $\dfrac{3t}{1-t^3}=\dfrac{1}{1-t}-\dfrac{1-t}{1+t+t^2}$. The bounded parts $\dfrac{t^{2N}}{1+t}$ and $\dfrac{t^{3N}(1-t)}{1+t+t^2}$ are at most $t^{2N}$, so their integrals tend to $0$, and the rest is
+\[\int_0^1\dfrac{t^{2N}-t^{3N}}{1-t}\,dt=\sum_{k=2N}^{3N-1}\int_0^1t^k\,dt=\sum_{k=2N+1}^{3N}\dfrac{1}{k}\longrightarrow\ln\dfrac{3}{2} .\]
+So $J_N\to\ln\dfrac{3}{2}$.
+
+Hence
+\[\sum_{n=1}^{\infty}\dfrac{1}{(2n-1)(3n-1)}=\ln2-\dfrac{1}{2}\ln3+\dfrac{\pi\sqrt3}{6}-\ln\dfrac{3}{2}=\boxed{2\ln2-\dfrac{3}{2}\ln3+\dfrac{\pi\sqrt3}{6}}\approx0.6453 .\]
+(Equivalently $\psi\left(\dfrac{2}{3}\right)-\psi\left(\dfrac{1}{2}\right)$ in terms of the digamma function.)

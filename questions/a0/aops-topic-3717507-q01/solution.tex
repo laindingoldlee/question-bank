@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3717507_1a1b1r_circle_related_2016_german_lwm_22
+% Stable identity: aops-topic-3717507-q01
+Since $MS=MP=r$, triangle $MSP$ is isosceles and $\angle MPS=\angle MSP=\angle(g,w)=\angle(w,h)=\angle PSB$. These are alternate angles for the lines $MP$ and $SB$ with transversal $SP$, so $MP\parallel h$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair Sp=(0,0); real al=50;
+pair g=dir(0),h=dir(al),w=dir(al/2);
+real r=2; pair M=r*g; pair P=2*r*Cos(al/2)*w;
+pair A=(4.7,0); pair B=extension(A,P,Sp,h);
+draw(Sp--5*g); draw(Sp--4.6*h); draw(Sp--5*w,gray+dashed);
+draw(circle(M,r),blue); draw(M--P,red); draw(A--B);
+dot(Sp); dot(M); dot(P); dot(A); dot(B);
+label("$S$",Sp,W); label("$M$",M,S); label("$P$",P,SE); label("$A$",A,S); label("$B$",B,NW);
+label("$g$",5*g,E); label("$h$",4.6*h,NE); label("$w$",5*w,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $P$ lies inside the angle, the line through $P$ meets the rays $g$ and $h$ at $A$ and $B$ with $P$ between them, and $M$ lies between $S$ and $A$ (the parallel to $SB$ through $P$ cuts segment $SA$). Triangles $AMP$ and $ASB$ are similar ($MP\parallel SB$), so
+\[\dfrac{MP}{SB}=\dfrac{AM}{AS}\quad\Longrightarrow\quad\dfrac {r}{b}=\dfrac{a-r}{a}=1-\dfrac {r}{a} .\]
+Dividing by $r$ gives $\dfrac{1}{b}=\dfrac{1}{r}-\dfrac{1}{a}$, i.e.\ $\dfrac{1}{a}+\dfrac{1}{b}=\dfrac{1}{r}$. $\blacksquare$

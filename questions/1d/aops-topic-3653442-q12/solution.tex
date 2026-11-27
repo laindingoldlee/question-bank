@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c3h3653442_2024_lmt_spring_guts_round_p115__lexington_mathematical_tournament
+% Stable identity: aops-topic-3653442-q12
+$AC=25$. Since $\angle ADC=\angle AEC=90^\circ$, both $D$ and $E$ lie on the circle with diameter $AC$, and $DC=EA=\sqrt{25^2-7^2}=24$. There are two choices for $D$ and two for $E$, one on each side of $AC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), A=(0,15), C=(20,0), M=(A+C)/2;
+pair u=unit(C-A), v=(-u.y,u.x);
+real t=49/25, h=sqrt(49-t^2);
+pair D1=A+t*u+h*v, D2=A+t*u-h*v;
+pair E1=C-t*u+h*v, E2=C-t*u-h*v;
+draw(circle(M,12.5),gray);
+draw(A--B--C--cycle,linewidth(0.8)); draw(A--C,linewidth(0.8));
+draw(A--D1--C,blue); draw(A--E1--C,red); draw(D1--E1,dashed+linewidth(0.9));
+dot(A);dot(B);dot(C);dot(D1);dot(E1);dot(D2);dot(E2);
+label("$A$",A,W); label("$B$",B,SW); label("$C$",C,E); label("$D$",D1,NW); label("$E$",E1,NE);
+label("$D'$",D2,SW); label("$E'$",E2,S);
+label("$7$",(A+D1)/2,W,blue); label("$7$",(C+E1)/2,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item $D$ and $E$ on opposite sides of $AC$: then $ADCE$ has $AD=CE$, $DC=EA$ and right angles at $D$ and $E$, so it is a rectangle and $DE=AC=25$.
+\item $D$ and $E$ on the same side: the projection of $D$ onto $AC$ is at distance $\dfrac{AD^2}{AC}=\dfrac{49}{25}$ from $A$, and that of $E$ at distance $\dfrac{49}{25}$ from $C$, and $D$, $E$ are at the same height above $AC$ (by symmetry in the perpendicular bisector of $AC$). So $DE\parallel AC$ and
+\[DE=25-2\cdot\dfrac{49}{25}=\dfrac{527}{25}.\]
+\end{itemize}
+The minimum is $\boxed{\dfrac{527}{25}}$.

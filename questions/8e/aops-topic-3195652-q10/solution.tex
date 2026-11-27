@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3195652_2018_mmaths_mixer_round__math_majors_of_america_tournament_for_high_schools
+% Stable identity: aops-topic-3195652-q10
+\emph{Step 1: $\sigma$ is an automorphism.} The map $(a,b)\mapsto(\sigma(a),\sigma(b))$ is injective and sends dividing pairs to dividing pairs; there are equally many dividing pairs before and after, so it is a bijection on them. Hence $a\mid b\iff\sigma(a)\mid\sigma(b)$.
+
+\emph{Step 2: invariants.} For each $k$ let $d(k)$ be the number of divisors of $k$ in the set and $u(k)$ the number of its multiples in the set; $\sigma$ preserves both. Also $\sigma(1)=1$ ($1$ is the only number dividing everything). Primes are the numbers with exactly two divisors, so $\sigma$ permutes the primes, and a prime $p$ has $u(p)=\left\lfloor\dfrac{40}{p}\right\rfloor$ multiples:
+\[u(2)=20,\ u(3)=13,\ u(5)=8,\ u(7)=5,\ u(11)=u(13)=3,\ u(17)=u(19)=2,\ u(23)=u(29)=u(31)=u(37)=1 .\]
+So $2,3,5,7$ are fixed, $\{11,13\}$ and $\{17,19\}$ are mapped to themselves, and $23,29,31,37$ are permuted among themselves.
+
+\emph{Step 3: the primes determine $\sigma$.} Suppose $\sigma$ is known on the primes. We show by induction on $k$ that $\sigma(k)$ is then forced. Let $k$ be composite and assume $\sigma$ is forced on its proper divisors. If $k$ is not a prime power, it is the lcm of its proper divisors, so $\sigma(k)$ is a multiple of $L=\operatorname{lcm}\{\sigma(e):e\mid k,\ e<k\}$, and $L$ has the same number of divisors as $k$ (it is the image of $k$ under the prime relabelling); as $\sigma(k)$ also has $d(k)$ divisors, $\sigma(k)=L$. If $k=p^e$ with $e\ge2$, then $\sigma(k)$ is a multiple of $\sigma(p)^{e-1}$ with exactly $e+1$ divisors, which forces $\sigma(k)=\sigma(p)^e$. So $\sigma$ simply relabels primes: $2,3,5,7$ stay, and the only freedom is $11\leftrightarrow13$ (which forces $22\leftrightarrow26$, $33\leftrightarrow39$), $17\leftrightarrow19$ (forcing $34\leftrightarrow38$) and any permutation of $23,29,31,37$.
+
+Conversely each of these choices gives a divisibility-preserving permutation, since $11,13$ (and $17,19$) have identical multiple patterns ($p,2p,3p$, resp. $p,2p$) and $23,29,31,37$ have no other multiples. The count is
+\[2\cdot2\cdot4!=\boxed{96}.\]

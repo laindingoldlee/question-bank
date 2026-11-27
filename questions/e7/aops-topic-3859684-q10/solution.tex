@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c3h3859684_2025_moaa_speed_round
+% Stable identity: aops-topic-3859684-q10
+Let $\beta=\angle ABC=\angle ACB$ and $L=AB=AC$. Then $\angle PQC=\beta$, so $\angle AQP=180^\circ-\beta$, and in triangle $APQ$, $\angle APQ=180^\circ-(180^\circ-2\beta)-(180^\circ-\beta)=3\beta-180^\circ$. The law of sines in triangle $APQ$ gives
+\[\dfrac{17}{\sin\beta}=\dfrac{11}{\sin(3\beta-180^\circ)}=\dfrac{11}{-\sin3\beta},\]
+so $-17(3-4\sin^2\beta)=11$, $\sin^2\beta=\dfrac{31}{34}$ and $\cos A=-\cos2\beta=1-2\cos^2\beta=\dfrac{14}{17}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real L=28; real al=aCos(14/17); pair A=(0,0); pair B=L*dir(-90-al/2), C=L*dir(-90+al/2); pair P=17*unit(B), Q=11*unit(C);
+draw(A--B--C--cycle,linewidth(1)); draw(P--C,blue); draw(P--Q,red);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$P$",P,W);label("$Q$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the law of cosines in triangle $APC$,
+\[CP^2=17^2+L^2-2\cdot17\cdot L\cdot\dfrac{14}{17}=(L-14)^2+93.\]
+With $CP=m$ and $t=|L-14|$: $(m-t)(m+t)=93=1\cdot93=3\cdot31$, so $(m,t)=(47,46)$ or $(17,14)$, giving $L=60$ or $L=28$ (and $L=0$, impossible). Both have $L\ge17$, so $P$ and $Q$ lie on the sides. The sum is $47+17=\boxed{64}$.

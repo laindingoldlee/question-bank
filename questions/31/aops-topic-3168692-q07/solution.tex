@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3168692_2021_hmi_continuous_round__harvest_math_invitational
+% Stable identity: aops-topic-3168692-q07
+Let $\beta=\angle ABC$ (obtuse) and put $B=(0,0)$, $C=(14,0)$, $A=14(\cos\beta,\sin\beta)$. The point of line $BC$ other than $B$ at distance $14$ from $A$ is $D=(28\cos\beta,0)$, which is past $B$ since $\cos\beta<0$; the midpoint of $AD$ is $M=(21\cos\beta,\,7\sin\beta)$.
+
+Since $BZ=BX$, the line $ZX$ is the image of line $AC$ under the homothety at $B$ with ratio $k=\dfrac{BZ}{BA}$, where $BZ=s-AC=14-\dfrac{AC}{2}$. In vectors from $B$, the points of line $ZX$ are $x\vec{BA}+y\vec{BC}$ with $x+y=k$. Writing $M=x\vec{BA}+y\vec{BC}$: the second coordinates give $7\sin\beta=14x\sin\beta$, so $x=\dfrac{1}{2}$, and the first give $21\cos\beta=7\cos\beta+14y$, so $y=\cos\beta$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real be=108; pair B=(0,0),C=(14,0),A=14*dir(be),Dp=(2*A.x,0);
+real ac=abs(A-C); real tB=14-ac/2;
+pair Z=tB*dir(be), X=(tB,0), M=(A+Dp)/2;
+pair I=(14*A+14*C+ac*B)/(28+ac); real r=abs(I-X);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--Dp,linewidth(0.9)); draw(A--Dp,gray);
+draw(circle(I,r),gray); draw(interp(Z,X,-1.4)--interp(Z,X,1.3),blue);
+dot(A);dot(B);dot(C);dot(Dp);dot(Z);dot(X);dot(M,red);
+label("$A$",A,N); label("$B$",B,S); label("$C$",C,SE); label("$D$",Dp,SW); label("$Z$",Z,W); label("$X$",X,S); label("$M$",M,W,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+With $AC=28\sin\dfrac{\beta}{2}$ and $s=\sin\dfrac{\beta}{2}$, the condition $x+y=k$ becomes
+\[\dfrac{1}{2}+1-2s^2=1-s,\qquad 4s^2-2s-1=0,\qquad s=\dfrac{1+\sqrt5}{4}\]
+(the positive root). So $\dfrac{\beta}{2}=54^\circ$, $\beta=108^\circ$ (obtuse, as required), and
+\[AC=28\cdot\dfrac{1+\sqrt5}{4}=7+7\sqrt5 .\]
+Hence $a+b+c=7+7+5=\boxed{19}$.

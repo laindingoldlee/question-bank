@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3235529_2024_pmo_part_i_16
+% Stable identity: aops-topic-3235529-q01
+Write $A,B,C$ for the angles. From $C=2A+B$ and $A+B+C=180^\circ$: $2C-A=180^\circ$, so $C=90^\circ+\dfrac {A}{2}$ and $B=90^\circ-\dfrac{3A}{2}$. By the law of sines,
+\[\dfrac{AB}{\sin C}=\dfrac{AC}{\sin B}\iff\dfrac{260}{\cos\dfrac {A}{2}}=\dfrac{26}{\cos\dfrac{3A}{2}}\iff10\cos\dfrac{3A}{2}=\cos\dfrac {A}{2} .\]
+With $t=\cos\dfrac {A}{2}>0$ and $\cos3\theta=4\cos^3\theta-3\cos\theta$: $10\left(4t^3-3t\right)=t$, so $t^2=\dfrac{31}{40}$ and $\sin\dfrac {A}{2}=\sqrt{\dfrac{9}{40}}=\dfrac{3}{2\sqrt{10}}$. Then
+\[BC=\dfrac{AB\sin A}{\sin C}=\dfrac{260\cdot2\sin\dfrac {A}{2}\cos\dfrac {A}{2}}{\cos\dfrac {A}{2}}=520\sin\dfrac {A}{2}=\dfrac{780}{\sqrt{10}}=78\sqrt{10}.\]
+(Here $\dfrac {A}{2}\approx28.4^\circ$, so $B\approx4.8^\circ>0$ and the triangle exists.) Hence $m-n=78-10=\boxed{68}$.
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+real hA=aCos(sqrt(31/40));
+pair A=(0,0), B=(260,0), C=26*dir(2*hA);
+draw(A--B--C--cycle);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("$260$",(130,0),S,fontsize(9pt)); label("$26$",C/2,NW,fontsize(9pt)); label("$78\sqrt{10}$",(C+B)/2,NE,fontsize(9pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

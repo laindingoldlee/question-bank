@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2419403_ioqm_2021_problem_7
+% Stable identity: aops-topic-2419403-q01
+Let $M$ be the midpoint of $BC$; then $AM\perp BC$. We have $BC=\dfrac{2929}{61}+61=\dfrac{6650}{61}$, so $MC=\dfrac{3325}{61}$ and $DM=DC-MC=\dfrac{3721-3325}{61}=\dfrac{396}{61}$ ($M$ lies between $B$ and $D$).
+
+Right triangles $AMD$ and $CED$ share the angle at $D$, so they are similar and $\dfrac{AD}{CD}=\dfrac{DM}{DE}$:
+\[AD=\dfrac{61\cdot\dfrac{396}{61}}{11}=36 .\]
+$E$ lies between $A$ and $D$, so $AE=36-11=\boxed{25}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real bd=2929/61, dc=61; real bc=bd+dc;
+pair B=(0,0), C=(bc,0), D=(bd,0), M=(bc/2,0);
+real AD=36; real h=sqrt(AD^2-(bd-bc/2)^2);
+pair A=(bc/2,h);
+pair u=unit(A-D); pair Ep=D+11*u;
+draw(A--B--C--cycle); draw(A--D); draw(A--M,dashed); draw(C--Ep,blue);
+dot(Ep);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,SW);label("$M$",M,SE);label("$E$",Ep,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

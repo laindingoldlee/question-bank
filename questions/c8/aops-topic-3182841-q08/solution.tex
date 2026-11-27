@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3182841_2023_smmt_guts_rounds_p1p9__summer_mission_math_tournament
+% Stable identity: aops-topic-3182841-q08
+For a convex polygon, the points outside it within distance $2$ split into a rectangle of width $2$ on each side and a circular sector of radius $2$ at each vertex. The sectors' angles are the exterior angles, which add up to $360^\circ$, so together they form a full disk of radius $2$. Hence the area is
+\[2023\cdot1\cdot2+\pi\cdot2^2=4046+4\pi\approx4058.57,\]
+and the nearest integer is $\boxed{4059}$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+int n=6; real d=0.45;
+pair[] P; for(int i=0;i<n;++i) P.push(dir(90+360*i/n));
+for(int i=0;i<n;++i){ pair p=P[i], q=P[(i+1)%n]; pair nn=d*unit(rotate(-90)*(q-p));
+ fill(p--q--(q+nn)--(p+nn)--cycle,lightblue); }
+for(int i=0;i<n;++i){ pair p=P[i], q=P[(i+1)%n], r0=P[(i+n-1)%n];
+ real a1=degrees(rotate(-90)*(p-r0)), a2=degrees(rotate(-90)*(q-p)); if(a2<a1) a2+=360;
+ fill(p--arc(p,d,a1,a2)--cycle,palered); }
+draw(P[0]--P[1]--P[2]--P[3]--P[4]--P[5]--cycle,linewidth(0.9));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

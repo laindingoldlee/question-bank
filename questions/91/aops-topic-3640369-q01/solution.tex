@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3640369_triangle_costruction_possible_2025_adygea_teachers_geometry_olympiad_p1
+% Stable identity: aops-topic-3640369-q01
+No. Take the triangle with a right angle at $C$, $AC=1$, $BC=6$; the angle at $A$ is acute ($\tan A=6$). From $A$:
+
+the altitude to $BC$ is $AC=1$ (its foot is $C$);
+
+the median goes to the midpoint $M$ of $BC$: $AM=\sqrt{1+9}=\sqrt{10}\approx3.16$;
+
+the bisector meets $BC$ at $D$ with $\dfrac{CD}{DB}=\dfrac{AC}{AB}=\dfrac{1}{\sqrt{37}}$, so $CD=\dfrac{6}{1+\sqrt{37}}<0.85$ and $AD=\sqrt{1+CD^2}<\sqrt{1.73}<1.32$.
+
+Then altitude $+$ bisector $<1+1.32<3.16<$ median, so the triangle inequality fails and no triangle can be formed from these segments. (Changing the right angle slightly to an acute or obtuse one keeps the strict inequality, so the same happens with no right angle at all.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),A=(0,1),B=(6,0),M=(3,0);
+real cd=6/(1+sqrt(37)); pair D=(cd,0);
+draw(A--B--C--cycle);
+draw(A--M,blue); draw(A--D,red);
+draw((0,0)--(0.25,0)--(0.25,0.25)--(0,0.25));
+label("$A$",A,N);label("$B$",B,E);label("$C$",C,SW);label("$M$",M,S);label("$D$",D,S);
+label("median",(A+M)/2,NE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

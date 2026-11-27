@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3742703_tangential_orthodiagonal_quad_2013_omk_muda_b1_malaysia_intermediate
+% Stable identity: aops-topic-3742703-q01
+(a) Let the incircle touch $AB,BC,CD,DA$ at $P,Q,R,T$. Tangent segments from a point to a circle are equal, so $AP=AT=w$, $BP=BQ=x$, $CQ=CR=y$, $DR=DT=z$. Then
+\[AB+CD=(w+x)+(y+z)=(x+y)+(z+w)=BC+DA .\]
+Let the diagonals meet at $O$ at a right angle, with $OA=p$, $OB=q$, $OC=s$, $OD=t$. By Pythagoras in the four right triangles at $O$,
+\[AB^2+CD^2=(p^2+q^2)+(s^2+t^2)=(q^2+s^2)+(t^2+p^2)=BC^2+DA^2 .\]
+
+(b) Write $AB=a$, $BC=b$, $CD=c$, $DA=d$. From (a), $a+c=b+d$ and $a^2+c^2=b^2+d^2$. Squaring the first equation and subtracting the second gives $2ac=2bd$. So the pairs $\{a,c\}$ and $\{b,d\}$ have the same sum and the same product; they are therefore the two roots of the same quadratic $X^2-(a+c)X+ac=0$, and $\{a,c\}=\{b,d\}$.
+
+If $a=b$ and $c=d$, then $AB=BC$ and $CD=DA$; if $a=d$ and $c=b$, then $AB=AD$ and $CB=CD$. In either case two pairs of adjacent sides are equal, so $ABCD$ is a kite (symmetric about the diagonal $BD$ in the first case and about $AC$ in the second).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real a=4,bb=3,c=1.6;
+pair A=(0,a),B=(-bb,0),C=(0,-c),D=(bb,0);
+real L1=sqrt(a^2+bb^2),L2=sqrt(bb^2+c^2);
+real k=(a*L2-c*L1)/(L1+L2); real r=bb*(a-k)/L1; pair I=(0,k);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,dashed); draw(B--D,dashed);
+draw(circle(I,r),blue); dot(I);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,S); label("$D$",D,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The figure shows the second case: the kite is symmetric about $AC$ and the incircle's centre lies on $AC$. $\blacksquare$

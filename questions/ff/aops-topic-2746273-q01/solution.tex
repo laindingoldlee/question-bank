@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h2746273_pq_bisects_i_cl_excircle_related_cdr_c_2021_kharkiv_city_mo_114
+% Stable identity: aops-topic-2746273-q01
+Write $J=I_c$ and $r=JD=JP=JQ$ for the exradius. The points $C$, $L$, $J$ lie on the bisector of angle $C$, with $L$ between $C$ and $J$ (line $AB$ separates $C$ from $J$).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real Cg=70; real ph=180-aSin(1/(2*Sin(Cg/2))); real Ag=ph-Cg/2; real Bg=180-Ag-Cg;
+pair A=(0,0), B=(4,0); real bb=4*Sin(Bg)/Sin(Cg); pair C=bb*dir(Ag);
+real a=abs(B-C), b=abs(C-A), c=abs(A-B);
+pair J=(a*A+b*B-c*C)/(a+b-c);
+pair ft(pair P,pair U,pair V){return U+dot(P-U,V-U)/dot(V-U,V-U)*(V-U);}
+pair D=ft(J,A,B), P=ft(J,C,A), Q=ft(J,C,B);
+pair L=extension(C,J,A,B), Fm=extension(P,Q,C,J);
+real rc=abs(J-D);
+draw(circle(J,rc),gray);
+draw(C--P,gray); draw(C--Q,gray);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(C--J,blue); draw(P--Q,red); draw(C--D,dashed); draw(J--D,dashed);
+dot(A);dot(B);dot(C);dot(J);dot(D);dot(P);dot(Q);dot(L);dot(Fm);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,N); label("$I_c$",J,S); label("$D$",D,N); label("$P$",P,W); label("$Q$",Q,E); label("$L$",L,NE); label("$F$",Fm,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Where $PQ$ meets $CJ$.} Since $CP=CQ$ and $JP=JQ$, line $CJ$ is the perpendicular bisector of $PQ$; let $F$ be the intersection of $PQ$ with $CJ$, so $PF\perp CJ$. In the right triangle $CPJ$ (right angle at $P$, as $JP\perp CP$), $PF$ is the altitude to the hypotenuse, hence
+\[JF=\dfrac{JP^2}{JC}=\dfrac{r^2}{JC},\]
+and $F$ lies on segment $JC$.
+
+\textbf{Using $CD=r$.} Triangle $CDJ$ is isosceles with $DC=DJ$, so the foot of the perpendicular from $D$ to $CJ$ is the midpoint $M$ of $CJ$, and $JM=\dfrac{JC}{2}$. Since $JD\perp AB$ and $L$ lies on $AB$, triangle $JDL$ has a right angle at $D$, and $DM$ is its altitude to the hypotenuse $JL$ (as $M$ lies on line $JL=CJ$). Hence
+\[JD^2=JM\cdot JL,\qquad\text{so}\qquad JL=\dfrac{r^2}{JM}=\dfrac{2r^2}{JC}=2\,JF .\]
+Both $F$ and $L$ lie on ray $JC$, so $F$ is the midpoint of $JL$. Therefore $PQ$ bisects segment $I_cL$.

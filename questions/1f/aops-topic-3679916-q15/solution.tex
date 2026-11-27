@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3679916_2023_scmc_spring_individual_round__southern_california_math_competition
+% Stable identity: aops-topic-3679916-q15
+\textbf{(a)} Let $AD$ be a diameter of the unit circle with centre $O$, so $AD=2$. On one semicircle take $B$ and $C$ with $\angle AOB=b$ and $\angle AOC=a$; since $b<a<180^\circ$, the points lie on the circle in the order $A,B,C,D$. The central angles give
+\[AB=\operatorname{crd}(b),\ AC=\operatorname{crd}(a),\ BC=\operatorname{crd}(a-b),\ BD=\operatorname{crd}\left(180^\circ-b\right),\ CD=\operatorname{crd}\left(180^\circ-a\right).\]
+Ptolemy's theorem for the cyclic quadrilateral $ABCD$ gives $AC\cdot BD=AB\cdot CD+AD\cdot BC$, that is
+\[\operatorname{crd}(a)\operatorname{crd}\left(180^\circ-b\right)=\operatorname{crd}(b)\operatorname{crd}\left(180^\circ-a\right)+2\operatorname{crd}(a-b),\]
+which rearranges to the claim.
+
+\textbf{(b)} In a unit circle the chord with central angle $\theta$ has length $\operatorname{crd}(\theta)=2\sin\dfrac{\theta}{2}$ (split the isosceles triangle by its axis). Apply (a) with $a=2\alpha$, $b=2\beta$, so $0^\circ<b<a<180^\circ$:
+\[2\sin(\alpha-\beta)=\dfrac{1}{2}\left[2\sin\alpha\cdot2\sin\left(90^\circ-\beta\right)-2\sin\beta\cdot2\sin\left(90^\circ-\alpha\right)\right]=2\left(\sin\alpha\cos\beta-\sin\beta\cos\alpha\right).\]
+Dividing by $2$ gives the identity.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle); pair O=(0,0), A=(1,0), D=(-1,0), B=dir(40), C=dir(110);
+draw(A--B--C--D--cycle); draw(A--C,blue); draw(B--D,blue); draw(A--D,gray);
+draw(O--B,dashed); draw(O--C,dashed);
+draw(arc(O,0.22,0,40)); draw(arc(O,0.32,0,110),gray);
+label("$b$",0.3*dir(20)); label("$a$",0.42*dir(75));
+label("$A$",A,E); label("$B$",B,NE); label("$C$",C,NW); label("$D$",D,W); dot(O); label("$O$",O,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

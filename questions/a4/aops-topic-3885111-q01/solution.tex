@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3885111_2026_discus_mock_aime_3__square_coordinate_conditions
+% Stable identity: aops-topic-3885111-q01
+Let the centre be $(p,q)$. Then the vertices are $(p+u,q+v)$, $(p-v,q+u)$, $(p-u,q-v)$, $(p+v,q-u)$ for some $u,v$, and the area is $2(u^2+v^2)$. Put $s=u^2+v^2$ and $w=u^2v^2$. The $x$-coordinates are $p\pm u$, $p\pm v$ and the $y$-coordinates are $q\pm v$, $q\pm u$, so
+\[(p^2-u^2)(p^2-v^2)=p^4-p^2s+w=50,\qquad q^4-q^2s+w=50,\]
+\[4p^2+2s=600,\qquad 4q^2+2s=700 .\]
+The last two show $p^2\ne q^2$. Subtracting the first two gives $(p^2-q^2)(p^2+q^2-s)=0$, so $p^2+q^2=s$. Adding the last two gives $4(p^2+q^2)+4s=1300$, so $8s=1300$ and $s=162.5$.
+
+This is consistent: $p^2=68.75$, $q^2=93.75$ and $w=50-p^4+p^2s=6495.3125\le\dfrac{s^2}{4}$, so real $u,v$ exist.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real p=sqrt(68.75), q=sqrt(93.75); real s=162.5, w=50-68.75^2+68.75*162.5;
+real u=sqrt((s+sqrt(s*s-4*w))/2), v=sqrt((s-sqrt(s*s-4*w))/2);
+pair O=(p,q);
+pair A=(p+u,q+v), Bv=(p-v,q+u), C=(p-u,q-v), D=(p+v,q-u);
+draw((-3,0)--(21,0),Arrow); draw((0,-3)--(0,23),Arrow);
+draw(A--Bv--C--D--cycle,blue+1); dot(O);
+dot(A); dot(Bv); dot(C); dot(D);
+label("$A$",A,NE); label("$B$",Bv,NE); label("$C$",C,SW); label("$D$",D,SE); label("$(p,q)$",O,W);
+label("$x$",(21,0),S); label("$y$",(0,23),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area is $2s=\boxed{325}$.

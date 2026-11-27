@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3856905_2026_ajmo_asian_junior_mathematics_olympiad
+% Stable identity: aops-topic-3856905-q13
+Let the side be $s$ and the height $h=\dfrac{s\sqrt3}{2}$. Put $BC$ on the $x$-axis, with $A=\left(\dfrac {s}{2},h\right)$. A circle of radius $r$ tangent to $BC$ and to the arc has centre $(x,r)$ with $\left(x-\dfrac {s}{2}\right)^2+(h-r)^2=(1+r)^2$, i.e.
+\[r=\dfrac{\left(x-\dfrac {s}{2}\right)^2+h^2-1}{2(h+1)},\]
+which grows as the centre moves away from the axis of symmetry. So the largest circle also touches a side, say $AB$; with $B$ at the origin its centre is $(r\sqrt3,r)$, and
+\[\left(\dfrac {s}{2}-r\sqrt3\right)^2+(h-r)^2=(1+r)^2\iff3r^2-(4h+2)r+s^2-1=0,\]
+using $s\sqrt3=2h$ and $\dfrac{s^2}{4}+h^2=s^2$. Here $s^2=\dfrac{67+12\sqrt{30}}{16}$ and $4h+2=\dfrac{2\sqrt{30}+13}{2}$, and $r=\dfrac{3}{4}$ is a root:
+\[\dfrac{27}{16}-\dfrac{3(2\sqrt{30}+13)}{8}+\dfrac{67+12\sqrt{30}}{16}-1=\dfrac{27-78+67-16+(12-12)\sqrt{30}}{16}=0.\]
+(The other root, $\dfrac{17}{12}+\dfrac{\sqrt{30}}{3}$, is too large to fit.)
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real s=(2*sqrt(10)+3*sqrt(3))/4; real h=s*sqrt(3)/2; pair B=(0,0),C=(s,0),A=(s/2,h); real r=3/4; pair O=(r*sqrt(3),r);
+draw(A--B--C--cycle,linewidth(1)); fill(A--arc(A,1,240,300)--cycle,paleblue); draw(arc(A,1,240,300),blue); draw(circle(O,r),red); dot(O); draw(O--A,dashed);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area is $\dfrac{9}{16}\pi$, and $a+b=\boxed{25}$.

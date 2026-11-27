@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3316338_asdf1434_mock_aime_13
+% Stable identity: aops-topic-3316338-q01
+Let $BC=x$; the triangle exists for $1<x<7$, and it is scalene for $x\ne3,4$. Then the three lengths $3,4,x$ are distinct, so the condition says that $(PA,PB,PC)$ is one of the $6$ orderings of $(3,4,x)$.
+
+Four points $A,B,C,P$ lie in a plane exactly when their Cayley-Menger determinant vanishes; for given $AB=3$, $AC=4$, $BC=x$ and each assignment of $(PA,PB,PC)$ this condition is a quadratic equation in $t=x^2$:
+\[\begin{array}{c|c|c}
+(PA,PB,PC)&\text{equation in }t=x^2&\text{roots }x\\ \hline
+(3,x,4)&16t^2-639t+2304=0&2.0020,\ 5.9941\\
+(3,4,x)&t^2-50t+305=0&2.6667,\ 6.5489\\
+(x,3,4)&2t^2-50t+49=0&1.0108,\ 4.8968\\
+(x,4,3)&(t-25)(t-7)=0&\sqrt7,\ 5\\
+(4,3,x)&9t^2-464t+1296=0&1.7215,\ 6.9708\\
+(4,x,3)&t^2-50t+130=0&1.6587,\ 6.8738
+\end{array}\]
+(For example, for $(PA,PB,PC)=(x,4,3)$: $P$ with $PB=AC$, $PC=AB$ is either the fourth vertex of the parallelogram $ABPC$, where $PA=2m_a$, or the reflection of $A$ in the perpendicular bisector of $BC$; requiring $PA=x$ gives $x=5$ (right angle at $A$, $P$ the fourth vertex of the rectangle) or $x=\sqrt7$.) Every equation has two roots in $(1,7)$, and for each root the four points can actually be placed (all the triangles $PAB$, $PBC$, $PCA$ with the prescribed sides exist), so each gives a valid triangle.
+
+The twelve values of $x$ are all different and none equals $3$ or $4$, so there are $\boxed{12}$ triangles.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(3,0), C=(0,4), P=(3,4);
+draw(A--B--C--cycle);
+draw(P--A,dashed+blue); draw(P--B,dashed+blue); draw(P--C,dashed+blue);
+dot(P,blue);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NW); label("$P$",P,NE,blue);
+label("$3$",(1.5,0),S); label("$4$",(0,2),W); label("$5$",(1.5,2),SW);
+label("$4$",(3,2),E,blue); label("$3$",(1.5,4),N,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

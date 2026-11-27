@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3531531_trig_identity
+% Stable identity: aops-topic-3531531-q01
+Both sides are defined exactly when $\cos\theta\ne0$, $\tan\theta\ne1$ and $\cos\left(\theta+\dfrac{\pi}{4}\right)\ne0$; the last condition is the same as $\tan\theta\ne1$ (both say $\theta\ne\dfrac{\pi}{4}+k\pi$).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.2,0)--(1.5,0),gray); draw((0,-0.3)--(0,1.2),gray);
+real t=20;
+pair P=dir(t), Q=dir(t+45);
+draw((0,0)--P,blue); draw((0,0)--Q,red);
+draw(arc((0,0),0.25,0,t),blue); draw(arc((0,0),0.4,t,t+45),red);
+label("$\theta$",0.25*dir(t/2),E,blue); label("$\dfrac{\pi}{4}$",0.42*dir(t+22.5),NE,red);
+dot(P,blue); dot(Q,red);
+label("$(\cos\theta,\sin\theta)$",P,E,blue); label("$\left(\cos\left(\theta+\dfrac{\pi}{4}\right),\sin\left(\theta+\dfrac{\pi}{4}\right)\right)$",Q,N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the addition formula for tangent, with $\tan\dfrac{\pi}{4}=1$,
+\[\tan\left(\theta+\dfrac{\pi}{4}\right)=\dfrac{\tan\theta+\tan\dfrac{\pi}{4}}{1-\tan\theta\tan\dfrac{\pi}{4}}=\dfrac{1+\tan\theta}{1-\tan\theta}.\]
+Alternatively, directly from sine and cosine: $\sin\left(\theta+\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}(\sin\theta+\cos\theta)$ and $\cos\left(\theta+\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}(\cos\theta-\sin\theta)$, so their quotient is $\dfrac{\cos\theta+\sin\theta}{\cos\theta-\sin\theta}$; dividing numerator and denominator by $\cos\theta\ne0$ gives $\dfrac{1+\tan\theta}{1-\tan\theta}$. $\blacksquare$

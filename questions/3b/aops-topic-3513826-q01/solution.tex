@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3513826_pmo25_qualifying_ii6_a_rooks_tour
+% Stable identity: aops-topic-3513826-q01
+Label squares by (row, column), from $(1,1)$ to $(8,8)$. Each move changes exactly one coordinate to a different value.
+
+\textbf{Walks in one coordinate.} In one coordinate a move is a step in the complete graph $K_8$. The number of walks of length $j$ in $K_8$ between two different vertices is $w_j=\dfrac{7^j-(-1)^j}{8}$: $w_0=0$, $w_1=1$, $w_2=6$, $w_3=43$, $w_4=300$.
+
+\textbf{All $4$-move routes.} Choose which $j$ of the $4$ moves are row moves; the row coordinate makes a walk of length $j$ from $1$ to $8$ and the column coordinate a walk of length $4-j$ from $1$ to $8$:
+\[\sum_{j}\binom4j w_jw_{4-j}=4\cdot1\cdot43+6\cdot6\cdot6+4\cdot43\cdot1=172+216+172=560.\]
+
+\textbf{Exclude early arrivals.} The rook cannot be at $(8,8)$ after $1$ move, and if it is there after $3$ moves it cannot be there after $4$. So we subtract the routes at $(8,8)$ after move $2$ and again after move $4$: there are $2$ two-move routes from corner to corner (via $(1,8)$ or $(8,1)$) and $14$ two-move round trips from $(8,8)$ (any of its $14$ neighbours and back), giving $2\cdot14=28$.
+
+The answer is $560-28=\boxed{532}$.

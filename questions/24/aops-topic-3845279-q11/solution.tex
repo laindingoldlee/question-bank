@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3845279_2026_bmmt_individual_round
+% Stable identity: aops-topic-3845279-q11
+The drift $f(x,y)=x+y$ is linear. Label the square $PQRS$ in order. Then $P+R=Q+S$ (the diagonals share a midpoint), so $f(P)+f(R)=f(Q)+f(S)$: the drifts of opposite corners have equal sums.
+
+So the missing drift is (sum of the two given drifts at opposite corners) minus the third, i.e. one of $17+35-8=44$, $8+35-17=26$, $8+17-35=-10$. The largest is $44$, and it occurs: the square with vertices $(4,4),(22,-5),(31,13),(13,22)$ has drifts $8,17,44,35$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair P=(4,4),U=(18,-9),V=(9,18);
+pair Q1=P+U,Q2=P+U+V,Q3=P+V;
+for(int k=0;k<=5;++k){real s=8*k+4; draw((s-12,12)--(s+12,-12),gray(0.85));}
+draw(P--Q1--Q2--Q3--cycle,blue+linewidth(1));
+dot(P);dot(Q1);dot(Q2);dot(Q3);
+label("$8$",P,W); label("$17$",Q1,S); label("$44$",Q2,E); label("$35$",Q3,N);
+draw(P--Q2,dashed+red); draw(Q1--Q3,dashed+red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The maximum is $\boxed{44}$.

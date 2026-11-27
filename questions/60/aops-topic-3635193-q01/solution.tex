@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3635193_locus_of_fixed_sum_of_2_triangle_areas__equilateral_2005_germany_r3_96
+% Stable identity: aops-topic-3635193-q01
+Let the sides of $D$ lie on lines $a,b,c$, and let $s_a,s_b,s_c$ be the signed distances from $P$ to these lines, positive on the side of the triangle. Each side has length $2$, so the three areas are $|s_a|$, $|s_b|$, $|s_c|$, and the condition is $|s_a|+|s_b|+|s_c|=f$. For every point $P$, $s_a+s_b+s_c=h=\sqrt3$, the altitude of $D$ (the signed areas always add up to the area $\sqrt3$).
+
+Inside $D$ the sum is $\sqrt3<2<f$, so $P$ is outside $D$. The function $g(P)=|s_a|+|s_b|+|s_c|=\max\left(\pm s_a\pm s_b\pm s_c\right)$ is a maximum of linear functions, so $\{g\le f\}$ is the intersection of the half-planes $\pm s_a\pm s_b\pm s_c\le f$. The choices $+++$ and $---$ give $\pm\sqrt3\le f$, always true. The others give six lines:
+\begin{itemize}
+\item $s_a$ negative, the others positive: $\sqrt3-2s_a=f$, i.e. $s_a=-\dfrac{f-\sqrt3}{2}$: the line parallel to side $a$ at distance $t=\dfrac{f-\sqrt3}{2}$ outside $D$;
+\item $s_a$ positive, the others negative: $2s_a-\sqrt3=f$, i.e. $s_a=\dfrac{f+\sqrt3}{2}=\sqrt3+t$: the line parallel to side $a$ beyond the opposite vertex, at distance $t$ from it;
+\end{itemize}
+and similarly for $b$ and $c$. So $M$, the boundary of $\{g\le f\}$, is the convex hexagon cut out by these six lines. Its sides are parallel to the sides of $D$, all its angles are $120^\circ$, and computing the lengths (the three outer lines form an equilateral triangle with side $2+2\sqrt3\,t$, from which the corner lines cut equilateral triangles of side $\dfrac{2t}{\sqrt3}$) gives sides alternately
+\[\dfrac{f}{\sqrt3}+1\qquad\text{and}\qquad\dfrac {f}{\sqrt3}-1 .\]
+So $M$ is an \textbf{equiangular hexagon}, centred at the centre of $D$, with sides parallel to the sides of $D$ and of alternating lengths $\dfrac {f}{\sqrt3}+1$ (parallel to and beyond each side of $D$) and $\dfrac {f}{\sqrt3}-1$ (beyond each vertex). It is never regular, since the two lengths differ by $2$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real f=3.2; real h=sqrt(3); real t=(f-h)/2;
+pair A=(0,h),B=(-1,0),C=(1,0); pair O=(0,h/3);
+path tri=A--B--C--cycle;
+// six support lines: distances from O
+real d1=h/3+t, d2=2h/3+t;
+pair[] H;
+for(int k=0;k<6;++k){
+  real ang1=-90+60*k, ang2=-90+60*(k+1);
+  real r1=(k%2==0)?d1:d2, r2=(k%2==0)?d2:d1;
+  // intersection of lines x.dir(ang1)=r1 and x.dir(ang2)=r2
+  pair u=dir(ang1), v=dir(ang2);
+  real det=u.x*v.y-u.y*v.x;
+  H.push(O+((r1*v.y-r2*u.y)/det,(u.x*r2-v.x*r1)/det));
+}
+draw(H[0]--H[1]--H[2]--H[3]--H[4]--H[5]--cycle,blue+linewidth(1));
+filldraw(tri,lightgray);
+label("$D$",O);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

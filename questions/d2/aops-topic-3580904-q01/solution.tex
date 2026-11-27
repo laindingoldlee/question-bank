@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3580904_17th_pmo_area_stage_5
+% Stable identity: aops-topic-3580904-q01
+$AC=\sqrt{3^2+4^2}=5$, so $AD=5-\dfrac{5}{3}=\dfrac{10}{3}$.
+
+Let $F$ be the foot of the perpendicular from $D$ to $BC$. Then $\triangle DFC\sim\triangle ABC$ (right angles at $F$ and $B$, common angle $C$), so $FC=\dfrac{BC}{AC}\cdot DC=\dfrac{4}{5}\cdot\dfrac{5}{3}=\dfrac{4}{3}$. Triangle $CDE$ is isosceles with $DC=DE$, so its altitude $DF$ bisects $CE$: $FE=FC=\dfrac{4}{3}$. (Here $E\ne C$, since $E=C$ would give $DE=0$.) Thus
+\[BE=BC-CE=4-\dfrac{8}{3}=\dfrac{4}{3} .\]
+The perimeter of $ABED$ is
+\[AB+BE+ED+DA=3+\dfrac{4}{3}+\dfrac{5}{3}+\dfrac{10}{3}=\boxed{\dfrac{28}{3}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(4,0), A=(0,3), D=(8/3,1), Ep=(4/3,0), F=(8/3,0);
+draw(A--B--C--cycle); draw(A--B--Ep--D--cycle,blue+linewidth(0.9));
+draw(D--F,dashed); draw(F+(0,0.18)--F+(-0.18,0.18)--F+(-0.18,0));
+draw((0,0.25)--(0.25,0.25)--(0.25,0));
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep,S); label("$F$",F,S);
+label("$3$",(A+B)/2,W); label("$\dfrac{5}{3}$",(D+C)/2,NE); label("$\dfrac{5}{3}$",(D+Ep)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

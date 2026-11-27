@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3650436_cross_ratio
+% Stable identity: aops-topic-3650436-q01
+Assume first that $AB$ is not a diameter, and let $T$ be the intersection of the tangents at $A$ and $B$ (the pole of $AB$).
+
+\textbf{Lemma.} For points $X,Y$ on the circle, $(A,B;X,Y)=-1$ if and only if line $XY$ passes through $T$.
+
+\emph{Proof.} Let line $TX$ meet the circle again at $Y'$. Triangles $TAX$ and $TY'A$ are similar (common angle at $T$ and the tangent-chord angle), so $\dfrac{AX}{AY'}=\dfrac{TA}{TY'}$; likewise $\dfrac{BX}{BY'}=\dfrac{TB}{TY'}$. As $TA=TB$, $AX\cdot BY'=BX\cdot AY'$, and $X,Y'$ separate $A,B$; for concyclic points this means $(A,B;X,Y')=-1$. The harmonic conjugate is unique, so $Y=Y'$. Conversely the same computation applies. $\square$
+
+Swapping both pairs does not change a cross-ratio, so $(B,A;E,F)=(A,B;F,E)=-1$, hence also $(A,B;E,F)=-1$. By the lemma both chords $CD$ and $EF$ pass through $T$.
+
+Now use the polar of $T$, which is the line $AB$. For two chords $CD$ and $EF$ through $T$, the point $X=CE\cap DF$ lies on the polar of $T$ (Brocard's theorem for the cyclic quadrilateral $CDFE$: the intersection of two of its opposite sides is the pole of the line through the other two diagonal points, and $T=CD\cap EF$ is one of them; equivalently, the line through $CE\cap DF$ and $CF\cap DE$ is the polar of $T$). Hence $X$ lies on $AB$, i.e. $AB$, $CE$, $DF$ are concurrent. If $CE\parallel DF$, the same statement holds with $X$ at infinity: then $AB$ is parallel to them.
+
+If $AB$ is a diameter, the tangents at $A$ and $B$ are parallel and $T$ is a point at infinity; the lemma and Brocard's theorem are projective statements and hold unchanged (both chords $CD$, $EF$ are perpendicular to $AB$), which gives the same conclusion.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle);
+pair A=dir(200), B=dir(320); pair T=2*(A+B)/length(A+B)^2;
+pair C=dir(100), D;
+// D: second intersection of line TC with the circle
+pair u=unit(C-T);
+D=T+((-dot(T,u))-sqrt(dot(T,u)^2-(dot(T,T)-1)))*u;
+pair Ep=dir(35), F; pair w=unit(Ep-T); F=T+((-dot(T,w))-sqrt(dot(T,w)^2-(dot(T,T)-1)))*w;
+if(length(D-C)<1e-3) D=T+((-dot(T,u))+sqrt(dot(T,u)^2-(dot(T,T)-1)))*u;
+if(length(F-Ep)<1e-3) F=T+((-dot(T,w))+sqrt(dot(T,w)^2-(dot(T,T)-1)))*w;
+pair X=extension(C,Ep,D,F);
+draw(A--T--B,gray); draw(T--C,gray+dashed); draw(T--Ep,gray+dashed);
+draw(A--B,blue); draw(B--X,blue+dashed); draw(C--X,red); draw(D--X,red); draw(Ep--C); draw(F--D);
+dot(T); dot(X);
+label("$A$",A,W); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,SW); label("$E$",Ep,NW); label("$F$",F,S); label("$T$",T,S); label("$X$",X,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

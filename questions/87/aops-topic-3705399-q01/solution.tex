@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3705399_economical_cable_between_power_plant_and_factory_2000_spain_local_p5
+% Stable identity: aops-topic-3705399-q01
+A cheapest route runs along the plant's bank to a point $T$ and then straight across the water to the factory (crossing earlier and running along the other bank costs the same by symmetry, and any route crossing the water in several pieces can be straightened without increasing the cost). Let $y$ be the distance along the river between $T$ and the factory, $0\le y\le500$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair Pp=(0,0),Fa=(500,100),Tq=(425,0);
+draw((-40,0)--(560,0),deepgreen+linewidth(1)); draw((-40,100)--(560,100),deepgreen+linewidth(1));
+draw(Pp--Tq,red+linewidth(1.2)); draw(Tq--Fa,red+linewidth(1.2)); draw(Pp--Fa,gray+dashed);
+dot(Pp); dot(Fa); dot(Tq);
+label("plant",Pp,S); label("factory",Fa,N); label("$T$",Tq,S);
+label("$500-y$",(Pp+Tq)/2,S); label("$y$",((425,0)+(500,0))/2,S); label("$100$",(545,50),E);
+draw((500,0)--Fa,dotted);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The cost is
+\[C(y)=9(500-y)+15\sqrt{100^2+y^2}.\]
+By the Cauchy-Schwarz inequality, $(4\cdot100+3y)^2\le\left(4^2+3^2\right)\left(100^2+y^2\right)$, so $5\sqrt{100^2+y^2}\ge400+3y$ and
+\[15\sqrt{100^2+y^2}\ge1200+9y,\qquad C(y)\ge4500+1200=5700,\]
+with equality when $\dfrac {y}{3}=\dfrac{100}{4}$, i.e. $y=75$. Then the underwater part is $\sqrt{100^2+75^2}=125$ m and the bank part is $500-75=425$ m.
+
+The cheapest route costs $\boxed{5700\text{ euros}}$ and has length $425+125=\boxed{550\text{ m}}$. (For comparison: straight across, $\sqrt{100^2+500^2}\approx510$ m costs about $7649$ euros; crossing at once and going $500$ m along the bank costs $6000$ euros.)

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3695844_circle_covers_convex_quad_or_pentagon_2008_germany_r4_84
+% Stable identity: aops-topic-3695844-q01
+\textbf{Lemma.} Let $\omega$ be a circle through $P$ and $Q$, and let $\theta$ be the inscribed angle that the chord $PQ$ subtends on one side $H$ of line $PQ$. A point $Y$ in the half-plane $H$ lies inside or on $\omega$ if and only if $\angle PYQ\ge\theta$. (Points of $H$ on the arc see $PQ$ at angle $\theta$; moving inward increases the angle, moving outward decreases it.) On the other side of $PQ$ the inscribed angle is $180^\circ-\theta$. Also, a disc is convex, so if it contains all vertices of a convex polygon it covers the polygon.
+
+(a) The angle sums $\angle A+\angle C$ and $\angle B+\angle D$ add up to $360^\circ$, so one of them is at least $180^\circ$; say $\angle A+\angle C\ge180^\circ$. Let $\omega$ be the circle through $B,C,D$. On the side of $BD$ containing $C$ the chord $BD$ subtends $\angle C$, so on the other side, where $A$ lies (the quadrilateral is convex), it subtends $180^\circ-\angle C\le\angle A=\angle BAD$. By the lemma $A$ is inside or on $\omega$, so the disc of $\omega$ contains all four vertices and covers $ABCD$.
+
+(b) Consider side $AB$. All other vertices lie on the same side of line $AB$. Among $C,D,E$ choose the vertex $X$ with the smallest angle $\angle AXB$, and let $\Gamma$ be the circle through $A,B,X$. By the lemma every vertex $Y$ has $\angle AYB\ge\angle AXB$ and so lies inside or on $\Gamma$.
+
+If $X=C$ or $X=E$, then $\Gamma$ passes through three adjacent vertices ($A,B,C$ or $E,A,B$) and covers the pentagon.
+
+If $X=D$: $\Gamma$ passes through $A,B,D$ and contains $C$ and $E$. Line $BD$ separates $C$ from $A$ and $E$. Let $\theta=\angle BAD$ be the inscribed angle of chord $BD$ in $\Gamma$ on the side of $A$; on the side of $C$ it is $180^\circ-\theta$, and since $C$ is inside $\Gamma$, $\angle BCD\ge180^\circ-\theta$. Let $\omega$ be the circle through $B,C,D$; on the side of $A$ the chord $BD$ subtends $180^\circ-\angle BCD\le\theta$ in $\omega$. A vertex $Y\in\{A,E\}$ is inside $\Gamma$ and on the side of $A$, so $\angle BYD\ge\theta\ge180^\circ-\angle BCD$, and by the lemma $Y$ is inside or on $\omega$. Hence $\omega$ passes through the adjacent vertices $B,C,D$ and contains all five vertices, so it covers the pentagon. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair cc(pair A,pair B,pair C){return extension((A+B)/2,(A+B)/2+rotate(90)*(B-A),(A+C)/2,(A+C)/2+rotate(90)*(C-A));}
+pair A=3*dir(240),B=3*dir(300),C=2.7*dir(10),D=3*dir(90),Ep=2.6*dir(170);
+pair O1=cc(A,B,D),O2=cc(B,C,D);
+draw(circle(O1,abs(A-O1)),blue); draw(circle(O2,abs(B-O2)),red+linewidth(1)); draw(A--B--C--D--Ep--cycle,linewidth(1)); draw(B--D,dashed);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,E); label("$D$",D,N); label("$E$",Ep,W);
+label("$\Gamma$",O1+abs(A-O1)*dir(200),W,blue); label("$\omega$",O2+abs(B-O2)*dir(320),SE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In the figure $\Gamma$ passes through $A,B,D$ and the red circle $\omega$ through $B,C,D$ covers the pentagon.

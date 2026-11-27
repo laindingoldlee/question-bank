@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3810051_fun_derangement_problems
+% Stable identity: aops-topic-3810051-q04
+Use inclusion-exclusion over the positions that keep their letter. If a letter occurs $n_i$ times and we insist that $k_i$ chosen positions of that letter keep it, the remaining $N-\sum k_i$ positions can be filled in $\dfrac{(N-\sum k_i)!}{\prod (n_i-k_i)!}$ ways. Hence the number of derangements is
+\[D=\sum_{k_1,k_2,\dots}(-1)^{\sum k_i}\prod_i\binom{n_i}{k_i}\cdot\dfrac{\left(N-\sum k_i\right)!}{\prod_i(n_i-k_i)!}.\]
+MBAPPE has $N=6$ letters: P twice and M, B, A, E once each. With $k$ fixed P positions and $j$ fixed single letters,
+\[S_k=\sum_{j=0}^{4}(-1)^j\binom4j\dfrac{(6-k-j)!}{(2-k)!}:\quad S_0=360-240+72-12+1=181,\ S_1=53,\ S_2=9 .\]
+So $D=181-2\cdot53+9=\boxed{84}$.
+
+Direct check: the two P's must go to positions among $1,2,3,6$, and the letters M, B, A, E fill the other four positions (including $4,5$), avoiding their own. For example, P's at $\{1,2\}$: then M, B, A, E fill positions $3,4,5,6$ with A not at $3$ and E not at $6$: $24-6-6+2=14$ ways; summing all six choices of P positions gives $84$.

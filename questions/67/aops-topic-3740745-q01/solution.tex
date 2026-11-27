@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3740745_px2q_rectangular_pool_ball_rolled_at_45_degree_eventually_lands_in_corner_pocket
+% Stable identity: aops-topic-3740745-q01
+Put the table at $[0,2q]\times[0,p]$ with the ball starting at the origin. Instead of reflecting the ball, reflect the table: tile the plane by mirror images of the table across its sides. The reflected path becomes the straight ray $y=x$, $x>0$, and the pockets of all the copies are exactly the points $(mq,np)$ with $m,n$ integers (corners for even $m$, midpoints of the long sides for odd $m$).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real q=3,p=2;
+draw((0,0)--(2q,0)--(2q,p)--(0,p)--cycle,linewidth(1));
+pair[] pk={(0,0),(q,0),(2q,0),(0,p),(q,p),(2q,p)};
+for(pair z:pk) filldraw(circle(z,0.18),gray(0.6));
+draw((0,0)--(2,2)--(4,0)--(6,2),red+linewidth(1),Arrow(Relative(0.95)));
+label("$2q$",(q,0),2S); label("$p$",(0,p/2),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the ball falls into a pocket if and only if the ray $y=x$, $x>0$ passes through a point $(mq,np)$, i.e. if and only if $mq=np>0$ for some positive integers $m,n$, i.e. if and only if
+\[\dfrac {p}{q}\ \text{is rational}.\]
+If $\dfrac {p}{q}=\dfrac {m}{n}$ in lowest terms, the ball first reaches a pocket after travelling a horizontal distance $mq=np$. The figure shows $p=2$, $q=3$: the ball reaches the far corner after two bounces.

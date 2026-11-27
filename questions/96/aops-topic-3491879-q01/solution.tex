@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3491879_babylonian_square_roots
+% Stable identity: aops-topic-3491879-q01
+\textbf{(a)} $x_1=4+\dfrac{15-16}{8}=\dfrac{31}{8}=3.875$, and
+\[x_2=\dfrac{1}{2}\left(\dfrac{31}{8}+\dfrac{120}{31}\right)=\dfrac{961+960}{496}=\dfrac{1921}{496}\approx3.8729839,\]
+compared with $\sqrt{15}\approx3.8729833$.
+
+\textbf{(b)}
+\[x_{k+1}-\sqrt N=\dfrac{x_k^2+N-2x_k\sqrt N}{2x_k}=\dfrac{\left(x_k-\sqrt N\right)^2}{2x_k}.\]
+Since $x_0>0$, induction shows every $x_k>0$, so the right side is $\ge0$ and $x_k\ge\sqrt N$ for $k\ge1$. For $k\ge1$, $x_{k+1}-x_k=\dfrac{N-x_k^2}{2x_k}\le0$, so the sequence decreases and is bounded below by $\sqrt N$. Moreover
+\[0\le x_{k+1}-\sqrt N=\dfrac{x_k-\sqrt N}{2x_k}\left(x_k-\sqrt N\right)\le\dfrac{1}{2}\left(x_k-\sqrt N\right),\]
+because $0\le x_k-\sqrt N<x_k$. So the error at least halves at each step and $x_k\to\sqrt N$; in fact the identity shows the error is roughly squared at each step (quadratic convergence), which is why one iteration from $4$ is already accurate to $2\cdot10^{-3}$ and two to $10^{-6}$. $\blacksquare$
+
+(This is exactly what the posted program computes: it finds the integer $4$ with $|15-4^2|$ minimal, then applies one step, returning $3.875$.)

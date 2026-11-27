@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3489942_rays_in_a_circle
+% Stable identity: aops-topic-3489942-q01
+Let $X_0,X_1,X_2,\dots$ be the successive points where the light hits the mirror, so the pieces of the path inside the mirror are the chords $X_0X_1$, $X_1X_2$, \dots
+
+\emph{Equal angles.} Triangle $OX_{k-1}X_k$ is isosceles ($OX_{k-1}=OX_k=\rho$), so the chord $X_{k-1}X_k$ makes the same angle with the radius at both of its ends. At $X_k$ the normal to the mirror is the radius $OX_k$, and the law of reflection says the incoming chord $X_{k-1}X_k$ and the outgoing chord $X_kX_{k+1}$ make equal angles with $OX_k$. Combining, every chord makes the same angle $\alpha$ with the radii at its endpoints.
+
+\emph{Equal distances.} The distance from $O$ to a chord that makes angle $\alpha$ with the radius at its end is $d=\rho\sin\alpha$. So all the chords are at the same distance $d$ from $O$, i.e. each is tangent to the circle $\Gamma$ with centre $O$ and radius $d$ (each chord touches $\Gamma$ at its midpoint).
+
+Hence no piece of the path enters the open disc bounded by $\Gamma$, while every piece touches $\Gamma$; the pieces envelop $\Gamma$. The exceptional case is $\alpha=0$ ($d=0$): the light travels along a diameter through $O$ and bounces back and forth along it, and the "circle" degenerates to the point $O$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real rho=3, a=50;
+draw(circle((0,0),rho),linewidth(1));
+draw(circle((0,0),rho*Sin(90-a)),dashed+gray);
+pair[] X; for(int k=0;k<5;++k) X.push(rho*dir(200+k*(180-2*(90-a)) ));
+for(int k=0;k<4;++k) draw(X[k]--X[k+1],red);
+draw(X[0]+1.2*unit(X[0]-X[1])--X[0],red+dashed);
+dot((0,0)); label("$O$",(0,0),S);
+for(int k=0;k<3;++k){ dot(X[k]); label("$X_"+string(k)+"$",X[k],1.4*unit(X[k])); }
+draw((0,0)--X[1],gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

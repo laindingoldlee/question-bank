@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2827994_2012_tamu__best_student_exam__texas_am_university_hs_mathematics_contest
+% Stable identity: aops-topic-2827994-q18
+A unit disc with centre $O$ contains the segment $AB$ exactly when it contains $A$ and $B$ (discs are convex), i.e. when $O$ lies in the lens $L=D(A,1)\cap D(B,1)$. So $S$ is the set of points within distance $1$ of $L$. For a convex set $L$ with area $K$ and perimeter $p$, this set has area $K+p\cdot1+\pi\cdot1^2$ (the strips along the boundary plus circular sectors at the corners, whose angles add up to a full turn).
+
+The lens is bounded by two arcs of unit circles whose centres are $1$ apart; each arc subtends $120^\circ$, so $p=2\cdot\dfrac{2\pi}{3}=\dfrac{4\pi}{3}$, and
+\[K=2\left(\dfrac{\pi}{3}-\dfrac{\sqrt3}{4}\right)=\dfrac{2\pi}{3}-\dfrac{\sqrt3}{2} .\]
+Hence the area of $S$ is
+\[\dfrac{2\pi}{3}-\dfrac{\sqrt3}{2}+\dfrac{4\pi}{3}+\pi=\boxed{3\pi-\dfrac{\sqrt3}{2}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(1,0);
+pair P=(0.5,sqrt(3)/2), Q=(0.5,-sqrt(3)/2);
+path lens=arc(A,1,-60,60)--arc(B,1,120,240)--cycle;
+path big=arc(A,2,-60,60)--arc(P,1,60,120)--arc(B,2,120,240)--arc(Q,1,240,300)--cycle;
+fill(big,lightgray); fill(lens,gray); draw(big); draw(lens);
+draw(A--B,linewidth(1)); dot(A); dot(B); label("$A$",A,W); label("$B$",B,E); label("$L$",(0.5,0.25));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

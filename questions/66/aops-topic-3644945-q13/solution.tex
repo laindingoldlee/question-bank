@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3644945_2025_bmmt_individual_round__berkley_mini_math_tournament_spring
+% Stable identity: aops-topic-3644945-q13
+Since $\angle ACD=90^\circ$ and $B,C,D$ are collinear, $\angle ACB=90^\circ$, so $AB$ is a diameter. The tangent at $A$ is perpendicular to the diameter $AB$, so $\angle BAD=90^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real R=sqrt(97)/2;
+pair A=R*dir(180), B=R*dir(0);
+pair C=A+4*dir(-degrees(acos(4/(2*R))));
+pair D=extension(B,C,A,A+(0,-1));
+draw(circle(O,R),gray); draw(A--B); draw(B--D,linewidth(0.8)); draw(A--C); draw(A--D,blue+linewidth(0.8));
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,SE); label("$D$",D,SW);
+label("$4$",(A+C)/2,NE); label("$9$",(B+C)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In right triangle $BAD$, $AC$ is the altitude to the hypotenuse $BD$, so $AC^2=BC\cdot CD$ (equivalently, power of the point $D$: $DA^2=DC\cdot DB$ together with $DA^2=DC^2+16$). Hence $16=9\cdot CD$ and $CD=\boxed{\dfrac{16}{9}}$.

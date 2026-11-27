@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3696466_incircle_meaning
+% Stable identity: aops-topic-3696466-q01
+(a) A point inside an angle lies on its bisector exactly when it is equidistant from the two arms (the two right triangles formed by dropping perpendiculars are congruent by hypotenuse and acute angle, and conversely by hypotenuse and leg). The bisectors from $A$ and $B$ meet at a point $I$ inside the triangle. Being on the bisector of $\angle A$, $I$ is equally far from $AB$ and $AC$; being on the bisector of $\angle B$, it is equally far from $BA$ and $BC$. So $I$ is at the same distance $r$ from all three sides, and in particular equally far from $CA$ and $CB$, so it is on the bisector of $\angle C$ as well. The circle with centre $I$ and radius $r$ meets each side line exactly at the foot of the perpendicular from $I$, and that foot is on the side because $I$ is inside the triangle, so the circle is tangent to all three sides. This is the incircle; $I$ is the incentre and $r$ the inradius.
+
+(b) Joining $I$ to the vertices cuts the triangle into $IBC$, $ICA$, $IAB$, each with height $r$:
+\[[ABC]=\dfrac{r\cdot BC}{2}+\dfrac{r\cdot CA}{2}+\dfrac{r\cdot AB}{2}=r\cdot\dfrac{AB+BC+CA}{2}=rs .\]
+
+(c) Here $s=21$ and by Heron's formula $[ABC]=\sqrt{21\cdot8\cdot7\cdot6}=84$, so $r=\dfrac{84}{21}=\boxed{4}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(14,0),A=(5,12),I=(6,4);
+draw(A--B--C--cycle,linewidth(1)); draw(circle(I,4),blue);
+draw(A--I,dashed); draw(B--I,dashed); draw(C--I,dashed);
+pair T=(6,0); draw(I--T,red); dot(I);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,NE); label("$r$",(6,2),E,red);
+label("$13$",(A+B)/2,W); label("$15$",(A+C)/2,NE); label("$14$",(B+C)/2+(2,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+With $B=(0,0)$, $C=(14,0)$, $A=(5,12)$ the incentre is $I=(6,4)$, at distance $4$ from every side.

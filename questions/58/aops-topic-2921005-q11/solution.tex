@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2921005_argentina_nmo_round_3_zonal_geo__level_2_1995__2005
+% Stable identity: aops-topic-2921005-q11
+Right triangles $CDE$ and $CBF$ have $CD=CB$ and $\angle DCE=90^\circ-\angle ECB=\angle BCF$, so they are congruent: $CE=CF$ and $BF=DE$ (and $F$ lies on the extension beyond $B$). Triangle $CEF$ is right isosceles, so
+\[[CEF]=\dfrac{CE^2}{2}=116\quad\Longrightarrow\quad CE^2=232\quad\Longrightarrow\quad DE^2=232-196=36,\quad DE=6 .\]
+Hence $AE=14-6=8$ and $AF=AB+BF=14+6=20$, and the right triangle $AEF$ has area
+\[\dfrac{1}{2}\cdot8\cdot20=\boxed{80}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(14,0), C=(14,14), D=(0,14), Ep=(0,8), F=(20,0);
+fill(A--Ep--F--cycle,palegreen);
+draw(A--B--C--D--cycle,linewidth(1)); draw(B--F,dashed);
+draw(C--Ep--F--cycle,blue);
+pair u=unit(Ep-C), v=unit(F-C); draw(C+u--C+u+v--C+v,blue);
+dot(Ep); dot(F);
+label("$A$",A,SW); label("$B$",B,S); label("$C$",C,NE); label("$D$",D,NW); label("$E$",Ep,W); label("$F$",F,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

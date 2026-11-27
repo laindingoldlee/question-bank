@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3872316_solvefire_silver_round_22_problem_10
+% Stable identity: aops-topic-3872316-q01
+Let $d_i\in\{\text{cw},\text{ccw}\}$ be the direction of suspect $i$ (indices mod $8$, clockwise means $i\to i+1$). Suspect $j$ is pointed at by $j-1$ exactly when $d_{j-1}=\text{cw}$ and by $j+1$ exactly when $d_{j+1}=\text{ccw}$. So $j$ is pointed at by exactly one person if and only if $d_{j-1}=d_{j+1}$.
+
+For even $j$ this compares two cyclically consecutive entries of the odd cycle $(d_1,d_3,d_5,d_7)$, and for odd $j$ two consecutive entries of the even cycle $(d_2,d_4,d_6,d_8)$. Let $a$ and $b$ be the numbers of equal adjacent pairs in the two cycles; stability means $a+b=4$. In a cyclic sequence of length $4$ the number of changes is even, so the number of equal pairs is $4$ ($2$ sequences, constant), $2$ ($\binom42\cdot2=12$ sequences, two changes) or $0$ ($2$ sequences, alternating).
+
+\textbf{Stable arrangements:} $(a,b)=(4,0)$ or $(0,4)$ give $2\cdot2$ each, and $(2,2)$ gives $12\cdot12$: in total $4+4+144=152$.
+
+\textbf{Those with $d_1=d_5$:} $d_1$ and $d_5$ are opposite entries of the odd cycle. A constant or alternating odd cycle always has $d_1=d_5$, giving $4+4=8$. Among the $12$ odd cycles with two changes, those with $d_1=d_5$: choose $d_1=d_5$ ($2$ ways) and $d_3,d_7$ freely ($4$ ways), and remove the constant ones ($d_3=d_7=d_1$) and the alternating ones ($d_3=d_7\ne d_1$): $8-4=4$. This gives $4\cdot12=48$. In total $8+48=56$.
+
+The probability is $\dfrac{56}{152}=\dfrac{7}{19}$, so $m+n=\boxed{26}$.

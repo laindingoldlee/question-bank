@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3646972_2024_smt_guts_round_6_9__stanford_math_tournament
+% Stable identity: aops-topic-3646972-q17
+By the extended law of sines, $\sin C=\dfrac{AB}{2R}=\dfrac{12}{13}$ and $\sin B=\dfrac{AC}{2R}=\dfrac{11}{13}$. So $\cos C=\pm\dfrac{5}{13}$ and $\cos B=\pm\dfrac{4\sqrt3}{13}$ (as $13^2-11^2=48$). At most one of $B,C$ is obtuse, and $BC=2R\sin A=26\sin(B+C)$, with
+\[\sin(B+C)=\sin B\cos C+\cos B\sin C=\dfrac{11\cos C\cdot13+12\cos B\cdot13}{169}.\]
+\begin{itemize}
+\item $B,C$ acute: $\sin A=\dfrac{55+48\sqrt3}{169}$, $BC=\dfrac{2(55+48\sqrt3)}{13}$.
+\item $C$ obtuse: $\sin A=\dfrac{48\sqrt3-55}{169}>0$, $BC=\dfrac{2(48\sqrt3-55)}{13}$.
+\item $B$ obtuse: $\sin A=\dfrac{55-48\sqrt3}{169}<0$, impossible.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real R=3; draw(circle(O,R),gray);
+real sC=12/13, sB=11/13;
+pair A=R*dir(90);
+pair B=R*dir(90+2*aSin(sC)*1), C1=R*dir(90-2*aSin(sB)), C2=R*dir(90-180+2*aSin(sB)-0);
+B=R*dir(90+2*degrees(asin(sC)));
+C1=R*dir(90-2*degrees(asin(sB)));
+C2=reflect(A,O)*C1;
+draw(A--B--C1--cycle,linewidth(1)); draw(A--C2--B,blue+dashed);
+dot(O); label("$O$",O,S);
+label("$A$",A,N); label("$B$",B,W); label("$C_1$",C1,SE); label("$C_2$",C2,W);
+label("$24$",(A+B)/2,NW); label("$22$",(A+C1)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Both remaining triangles exist: fixing $A$ on the circle of radius $13$, the two points $C_1,C_2$ of the circle at distance $22$ from $A$ (symmetric about line $AO$) together with the point $B$ at distance $24$ give the two triangles. The sum is
+\[\dfrac{2(55+48\sqrt3)+2(48\sqrt3-55)}{13}=\boxed{\dfrac{192\sqrt3}{13}}.\]

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3632940_2025_knime_3_largest_circle_containg_in_parabola
+% Stable identity: aops-topic-3632940-q01
+The circle of radius $r$ centred at $O$ lies in the region iff $r$ is at most the distance from $O$ to the parabola. For the point $\left(x,\dfrac{x^2}{10}-20\right)$, with $t=x^2\ge0$,
+\[x^2+\left(\dfrac{x^2}{10}-20\right)^2=t+\dfrac{t^2}{100}-4t+400=\dfrac{(t-150)^2}{100}+175\ge175,\]
+with equality at $t=150$, i.e. at the points $(\pm\sqrt{150},-5)$. (The vertex $(0,-20)$ is farther away.) So $r^2=175$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return x^2/10-20;}
+draw((-24,0)--(24,0),gray,Arrow); draw((0,-23)--(0,22),gray,Arrow);
+draw(graph(f,-20,20),blue+linewidth(1));
+real r=sqrt(175);
+draw(circle((0,0),r),red); fill(circle((0,0),r),pink+opacity(0.3));
+pair T1=(sqrt(150),-5),T2=(-sqrt(150),-5);
+dot(T1); dot(T2); draw((0,0)--T1,dashed);
+label("$(\sqrt{150},-5)$",T1,SE); label("$r=\sqrt{175}$",(T1)/2,SW); label("$(0,-20)$",(0,-20),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area is $175\pi\approx549.78$, which rounds to $\boxed{550}$.

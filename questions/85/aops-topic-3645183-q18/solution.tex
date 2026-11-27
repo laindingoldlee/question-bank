@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3645183_2024_cmwmc_guts_round_68__carnegie_mellon_university_womens_competition
+% Stable identity: aops-topic-3645183-q18
+Since $AB$ is a diameter, $\angle APB=90^\circ$, so $PC$ bisects this right angle. The bisector of the inscribed angle $APB$ passes through the midpoint of the arc $AB$ not containing $P$. The circle has centre $O=(7,5)$ and radius $5$; $C$ is inside it since $OC^2=5$. The arc midpoints are $O\pm(-4,3)$, i.e. $(3,8)$ and $(11,2)$.
+
+Through $M=(11,2)$: the points $(11-2t,\,2+4t)$ on line $MC$ lie on the circle when $(4-2t)^2+(4t-3)^2=25$, i.e. $20t^2-40t=0$, so the second point is $t=2$: $P=(7,10)$, and $C$ ($t=1$) lies between $M$ and $P$. Through $M=(3,8)$: $(3+6t,\,8-2t)$ gives $40t^2-60t=0$, $t=\dfrac{3}{2}$: $P=(12,5)$, again with $C$ between. In both cases $P$ and $M$ are on opposite sides of $AB$, so $\angle APC=\angle BPC=45^\circ$ indeed.
+
+Both possible points have coordinate sum $7+10=12+5=\boxed{17}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(4,1),B=(10,9),C=(9,6),O=(7,5);
+draw(circle(O,5)); draw(A--B,gray);
+pair P=(7,10),M=(11,2);
+draw(P--A); draw(P--B); draw(P--M,blue);
+dot(A); dot(B); dot(C); dot(P); dot(M);
+label("$A$",A,SW); label("$B$",B,NE); label("$C$",C,E); label("$P$",P,N); label("$M$",M,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

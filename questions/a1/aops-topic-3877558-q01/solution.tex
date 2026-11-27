@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3877558_orang_mock_amc_10_25
+% Stable identity: aops-topic-3877558-q01
+Number the seats $1$ to $8$ around the table. A colouring is valid exactly when the circle splits into maximal blocks (arcs of consecutive same-coloured people) each of length at least $2$, with neighbouring blocks of different colours.
+
+\textbf{One colour.} All $8$ people on one team: $3$ ways.
+
+\textbf{Two or more blocks.} Then the blocks form a cyclic sequence of $k\ge2$ arcs with lengths $\ge2$ summing to $8$, so $k\in\{2,3,4\}$, coloured so that adjacent blocks differ (in cyclic order). The number of proper colourings of a $k$-cycle with $3$ colours is $2^k+2(-1)^k$: $6$, $6$, $18$ for $k=2,3,4$.
+
+Count the ways to cut the circle of $8$ labelled seats into $k$ arcs of lengths $\ell_1,\dots,\ell_k\ge2$ summing to $8$. Choosing the first seat of one block ($8$ ways) and the lengths in order from there counts each cutting $k$ times:
+\begin{itemize}
+\item $k=2$: length pairs $(2,6),(3,5),(4,4),(5,3),(6,2)$, so $\dfrac{8\cdot5}{2}=20$ cuttings.
+\item $k=3$: compositions of $8$ into $3$ parts $\ge2$: $\binom{4}{2}=6$; cuttings $\dfrac{8\cdot6}{3}=16$.
+\item $k=4$: only $(2,2,2,2)$; cuttings $\dfrac{8\cdot1}{4}=2$.
+\end{itemize}
+Total: $3+20\cdot6+16\cdot6+2\cdot18=3+120+96+36=\boxed{255}$.
+
+(Check by splitting differently: $3$ colourings use one team, $132$ use exactly two teams and $120$ use all three; a computer enumeration of all $3^8$ colourings confirms $255$.)

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3796958_grid_cells_crossed_by_a_rectangle_diagonal
+% Stable identity: aops-topic-3796958-q01
+Put the rectangle at $[0,800]\times[0,500]$ with the diagonal from $(0,0)$ to $(800,500)$. Moving along the diagonal, it enters a new cell each time it crosses a vertical grid line $x=1,\dots,799$ or a horizontal grid line $y=1,\dots,499$, except that crossing both at once (at a lattice point) enters only one new cell. The diagonal passes through the lattice points $(8t,5t)$ for $t=1,\dots,99$ in its interior, because $\gcd(800,500)=100$.
+
+Counting: start in $1$ cell, cross $799+499=1298$ lines, of which $99\cdot2$ crossings come in $99$ simultaneous pairs. The number of cells is
+\[1+1298-99=1200=500+800-\gcd(500,800).\]
+The answer is $\boxed{1200}$. (The figure shows the smaller case $5\times8$, where the count is $5+8-1=12$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<8;++i) for(int j=0;j<5;++j){
+  real lo=5*i/8, hi=5*(i+1)/8;
+  if(j+1>lo && j<hi) fill(box((i,j),(i+1,j+1)),rgb(0.8,0.9,1));
+}
+for(int i=0;i<=8;++i) draw((i,0)--(i,5),gray(0.6));
+for(int j=0;j<=5;++j) draw((0,j)--(8,j),gray(0.6));
+draw((0,0)--(8,5),red+linewidth(1.2));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

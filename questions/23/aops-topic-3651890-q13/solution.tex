@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3651890_2024_smmt_guts_rounds_p10p18__summer_mission_math_tournament
+% Stable identity: aops-topic-3651890-q13
+With dimensions $l\le w\le h$, $x=2(lw+wh+hl)$, so $S=\dfrac {x}{2}=lw+wh+hl$ is an integer with $50\le S\le100$. For fixed $l$, the equation $lw+wh+hl=S$ is equivalent to
+\[(w+l)(h+l)=S+l^2,\]
+so boxes with smallest edge $l$ correspond to factorisations $S+l^2=AB$ with $2l\le A\le B$. Also $3l^2\le S\le100$ forces $l\le5$.
+
+\emph{$S=82$, i.e. $x=164$.} $l=1$: $83$ is prime, no factorisation with $A\ge2$. $l=2$: $86=2\cdot43$, no factor $A$ with $4\le A\le\sqrt{86}$. $l=3$: $91=7\cdot13$ gives $w=4$, $h=10$. $l=4$: $98$ has no factor $A$ with $8\le A\le\sqrt{98}$. $l=5$: $107$ is prime. So the only box is $3\times4\times10$.
+
+\emph{Every other $S$ from $50$ to $100$ has no box or at least two.} No box: $S\in\{58,\ 70,\ 78\}$. Two boxes for each remaining value:
+$50$: $1\times2\times16,\ 2\times4\times7$; $51$: $1\times1\times25,\ 1\times3\times12$; $52$: $2\times2\times12,\ 2\times5\times6$; $53$: $1\times1\times26,\ 1\times2\times17$; $54$: $1\times4\times10,\ 3\times4\times6$; $55$: $1\times1\times27,\ 1\times3\times13$; $56$: $1\times2\times18,\ 2\times2\times13$; $57$: $1\times1\times28,\ 3\times3\times8$; $59$: $1\times1\times29,\ 1\times2\times19$; $60$: $2\times2\times14,\ 2\times6\times6$; $61$: $1\times1\times30,\ 2\times3\times11$; $62$: $1\times2\times20,\ 1\times6\times8$; $63$: $1\times1\times31,\ 1\times3\times15$; $64$: $1\times4\times12,\ 2\times2\times15$; $65$: $1\times1\times32,\ 1\times2\times21$; $66$: $2\times3\times12,\ 2\times5\times8$; $67$: $1\times1\times33,\ 1\times3\times16$; $68$: $1\times2\times22,\ 2\times2\times16$; $69$: $1\times1\times34,\ 1\times4\times13$; $71$: $1\times1\times35,\ 1\times2\times23$; $72$: $2\times2\times17,\ 3\times6\times6$; $73$: $1\times1\times36,\ 2\times5\times9$; $74$: $1\times2\times24,\ 1\times4\times14$; $75$: $1\times1\times37,\ 1\times3\times18$; $76$: $1\times6\times10,\ 2\times2\times18$; $77$: $1\times1\times38,\ 1\times2\times25$; $79$: $1\times1\times39,\ 1\times3\times19$; $80$: $1\times2\times26,\ 1\times8\times8$; $81$: $1\times1\times40,\ 2\times3\times15$; $83$: $1\times1\times41,\ 1\times2\times27$; $84$: $1\times4\times16,\ 2\times2\times20$; $85$: $1\times1\times42,\ 5\times5\times6$; $86$: $1\times2\times28,\ 2\times3\times16$; $87$: $1\times1\times43,\ 1\times3\times21$; $88$: $2\times2\times21,\ 4\times4\times9$; $89$: $1\times1\times44,\ 1\times2\times29$; $90$: $1\times6\times12,\ 3\times6\times8$; $91$: $1\times1\times45,\ 1\times3\times22$; $92$: $1\times2\times30,\ 2\times2\times22$; $93$: $1\times1\times46,\ 3\times3\times14$; $94$: $1\times4\times18,\ 2\times5\times12$; $95$: $1\times1\times47,\ 1\times2\times31$; $96$: $2\times2\times23,\ 2\times3\times18$; $97$: $1\times1\times48,\ 1\times6\times13$; $98$: $1\times2\times32,\ 1\times8\times10$; $99$: $1\times1\times49,\ 1\times3\times24$; $100$: $2\times2\times24,\ 2\times6\times11$.
+
+Hence $x=2\cdot82=\boxed{164}$.
+\begin{asy}
+usepackage("amsmath");
+size(2.5cm);
+defaultpen(fontsize(10pt));
+real l=3, w=4, h=10; real s=0.18;
+pair o=(0,0), ex=(1,0)*w*s, ey=(0,1)*h*s, ez=(0.6,0.4)*l*s;
+draw(o--ex--ex+ey--ey--cycle,linewidth(0.9));
+draw(ey--ey+ez--ex+ey+ez--ex+ey); draw(ex--ex+ez--ex+ey+ez);
+draw(o--ez,dashed); draw(ez--ez+ex,dashed); draw(ez--ez+ey,dashed);
+label("$4$",ex/2,S); label("$10$",ex+ey/2+ez,E); label("$3$",ex+ez/2,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

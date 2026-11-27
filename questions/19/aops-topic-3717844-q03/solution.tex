@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3717844_aztec_pyramid_200001_germany_lwmb_23
+% Stable identity: aops-topic-3717844-q03
+Each lateral face is planar and all faces are congruent with the same inclination, so on each face the staircase is a straight segment (in a fixed inclined plane, the directions of a given slope are fixed). It starts at the bottom of one lateral edge, meets the next three edges, and ends at the top of the starting edge.
+
+A point on a lateral edge at distance $d$ from the base vertex is at height proportional to $d$, and the horizontal cross-section through it is a square of side $L=81-d$ (the side shrinks by $65$ m over the $65$ m edge). Let the staircase meet the edges where the cross-section sides are $L_0=81,L_1,L_2,L_3,L_4=16$. Between consecutive edges the height gain is proportional to $L_i-L_{i+1}$, and the horizontal run is the distance between adjacent corners of squares of sides $L_i$ and $L_{i+1}$ with a common centre:
+\[\sqrt{\left(\dfrac{L_i-L_{i+1}}{2}\right)^2+\left(\dfrac{L_i+L_{i+1}}{2}\right)^2}=\sqrt{\dfrac{L_i^2+L_{i+1}^2}{2}}.\]
+Constant slope means $\dfrac{L_i-L_{i+1}}{\sqrt{L_i^2+L_{i+1}^2}}$ is the same for $i=0,1,2,3$. This quantity depends only on the ratio $q_i=\dfrac{L_{i+1}}{L_i}$ and is strictly decreasing in $q_i\in(0,1)$, so all ratios are equal to some $q$, and $q^4=\dfrac{16}{81}$, $q=\dfrac{2}{3}$. Thus
+\[L=81,\ 54,\ 36,\ 24,\ 16,\qquad d=81-L=0,\ 27,\ 45,\ 57,\ 65 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real L0=81; real[] L={81,54,36,24,16};
+pair c(real L,int i){ pair[] cs={(1,-1),(1,1),(-1,1),(-1,-1)}; return L/2*cs[i%4]; }
+for(int k=0;k<5;++k) draw(c(L[k],0)--c(L[k],1)--c(L[k],2)--c(L[k],3)--cycle,(k==0||k==4)?black+linewidth(1):gray+dotted);
+for(int i=0;i<4;++i) draw(c(81,i)--c(16,i),gray);
+path st=c(L[0],3)--c(L[1],0)--c(L[2],1)--c(L[3],2)--c(L[4],3);
+draw(st,red+linewidth(1.1));
+dot(c(L[1],0)); dot(c(L[2],1)); dot(c(L[3],2)); dot(c(L[0],3)); dot(c(L[4],3));
+label("start",c(L[0],3),SW); label("end",c(L[4],3),NE);
+label("$27$",c(L[1],0),E); label("$45$",c(L[2],1),NE); label("$57$",c(L[3],2),NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The staircase crosses the three intermediate lateral edges at distances $\boxed{27\text{ m},\ 45\text{ m},\ 57\text{ m}}$ from the base vertices (and ends at the top of the starting edge, $65$ m up it). The figure is a top view.

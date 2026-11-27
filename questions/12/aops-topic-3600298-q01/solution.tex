@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3600298_counting
+% Stable identity: aops-topic-3600298-q01
+Label the books $1,\ldots,6$ in their original order; we count permutations of $1,\ldots,6$ in which no two consecutive numbers are adjacent. We use inclusion-exclusion over the $5$ ``bad'' pairs $\{i,i+1\}$.
+
+Choose a set of $j$ bad pairs that are required to be adjacent. These pairs form runs (blocks of consecutive numbers); suppose they form $r$ runs. Each run of length at least $2$ is glued into a block, which can appear in $2$ orientations (increasing or decreasing), and the number of objects is $6-j$. So such a choice contributes $2^r(6-j)!$. The number of ways to choose $j$ of the $5$ pairs forming exactly $r$ runs is $\dbinom{j-1}{r-1}\dbinom{6-j}{r}$ (compositions of $j$ into $r$ parts, placed among the $5$ gaps with separating gaps). Hence
+\[N=\sum_{j=0}^{5}(-1)^j(6-j)!\sum_{r}\dbinom{j-1}{r-1}\dbinom{6-j}{r}2^r .\]
+The inner sums $c_j$ are:
+\begin{itemize}
+\item $j=0$: $c_0=1$; \quad $j=1$: $c_1=\dbinom51\cdot2=10$;
+\item $j=2$: $c_2=\dbinom41\cdot2+\dbinom11\dbinom42\cdot4=8+24=32$;
+\item $j=3$: $c_3=\dbinom31\cdot2+\dbinom21\dbinom32\cdot4+\dbinom22\dbinom33\cdot8=6+24+8=38$;
+\item $j=4$: $c_4=\dbinom21\cdot2+\dbinom31\dbinom22\cdot4=4+12=16$; \quad $j=5$: $c_5=\dbinom11\cdot2=2$.
+\end{itemize}
+Therefore
+\[N=720-10\cdot120+32\cdot24-38\cdot6+16\cdot2-2\cdot1=720-1200+768-228+32-2=\boxed{90}.\]
+A direct enumeration of all $720$ permutations confirms $90$.

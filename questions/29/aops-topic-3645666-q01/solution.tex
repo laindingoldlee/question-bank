@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3645666_cncm_online_r4_6__spring_2021_expexted_area_of_quad_lattice_points
+% Stable identity: aops-topic-3645666-q01
+In the first quadrant the allowed points are $(a,b)$ with $1\le a,b\le10$; in the third, $(-a,-b)$ with $1\le a,b\le10$. In the second quadrant the hexagon edge from $(0,10)$ to $(-10,0)$ gives the points $(-a,b)$ with $a,b\ge1$, $a+b\le10$ ($45$ points), and the fourth quadrant is symmetric.
+
+Label the points $P_1,P_2,P_3,P_4$ in quadrants $\mathrm{I},\mathrm{II},\mathrm{III},\mathrm{IV}$ (counterclockwise order). The polygon $P_1P_2P_3P_4$ contains the origin and is the union of the triangles $OP_iP_{i+1}$, so its area is
+\[\dfrac{1}{2}\sum_{i=1}^{4}\left(x_iy_{i+1}-x_{i+1}y_i\right),\]
+which is linear in each point. By independence, $A$ is this expression evaluated at the expected points. These are $E P_1=\left(\dfrac{11}{2},\dfrac{11}{2}\right)$, $EP_3=-EP_1$, and for the triangle quadrant $E[a]=\dfrac{1}{45}\sum_{a=1}^{9}a(10-a)=\dfrac{165}{45}=\dfrac{11}{3}$, so $EP_2=\left(-\dfrac{11}{3},\dfrac{11}{3}\right)$ and $EP_4=\left(\dfrac{11}{3},-\dfrac{11}{3}\right)$.
+
+Each cross term equals $\dfrac{11}{2}\cdot\dfrac{11}{3}+\dfrac{11}{2}\cdot\dfrac{11}{3}=\dfrac{121}{3}$, so $A=\dfrac{1}{2}\cdot4\cdot\dfrac{121}{3}=\dfrac{242}{3}$ and $m+n=\boxed{245}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw((-10,-10)--(0,-10)--(10,0)--(10,10)--(0,10)--(-10,0)--cycle);
+draw((-12,0)--(12,0),gray); draw((0,-12)--(0,12),gray);
+pair P1=(6,7),P2=(-3,5),P3=(-8,-4),P4=(4,-2);
+draw(P1--P4--P3--P2--cycle,blue); dot(P1); dot(P2); dot(P3); dot(P4);
+label("$P_1$",P1,NE); label("$P_2$",P2,NW); label("$P_3$",P3,SW); label("$P_4$",P4,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

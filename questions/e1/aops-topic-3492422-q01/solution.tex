@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3492422_volume_of_tetrahedron_abcd_is_equal_or_greater_than_10
+% Stable identity: aops-topic-3492422-q01
+\textbf{The circumscribed parallelepiped.} Through each edge draw the plane parallel to the opposite edge. The six planes form a parallelepiped $\Pi$ in which the six edges of the tetrahedron are diagonals of the six faces, opposite edges of the tetrahedron lying in opposite (parallel) faces; the tetrahedron's vertices are four pairwise non-adjacent vertices of $\Pi$. (The figure shows the case of a rectangular box.)
+
+Two opposite edges, say $AB$ and $CD$, lie in two parallel faces of $\Pi$ and are not parallel to each other, so the distance between the lines $AB$ and $CD$ equals the distance between these two planes. Hence the three heights of $\Pi$ (distances between pairs of opposite faces) are $h_1=2$, $h_2=3$, $h_3=5$.
+
+\textbf{Volumes.} $\Pi$ is the tetrahedron plus four corner tetrahedra, each cut off by a face of $ABCD$ and each with volume $\dfrac{1}{6}V_\Pi$ (three edges of $\Pi$ at a vertex). So $V_{ABCD}=V_\Pi-\dfrac{4}{6}V_\Pi=\dfrac{1}{3}V_\Pi$.
+
+\textbf{$V_\Pi\ge h_1h_2h_3$.} Let $\Pi$ be spanned by vectors $\mathbf u,\mathbf v,\mathbf w$, so $V=V_\Pi=|\mathbf u\cdot(\mathbf v\times\mathbf w)|$ and the height onto the face spanned by $\mathbf v,\mathbf w$ is $\dfrac{V}{|\mathbf v\times\mathbf w|}$; thus
+\[h_1h_2h_3=\dfrac{V^3}{|\mathbf v\times\mathbf w|\,|\mathbf w\times\mathbf u|\,|\mathbf u\times\mathbf v|}.\]
+The vectors $\mathbf v\times\mathbf w$, $\mathbf w\times\mathbf u$, $\mathbf u\times\mathbf v$ span a parallelepiped of volume $V^2$ (the determinant of the adjugate of a $3\times3$ matrix is the square of its determinant), and a parallelepiped's volume is at most the product of its edge lengths (Hadamard's inequality: volume $=$ base area $\times$ height $\le$ product of edges). So $V^2\le|\mathbf v\times\mathbf w|\,|\mathbf w\times\mathbf u|\,|\mathbf u\times\mathbf v|$ and therefore $h_1h_2h_3\le V$.
+
+Hence $V_\Pi\ge2\cdot3\cdot5=30$ and $V_{ABCD}=\dfrac{1}{3}V_\Pi\ge10$. $\blacksquare$
+
+Equality holds when $\Pi$ is a rectangular box $2\times3\times5$, as in the figure.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.45*y,z+0.3*y);}
+real a=2,bb=3,c=5;
+pair O=pr(0,0,0),P1=pr(a,0,0),P2=pr(0,bb,0),P3=pr(0,0,c),P12=pr(a,bb,0),P13=pr(a,0,c),P23=pr(0,bb,c),P123=pr(a,bb,c);
+draw(O--P1--P13--P3--cycle,gray);draw(P1--P12--P123--P13,gray);draw(P3--P23--P123,gray);
+draw(O--P2--P12,gray+dashed);draw(P2--P23,gray+dashed);
+draw(O--P12,blue+dashed);draw(O--P13,blue);draw(O--P23,blue);draw(P12--P13,blue);draw(P12--P23,blue);draw(P13--P23,blue);
+dot(O);dot(P12);dot(P13);dot(P23);
+label("$A$",O,SW);label("$B$",P12,SE);label("$C$",P13,E);label("$D$",P23,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

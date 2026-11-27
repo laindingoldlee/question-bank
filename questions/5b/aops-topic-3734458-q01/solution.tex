@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3734458_pmo28_areas_ii2_config
+% Stable identity: aops-topic-3734458-q01
+\textbf{The circle $FHG$.} It is well known that the reflection of the orthocentre $H$ in a side lies on the circumcircle; so $F$ and $G$ are the reflections of $H$ in $AC$ and $AB$. (Indeed $\angle AFB=\angle ACB$ and $\angle AHD=90^\circ-\angle HAD=\angle ACB$, so triangle $AHF$ is isosceles with $AD$ as its altitude.) Hence $AF=AH=AG$, and the circle through $F,H,G$ is the circle $\omega$ with centre $A$ and radius $AH$.
+
+\textbf{The point $K$.} Let line $A'H$ meet $\Gamma$ again at $K$. Since $AA'$ is a diameter, $\angle AKA'=90^\circ$, so $AK\perp KH$. In the circle $\omega$ centred at $A$, the foot of the perpendicular from the centre to the chord $HY$ (which lies on line $A'H$) is its midpoint; that foot is $K$. So $K$ is the midpoint of $HY$, and $AK\perp HY$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(110),B=dir(210),C=dir(330),H=A+B+C,Ap=-A;
+pair Dd=A+dot(B-A,C-A)/dot(C-A,C-A)*(C-A); pair Ee=A+dot(C-A,B-A)/dot(B-A,B-A)*(B-A);
+pair F=2*Dd-H, G=2*Ee-H;
+pair w=unit(H-Ap); real tt=-2*dot(Ap,w); pair K=Ap+tt*w; pair Y=2*K-H;
+pair X=extension(B,C,Dd,Ee);
+draw(unitcircle,gray); draw(circle(A,abs(H-A)),heavygreen+dashed);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--F,gray); draw(C--G,gray);
+draw(X--C,gray); draw(X--Ee,gray); draw(Ap--Y,blue); draw(A--Ap,dotted); draw(X--A,red+dashed);
+draw(X--H,red); draw(X--Y,red);
+dot(A);dot(B);dot(C);dot(H);dot(Ap);dot(Dd);dot(Ee);dot(F);dot(G);dot(K);dot(Y);dot(X);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$H$",H,NE); label("$A'$",Ap,S); label("$D$",Dd,NE); label("$E$",Ee,W);
+label("$F$",F,E); label("$G$",G,N); label("$K$",K,SE); label("$Y$",Y,SW); label("$X$",X,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{$X$ lies on line $AK$.} Consider three circles:
+\begin{itemize}
+\item $\Gamma$;
+\item the circle with diameter $AH$, which passes through $D,E$ (right angles at $D,E$) and through $K$ ($\angle AKH=90^\circ$);
+\item the circle with diameter $BC$, which passes through $D$ and $E$.
+\end{itemize}
+Their pairwise radical axes are $AK$ (for the first two), $DE$ (second and third) and $BC$ (first and third). Because $AB\ne AC$, $DE$ is not parallel to $BC$ (they are antiparallel), so the three axes are concurrent: the radical centre is $X=BC\cap DE$, and it lies on $AK$.
+
+\textbf{Conclusion.} $X$ lies on the line $AK$, which is perpendicular to $HY$ at its midpoint $K$; that is, $X$ is on the perpendicular bisector of $HY$. Hence $XH=XY$. $\blacksquare$

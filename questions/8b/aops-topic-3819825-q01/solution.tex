@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c3h3819825_usa_screening_for_mimc_2026_p3_distances_between_circles
+% Stable identity: aops-topic-3819825-q01
+Let the radii be $r_1,r_2$ and the distance between the centres $O_1,O_2$ be $d>r_1+r_2$. For points $X$ on $\Gamma$ and $Y$ on $\Omega$, the triangle inequality gives
+\[d-r_1-r_2\le XY\le d+r_1+r_2,\]
+with equality at the two points nearest each other and at the two points farthest apart on line $O_1O_2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0),O2=(23,0); real r1=1,r2=2;
+draw(circle(O1,r1),blue); draw(circle(O2,r2),red);
+draw(O1--O2,gray+dashed); dot(O1); dot(O2);
+label("$\Gamma$",O1+(0,r1),N,blue); label("$\Omega$",O2+(0,r2),N,red);
+pair P1=(r1,0),Q1=(23-r2,0),P2=(-r1,0),Q2=(23+r2,0);
+dot(P1); dot(Q1); dot(P2); dot(Q2);
+draw((r1,0.6)--(23-r2,0.6),Arrows(4)); label("$20$",((r1+23-r2)/2,0.6),N);
+draw((-r1,-2.6)--(23+r2,-2.6),Arrows(4)); label("$26$",(11.5,-2.6),S);
+draw(P2--(-r1,-2.8),gray+dotted); draw(Q2--(23+r2,-2.8),gray+dotted);
+draw(P1--(r1,0.8),gray+dotted); draw(Q1--(23-r2,0.8),gray+dotted);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $d-(r_1+r_2)=20$ and $d+(r_1+r_2)=26$, giving $r_1+r_2=3$ (and $d=23$). The sum of the circumferences is $2\pi r_1+2\pi r_2=2\pi\cdot3=\boxed{6\pi}$.

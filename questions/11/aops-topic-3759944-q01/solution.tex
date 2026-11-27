@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3759944_complex_numbers
+% Stable identity: aops-topic-3759944-q01
+Squaring, $|z-w|^2<|w|^2$ becomes $|z|^2-2\operatorname{Re}(z\overline w)<0$, so $\operatorname{Re}(z\overline w)>0$ (and $z\ne0$). Writing $z=|z|e^{i\arg z}$ and $w=2e^{\dfrac{i\pi}{6}}$, this says $\cos(\arg z-\dfrac{\pi}{6})>0$:
+\[-\dfrac{\pi}{3}<\arg z<\dfrac{2\pi}{3}.\]
+Geometrically, the disc has centre $w$ and passes through $0$, and the tangent line there is perpendicular to $w$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair w=(sqrt(3),1); real R=2;
+fill(circle(w,R),rgb(0.85,0.9,1)); draw(circle(w,R),blue);
+draw((-2,0)--(4.2,0)^^(0,-2.2)--(0,3.6),gray);
+draw((0,0)--3.6*dir(120),red); draw((0,0)--2.6*dir(-60),red);
+dot((0,0)); dot(w); label("$w$",w,E); label("$0$",(0,0),SW);
+draw((0,0)--w,dashed);
+label("$\arg z=\dfrac{2\pi}{3}$",3.2*dir(120),W,red); label("$\arg z=-\dfrac{\pi}{3}$",2.4*dir(-60),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Conversely every direction in this open interval occurs: points $z=\varepsilon e^{i\psi}$ with $\psi$ in the interval and small $\varepsilon>0$ lie in the disc. So the implication holds iff $\left(-\dfrac{\pi}{3},\dfrac{2\pi}{3}\right)\subseteq(\theta,\theta+\pi)$, i.e. $\theta\le-\dfrac{\pi}{3}$ and $\theta+\pi\ge\dfrac{2\pi}{3}$. Hence $\theta=\boxed{-\dfrac{\pi}{3}}$.

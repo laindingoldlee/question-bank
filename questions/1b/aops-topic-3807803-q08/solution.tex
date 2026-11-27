@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3807803_daily_geometry_on_square_abcd
+% Stable identity: aops-topic-3807803-q08
+Lines $AB$ and $CD$ are perpendicular to the diameter $BC$ at its endpoints, so they are tangent to the circle at $B$ and $C$. Let $AE$ touch the circle at $T$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(6,0), C=(6,6), D=(0,6);
+draw(A--B--C--D--cycle,linewidth(0.8));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+
+pair K=(6,3), Ep=(4.5,6);
+draw(circle(K,3),gray);
+pair Tp=(3.6,4.8);
+draw(K--Tp,dotted); draw(K--B,dotted);
+draw(A--Ep,blue+linewidth(0.9));
+dot(Ep); dot(Tp); dot(K);
+label("$E$",Ep,N); label("$T$",Tp,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Tangent segments from a point are equal: $AT=AB=6$ and $ET=EC$. Put $DE=x$, so $EC=6-x$ and $AE=AT+TE=6+(6-x)=12-x$. In the right triangle $ADE$,
+\[(12-x)^2=6^2+x^2\ \Longrightarrow\ 144-24x=36\ \Longrightarrow\ x=\dfrac{9}{2} .\]
+So $DE=\boxed{\dfrac{9}{2}}$.

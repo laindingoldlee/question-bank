@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3564039_calculate_ad
+% Stable identity: aops-topic-3564039-q01
+Let $r$ be the radius and $\alpha=\angle A$, $\delta=\angle D$.
+
+\textbf{$\alpha=\delta$.} The distances from $O$ to lines $AB$ and $CD$ equal $r$, so $OA\sin\alpha=r=OD\sin\delta$, and $OA=OD$ gives $\sin\alpha=\sin\delta$. If $\alpha+\delta=180^\circ$, then $AB\parallel CD$ and the touching points on $AB$ and $CD$ are the two ends of the diameter perpendicular to $AB$; these lie on opposite sides of line $AD$ unless that diameter is $AD$ itself, while the arc of the semicircle lies on one side of $AD$. So in every case $\alpha=\delta$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real r=6*sqrt(3);
+pair O=(0,0),A=(-12,0),D=(12,0),B=A+9*dir(60),C=D+16*dir(120);
+draw(arc(O,r,0,180),blue+linewidth(1)); draw(A--D,blue);
+draw(A--B--C--D);
+draw(O--B,gray+dashed); draw(O--C,gray+dashed);
+dot(O);dot(A);dot(B);dot(C);dot(D);
+label("$O$",O,S); label("$A$",A,SW); label("$B$",B,NW); label("$C$",C,N); label("$D$",D,SE);
+label("$9$",(A+B)/2,NW); label("$16$",(C+D)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Similar triangles.} The arc touches $AB$, $BC$, $CD$, so $O$ is equidistant from these sides and $BO$, $CO$ bisect the angles $B$ and $C$. As $\angle B+\angle C=360^\circ-2\alpha$, we get $\angle OBC+\angle OCB=180^\circ-\alpha$, so $\angle BOC=\alpha$ and $\angle AOB+\angle DOC=180^\circ-\alpha$. In triangle $ABO$, $\angle ABO=180^\circ-\alpha-\angle AOB=\angle DOC$. Together with $\angle A=\angle D$, triangles $ABO$ and $DOC$ are similar, so
+\[\dfrac{AB}{AO}=\dfrac{DO}{DC}\implies AO\cdot DO=AB\cdot DC=9\cdot16=144.\]
+Since $AO=DO=\dfrac{AD}{2}$, we get $\dfrac{AD^2}{4}=144$ and $AD=\boxed{24}$.
+
+(The shape is not unique: for every $\alpha$ for which the touching points lie on the sides, e.g. $\alpha=60^\circ$ as in the figure, there is such a quadrilateral, but $AD=24$ always.)

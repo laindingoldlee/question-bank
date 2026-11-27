@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3743326_2023_omk_sulong_part_a_malaysia_seniors
+% Stable identity: aops-topic-3743326-q05
+Let $h$ be the height from $A$, and measure heights above $BC$. A crease at height $y$ has length $16\left(1-\dfrac {y}{h}\right)$ by similar triangles.
+
+First fold: $A$ goes to $BC$, so the fold is the midline at height $\dfrac {h}{2}$ (length $8$). The paper now occupies heights $0$ to $\dfrac {h}{2}$; a point at height $z>\dfrac {h}{2}$ now lies at height $h-z$.
+
+Second fold: it brings the line at height $\dfrac {h}{2}$ onto $BC$, so it is at current height $\dfrac {h}{4}$ and creases every layer there: the original heights $\dfrac {h}{4}$ and $h-\dfrac {h}{4}=\dfrac{3h}{4}$ (lengths $12$ and $4$).
+
+Third fold: now the paper lies between heights $0$ and $\dfrac {h}{4}$, and the fold is at current height $\dfrac {h}{8}$. Undoing the second fold ($z\mapsto\dfrac {h}{2}-z$ for the folded part) and the first ($z\mapsto h-z$) shows that it creases the original heights $\dfrac {h}{8},\dfrac{3h}{8},\dfrac{5h}{8},\dfrac{7h}{8}$ (lengths $14,10,6,2$).
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(16,0),A=(6,10);
+draw(A--B--C--cycle,linewidth(1));
+real h=10; real[] L={14,12,10,8,6,4,2};
+for(int k=1;k<=7;++k){real y=h*k/8; pen p=(k==4)?red+linewidth(1):((k%2==0)?blue:deepgreen);
+ draw((0.6y,y)--(16-y,y),p+dashed); label("$"+string(L[k-1])+"$",(16-y,y),E,fontsize(8pt));}
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$16$",(8,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the creases are at the heights $\dfrac{kh}{8}$, $k=1,\dots,7$, with lengths $16-2k$. The total length is
+\[14+12+10+8+6+4+2=\boxed{56}.\]

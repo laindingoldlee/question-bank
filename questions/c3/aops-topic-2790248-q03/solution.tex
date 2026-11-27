@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c3h2790248_2021_manhattan_mathematical_olympiad_grades_78_problems_14
+% Stable identity: aops-topic-2790248-q03
+Angle $B=90^\circ$ is split into $30^\circ$ angles and angle $A=45^\circ$ into $15^\circ$ angles. Since $AQ$ is the trisector closer to $AC$, $\angle BAQ=30^\circ$; the trisector of $B$ met first, $BD$, makes $\angle ABD=30^\circ$ with $BA$, and $BE$ makes $\angle ABE=60^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,4),C=(4,0);
+pair u=dir(-60); pair D=extension(A,A+u,B,B+dir(60)), Ee=extension(A,A+u,B,B+dir(30));
+pair Mm=extension(B,B+dir(60),A,C), Nn=extension(B,B+dir(30),A,C);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--Mm,gray); draw(B--Nn,gray); draw(A--extension(A,A+u,B,C),blue);
+draw(A--extension(A,A+dir(-75),B,C),gray+dashed);
+dot(D);dot(Ee); label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,E);label("$E$",Ee,SE);
+label("$M$",Mm,NE);label("$N$",Nn,NE); draw(B+(0.3,0)--B+(0.3,0.3)--B+(0,0.3));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In triangle $ABD$, $\angle DAB=\angle DBA=30^\circ$, so $AD=BD$ and $\angle ADB=120^\circ$. Then $\angle BDE=180^\circ-120^\circ=60^\circ$ and $\angle DBE=30^\circ$, so triangle $BDE$ has angles $30^\circ,60^\circ,90^\circ$ with the right angle at $E$. Hence $DE=BD\cos60^\circ=\dfrac{BD}{2}=\dfrac{AD}{2}$, i.e.\ $AD=2DE$.

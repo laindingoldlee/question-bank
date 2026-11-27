@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3849805_combinatorics_counting_with_polynomials
+% Stable identity: aops-topic-3849805-q01
+(a) The first digit is at least $1$ and the digits do not decrease, so a beautiful number never contains $0$. A $k$-digit beautiful number is the same as a multiset of $k$ digits from $\{1,\dots,9\}$ (written in increasing order), and there are $\binom{k+8}{8}$ of these. By the hockey-stick identity,
+\[\sum_{k=1}^{20}\binom{k+8}{8}=\binom{29}{9}-\binom88=10015005-1=\boxed{10015004}.\]
+
+(b) Let $R_m=\underbrace{11\ldots1}_{m}$ be the repunit with $m$ digits ($R_0=0$). A beautiful number with digits $d_1\le d_2\le\dots\le d_k$ equals
+\[\sum_{j=1}^{9}R_{c_j},\qquad c_j=\#\{i: d_i\ge j\},\]
+because the units, tens, \dots\ places with digit at least $j$ are exactly the last $c_j$ places. Since $10\equiv-1\pmod{11}$, $R_m=\sum_{i=0}^{m-1}10^i\equiv\sum_{i=0}^{m-1}(-1)^i$, which is $0$ for even $m$ and $1$ for odd $m$. Hence a beautiful number is congruent mod $11$ to the number of odd values among $c_1,\dots,c_9$, which lies between $0$ and $9$. It is never $10$.
+
+(c) Yes. Let
+\[P(x)=\dfrac{x(x-1)(x-2)\cdots(x-9)}{11}.\]
+If $a$ is beautiful, then by (b) $a\equiv r\pmod{11}$ for some $r\in\{0,1,\dots,9\}$, so $11\mid a-r$, one of the factors, and $P(a)\in\mathbb Z$. For $b=10$ (not beautiful, as $1>0$), $P(10)=\dfrac{10!}{11}$, which is not an integer since $11\nmid10!$. So such a polynomial exists: $\boxed{\text{yes}}$.

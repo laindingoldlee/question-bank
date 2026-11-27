@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3723582_why_was_i_wrong
+% Stable identity: aops-topic-3723582-q01
+Suppose the floor is $n$ tiles by $n$ tiles. Each diagonal contains $n$ tiles. If $n$ is even the two diagonals share no tile, so the number of black tiles $2n$ would be even; since $37$ is odd, $n$ is odd and the diagonals share exactly the centre tile. Hence
+\[2n-1=37\quad\Longrightarrow\quad n=19,\]
+and the floor has $19^2=\boxed{361}$ tiles. The picture shows the same pattern for $n=7$ ($13$ black tiles).
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+int n=7;
+for(int i=0;i<n;++i) for(int j=0;j<n;++j){
+  path q=shift(i,j)*unitsquare;
+  if(i==j || i+j==n-1) fill(q,gray(0.35));
+  draw(q,gray(0.6));
+}
+draw(box((0,0),(n,n)),linewidth(0.8));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The error.} The equation $2x+1=37$ is right, but $x=18$ is the number of black tiles on one diagonal \emph{apart from the shared centre tile}, so each diagonal contains $x+1=19$ tiles, not $18$. More importantly, the argument then treats the number of tiles on a diagonal as the \emph{length} of the diagonal and divides by $\sqrt2$. A diagonal of an $n\times n$ floor passes through one tile in each row, so it meets $n$ tiles, while its length is $n\sqrt2$ tile sides. The number of tiles on a diagonal is therefore equal to the \emph{side} of the floor (in tiles), not to its diagonal length; no factor $\sqrt2$ appears. Counting rows directly gives side $19$ and $19^2=361$ tiles, choice (C).

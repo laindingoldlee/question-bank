@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c3h3775976_2026_emcc_accuracy_round
+% Stable identity: aops-topic-3775976-q08
+All four points $A_1,A_2,X,Y$ lie on the same side of line $A_1A_2$ (a side of the polygon), so if they are in convex position, $A_1A_2$ is a side of their convex quadrilateral; ignoring events of probability $0$ there are three cases.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<9;++k) V.push(dir(-90-20+40k));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--V[8]--cycle,linewidth(1));
+pair X=(-0.15,0.35), Y=(0.25,0.0);
+draw(V[0]--X,blue); draw(V[1]--Y,red);
+dot(X,blue); dot(Y,red);
+label("$A_1$",V[0],dir(V[0])); label("$A_2$",V[1],dir(V[1])); label("$X$",X,N,blue); label("$Y$",Y,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item Convex, in the order $A_1,A_2,X,Y$: the diagonals $A_1X$ and $A_2Y$ cross.
+\item Convex, in the order $A_1,A_2,Y,X$: the diagonals are $A_1Y$ and $A_2X$, and $A_1X$, $A_2Y$ are opposite sides, which do not meet.
+\item Not convex: $Y$ lies inside triangle $A_1A_2X$ or $X$ inside triangle $A_1A_2Y$ (the vertices $A_1,A_2$ cannot be inside). Then the segments do not meet.
+\end{itemize}
+Swapping $X$ and $Y$ shows the two convex cases are equally likely.
+
+For fixed $X$, $P(Y\in\triangle A_1A_2X)=\dfrac{[A_1A_2X]}{[\text{polygon}]}$. The area $[A_1A_2X]=\dfrac{1}{2}\,s\cdot d(X)$, where $s$ is the side and $d(X)$ the distance from $X$ to line $A_1A_2$, is linear in $X$, so its average is its value at the center $O$, namely $\dfrac{1}{2} s\,a$ with $a$ the apothem. The polygon has area $9\cdot\dfrac{1}{2} s\,a$. Hence $P(Y\in\triangle A_1A_2X)=\dfrac{1}{9}$, and likewise for $X$ in $\triangle A_1A_2Y$; the two events cannot happen together (each triangle would contain the other). So
+\[P(\text{convex})=1-\dfrac{2}{9}=\dfrac{7}{9},\qquad P(\text{intersect})=\dfrac{1}{2}\cdot\dfrac{7}{9}=\boxed{\dfrac{7}{18}}.\]

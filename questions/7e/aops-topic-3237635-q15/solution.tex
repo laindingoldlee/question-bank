@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c3h3237635_50k_message_milestone
+% Stable identity: aops-topic-3237635-q15
+Let $\varphi=\dfrac{1+\sqrt5}{2}$, the ratio of a diagonal to a side of a regular pentagon. Use vectors from $A$: $\mathbf u=\overrightarrow{AB}$, $\mathbf v=\overrightarrow{AE}$. The diagonal $EC$ is parallel to the side $AB$ and $\varphi$ times as long, so
+\[\overrightarrow{AC}=\overrightarrow{AE}+\overrightarrow{EC}=\mathbf v+\varphi\,\mathbf u .\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<5;++k) V.push(dir(90+72*k));
+pair A=V[0],B=V[1],C=V[2],D=V[3],Ep=V[4]; pair M=(A+Ep)/2;
+pair Z=extension(A,C,B,M);
+draw(A--B--C--D--Ep--cycle,linewidth(1)); draw(A--C); draw(B--M); draw(Ep--C,dashed);
+dot(M); dot(Z);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,SW); label("$D$",D,SE); label("$E$",Ep,E);
+label("$M$",M,NE); label("$Z$",Z,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+A point of line $AC$ is $t(\varphi\mathbf u+\mathbf v)$, and a point of line $BM$ is $\mathbf u+\lambda\left(\dfrac{1}{2}\mathbf v-\mathbf u\right)$. Equating coefficients: $t\varphi=1-\lambda$ and $t=\dfrac{\lambda}{2}$, so $t(\varphi+2)=1$ and
+\[\dfrac{AZ}{AC}=\dfrac{1}{\varphi+2}=\dfrac{2}{5+\sqrt5}.\]
+With $AZ=2$ we get $AC=5+\sqrt5$, and the side is $s=\dfrac{AC}{\varphi}=\dfrac{2(5+\sqrt5)}{1+\sqrt5}=2\sqrt5$.
+
+In triangle $ABZ$, $AB=2\sqrt5$, $AZ=2$ and $\angle BAZ=\angle BAC=36^\circ$, with $\cos36^\circ=\dfrac{\varphi}{2}=\dfrac{1+\sqrt5}{4}$. By the law of cosines,
+\[BZ^2=20+4-2\cdot2\sqrt5\cdot2\cdot\dfrac{1+\sqrt5}{4}=24-2\sqrt5-10=14-2\sqrt5,\]
+so $BZ=\boxed{\sqrt{14-2\sqrt5}}\approx3.087$.

@@ -1,0 +1,42 @@
+% Source: https://artofproblemsolving.com/community/c4h3387233_function_and_quadratic_equations_help_help_help
+% Stable identity: aops-topic-3387233-q01
+\textbf{(a)} Completing the square, the axis is $x=-\dfrac{2m+1}{2}$ and the vertex has $y$-coordinate
+\[m(m-3)-\dfrac{(2m+1)^2}{4}=\dfrac{4m^2-12m-4m^2-4m-1}{4}=-4m-\dfrac{1}{4} .\]
+So $P=\left(-m-\dfrac{1}{2},\ -4m-\dfrac{1}{4}\right)$.
+
+\textbf{(b)} Substituting $y=x-km$: $x^2+2mx+m^2+(k-3)m=0$, with discriminant $4m^2-4m^2-4(k-3)m=-4(k-3)m$. Exactly one common point for every $m$ requires this to be $0$ for all $m$, so $k=\boxed{3}$. (Then the line $y=x-3m$ is tangent to the parabola for every $m$.)
+
+\textbf{(c)} The rotation $(x,y)\mapsto(-y,x)$ by $90^\circ$ counterclockwise maps the vertical line $x=h$, $h=-m-\dfrac{1}{2}$, to the horizontal line $a:\ y=h$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph;
+real m=1.5;
+real fq(real x){return x^2+(2m+1)*x+m*(m-3);}
+real h=-(2m+1)/2, k=-4m-0.25;
+draw(graph(fq,-4.9,0.9),blue);
+draw((-5.5,0)--(5.2,0),gray,Arrow);draw((0,-7)--(0,4),gray,Arrow);
+draw((h,-7)--(h,4),dashed);label("axis $x=-m-\dfrac{1}{2}$",(h,3.4),W);
+draw((-5.5,h)--(5.2,h),red);label("$a$: $y=-m-\dfrac{1}{2}$",(5.2,h),NW,red);
+pair P=(h,k),H=(h,h);dot(P);dot(H);
+label("$P$",P,SE);label("$H$",H,NE);draw(P--H,linewidth(1));
+pair A=(-m-1,fq(-m-1)),B=(m/2,fq(m/2)),C=(-m,fq(-m));
+dot(A,heavygreen);dot(B,heavygreen);dot(C,heavygreen);
+label("$A$",A,W,heavygreen);label("$C$",C,E,heavygreen);label("$B$",B,E,heavygreen);
+label("$O$",(0,0),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $H=(h,h)$ and
+\[PH=\left|\left(-4m-\dfrac{1}{4}\right)-\left(-m-\dfrac{1}{2}\right)\right|=\left|\dfrac{1}{4}-3m\right|=\left|3m-\dfrac{1}{4}\right| .\]
+
+The condition $1<\left|3m-\dfrac{1}{4}\right|\le6$ with $-1\le m\le4$ means $3m-\dfrac{1}{4}>1$ and $3m-\dfrac{1}{4}\le6$, i.e. $\dfrac{5}{12}<m\le\dfrac{25}{12}$, or $3m-\dfrac{1}{4}<-1$, i.e. $-1\le m<-\dfrac{1}{4}$.
+
+The parabola opens upward, so a point is higher the farther it is from the axis $x=h$. The distances are
+\[A:\ \left|-m-1-h\right|=\dfrac{1}{2},\qquad C:\ |-m-h|=\dfrac{1}{2},\qquad B:\ \left|\dfrac {m}{2}-h\right|=\dfrac{|3m+1|}{2}.\]
+Hence always $y_1=y_3$. The three points are different, so $m\ne-\dfrac{2}{3}$ (where $B=A$) and $m\ne0$ (where $B=C$). Now $|3m+1|>1$ iff $m>0$ or $m<-\dfrac{2}{3}$. Therefore:
+\begin{itemize}
+\item if $-1\le m<-\dfrac{2}{3}$ or $\dfrac{5}{12}<m\le\dfrac{25}{12}$: $y_2>y_1=y_3$;
+\item if $-\dfrac{2}{3}<m<-\dfrac{1}{4}$: $y_2<y_1=y_3$.
+\end{itemize}

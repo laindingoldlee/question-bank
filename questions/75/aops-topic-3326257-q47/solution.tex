@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c3h3326257_mock_state_problems
+% Stable identity: aops-topic-3326257-q47
+For $y=x^2+4$: substituting $x^2=y-4$ into the circle gives $y^2+y-85=0$, so $y=t$ with
+\[t=\dfrac{-1+\sqrt{341}}{2}\approx8.733,\qquad x=\pm s,\quad s=\sqrt{t-4}\approx2.1756.\]
+By symmetry the eight points are $(\pm s,\pm t)$ and $(\pm t,\pm s)$, the vertices of a convex octagon.
+
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real t=(-1+sqrt(341))/2, s=sqrt(t-4);
+draw(circle((0,0),9),gray);
+real f1(real x){return x^2+4;}
+draw(graph(f1,-2.6,2.6),blue); draw(reflect((0,0),(1,0))*graph(f1,-2.6,2.6),blue);
+draw(reflect((0,0),(1,1))*graph(f1,-2.6,2.6),blue); draw(rotate(90)*graph(f1,-2.6,2.6),blue);
+pair[] P={(t,s),(s,t),(-s,t),(-t,s),(-t,-s),(-s,-t),(s,-t),(t,-s)};
+fill(P[0]--P[1]--P[2]--P[3]--P[4]--P[5]--P[6]--P[7]--cycle,palegray+opacity(0.5));
+draw(P[0]--P[1]--P[2]--P[3]--P[4]--P[5]--P[6]--P[7]--cycle,linewidth(0.9));
+for(int i=0;i<8;++i) dot(P[i]);
+draw((-10,0)--(10,0),gray,Arrow); draw((0,-10)--(0,10),gray,Arrow);
+label("$(s,t)$",P[1],NE); label("$(t,s)$",P[0],E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the shoelace formula (the octagon has $D_4$ symmetry), going round $(t,s),(s,t),(-s,t),(-t,s),\ldots$, the four edges like $(t,s)\to(s,t)$ contribute $t^2-s^2$ each and the four edges like $(s,t)\to(-s,t)$ contribute $2st$ each, so
+\[n=\dfrac{1}{2}\left(4(t^2-s^2)+8st\right)=2(t^2-s^2)+4st.\]
+Using $t^2=85-t$ and $s^2=t-4$: $t^2-s^2=89-2t$, and $(st)^2=(85-t)(t-4)=89t-340-t^2=90t-425$. Hence
+\[n=178-4t+4\sqrt{90t-425}.\]
+From $18.466<\sqrt{341}<18.467$ we get $8.733<t<8.7335$, so $360.97<90t-425<361.02$ and $18.999<\sqrt{90t-425}<19.001$. Therefore
+\[219.06<n<219.07,\]
+and $\lfloor n\rfloor=\boxed{219}$.

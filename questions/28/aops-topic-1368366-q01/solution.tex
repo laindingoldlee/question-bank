@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h1368366_altitudes_and_circumcircle
+% Stable identity: aops-topic-1368366-q01
+\emph{The cevians $AA_2,BB_2,CC_2$ are concurrent.} The angle between the altitude $AA_1$ and $AB$ is $90^\circ-B$, so the central angle $\angle BOA_1=180^\circ-2B$; similarly $\angle COA_1=180^\circ-2C$. Since $A_2=OA_1\cap BC$,
+\[\dfrac{BA_2}{A_2C}=\dfrac{[BOA_1]}{[COA_1]}=\dfrac{\sin\angle BOA_1}{\sin\angle COA_1}=\dfrac{\sin2B}{\sin2C},\]
+and cyclically $\dfrac{CB_2}{B_2A}=\dfrac{\sin2C}{\sin2A}$, $\dfrac{AC_2}{C_2B}=\dfrac{\sin2A}{\sin2B}$. The product is $1$, so by Ceva's theorem the three cevians are concurrent. (Each $A_2$ is inside its side because $O$ is inside the acute triangle and $A_1$ is on the arc $BC$ not containing $A$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair cc(pair a,pair b,pair c){ real d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y)); real ux=((a.x^2+a.y^2)*(b.y-c.y)+(b.x^2+b.y^2)*(c.y-a.y)+(c.x^2+c.y^2)*(a.y-b.y))/d; real uy=((a.x^2+a.y^2)*(c.x-b.x)+(b.x^2+b.y^2)*(a.x-c.x)+(c.x^2+c.y^2)*(b.x-a.x))/d; return (ux,uy);}
+pair ft(pair p,pair a,pair b){ return a+dot(p-a,b-a)/dot(b-a,b-a)*(b-a);}
+pair inc(pair A,pair B,pair C){real a=abs(B-C),b=abs(C-A),c=abs(A-B); return (a*A+b*B+c*C)/(a+b+c);}
+pair meet(pair p,pair q,pair r,pair s){ real t=cross(r-p,s-r)/cross(q-p,s-r); return p+t*(q-p);}
+pair A=(1.1,4.2),B=(0,0),C=(5,0); pair O=cc(A,B,C); real R=abs(A-O);
+pair H=meet(A,ft(A,B,C),B,ft(B,C,A));
+pair A1=reflect(B,C)*H, B1=reflect(C,A)*H, C1=reflect(A,B)*H;
+pair A2=meet(O,A1,B,C), B2=meet(O,B1,C,A), C2=meet(O,C1,A,B);
+pair X=meet(A,A2,B2,C2), Y=meet(B2,C2,B,C);
+draw(circle(O,R),gray); draw(A--B--C--cycle,linewidth(1)); draw(A--A2,blue); draw(B--B2,blue); draw(C--C2,blue);
+draw(B2--Y,red); draw(C--Y,dashed);
+dot(A);dot(B);dot(C);dot(A2);dot(B2);dot(C2);dot(X);dot(Y);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,S); label("$A_2$",A2,S); label("$B_2$",B2,NE); label("$C_2$",C2,W); label("$X$",X,NW); label("$Y$",Y,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{A harmonic division.} By Menelaus for the line $B_2C_2Y$ and Ceva, $\dfrac{BY}{YC}=\dfrac{BA_2}{A_2C}$ with $Y$ outside segment $BC$ (it is not parallel since $AB\ne AC$), so $(B,C;A_2,Y)$ is harmonic. Projecting from $A$ onto line $B_2C_2$ sends $B\mapsto C_2$, $C\mapsto B_2$, $A_2\mapsto X$, $Y\mapsto Y$, so $(C_2,B_2;X,Y)$ is harmonic too:
+\[\dfrac{XC_2}{XB_2}=\dfrac{YC_2}{YB_2}.\]
+\emph{Computation.} $X$ is between $B_2$ and $C_2$ with $XB_2=2$, $XC_2=2\sqrt2-2$, so $Y$ is beyond $C_2$: $\dfrac{2\sqrt2-2}{2}=\dfrac{k-2\sqrt2}{k}$, which gives $k(4-2\sqrt2)=4\sqrt2$, so
+\[k=\dfrac{2\sqrt2}{2-\sqrt2}=2\sqrt2+2,\qquad k^2=\boxed{12+8\sqrt2}.\]

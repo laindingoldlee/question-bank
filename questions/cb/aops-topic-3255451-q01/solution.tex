@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3255451_2024_nyma__new_years_mock_aime_11_area_of_cgef
+% Stable identity: aops-topic-3255451-q01
+Triangle $ACD$ has $DA=DC=56$ and $\angle ADC=60^\circ$, so it is equilateral and $AC=56$. In triangle $ABC$, $\cos\angle ABC=\dfrac{24^2+40^2-56^2}{2\cdot24\cdot40}=-\dfrac{1}{2}$, so $\angle ABC=120^\circ$.
+
+Coordinates: $D=(0,0)$, $A=(56,0)$, $C=\left(28,28\sqrt3\right)$, and $B$ on the far side of $AC$ from $D$ with $AB=24$, $BC=40$:
+\[B=\left(\dfrac{416}{7},\dfrac{96\sqrt3}{7}\right).\]
+\textbf{$E$:} on line $AC$, $E=A+t(C-A)$ with $(E-D)\cdot(B-D)=0$; this gives $t=\dfrac{13}{2}$ and $E=\left(-126,\,182\sqrt3\right)$.
+
+\textbf{$F$:} line $BC$ meets line $DE$ (through the origin, direction $(-126,182\sqrt3)$) at $F=\left(-\dfrac{288}{7},\dfrac{416\sqrt3}{7}\right)$.
+
+\textbf{$G$:} $G=vC$ on line $DC$ with $(B-G)\cdot(F-G)=0$. Since $\angle BDF=90^\circ$, $v=0$ (that is $G=D$) is one root; the other, $v=\dfrac{104}{49}>1$, is the point beyond $C$: $G=\left(\dfrac{416}{7},\dfrac{416\sqrt3}{7}\right)$. Note that $G$ and $F$ have the same height, so $GF$ is horizontal.
+
+\textbf{Area.} By the shoelace formula for $C,G,E,F$ (in this order the quadrilateral is convex),
+\[[CGEF]=7744\sqrt3 .\]
+(For instance, $[CGEF]=[GEF]+[GFC]$: $GF=\dfrac{704}{7}$, the height of $E$ above line $GF$ is $\dfrac{858\sqrt3}{7}$ and that of $C$ below it is $\dfrac{220\sqrt3}{7}$, giving $\dfrac{1}{2}\cdot\dfrac{704}{7}\cdot\dfrac{1078\sqrt3}{7}=7744\sqrt3$.)
+
+So $a+b=7744+3=7747$, and the remainder is $\boxed{747}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real s3=sqrt(3);
+pair D=(0,0),A=(56,0),C=(28,28*s3),B=(416/7,96*s3/7),Ep=(-126,182*s3),F=(-288/7,416*s3/7),G=(416/7,416*s3/7);
+fill(C--G--Ep--F--cycle,lightgray);
+draw(A--B--C--D--cycle); draw(A--Ep,gray); draw(D--Ep,gray); draw(B--F,gray); draw(D--G,gray); draw(B--G,dashed); draw(F--G,dashed); draw(D--B,dotted);
+dot(Ep);dot(F);dot(G);
+label("$D$",D,SW);label("$A$",A,SE);label("$B$",B,E);label("$C$",C,W);label("$E$",Ep,N);label("$F$",F,W);label("$G$",G,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

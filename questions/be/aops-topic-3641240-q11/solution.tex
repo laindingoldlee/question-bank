@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3641240_2024_pvmt_geometry_round__poolesville_math_tournament
+% Stable identity: aops-topic-3641240-q11
+Let the radius be $1$. A kite has two pairs of equal adjacent sides.
+
+\textbf{Kite $OCDM$.} Its sides are $OC=1$, $CD$, $DM$, $MO$. Since $OM<1$ ($M$ is the midpoint of a chord), we cannot have $MO=OC$; so $OC=CD$ and $DM=MO$. Then $CD=1$, a chord subtending $60^\circ$, and in the right triangle $ODM$ ($OM\perp DE$) $DM=OM$ gives $\angle DOM=45^\circ$, so $DE$ subtends $90^\circ$.
+
+\textbf{Kite $OMEA$.} Similarly $ME=MO$ (already true) and $EA=AO=1$, so $EA$ subtends $60^\circ$.
+
+\textbf{Kite $OABC$.} The arcs $AB$ and $BC$ together subtend $360^\circ-60^\circ-90^\circ-60^\circ=150^\circ$. Either $AB=BC$ (with $OA=OC$), giving $75^\circ$ each, or $OA=AB$ and $BC=CO$, giving $60^\circ+60^\circ=120^\circ\ne150^\circ$. So $AB$ and $BC$ subtend $75^\circ$ each.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real[] t={90,165,240,300,30}; // A,B,C,D,E angles: AB 75, BC 75, CD 60, DE 90, EA 60
+pair A=dir(90),B=dir(165),C=dir(240),D=dir(300),Ep=dir(30),O=(0,0),M=(D+Ep)/2;
+draw(unitcircle,gray); draw(A--B--C--D--Ep--cycle,linewidth(0.9));
+draw(O--A,blue);draw(O--C,blue);draw(O--M,blue);
+dot(O);dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(M);
+label("$O$",O,W);label("$A$",A,N);label("$B$",B,W);label("$C$",C,SW);label("$D$",D,SE);label("$E$",Ep,NE);label("$M$",M,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The pentagon consists of five triangles with apex $O$ and apex angles $75^\circ,75^\circ,60^\circ,90^\circ,60^\circ$, so its area is
+\[\dfrac{1}{2}\left(2\sin75^\circ+2\sin60^\circ+\sin90^\circ\right)=\dfrac{1}{2}\left(\dfrac{\sqrt6+\sqrt2}{2}+\sqrt3+1\right)=\dfrac{\sqrt6+\sqrt2+2\sqrt3+2}{4}.\]
+Dividing by the area $\pi$ of the circle, the ratio is
+\[\dfrac{\sqrt6+\sqrt2+2\sqrt3+2}{4\pi}\approx\boxed{0.742283}.\]

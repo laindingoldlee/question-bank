@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3565157_triangle_on_a_tetrahedron
+% Stable identity: aops-topic-3565157-q01
+Let $\mathbf n_1,\mathbf n_2,\mathbf n_3,\mathbf n_4$ be the outward unit normals of the faces $ABC$, $ACD$, $ADB$ and of the base $BCD$. For a regular tetrahedron with base horizontal, $\mathbf n_4$ points straight down, and since the four outward normals of a tetrahedron weighted by the face areas sum to $\mathbf 0$ (equal areas here), $\mathbf n_1+\mathbf n_2+\mathbf n_3=-\mathbf n_4$ points straight up: each lateral outward normal points upward, so the three points are $X_i=A+l\,\mathbf n_i$ ($i=1,2,3$).
+
+The dihedral angle $\theta$ of a regular tetrahedron has $\cos\theta=\dfrac{1}{3}$, and the angle between the outward normals of two faces is $\pi-\theta$, so $\mathbf n_i\cdot\mathbf n_j=-\dfrac{1}{3}$ for $i\neq j$. (Check: $\left|\mathbf n_1+\mathbf n_2+\mathbf n_3+\mathbf n_4\right|^2=4+12\cdot\left(-\dfrac{1}{3}\right)=0$.) Therefore
+\[X_iX_j^2=l^2\left|\mathbf n_i-\mathbf n_j\right|^2=l^2\left(2+\dfrac{2}{3}\right)=\dfrac{8}{3}l^2 .\]
+The triangle is equilateral with side $\boxed{\dfrac{2\sqrt6}{3}\,l}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair Aq=(0.0000,0.8165); pair Bq=(0.2598,-0.1732); pair Cq=(0.3701,0.0866); pair Dq=(-0.6299,0.0866); pair Xq=(1.0286,1.0084); pair Yq=(-0.4243,1.4327); pair Zq=(-0.6044,1.0084);
+draw(Bq--Cq--Dq--cycle,gray); draw(Aq--Bq); draw(Aq--Cq); draw(Aq--Dq);
+draw(Aq--Xq,blue); draw(Aq--Yq,blue); draw(Aq--Zq,blue);
+draw(Xq--Yq--Zq--cycle,red+linewidth(0.8));
+dot(Aq); dot(Xq,red); dot(Yq,red); dot(Zq,red);
+label("$A$",Aq,(-1.2,-0.25)); label("$B$",Bq,S); label("$C$",Cq,E); label("$D$",Dq,W);
+label("$X_1$",Xq,N); label("$X_2$",Yq,E); label("$X_3$",Zq,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

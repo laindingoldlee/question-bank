@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3651955_2025_smmt_guts_rounds_p19p27__summer_mission_math_tournament
+% Stable identity: aops-topic-3651955-q19
+Take $A=(0,0)$, $C=(21,0)$ and $B=(x,y)$ with $y>0$. From $x^2+y^2=100$ and $(x-21)^2+y^2=289$ we get $x=6$, $y=8$.
+
+The circumcentre is $O=\left(\dfrac{21}{2},k\right)$ with $OA=OB$: $\dfrac{441}{4}+k^2=\dfrac{81}{4}+(8-k)^2$, so $16k=-26$, $k=-\dfrac{13}{8}$ (the angle at $B$ is obtuse, so $O$ is below $AC$).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),C=(21,0),B=(6,8); pair O=(21/2,-13/8); pair D=(750/77,0);
+draw(circle(O,length(A-O)),gray); draw(A--B--C--cycle,linewidth(0.9)); draw(B--O,blue); dot(O);dot(D);
+label("$A$",A,W);label("$B$",B,N);label("$C$",C,E);label("$O$",O,S);label("$D$",D,NE);
+label("$10$",(A+B)/2,NW);label("$17$",(B+C)/2,NE);label("$21$",(5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+On the line from $B=(6,8)$ to $O$, the point with $y=0$ is reached at parameter $\dfrac{8}{8+\dfrac{13}{8}}=\dfrac{64}{77}$, so $D=\left(6+\dfrac{9}{2}\cdot\dfrac{64}{77},0\right)=\left(\dfrac{750}{77},0\right)$. Then
+\[BD^2=\left(\dfrac{288}{77}\right)^2+8^2=\dfrac{82944+379456}{77^2}=\dfrac{462400}{77^2},\qquad BD=\dfrac{680}{77}.\]
+Since $\gcd(680,77)=1$, $a+b=\boxed{757}$.

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3653074_2025_smmt_tiebreaker_p2_summer_mission_math_tournament
+% Stable identity: aops-topic-3653074-q01
+Number rows and columns $1$ to $5$ and write $N(i,j)$ for the neighbourhood of cell $(i,j)$.
+
+\emph{The middle row and column are empty.} The neighbourhoods $N(1,1)$, $N(1,4)$, $N(4,1)$, $N(4,4)$ are the blocks rows $\{1,2\}$ or $\{3,4,5\}$ times columns $\{1,2\}$ or $\{3,4,5\}$; they partition the grid, so the total is $8$. The neighbourhoods $N(1,1)$, $N(1,4)$, $N(5,1)$, $N(5,4)$ partition rows $1,2,4,5$, so those rows also sum to $8$, and row $3$ is all zeros. By symmetry so is column $3$.
+
+\emph{Reduction.} The rest of the grid is four $2\times2$ corner blocks. For each block let $r$ be the number of ones in its row next to row $3$, $c$ the number in its column next to column $3$, and $e\in\{0,1\}$ the value of its inner corner cell. With the zero row and column, the conditions become:
+\begin{itemize}
+\item each block has sum $2$ (neighbourhoods of the corner cells; then every other cell of a block has the same sum);
+\item for the two left blocks the $r$-values add to $2$, and likewise for the two right blocks (cells $(3,1),(3,2)$ and $(3,4),(3,5)$); for the two top blocks the $c$-values add to $2$, likewise for the bottom blocks;
+\item the four $e$-values add to $2$ (cell $(3,3)$).
+\end{itemize}
+A $2\times2$ block with two ones has $(r,c,e)$ equal to $(2,1,1)$, $(0,1,0)$, $(1,2,1)$, $(1,0,0)$, $(1,1,1)$ or $(1,1,0)$. So $(r,c)$ must have $r=1$ or $c=1$; it determines the block, except that $(1,1)$ allows $e=0$ or $1$; and otherwise $e=\dfrac{r+c-1}{2}$.
+
+\emph{Counting.} The four pair-sums give $\sum(r+c)=8$. If $k$ blocks have $(r,c)=(1,1)$, the other blocks contribute $\sum e=\dfrac{(8-2k)-(4-k)}{2}=\dfrac{4-k}{2}$, so exactly $\dfrac {k}{2}$ of the $(1,1)$ blocks must have $e=1$: $\dbinom{k}{\dfrac {k}{2}}$ ways.
+
+Each pair (left $r$, right $r$, top $c$, bottom $c$) is $(1,1)$, $(2,0)$ or $(0,2)$. If an $r$-pair is not $(1,1)$, its two blocks have $r\ne1$, so both $c$-pairs must be $(1,1)$; similarly the other way round. So either all four pairs are $(1,1)$ ($k=4$: $6$ ways), or the $c$-pairs are $(1,1)$ and at least one $r$-pair is not. In the second case, exactly one $r$-pair off $(1,1)$ gives $2\cdot2=4$ choices with $k=2$ ($2$ ways each), and both off gives $4$ choices with $k=0$ ($1$ way each): $8+4=12$. The case with the roles of $r$ and $c$ swapped gives another $12$.
+
+The total is $6+12+12=\boxed{30}$.

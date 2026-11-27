@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3728017_tower_from_geo_figures_omapa_paraguay_20243
+% Stable identity: aops-topic-3728017-q01
+The height of the tower is the sum of the heights of the four polygons, each measured between two horizontal sides (or from a side to the opposite vertex for the triangle).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real s=1/sqrt(2); real h0=1+2*s, h1=h0+sqrt(3), h2=h1+1;
+draw((-.5,0)--(.5,0)--(.5+s,s)--(.5+s,s+1)--(.5,h0)--(-.5,h0)--(-.5-s,1+s)--(-.5-s,s)--cycle,linewidth(1));
+draw((-.5,h0)--(.5,h0)--(1,h0+sqrt(3)/2)--(.5,h1)--(-.5,h1)--(-1,h0+sqrt(3)/2)--cycle,linewidth(1));
+draw((-.5,h1)--(.5,h1)--(.5,h2)--(-.5,h2)--cycle,linewidth(1));
+draw((-.5,h2)--(.5,h2)--(0,h2+sqrt(3)/2)--cycle,linewidth(1));
+draw((2,0)--(2,h2+sqrt(3)/2),Arrows); label("height",(2,(h2+sqrt(3)/2)/2),E);
+draw((-1.6,0)--(-1.6,h0),blue,Arrows); label("$1+\sqrt2$",(-1.6,h0/2),W,blue);
+draw((-1.6,h0)--(-1.6,h1),red,Arrows); label("$\sqrt3$",(-1.6,(h0+h1)/2),W,red);
+draw((-1.6,h1)--(-1.6,h2),Arrows); label("$1$",(-1.6,(h1+h2)/2),W);
+draw((-1.6,h2)--(-1.6,h2+sqrt(3)/2),heavygreen,Arrows); label("$\dfrac{\sqrt3}{2}$",(-1.6,h2+sqrt(3)/4),W,heavygreen);
+draw((-.5-s,s)--(-.5,0),dotted); label("$1$",(0,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item Regular octagon of side $1$: the two slanted sides adjacent to the bottom side make $45^\circ$ with the horizontal, so each rises $\dfrac{1}{\sqrt2}$; the vertical side between them rises $1$. Height $\dfrac{1}{\sqrt2}+1+\dfrac{1}{\sqrt2}=1+\sqrt2$.
+\item Regular hexagon of side $1$ standing on a side: it consists of two rows of equilateral triangles of side $1$, so its height is $2\cdot\dfrac{\sqrt3}{2}=\sqrt3$.
+\item Square: height $1$.
+\item Equilateral triangle of side $1$: height $\dfrac{\sqrt3}{2}$.
+\end{itemize}
+The total height is
+\[1+\sqrt2+\sqrt3+1+\dfrac{\sqrt3}{2}=\boxed{2+\sqrt2+\dfrac{3\sqrt3}{2}}\approx 5.01 .\]

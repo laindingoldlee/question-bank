@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3528377_prove_three_lines_are_concurrent
+% Stable identity: aops-topic-3528377-q01
+The points $A,D,E,C$ lie on $\omega$ in this order. Since $ADEC$ is cyclic, $\angle BDE=\angle BCA$ and $\angle BED=\angle BAC$, so triangles $BDE$ and $BCA$ are similar ($DE$ is antiparallel to $AC$). If $DE\parallel AC$ we would also have $\angle BDE=\angle BAC$, hence $\angle BAC=\angle BCA$ and $AB=BC$, which is excluded. So $AC$ and $DE$ meet at a point $P$.
+
+We use poles and polars with respect to $\omega$. For the cyclic quadrilateral $ADEC$ let
+\[B=AD\cap EC,\qquad P=DE\cap CA,\qquad Q=AE\cap DC .\]
+By Brocard's theorem, $BPQ$ is a self-polar triangle: the polar of each of these three points is the line through the other two. In particular, the polar of $Q$ is the line $BP$.
+
+The point $X$, where the tangents at $A$ and $E$ meet, is the pole of the chord $AE$. The point $Q$ lies on $AE$, the polar of $X$; by La Hire's theorem $X$ lies on the polar of $Q$, which is the line $BP$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0.3); real R=sqrt(4.09);
+pair A=(-2,0), C=(2,0), B=(-1.2,3), D=(-1.58506,1.55602), Ep=(-0.42827,2.27651), P=(-4.08333,0), X=(-2.28125,1.875);
+draw(circle(O,R),blue);
+draw(A--B--C); draw(P--C,gray); draw(P--Ep,gray); draw(A--X--Ep,heavygreen); draw(P--B,red+dashed);
+dot(A); dot(B); dot(C); dot(D); dot(Ep); dot(P); dot(X);
+label("$A$",A,S); label("$B$",B,N); label("$C$",C,SE); label("$D$",D,E); label("$E$",Ep,SE); label("$P$",P,S); label("$X$",X,NW);
+label("$\omega$",O+R*dir(-45),SE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Thus $B$, $X$ and $P$ are collinear, i.e. the line $BX$ passes through $P=AC\cap DE$, and the three lines are concurrent. $\blacksquare$

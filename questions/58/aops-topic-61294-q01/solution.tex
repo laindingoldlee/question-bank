@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h61294_square_on_a_coordinate_plane
+% Stable identity: aops-topic-61294-q01
+Let $G$ be the midpoint of $AB$, so $OG=450$ and $OG\perp AB$. Measure signed distances from $G$: let $E$ be at distance $x$ from $G$ towards $A$ and $F$ at distance $y$ from $G$ towards $B$ (negative values meaning the other side), so $x+y=EF=400$, and the signed angles $\angle EOG$ and $\angle GOF$ add up to $\angle EOF=45^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(-450,-450),B=(450,-450),C=(450,450),D=(-450,450),O=(0,0),G=(0,-450);
+real a=200+50*sqrt(7), bb=200-50*sqrt(7);
+pair Ep=(-a,-450),Fp=(bb,-450);
+draw(A--B--C--D--cycle,linewidth(1)); draw(Ep--O--Fp,blue); draw(O--G,dashed);
+dot(O); dot(Ep); dot(Fp); dot(G);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$O$",O,N);
+label("$E$",Ep,S); label("$F$",Fp,S); label("$G$",G,S); label("$45^\circ$",(-38,-150),blue);
+label("$450$",(0,-225),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $\tan\angle EOG=\dfrac{x}{450}$, $\tan\angle GOF=\dfrac{y}{450}$, and these angles add to $45^\circ$:
+\[1=\dfrac{\dfrac{x+y}{450}}{1-\dfrac{xy}{450^2}}\ \Longrightarrow\ 450^2-xy=450\cdot400\ \Longrightarrow\ xy=22500 .\]
+In particular $xy>0$ and $x+y>0$, so $x,y>0$: $E$ and $F$ are on opposite sides of $G$. So $x,y$ are the roots of $t^2-400t+22500=0$, namely $200\pm50\sqrt7$. As $AE=450-x<BF=450-y$, $x>y$, so $y=200-50\sqrt7$ and
+\[BF=450-y=250+50\sqrt7 .\]
+Thus $p+q+r=250+50+7=\boxed{307}$.

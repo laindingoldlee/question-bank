@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3609809_coordbashable_geometry_for_once
+% Stable identity: aops-topic-3609809-q01
+Use coordinates with side $1$: $D=(0,0)$, $C=(1,0)$, $B=(1,1)$, $A=(0,1)$, and $P=(p,0)$ with $0<p<1$. Ray $CE$ points along $(1,0)$ and ray $CB$ along $(0,1)$, so the bisector $CF$ is the ray $\{(1+u,u):u\ge0\}$, i.e. part of the line $y=x-1$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair D=(0,0), C=(4,0), B=(4,4), A=(0,4); real p=1.5; pair P=(p,0), Q=(p+4,p);
+draw(A--B--C--D--cycle); draw(C--(9,0),gray); draw(C--(8.5,4.5),deepgreen);
+draw(A--P,blue); draw(P--Q,red); dot(P); dot(Q);
+label("$A$",A,NW); label("$B$",B,N); label("$C$",C,S); label("$D$",D,SW); label("$P$",P,S); label("$Q$",Q,SE); label("$E$",(9,0),S); label("$F$",(8.5,4.5),NE,deepgreen);
+draw(P+0.35*dir(P--A)--P+0.35*dir(P--A)+0.35*dir(P--Q)--P+0.35*dir(P--Q));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The vector $\overrightarrow{PA}=(-p,1)$, so the line through $P$ perpendicular to $AP$ has direction $(1,p)$: its points are $(p+k,\,kp)$. Meeting $y=x-1$ requires $kp=p+k-1$, i.e. $(k-1)(p-1)=0$, and since $p\ne1$, $k=1$. So
+\[Q=(p+1,\,p),\]
+which lies on the ray $CF$ (here $u=p>0$). Then
+\[PQ=\sqrt{1^2+p^2}=\sqrt{p^2+1}=AP .\]
+(Equivalently, $\overrightarrow{PQ}=(1,p)$ is $\overrightarrow{PA}=(-p,1)$ turned through $90^\circ$, so $Q$ is the image of $A$ under a quarter-turn about $P$.)

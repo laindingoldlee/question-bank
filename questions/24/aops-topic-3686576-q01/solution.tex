@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3686576_compgeo__starting_a_right_triangle_ce12bdefce_lithuania_mo_2007_ixx_p4
+% Stable identity: aops-topic-3686576-q01
+Let $\omega$ be the circle with centre $E$ and radius $EC$. It passes through $F$, and it is tangent to line $AC$ at $C$ because $EC\perp AC$. Line $AE$ meets $\omega$ at $F$ and at the point $F'$ beyond $E$, with $AF'=AF+2\cdot EC=AF+BD$. By the power of the point $A$,
+\[AF\cdot(AF+BD)=AC^2=b^2 .\]
+In the right triangle, $AC^2=AD\cdot AB=AD\cdot(AD+BD)$. So $AF$ and $AD$ are both positive roots of $u(u+BD)=b^2$, which has only one positive root; hence
+\[AF=AD=\boxed{\dfrac{b^2}{\sqrt{a^2+b^2}}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real a=4, bb=3; pair C=(0,0), B=(a,0), A=(0,bb);
+real c=sqrt(a^2+bb^2);
+pair D=A+(bb^2/c^2)*(B-A);
+real ce=(a^2/c)/2; pair Ep=(ce,0);
+pair F=Ep+ce*unit(A-Ep);
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--D,dashed); draw(A--Ep,blue);
+draw(circle(Ep,ce),gray);
+dot(D);dot(Ep);dot(F);
+label("$A$",A,N);label("$B$",B,SE);label("$C$",C,SW);label("$D$",D,NE);label("$E$",Ep,S);label("$F$",F,W);
+label("$a$",(B+C)/2+(0.6,0),S); label("$b$",(A+C)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

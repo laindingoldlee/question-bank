@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3498387_maximum_number_of_friendships_2025_discus_aime_p13
+% Stable identity: aops-topic-3498387-q01
+Think of a graph on $n=50$ vertices with exactly two triangles; we maximise the number $e$ of edges.
+
+\emph{Construction with $603$ edges.} Take the complete bipartite graph with parts $X$, $Y$ of $25$ vertices each ($625$ edges, no triangles). Add one edge $uv$ inside $X$ and delete the edges from $v$ to all but two vertices $y_1,y_2$ of $Y$. Every triangle must use the only edge $uv$ inside a part, and its third vertex is a common neighbour of $u$ and $v$, i.e. $y_1$ or $y_2$: exactly two triangles. The number of edges is $625+1-23=603$.
+
+\emph{Upper bound.} Mantel's theorem: a triangle-free graph on $m$ vertices has at most $\left\lfloor\dfrac{m^2}{4}\right\rfloor$ edges. Let $xyz$ be one of the two triangles. A vertex $w$ outside it that is adjacent to two of $x,y,z$ forms a further triangle with them.
+\begin{itemize}
+\item If the second triangle shares a vertex with $xyz$, the graph on the other $47$ vertices is triangle-free, so it has at most $\left\lfloor\dfrac{47^2}{4}\right\rfloor=552$ edges. At most one outside vertex is adjacent to two of $x,y,z$ (it would be the third vertex of the second triangle) and none to all three (that would give three more triangles), so at most $47+1=48$ edges join $\{x,y,z\}$ to the rest. Hence $e\le552+48+3=603$.
+\item If the second triangle is disjoint from $xyz$, no outside vertex is adjacent to two of $x,y,z$, so at most $47$ edges leave the triangle, and the other $47$ vertices span a graph with exactly one triangle $x'y'z'$. Applying the same argument to it, at most $44$ edges leave $x'y'z'$ inside those $47$ vertices and the remaining $44$ vertices are triangle-free: at most $3+44+484=531$ edges. So $e\le3+47+531=581$.
+\end{itemize}
+Therefore the maximum is $\boxed{603}$.

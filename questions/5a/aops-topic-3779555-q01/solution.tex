@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3779555_right_triangle_with_incircle_dividing_hypotenuse_into_20_and_24__find_the_area
+% Stable identity: aops-topic-3779555-q01
+Let $r$ be the inradius. The tangent lengths from the acute vertices are $20$ and $24$, and from the right-angle vertex both are $r$ (the incircle and the two legs form a square of side $r$ there).
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real r=-22+sqrt(964); pair C=(0,0),A=(24+r,0),B=(0,20+r); pair I=(r,r);
+draw(A--B--C--cycle,linewidth(0.9)); draw(circle(I,r),blue);
+pair T=B+20*unit(A-B); dot(T); dot((r,0)); dot((0,r));
+draw(I--(r,0),dashed); draw(I--(0,r),dashed);
+label("$C$",C,SW);label("$A$",A,SE);label("$B$",B,NW);
+label("$20$",(B+T)/2,NE);label("$24$",(T+A)/2,NE);label("$r$",(r/2,0),S);label("$r$",(0,r/2),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the legs are $20+r$ and $24+r$, and the Pythagorean theorem gives
+\[(20+r)^2+(24+r)^2=44^2\iff2r^2+88r+976=1936\iff r^2+44r=480 .\]
+The area is $\dfrac{1}{2}(20+r)(24+r)=\dfrac{1}{2}\left(480+44r+r^2\right)=\dfrac{1}{2}(480+480)=\boxed{480}$, without finding $r$. (In general the area equals the product of the two hypotenuse segments.)

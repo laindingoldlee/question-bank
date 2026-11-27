@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3873837_bounding_segment_length_in_square
+% Stable identity: aops-topic-3873837-q01
+Use coordinates $A=(0,0)$, $B=(6,0)$, $C=(6,6)$, $D=(0,6)$, so $Q=(6,q)$ and $R=(r,6)$ with $0<q,r<6$ (since $Q,R\ne B,C,D$). Let $L=QR$ and let $\alpha$ be the angle between $QR$ and side $CD$, so
+\[6-q=L\sin\alpha,\qquad6-r=L\cos\alpha,\qquad0<\alpha<90^\circ .\]
+The line through $Q$ perpendicular to $QR$ makes the angle $\alpha$ with $BC$; it meets $AB$ (the line $y=0$) at distance $PQ=\dfrac{q}{\cos\alpha}$ from $Q$. Similarly the perpendicular at $R$ meets $DA$ at distance $RS=\dfrac{r}{\sin\alpha}$. The condition $QR=PQ+RS$ becomes
+\[L=\dfrac{6-L\sin\alpha}{\cos\alpha}+\dfrac{6-L\cos\alpha}{\sin\alpha}.\]
+Multiplying by $\sin\alpha\cos\alpha$: $L\sin\alpha\cos\alpha=6\sin\alpha+6\cos\alpha-L$, so with $u=\sin\alpha+\cos\alpha$ and $\sin\alpha\cos\alpha=\dfrac{u^2-1}{2}$,
+\[L\left(1+\dfrac{u^2-1}{2}\right)=6u\implies L=\dfrac{12u}{u^2+1}.\]
+Now $L<6\iff12u<6u^2+6\iff(u-1)^2>0$, which holds because $u=\sin\alpha+\cos\alpha>1$ for $0<\alpha<90^\circ$. Hence $QR<6$. $\blacksquare$
+
+(Equality would need $\alpha=0^\circ$ or $90^\circ$, i.e.\ a degenerate configuration in which $Q$ or $R$ coincides with $C$, which is excluded.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real al=35; real u=Sin(al)+Cos(al); real L=12u/(u^2+1);
+real q=6-L*Sin(al), r=6-L*Cos(al);
+pair A=(0,0),B=(6,0),C=(6,6),D=(0,6),Q=(6,q),R=(r,6),P=(6-q*Tan(al),0),Sp=(0,6-r/Tan(al));
+draw(A--B--C--D--cycle,linewidth(0.9));
+draw(P--Q--R--Sp,red+linewidth(0.9));
+void ra(pair V,pair X,pair Y){ real e=0.3; draw(V+e*unit(X-V)--V+e*unit(X-V)+e*unit(Y-V)--V+e*unit(Y-V)); }
+ra(Q,P,R); ra(R,Q,Sp);
+dot(P);dot(Q);dot(R);dot(Sp);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$P$",P,S);label("$Q$",Q,E);label("$R$",R,N);label("$S$",Sp,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

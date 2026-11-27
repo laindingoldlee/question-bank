@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3497782_january_2025_mock_aime_7__fun_with_centers
+% Stable identity: aops-topic-3497782-q01
+Since the triangle is acute, $\cos A=\dfrac{8}{17}$ and $\cos B=\dfrac{4}{5}$. Then
+\[\sin C=\sin(A+B)=\dfrac{15}{17}\cdot\dfrac{4}{5}+\dfrac{8}{17}\cdot\dfrac{3}{5}=\dfrac{84}{85},\qquad \cos C=-\cos(A+B)=\dfrac{45}{85}-\dfrac{32}{85}=\dfrac{13}{85}.\]
+By the extended law of sines ($2R=50$): $a=BC=\dfrac{750}{17}$, $b=CA=30$, $c=AB=\dfrac{840}{17}$.
+
+Put $C=(0,0)$, $B=\left(\dfrac{750}{17},0\right)$ and $A=30(\cos C,\sin C)=\left(\dfrac{78}{17},\dfrac{504}{17}\right)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(750/17,0),A=(78/17,504/17),I=(210/17,180/17),H=(78/17,104/17);
+fill(H--I--C--cycle,rgb(1,0.85,0.8));
+draw(A--B--C--cycle,linewidth(1)); draw(circle(I,180/17),blue+dashed);
+draw(A--(78/17,0),dotted); draw(B--H,dotted); draw(H--I--C--cycle);
+dot(H); dot(I);
+label("$A$",A,N); label("$B$",B,SE); label("$C$",C,SW); label("$H$",H,NW); label("$I$",I,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Incentre: $I=\dfrac{aA+bB+cC}{a+b+c}$. Here $a+b+c=\dfrac{2100}{17}$ and
+\[aA+bB=\left(\dfrac{750\cdot78}{289}+\dfrac{22500}{17},\ \dfrac{750\cdot504}{289}\right)=\left(\dfrac{441000}{289},\dfrac{378000}{289}\right),\]
+so $I=\left(\dfrac{210}{17},\dfrac{180}{17}\right)$ (the inradius is $\dfrac{180}{17}$).
+
+Orthocentre: the altitude from $A$ is the vertical line $x=\dfrac{78}{17}$. The altitude from $B$ is perpendicular to $CA$, whose direction is $(13,84)$: points $(x,y)$ with $13\left(x-\dfrac{750}{17}\right)+84y=0$. At $x=\dfrac{78}{17}$ this gives $84y=13\cdot\dfrac{672}{17}$, $y=\dfrac{104}{17}$. So $H=\left(\dfrac{78}{17},\dfrac{104}{17}\right)$.
+
+With $C$ at the origin,
+\[[HIC]=\dfrac{1}{2}\left|x_Hy_I-y_Hx_I\right|=\dfrac{1}{2}\cdot\dfrac{|78\cdot180-104\cdot210|}{289}=\dfrac{1}{2}\cdot\dfrac{7800}{289}=\dfrac{3900}{289}.\]
+Since $289=17^2$ and $17\nmid3900$, $m+n=4189$, and the remainder is $\boxed{189}$.

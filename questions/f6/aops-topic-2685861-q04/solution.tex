@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h2685861_indonesia_regional_mo_2016_part_b
+% Stable identity: aops-topic-2685861-q04
+Let $O$ be the centre. By symmetry $O,N,P$ are collinear, $AB\perp OP$ at $N$, and $AN$ is the altitude of the right triangle $OAP$, so $PN\cdot PO=PA^2=PC\cdot PD$ (power of $P$).
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), P=(2.5,0);
+pair A=(0.4,sqrt(1-0.16)), B=(0.4,-sqrt(1-0.16)), Nn=(0.4,0);
+pair M=A+0.45*(P-A);
+pair[] hit(pair p, pair v){ real a=dot(v,v), bq=2*dot(p,v), c=dot(p,p)-1; real dd=sqrt(bq*bq-4*a*c); pair[] r={p+((-bq-dd)/(2a))*v, p+((-bq+dd)/(2a))*v}; return r;}
+pair C=hit(M,Nn-M)[1];
+pair[] h2=hit(P,C-P);
+pair D=(abs(h2[0]-C)>abs(h2[1]-C))?h2[0]:h2[1];
+pair Q=extension(Nn,D,P,B);
+draw(circle(O,1),linewidth(0.8));
+draw(P--A,linewidth(0.8)); draw(P--B,linewidth(0.8)); draw(A--B,gray);
+draw(M--C,blue); draw(P--D,red); draw(Nn--Q,blue);
+draw(M--Q,red+linewidth(1)+dashed); draw(O--P,dashed+gray);
+dot(O);dot(P);dot(A);dot(B);dot(Nn);dot(M);dot(C);dot(D);dot(Q);
+label("$O$",O,W); label("$P$",P,E); label("$A$",A,N); label("$B$",B,S); label("$N$",Nn,SW); label("$M$",M,NE); label("$C$",C,S); label("$D$",D,dir(110)); label("$Q$",Q,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Step 1: $NC$ and $ND$ are symmetric about $OP$.} From $PN\cdot PO=PC\cdot PD$, the points $N,O,C,D$ are concyclic and triangles $PNC$ and $PDO$ are similar ($\dfrac{PN}{PD}=\dfrac{PC}{PO}$ with the common angle at $P$). Hence $\angle PNC=\angle PDO=\angle ODC$, and since $OC=OD$, $\angle ODC=\angle OCD$. In the cyclic quadrilateral $NOCD$ (or $NODC$), $\angle OND=\angle OCD$, as both subtend $OD$. Therefore $\angle PNC=\angle OND$: the line $NC$ makes the same angle with ray $NP$ as the line $ND$ makes with the opposite ray $NO$. The points $N,C,D$ are distinct points of the circle through $N,O,C,D$, so they are not collinear and $ND$ is not the line $NC$; hence the lines $NC$ and $ND$ are mirror images of each other in the line $OP$ (equivalently in $AB$).
+
+\textbf{Step 2.} The reflection in $OP$ swaps the tangents $PA$ and $PB$ and swaps the lines $NC$ and $ND$. The point $M$ is the intersection of $PA$ with line $NC$ (as $M,N,C$ are collinear), so its mirror image is the intersection of $PB$ with line $ND$, which is $Q$. Thus $Q$ is the reflection of $M$ in $OP$, so $MQ\perp OP$. Since also $AB\perp OP$, we get $MQ\parallel AB$.

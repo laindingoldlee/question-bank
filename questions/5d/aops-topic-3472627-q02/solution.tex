@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3472627_my_first_3_imo_solutions
+% Stable identity: aops-topic-3472627-q02
+Let the sides be $a,b,c$, the area $K$ and the semiperimeter $s$. Then $r=\dfrac {K}{s}$ and $R=\dfrac{abc}{4K}$, so
+\[2r\cdot2R=\dfrac{4K}{s}\cdot\dfrac{abc}{4K}=\dfrac{abc}{s}=\dfrac{2abc}{a+b+c}.\]
+For the pair of sides $a,b$:
+\[ab>\dfrac{2abc}{a+b+c}\iff a+b+c>2c\iff a+b>c,\]
+which is the triangle inequality. The same works for the pairs $b,c$ and $c,a$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,0),C=(1.4,3); draw(A--B--C--cycle);
+real a=abs(B-C),bb=abs(C-A),c=abs(A-B); pair I=(a*A+bb*B+c*C)/(a+bb+c);
+real s=(a+bb+c)/2; real K=abs(cross(B-A,C-A))/2; real r=K/s; draw(circle(I,r),blue);
+// circumcentre
+real d=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y));
+pair O=((dot(A,A)*(B.y-C.y)+dot(B,B)*(C.y-A.y)+dot(C,C)*(A.y-B.y))/d,(dot(A,A)*(C.x-B.x)+dot(B,B)*(A.x-C.x)+dot(C,C)*(B.x-A.x))/d);
+draw(circle(O,abs(A-O)),red); dot(I,blue); dot(O,red);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$r$",I,S,blue); label("$R$",O,N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

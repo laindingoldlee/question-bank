@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3731064_6th_cabri_clubs_1997_finals_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731064-q03
+$DE$ and $DF$ are the distances from $D$ to the lines $AC$ and $AB$. A point inside angle $BAC$ is equidistant from its two sides exactly when it lies on the bisector of the angle. The points of segment $BC$ lie inside the angle $BAC$, so $DE=DF$ holds exactly when $D$ is on the bisector of angle $A$.
+
+Construction: bisect angle $BAC$; the bisector meets $BC$ at the required point $D$ (with $\dfrac{BD}{DC}=\dfrac{AB}{AC}$ by the angle bisector theorem). Since the bisector meets $BC$ in exactly one point, $D$ is unique. Then the feet $E,F$ are symmetric in $AD$, and $DEF$ is isosceles with apex $D$.
+
+(Remark: $A,F,D,E$ lie on the circle with diameter $AD$, so $EF=AD\sin A$; making $DEF$ isosceles with apex $E$ or $F$ instead gives other, less natural conditions.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.2),B=(0,0),C=(5,0);
+real c=abs(A-B),bq=abs(A-C); pair Dp=(c*C+bq*B)/(c+bq);
+pair Ep=A+dot(Dp-A,unit(C-A))*unit(C-A); pair F=A+dot(Dp-A,unit(B-A))*unit(B-A);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--Dp,dashed); draw(Dp--Ep,blue); draw(Dp--F,blue); draw(Ep--F,red);
+dot(Dp);dot(Ep);dot(F);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",Dp,S);label("$E$",Ep,NE);label("$F$",F,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

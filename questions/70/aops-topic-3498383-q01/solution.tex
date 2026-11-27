@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3498383_grid_coloring_2025_discus_aime_p10
+% Stable identity: aops-topic-3498383-q01
+A valid colouring is a partition of the grid into $1$, $2$ or $3$ connected pieces, together with an assignment of distinct colours to the pieces. Let $p_k$ be the number of partitions into $k$ connected pieces. Then
+\[N=3p_1+6p_2+6p_3,\qquad p_1=1 ,\]
+since $k$ pieces can be coloured in $3\cdot2\cdots(3-k+1)$ ways.
+
+\emph{Two pieces.} We count connected sets $S$ (the smaller piece, size $1$ to $4$) whose complement is connected.
+\begin{itemize}
+\item Size $1$: removing any one cell leaves a connected set: $9$.
+\item Size $2$: all $12$ dominoes work.
+\item Size $3$: of the $22$ trominoes ($6$ straight, $16$ L-shaped), the middle row and the middle column cut the grid, and the $4$ L-trominoes formed by the centre and two edge cells cut off a corner: $22-6=16$.
+\item Size $4$: a connected $4$-set and its connected complement of size $5$; there are $36$ connected $4$-sets and exactly $16$ of them have a connected complement (the four corner $2\times2$ squares, the eight shapes formed by a full side and one cell next to an end of it, and the four T-shapes formed by a full side and the centre).
+\end{itemize}
+So $p_2=9+12+16+16=53$.
+
+\emph{Three pieces.} Organising by the sizes of the pieces, the numbers of partitions into three connected pieces are
+\[\begin{array}{cccccccc}\text{sizes}&\{7,1,1\}&\{6,2,1\}&\{5,3,1\}&\{4,4,1\}&\{5,2,2\}&\{4,3,2\}&\{3,3,3\}\\ \text{count}&32&56&60&28&24&48&10\end{array}\]
+For instance $\{3,3,3\}$: the partition into rows, the partition into columns, and $8$ partitions using L-shaped pieces; $\{7,1,1\}$: two single cells whose removal leaves a connected set of $7$ cells, which happens for $32$ of the $36$ pairs of cells (the $4$ failing pairs isolate a corner, being its two neighbours). The total is $p_3=258$.
+
+Hence $N=3+6\cdot53+6\cdot258=3+318+1548=1869$, and the remainder is $\boxed{869}$.

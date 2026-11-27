@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h2950731_alternate_segments_ioqm_202223_p1
+% Stable identity: aops-topic-2950731-q01
+Let $R$ be the radius of $\omega$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=8200/81-400*sqrt(319)/81;
+pair O=(0,0), B=(0,-R); real ya=25-R, yc=16-R;
+pair A=(-sqrt(R^2-ya^2),ya), C=(sqrt(R^2-yc^2),yc);
+draw(circle(O,R),gray); draw((-18,-R)--(18,-R),linewidth(0.9)); label("$t$",(18,-R),E);
+draw(A--B--C--cycle,linewidth(1));
+draw(A--(A.x,-R),dashed+blue); draw(C--(C.x,-R),dashed+red);
+label("$25$",(A.x,(ya-R)/2),W,blue); label("$16$",(C.x,(yc-R)/2),E,red);
+label("$A$",A,NW); label("$B$",B,S); label("$C$",C,NE); label("$20$",(A+C)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Lemma.} The distance from $A$ to the tangent at $B$ is $\dfrac{AB^2}{2R}$. Indeed, by the tangent-chord angle, the angle between $t$ and $BA$ equals the inscribed angle $\angle ACB=\gamma$, so the distance is $AB\sin\gamma$, and $AB=2R\sin\gamma$ by the law of sines; hence the distance is $AB\cdot\dfrac{AB}{2R}$.
+
+So $AB^2=50R$ and $BC^2=32R$, giving $AB\cdot BC=\sqrt{1600R^2}=40R$. Then
+\[S=\dfrac{AB\cdot BC\cdot CA}{4R}=\dfrac{40R\cdot20}{4R}=200,\qquad\dfrac {S}{20}=\boxed{10}.\]
+(Such triangles exist: Heron's formula with sides $\sqrt{50R},\sqrt{32R},20$ and area $200$ gives $R=\dfrac{8200\pm400\sqrt{319}}{81}$; the figure uses the smaller value.)

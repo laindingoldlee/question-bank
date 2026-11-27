@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3750185_2022_ismo__interschool_mathematical_olympiad_new_zealand
+% Stable identity: aops-topic-3750185-q08
+\textbf{Every move raises the largest pile by exactly $1$.} The chosen pile has at most $b\le a$ stones; if $b<a$ the pile with $a$ stones receives a stone, and if $b=a$ the other pile of size $a$ receives one. In both cases the new maximum is $a+1$ (the chosen pile drops to at most $a-2$, the third pile rises to at most $a+1$). Since the total $a+b+c$ is constant, the sum $s$ of the two smaller piles decreases by exactly $1$ with every move. In particular the game ends, and the number of moves is $n=(b+c)-s_{\text{end}}$, whatever the players do.
+
+\textbf{An invariant.} From $(a,b,c)$ a move produces the piles $a+1$, $b-2$, $c+1$ or $a+1$, $b+1$, $c-2$; the two non-maximal piles are $\{b-2,c+1\}$ or $\{b+1,c-2\}$. In both cases each of them changed by $+1$ modulo $3$, so whether the two smaller piles are congruent modulo $3$ never changes.
+
+\textbf{The end.} The game ends when no move exists, i.e. when $b\le1$ (then also $c\le1$). The final smaller piles are $(1,1)$ or $(0,0)$, which are congruent modulo $3$, or $(1,0)$, which are not. Therefore:
+\begin{itemize}
+\item if $b\not\equiv c\pmod 3$, the game ends at $(1,0)$ and $n=b+c-1$;
+\item if $b\equiv c\pmod 3$, the game ends at $(1,1)$ or $(0,0)$ and $n=b+c-2$ or $n=b+c$; in both cases $n\equiv b+c\pmod 2$.
+\end{itemize}
+The players alternate, so Aaron wins exactly when the total number of moves $n$ is odd. Hence Aaron wins if and only if
+\[\boxed{\text{either } b\equiv c\ (\mathrm{mod}\ 3)\text{ and } b+c \text{ is odd, or } b\not\equiv c\ (\mathrm{mod}\ 3)\text{ and } b+c\text{ is even}},\]
+independently of $a$ and of how anyone plays. For example, $(5,2,0)$, $(5,3,0)$ and $(5,4,0)$ are wins for Aaron (the game lasts $1$, $1$ and $3$ moves), while $(5,2,2)$ is a loss ($2$ moves).

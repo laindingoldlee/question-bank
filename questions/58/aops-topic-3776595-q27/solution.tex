@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3776595_2026_kazakhstan_district_olympiad_for_rural_schools_10_grade_q2630
+% Stable identity: aops-topic-3776595-q27
+Going round a regular $n$-gon, the direction of the sides turns by $\dfrac{360^\circ}{n}$ each time, so two sides make directions differing by $\dfrac{360^\circ k}{n}$ for some integer $k$, and the lines through them meet at that angle reduced modulo $180^\circ$ (or at its supplement). Hence we need an integer $k$ and an integer $j$ with
+\[\dfrac{360k}{n}=180j\pm42\iff 7n=\pm30(2k-jn).\]
+So $30\mid7n$, i.e. $30\mid n$. For $n=30$ the right side is $\pm30(2k-30j)$, a multiple of $60$, while $7n=210$ is not; so $n=30$ fails. For $n=60$, $7\cdot60=30\cdot14$ works with $k=7$, $j=0$: sides $7$ steps apart make an angle of $7\cdot6^\circ=42^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=10;
+pair V(int i){return R*dir(6*i);}
+for(int i=-3;i<11;++i) draw(V(i)--V(i+1),linewidth(0.8));
+pair X=extension(V(0),V(1),V(7),V(8));
+pair d1=unit(V(1)-X), d2=unit(V(7)-X);
+draw(V(1)--X-3*d1,blue+dashed); draw(V(7)--X-3*d2,blue+dashed);
+draw(V(0)--V(1),blue+linewidth(1.2)); draw(V(7)--V(8),blue+linewidth(1.2));
+draw(arc(X,1.2,degrees(d1),degrees(-d2)),red);
+dot(X); label("$42^\circ$",X+2*unit(d1-d2),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The smallest $n$ is $\boxed{\textbf{(A)}\ 60}$.

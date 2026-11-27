@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3435844_2024_comc_c3
+% Stable identity: aops-topic-3435844-q03
+Since $OA\perp AD$ and $OA=AD=1$, triangle $OAD$ is an isosceles right triangle with $OD=\sqrt2$, and $E$, the foot of the altitude from $A$, is the midpoint of $OD$. Take coordinates $O=(0,0)$, $D=(\sqrt2,0)$, $A=\left(\dfrac{\sqrt2}{2},\dfrac{\sqrt2}{2}\right)$, $E=\left(\dfrac{\sqrt2}{2},0\right)$; the circumcircle is the unit circle, and $\ell$ is the line $x=\dfrac{\sqrt2}{2}$. Write $F=\left(\dfrac{\sqrt2}{2},f\right)$; by symmetry in $OD$ we may take $f>0$. Triangle $OEF$ has a right angle at $E$, so $[OEF]=\dfrac{1}{2}\cdot\dfrac{\sqrt2}{2}\cdot f$.
+
+Since $\angle OAD=90^\circ$, $OD$ is a diameter of circle $ADO$, so $\angle OHD=90^\circ$: $H$ is the foot of the perpendicular from $O$ to $BC$ (the midpoint of $BC$). With $s=DF^2=\dfrac{1}{2}+f^2$, projecting $\overrightarrow{DO}=(-\sqrt2,0)$ onto $\overrightarrow{DF}=\left(-\dfrac{\sqrt2}{2},f\right)$ gives
+\[DH=\dfrac{\overrightarrow{DO}\cdot\overrightarrow{DF}}{DF}=\dfrac{1}{\sqrt s},\qquad OH^2=OD^2-DH^2=2-\dfrac{1}{s} .\]
+The line $BC$ meets the circle in two points iff $OH<1$, i.e.\ $s<1$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real f=1/sqrt(14);
+pair O=(0,0),A=(sqrt(2)/2,sqrt(2)/2),Dp=(sqrt(2),0),Ep=(sqrt(2)/2,0),F=(sqrt(2)/2,f);
+path cir=circle(O,1);
+draw(cir,linewidth(0.9));
+pair[] X=intersectionpoints(Dp--(Dp+3*(F-Dp)),cir);
+pair B=X[0],C=X[1];
+pair u=unit(F-Dp); pair H=Dp+dot(O-Dp,u)*u;
+draw(Dp--(Dp+1.15*(C-Dp)),linewidth(0.9));
+draw(A--Dp,linewidth(0.9)); draw(O--A); draw(O--Dp);
+draw((sqrt(2)/2,-0.25)--(sqrt(2)/2,max(1.0,f+0.15)),dashed);
+draw(O--H,gray); draw(O--F,red); fill(O--Ep--F--cycle,red+opacity(0.15));
+
+dot(O);dot(A);dot(Dp);dot(Ep);dot(F);dot(B);dot(C);dot(H);
+label("$O$",O,SW); label("$A$",A,NE); label("$D$",Dp,E); label("$E$",Ep,SE); label("$F$",F,(1.6,-0.4),Fill(white));
+label("$B$",B,(0.3,-1.4)); label("$C$",C,NW); label("$H$",H,(-1.2,0.8)); label("$\ell$",(sqrt(2)/2,-0.25),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $H$ is the midpoint of the chord $BC$ of the unit circle, $OH^2=1-\left(\dfrac{\sqrt3}{2}\right)^2=\dfrac{1}{4}$. Hence $2-\dfrac{1}{s}=\dfrac{1}{4}$, so $s=\dfrac{4}{7}$ and $f^2=\dfrac{4}{7}-\dfrac{1}{2}=\dfrac{1}{14}$. Therefore
+\[[OEF]=\dfrac{1}{2}\cdot\dfrac{\sqrt2}{2}\cdot\dfrac{1}{\sqrt{14}}=\dfrac{1}{4\sqrt7}=\boxed{\dfrac{\sqrt7}{28}} .\]

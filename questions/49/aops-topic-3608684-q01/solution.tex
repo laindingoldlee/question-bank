@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3608684_a_cute_combinatorics__problem
+% Stable identity: aops-topic-3608684-q01
+Think of the rectangle as having $2$ rows and $l$ columns.
+
+(a) Clearly $T_1=1$ (one vertical domino) and $T_2=2$ (two vertical or two horizontal). Consider the leftmost column of a tiling. Either it is covered by one vertical domino, and the rest is any tiling of a $2\times(l-1)$ rectangle; or its top cell is covered by a horizontal domino, which forces the bottom cell to be covered by a horizontal domino directly below it, and these two dominoes fill the first two columns, leaving any tiling of a $2\times(l-2)$ rectangle. The two cases are disjoint and exhaustive, so $T_l=T_{l-1}+T_{l-2}$. Starting from $1,2$ we get
+\[1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\]
+so $T_{10}=\boxed{89}$. In general $T_l=F_{l+1}$, the $(l+1)$-th Fibonacci number.
+
+(b) By the argument in (a), horizontal dominoes always come in stacked pairs occupying a $2\times2$ block. So a tiling is a sequence of ``vertical'' pieces (width $1$) and ``square'' pieces (two horizontal dominoes, width $2$) whose widths add up to $l$. If there are $k$ square pieces, there are $l-2k$ vertical pieces, so $l-k$ pieces in all, and the tiling is determined by choosing which $k$ of the $l-k$ positions hold square pieces: $\dbinom{l-k}{k}$ ways. Summing over $k$ ($0\le k\le\dfrac {l}{2}$; the other terms vanish),
+\[T_l=\sum_{k\ge0}\dbinom{l-k}{k}.\]
+For example $T_{10}=1+9+28+35+15+1=89$.

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3890949_amsp_admission_test_2008_b8_ac__bd_iff_ab
+% Stable identity: aops-topic-3890949-q01
+Since $O$ is on both perpendicular bisectors, $OA=OD$ and $OB=OC$. Note $O\ne A$ (otherwise $OD=OA=0$) and $O\ne B$, so $O$ lies strictly between $A$ and $B$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=(-2,0), B=(3,0), D=2*dir(110), C=3*dir(60);
+draw(A--B--C--D--cycle,black+1);
+draw(A--C,blue); draw(B--D,red);
+draw(O--C,gray+dashed); draw(O--D,gray+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(O);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,NE); label("$D$",D,NW); label("$O$",O,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $OBC$ is isosceles with $\angle OBC=\angle OCB=\angle B$, so $\angle BOC=180^\circ-2\angle B$, and as $A,O,B$ are collinear,
+\[\angle AOC=180^\circ-\angle BOC=2\angle B .\]
+Similarly triangle $OAD$ gives $\angle AOD=180^\circ-2\angle A$ and $\angle BOD=2\angle A$. Both angles lie in $(0^\circ,180^\circ)$.
+
+By the law of cosines in triangles $AOC$ and $DOB$, using $OA=OD$ and $OC=OB$,
+\[AC^2=OA^2+OB^2-2\,OA\cdot OB\cos2\angle B,\qquad BD^2=OA^2+OB^2-2\,OA\cdot OB\cos2\angle A .\]
+Hence $AC=BD\iff\cos2\angle A=\cos2\angle B\iff2\angle A=2\angle B$ (cosine is injective on $(0^\circ,180^\circ)$) $\iff\angle A=\angle B$. (Equivalently, triangles $AOC$ and $DOB$ share two side lengths, and the third sides are equal exactly when the included angles are.)

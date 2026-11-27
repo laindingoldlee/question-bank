@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c3h3882403_heptagon_lines_problem
+% Stable identity: aops-topic-3882403-q01
+Every $4$ vertices determine exactly one crossing of diagonals (the two diagonals of the quadrilateral they form), and no three diagonals are concurrent, so there are $\dbinom74=35$ crossing points, all distinct.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair[] P; for(int k=0;k<7;++k) P.push(dir(90+360*k/7));
+for(int i=0;i<7;++i) for(int j=i+1;j<7;++j) draw(P[i]--P[j],(j-i==1||j-i==6)?linewidth(0.9):gray(0.4));
+for(int i=0;i<7;++i) for(int j=i+1;j<7;++j) for(int k=i+1;k<7;++k) for(int l=k+1;l<7;++l)
+  if(k<j && j<l) dot(extension(P[i],P[j],P[k],P[l]),red+linewidth(2.5));
+string[] nm={"A","B","C","D","E","F","G"};
+for(int k=0;k<7;++k) { dot(P[k]); label("$"+nm[k]+"$",P[k],P[k]); }
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+On a drawn segment with $m$ marked points (vertices included), any two of them bound a piece, giving $\dbinom m2$ pieces. A segment with $k$ vertices on one side and $5-k$ on the other is crossed by $k(5-k)$ diagonals.
+\begin{itemize}
+\item $7$ sides ($k=0$): $m=2$, $1$ piece each.
+\item $7$ short diagonals such as $AC$ ($k=1$): $4$ crossings, $m=6$, $\dbinom62=15$ pieces each.
+\item $7$ long diagonals such as $AD$ ($k=2$): $6$ crossings, $m=8$, $\dbinom82=28$ pieces each.
+\end{itemize}
+The total is $7(1+15+28)=\boxed{308}$.

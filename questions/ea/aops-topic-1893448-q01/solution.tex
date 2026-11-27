@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h1893448_geometry__cyclic_quadilateral
+% Stable identity: aops-topic-1893448-q01
+For any point $X$, $XA+XC\ge AC$ and $XB+XD\ge BD$ (triangle inequality), with equality in both exactly when $X$ lies on both diagonals. So $P$ is the intersection of the diagonals of the convex quadrilateral.
+
+By the intersecting chords theorem $PA\cdot PC=PB\cdot PD$. Among the splittings of $\{3,4,6,8\}$ into two pairs, only $3\cdot8=4\cdot6=24$ has equal products, so the diagonals are $3+8=11$ and $4+6=10$. Conversely, for any angle $\theta$ between two segments of lengths $11$ and $10$ crossing at a point that divides them as $3:8$ and $4:6$, the four endpoints are concyclic (converse of the intersecting chords theorem) and form a convex quadrilateral. Its area is
+\[\dfrac{1}{2}\cdot11\cdot10\cdot\sin\theta\le55,\]
+with equality when the diagonals are perpendicular. The maximum area is $\boxed{55}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair cc(pair a,pair b,pair c){real d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y));
+real ux=((a.x^2+a.y^2)*(b.y-c.y)+(b.x^2+b.y^2)*(c.y-a.y)+(c.x^2+c.y^2)*(a.y-b.y))/d;
+real uy=((a.x^2+a.y^2)*(c.x-b.x)+(b.x^2+b.y^2)*(a.x-c.x)+(c.x^2+c.y^2)*(b.x-a.x))/d; return (ux,uy);}
+pair P=(0,0), A=(-3,0), C=(8,0), B=(0,4), D=(0,-6);
+pair O=cc(A,B,C); draw(circle(O,abs(A-O)),gray);
+draw(A--B--C--D--cycle); draw(A--C,blue); draw(B--D,blue);
+draw((0.4,0)--(0.4,0.4)--(0,0.4)); dot(P);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,E); label("$D$",D,S); label("$P$",P,SW);
+label("$3$",(-1.5,0),S); label("$8$",(4,0),S); label("$4$",(0,2),W); label("$6$",(0,-3),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

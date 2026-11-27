@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3681913_problem_from_jee_advanced_2022
+% Stable identity: aops-topic-3681913-q01
+Here $a=10$, $b=8$, $c=\sqrt{a^2+b^2}=\sqrt{164}$, and $S_1P-SP=2a=20$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph;
+real a=10, bb=8, c=sqrt(164);
+path h=graph(new pair(real t){return (a*cosh(t),bb*sinh(t));},-1.5,1.6);
+path h2=graph(new pair(real t){return (-a*cosh(t),bb*sinh(t));},-1.5,1.6);
+draw(h,linewidth(0.9)); draw(h2,linewidth(0.9));
+pair Sp=(c,0), S1=(-c,0), P=(a*cosh(1),bb*sinh(1));
+real m=bb^2*P.x/(a^2*P.y); pair d=(1,m)/length((1,m));
+pair P1=extension(Sp,Sp+d,S1,P);
+pair F=Sp+dot(P-Sp,d)*d;
+draw(P-9*d--P+6*d,blue); draw(Sp--P1,red); draw(S1--P1); draw(Sp--P); draw(P--F,dashed);
+draw((-26,0)--(30,0),gray);
+dot(Sp);dot(S1);dot(P);dot(P1);dot(F);
+label("$S$",Sp,S); label("$S_1$",S1,S); label("$P$",P,NW); label("$P_1$",P1,N); label("$\delta$",(P+F)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The tangent at $P$ bisects the angle $SPS_1$ (reflection property of the hyperbola), so it makes the angle $\dfrac{\alpha}{2}$ with $PS$. The line $SP_1$ is parallel to the tangent, so it also makes the angle $\dfrac{\alpha}{2}$ with $PS$, and the distance from $P$ to it is
+\[\delta=SP\sin\dfrac{\alpha}{2} .\]
+Hence $\beta\delta\sin\dfrac{\alpha}{2}=S_1P\cdot SP\sin^2\dfrac{\alpha}{2}$. By the law of cosines in triangle $SPS_1$,
+\[4c^2=S_1P^2+SP^2-2\,S_1P\cdot SP\cos\alpha=\left(S_1P-SP\right)^2+4\,S_1P\cdot SP\sin^2\dfrac{\alpha}{2}=4a^2+4\,S_1P\cdot SP\sin^2\dfrac{\alpha}{2},\]
+so $S_1P\cdot SP\sin^2\dfrac{\alpha}{2}=c^2-a^2=b^2=64$. Therefore
+\[\dfrac{\beta\delta}{9}\sin\dfrac{\alpha}{2}=\dfrac{64}{9}\approx7.11,\]
+independently of $P$, and the answer is $\boxed{7}$.

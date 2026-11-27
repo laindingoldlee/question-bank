@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3614991_420th_post_celebration
+% Stable identity: aops-topic-3614991-q11
+We treat the configuration of the figure ($K$ beyond $I$ on ray $BI$); the other cases are the same with directed angles.
+
+\emph{$BK\perp CK$.} $\angle BIC=90^\circ+\dfrac {A}{2}$, so the exterior angle $\angle KIC=180^\circ-\angle BIC=90^\circ-\dfrac {A}{2}$. Triangle $AEF$ is isosceles ($AE=AF$), so $\angle AEF=90^\circ-\dfrac {A}{2}$, and $\angle KEC=\angle AEF$ (vertical angles). Hence $\angle KIC=\angle KEC$, so $K,I,E,C$ are concyclic, and $\angle IKC=\angle IEC=90^\circ$. That is, $BK\perp CK$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,4.2),B=(0,0),C=(6,0); real a=abs(B-C),bb=abs(C-A),c=abs(A-B); pair I=(a*A+bb*B+c*C)/(a+bb+c);
+pair E2=A+dot(I-A,unit(C-A))*unit(C-A), F2=A+dot(I-A,unit(B-A))*unit(B-A);
+pair K=extension(B,I,E2,F2); pair M=(B+C)/2,Nn=(A+C)/2;
+draw(A--B--C--cycle,linewidth(1)); draw(circle(I,abs(I-E2)),gray); draw(F2--K,blue); draw(B--K,red); draw(C--K,red); draw(M--K,dashed);
+dot(I); dot(K); label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,S); label("$K$",K,NE); label("$E$",E2,NE); label("$F$",F2,W); label("$M$",M,S); label("$N$",Nn,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{$K\in MN$.} In the right triangle $BKC$, the midpoint $M$ of the hypotenuse satisfies $MK=MB$, so $\angle MKB=\angle MBK=\dfrac {B}{2}=\angle KBA$. Thus $MK\parallel AB$. The line through $M$ parallel to $AB$ is the midline $MN$, so $K$ lies on $MN$. $\blacksquare$

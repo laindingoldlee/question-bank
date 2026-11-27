@@ -1,0 +1,54 @@
+% Source: https://artofproblemsolving.com/community/c4h2036823_collinearity_wanted_3_circumcircles_related_kharkiv_city_xi_2018__ukr
+% Stable identity: aops-topic-2036823-q01
+The line $PQ$ is the radical axis of the circles $\Gamma_B=(FEB)$ and $\Gamma_C=(DGC)$, so it suffices to show that $A$ has the same power with respect to both. Put $k=\dfrac{AD}{AB}=\dfrac{AE}{AC}\in(0,1)$ (by $DE\parallel BC$), and on $\ell$ let $DF=p$, $DE=d$, $EG=q$.
+
+\emph{Power of $A$ with respect to $\Gamma_B$.} The point $D$ lies on the chord $FE$ of $\Gamma_B$, so it is inside $\Gamma_B$; hence the line $AB$ meets $\Gamma_B$ at $B$ and at a second point $X$ on the other side of $D$, with
+\[DX\cdot DB=DF\cdot DE=pd .\]
+In the circumcircle, $D$ lies on the chords $FG$ and $AB$, so $DF\cdot DG=DA\cdot DB$, i.e.\ $p(d+q)=DA\cdot DB$. Therefore $DX=\dfrac{pd}{DB}=\dfrac{d}{d+q}\,DA<DA$, so $X$ lies between $A$ and $D$, and
+\[AX=DA-DX=DA\cdot\dfrac{q}{d+q}.\]
+As $A$ is outside $\Gamma_B$ (both $X$ and $B$ are on the same side of $A$), its power is
+\[\operatorname{pow}_{\Gamma_B}(A)=AX\cdot AB=\dfrac{q\,DA\cdot AB}{d+q}=\dfrac{q(p+d)\,DA\cdot AB}{(d+q)(p+d)} .\]
+
+\emph{Symmetrically}, with $E$ on the chords $DG$ of $\Gamma_C$ and $FG$, $AC$ of the circumcircle, $EG\cdot EF=EA\cdot EC$, i.e.\ $q(p+d)=EA\cdot EC$, and
+\[\operatorname{pow}_{\Gamma_C}(A)=\dfrac{p\,EA\cdot AC}{p+d}=\dfrac{p(d+q)\,EA\cdot AC}{(p+d)(d+q)} .\]
+
+\emph{Comparison.} Using $p(d+q)=DA\cdot DB$ and $q(p+d)=EA\cdot EC$, the two numerators are
+\[EA\cdot EC\cdot DA\cdot AB=k(1-k)AC^2\cdot k\,AB^2,\qquad DA\cdot DB\cdot EA\cdot AC=k(1-k)AB^2\cdot k\,AC^2,\]
+which are equal. Hence $A$ has equal powers with respect to $\Gamma_B$ and $\Gamma_C$, so $A$ lies on their radical axis $PQ$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(1.5000,5.0000);
+pair B=(0.0000,0.0000);
+pair C=(6.0000,0.0000);
+pair D=(0.6600,2.2000);
+pair Ep=(4.0200,2.2000);
+pair F=(-0.4914,2.2000);
+pair G=(6.4914,2.2000);
+pair Pp=(1.5903,3.8903);
+pair Q=(1.9712,-0.7897);
+draw(circle((3.0000,1.8250),3.5115)); draw(circle((1.7643,1.5490),2.3478),blue); draw(circle((3.5757,1.6964),2.9589),heavygreen);
+draw(A--B--C--cycle); draw((F-(0.5,0))--(G+(0.5,0)),gray); label("$\ell$",G+(0.5,0),E);
+draw(A--Q,red+linewidth(0.9));
+dot(A);
+label("$A$",A,N);
+dot(B);
+label("$B$",B,SW);
+dot(C);
+label("$C$",C,SE);
+dot(D);
+label("$D$",D,NW);
+dot(Ep);
+label("$E$",Ep,NE);
+dot(F);
+label("$F$",F,NW);
+dot(G);
+label("$G$",G,NE);
+dot(Pp);
+label("$P$",Pp,E);
+dot(Q);
+label("$Q$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

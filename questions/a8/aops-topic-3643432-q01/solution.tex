@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3643432_geometry_107
+% Stable identity: aops-topic-3643432-q01
+Extend $CA$ beyond $A$ to the point $D$ with $AD=AI$. Then $CD=CA+AD=b+AI=a=CB$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real A=70,B=35,C=75;
+pair Bp=(0,0),Cp=(1,0); pair Ap=intersectionpoint(Bp--Bp+3*dir(B),Cp--Cp+3*dir(180-C));
+real a=1,b=abs(Ap-Cp),c=abs(Ap-Bp);
+pair I=(a*Ap+b*Bp+c*Cp)/(a+b+c);
+pair D=Ap+abs(I-Ap)*unit(Ap-Cp);
+draw(Ap--Bp--Cp--cycle,linewidth(1)); draw(Ap--D,dashed); draw(D--I--Cp,blue); draw(I--Bp,blue); draw(D--Bp,gray+dashed); draw(Ap--I);
+dot(I);
+label("$A$",Ap,NE); label("$B$",Bp,SW); label("$C$",Cp,SE); label("$I$",I,S); label("$D$",D,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangles $CDI$ and $CBI$ are congruent (SAS): $CD=CB$, $CI$ is common, and $\angle DCI=\angle BCI$ because $CI$ bisects $\angle C$. Hence $\angle CDI=\angle CBI=\dfrac{B}{2}$.
+
+Triangle $ADI$ is isosceles with $AD=AI$, so $\angle AID=\angle ADI=\dfrac {B}{2}$. Since $D,A,C$ are collinear, $\angle IAC$ is an exterior angle of triangle $ADI$:
+\[\dfrac {A}{2}=\angle IAC=\angle ADI+\angle AID=B .\]
+Therefore $\angle B=\dfrac{70^\circ}{2}=\boxed{35^\circ}$ (and then $\angle C=75^\circ$).

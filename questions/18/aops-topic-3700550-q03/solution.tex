@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3700550_2024_german_mo_r1_g1112_p3
+% Stable identity: aops-topic-3700550-q03
+Since $BH\perp AB$ and $BG\perp BC$ with $G,H$ on the same ray from $B$, all squares lie on the same side of $g$. Square $CDEF$ has side $CF=BC$. Put $B=(0,0)$, $AB=a$, $BC=CD=b$:
+\[A=(-a,0),\ I=(-a,a),\ C=(b,0),\ F=(b,b),\ D=(2b,0).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=2,bb=1.5;
+pair A=(-a,0),B=(0,0),C=(bb,0),D=(2*bb,0),H=(0,a),I=(-a,a),G=(0,bb),F=(bb,bb),Ep=(2*bb,bb);
+draw(A--B--H--I--cycle); draw(B--C--F--G--cycle); draw(C--D--Ep--F--cycle);
+pair Sx=extension(A,F,D,I);
+draw(A--F,blue); draw(D--I,red); draw((-a-0.4,0)--(2*bb+0.4,0)); draw(B--(0,a+0.5),dashed);
+dot(Sx);
+label("$A$",A,S); label("$B$",B,S); label("$C$",C,S); label("$D$",D,S); label("$H$",H,NE); label("$I$",I,NW);
+label("$G$",G,W); label("$F$",F,N); label("$E$",Ep,NE); label("$S$",Sx,N); label("$g$",(2*bb+0.4,0),E); label("$s$",(0,a+0.5),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The direction from $S$ to $A$ is opposite to $\vec{AF}=(a+b,\,b)$, i.e. $u=(-(a+b),-b)$, and the direction from $S$ to $D$ is opposite to $\vec{DI}=(-a-2b,\,a)$, i.e. $v=(a+2b,-a)$. Then
+\[u\cdot v=-(a+b)(a+2b)+ab=-(a^2+2ab+2b^2),\]
+\[u\times v=(a+b)a+b(a+2b)=a^2+2ab+2b^2 .\]
+So $\tan\angle ASD=\dfrac{|u\times v|}{u\cdot v}=-1$ with a negative cosine, hence
+\[\angle ASD=\boxed{135^\circ},\]
+independently of the sizes of the squares.

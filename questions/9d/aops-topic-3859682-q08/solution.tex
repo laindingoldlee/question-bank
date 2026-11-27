@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3859682_2025_moaa_accuracy_round
+% Stable identity: aops-topic-3859682-q08
+By Stewart's theorem with $BD=10$, $DC=4$: $14\,AD^2+14\cdot10\cdot4=7^2\cdot4+126\cdot10$, so $AD^2=64$ and $AD=8$. Then $AD\cdot DE=40=BD\cdot DC$, so $E$ lies on the circumcircle of $ABC$, and $ABEC$ is cyclic with diagonals meeting at $D$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(14,0),A=(17/4,3*sqrt(55)/4),D=(10,0); pair Ep=D+5*unit(D-A);
+real ox=7; real oy=(A.x^2+A.y^2-14*A.x)/(2*A.y); pair O=(ox,oy); draw(circle(O,abs(O-B)),gray);
+draw(A--B--C--cycle,linewidth(1)); draw(A--Ep,blue); draw(B--Ep,dashed); draw(C--Ep,dashed); dot(O); dot(D); dot(Ep);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$D$",D,NE);label("$E$",Ep,S);label("$O$",O,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Claim: $OPDQ$ is a parallelogram.} $O$ and $P$ both lie on the perpendicular bisector of $AB$, so $OP\perp AB$. In triangle $CDE$ the line $DQ$ makes angle $90^\circ-\angle DEC$ with $DC$; as $\angle DEC=\angle AEC=\angle ABC$, the line $DQ$ makes angle $90^\circ-\angle ABD$ with line $BD$, so $DQ\perp AB$. Hence $OP\parallel DQ$; in the same way $OQ\perp CE$ and $DP\perp CE$, so $OQ\parallel DP$.
+
+By the parallelogram law, $OD^2+PQ^2=2(DP^2+DQ^2)=2(R_1^2+R_2^2)$, where $R_1$, $R_2$ are the circumradii of $ABD$ and $CDE$. Triangles $ABD$ and $CED$ are similar (equal angles in the cyclic quadrilateral) with ratio $\dfrac{AD}{CD}=2$, so $CE=\dfrac{7}{2}$. With $\theta=\angle ADB=\angle CDE$: $\cos\theta=\dfrac{8^2+10^2-7^2}{2\cdot8\cdot10}=\dfrac{23}{32}$, $\sin^2\theta=\dfrac{495}{1024}$, and $R_1=\dfrac{7}{2\sin\theta}$, $R_2=\dfrac{7}{4\sin\theta}$. Therefore
+\[OD^2+PQ^2=\dfrac{2}{4\sin^2\theta}\left(49+\dfrac{49}{4}\right)=\dfrac{245}{8}\cdot\dfrac{1024}{495}=\dfrac{6272}{99},\qquad\sqrt{\dfrac{6272}{99}}=\dfrac{56\sqrt{22}}{33}.\]
+The answer is $56+22+33=\boxed{111}$.

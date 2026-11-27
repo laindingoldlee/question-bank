@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3555423_rolling_cube_combinatorics
+% Stable identity: aops-topic-3555423-q01
+Give the starting square coordinates $(0,0)$, with $x$ increasing east and $y$ north. \textbf{Answer: exactly the squares $(x,y)$ with $x+y$ even.}
+
+\textbf{Necessity.} Record the orientation by which face is in each of the six positions (top, bottom, N, S, E, W). A roll moves four faces cyclically (for a roll north: top $\to$ N $\to$ bottom $\to$ S $\to$ top) and fixes two, so it applies a $4$-cycle, an odd permutation, to the positions. The orientation is determined by the top and north faces, so returning to $6$ on top and $5$ north means returning to the starting permutation, which needs an even number of rolls. Each roll changes $x+y$ by $\pm1$, so $x+y$ is even.
+
+\textbf{Sufficiency.} Write the state as (top, north, east) using $T,F,R$ for the starting top, north and east faces and $T',F',R'$ for their opposites. A roll north sends (top, north, east) to (opposite of north, top, east); a roll east sends it to (opposite of east, north, top); south and west are the inverses. The word $NESENW$ gives
+\[(T,F,R)\xrightarrow{N}(F',T,R)\xrightarrow{E}(R',T,F')\xrightarrow{S}(T,R,F')\xrightarrow{E}(F,R,T)\xrightarrow{N}(R',F,T)\xrightarrow{W}(T,F,R),\]
+and its total displacement is $(+1,+1)$. So the die can move by $(1,1)$ and come back to the same orientation. Reflecting the whole motion in the east-west vertical plane (swap $N$ and $S$) conjugates every roll by that reflection, so $SENESW$ also restores the orientation and moves by $(1,-1)$. Performing a word backwards with each direction reversed undoes it, giving $(-1,-1)$ and $(-1,1)$. Combining these, the die reaches every $(x,y)=p(1,1)+q(1,-1)$ with integers $p,q$, which is every square with $x+y$ even. $\blacksquare$

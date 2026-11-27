@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3476472_geometry
+% Stable identity: aops-topic-3476472-q01
+Two angles in $(0^\circ,180^\circ)$ with equal sines and unequal cosines are supplementary (and not right angles). If they were opposite angles, the quadrilateral would be cyclic, which is excluded. So they are adjacent; call the quadrilateral $ABCD$ with $\angle A+\angle B=180^\circ$. Then $AD\parallel BC$ (co-interior angles), so $ABCD$ is a trapezoid with bases $AD$, $BC$ and legs $AB$, $CD$.
+
+It is not a parallelogram: then opposite sides would be equal in pairs, but $3,3,4,8$ cannot be split into two equal pairs. So the bases differ, by $d=|AD-BC|>0$, and translating one leg along a base produces a triangle with sides $AB$, $CD$, $d$. Go through the choices of the two bases:
+\begin{itemize}
+\item bases $3,3$: $d=0$, impossible;
+\item bases $3,4$, legs $3,8$: $d=1$ and $3+1<8$, no triangle;
+\item bases $4,8$, legs $3,3$: an isosceles trapezoid, which is cyclic, so excluded;
+\item bases $3,8$, legs $3,4$: $d=5$, and the triangle $3,4,5$ exists.
+\end{itemize}
+So the bases are $8$ and $3$ and the legs are $3$ and $4$. The trapezoid's height equals the height of the $3$-$4$-$5$ right triangle onto its hypotenuse, $\dfrac{3\cdot4}{5}=\dfrac{12}{5}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(8,0),C=(24/5,12/5),D=(9/5,12/5);
+draw(A--B--C--D--cycle);
+draw(D--(9/5,0),gray+dashed);
+draw((9/5,0)--(9/5+0.25,0)--(9/5+0.25,0.25)--(9/5,0.25),gray);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$8$",(4,0),S);label("$3$",(A+D)/2,W);label("$4$",(B+C)/2,NE);label("$3$",(C+D)/2,N);
+label("$\dfrac{12}{5}$",(9/5,1.2),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(With $A=(0,0)$, $B=(8,0)$, $D=\left(\dfrac{9}{5},\dfrac{12}{5}\right)$, $C=\left(\dfrac{24}{5},\dfrac{12}{5}\right)$ the sides are $AB=8$, $BC=4$, $CD=3$, $DA=3$.) The legs are unequal, so this trapezoid is not isosceles and hence not cyclic. Its area is
+\[\dfrac{8+3}{2}\cdot\dfrac{12}{5}=\boxed{\dfrac{66}{5}} .\]

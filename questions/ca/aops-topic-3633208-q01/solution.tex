@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3633208_usa_tst_for_vimc_2025_a11_sequence_with_fractional_parts
+% Stable identity: aops-topic-3633208-q01
+Write $f_n=\{a_n\}$. Then $a_{n+1}=\lfloor a_n\rfloor+5f_n$, so
+\[\lfloor a_{n+1}\rfloor=\lfloor a_n\rfloor+\lfloor5f_n\rfloor,\qquad f_{n+1}=\{5f_n\}.\]
+Starting from $f_1=\dfrac{1}{257}$ we get $f_n=\dfrac{r_n}{257}$ with $r_n\equiv5^{n-1}\pmod{257}$, $1\le r_n\le256$, and
+\[\lfloor a_{1025}\rfloor=\sum_{n=1}^{1024}\left\lfloor\dfrac{5r_n}{257}\right\rfloor .\]
+\textbf{The order of $5$.} $257$ is prime and $257-1=2^8$, so the order of $5$ divides $256$. By Euler's criterion and quadratic reciprocity, $5^{128}\equiv\left(\dfrac{5}{257}\right)=\left(\dfrac{257}{5}\right)=\left(\dfrac{2}{5}\right)=-1$, so the order is exactly $256$. Hence $r_1,\ldots,r_{256}$ is a permutation of $1,\ldots,256$, and the $1024$ terms cover $1,\ldots,256$ four times.
+
+\textbf{The sum.} For $1\le r\le256$, $\dfrac{5r}{257}$ is not an integer, so $\left\lfloor\dfrac{5r}{257}\right\rfloor+\left\lfloor\dfrac{5(257-r)}{257}\right\rfloor=5-1=4$. Pairing $r$ with $257-r$ gives $\sum_{r=1}^{256}\left\lfloor\dfrac{5r}{257}\right\rfloor=128\cdot4=512$.
+
+Therefore $\lfloor a_{1025}\rfloor=4\cdot512=\boxed{2048}$.

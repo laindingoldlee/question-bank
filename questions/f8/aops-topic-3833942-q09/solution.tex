@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3833942_2026_abmc_individual_accuracy_round
+% Stable identity: aops-topic-3833942-q09
+Reflect $C$ in line $AB$ to $C'$ and $B$ in line $AC$ to $B'$. Then $CD=C'D$ and $EB=EB'$, so $CD+DE+EB=C'D+DE+EB'\ge C'B'$, with equality when $D$ and $E$ lie on segment $C'B'$ (which crosses both lines, as the angle $C'AB'$ is only $30^\circ$).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0); real ab=8*sqrt(3), ac=12-4*sqrt(3); pair B=ab*dir(0),C=ac*dir(10),Cp=ac*dir(-10),Bp=ab*dir(20);
+draw(A--1.15*B,gray); draw(A--1.15*ac*dir(10)/ac*14,gray); draw(A--Cp,dotted); draw(A--Bp,dotted); draw(Cp--Bp,blue);
+pair D=extension(Cp,Bp,A,B),Ep=extension(Cp,Bp,A,C); draw(C--D--Ep--B,red); dot(A);dot(B);dot(C);dot(Cp);dot(Bp);
+label("$A$",A,W);label("$B$",B,S);label("$C$",C,N);label("$C'$",Cp,S);label("$B'$",Bp,N);label("$D$",D,S);label("$E$",Ep,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$AC'=AC$, $AB'=AB$ and $\angle C'AB'=10^\circ+10^\circ+10^\circ=30^\circ$. By the law of cosines,
+\[m^2=(8\sqrt3)^2+(12-4\sqrt3)^2-2\cdot8\sqrt3(12-4\sqrt3)\cdot\dfrac{\sqrt3}{2}=192+(192-96\sqrt3)-24(12-4\sqrt3)=\boxed{96}.\]

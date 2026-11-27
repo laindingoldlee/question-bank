@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3825219_title_a_graphbased_method_to_analyze_nonuniform_motion_without_calculus
+% Stable identity: aops-topic-3825219-q01
+(a) Let $h=\dfrac{3}{n}$ and $v_i=v(ih)=i^2h^2$ for $i=0,\ldots,n$. The trapezoid on $[ih,(i+1)h]$ has area $\dfrac {h}{2}(v_i+v_{i+1})$. The figure shows $n=3$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real ys=0.4;
+real v(real t){return ys*t^2;}
+for(int i=0;i<3;++i){ fill((i,0)--(i,v(i))--(i+1,v(i+1))--(i+1,0)--cycle,lightblue+opacity(0.5)); draw((i,v(i))--(i+1,v(i+1)),blue); draw((i+1,0)--(i+1,v(i+1)),blue+dashed);}
+draw(graph(v,0,3),linewidth(1));
+draw((0,0)--(3.5,0),Arrow); draw((0,0)--(0,4.2),Arrow);
+label("$t$",(3.5,0),E); label("$v$",(0,4.2),N);
+for(int i=1;i<=3;++i){ label("$"+string(i)+"$",(i,0),S); }
+label("$1$",(0,v(1)),W); label("$4$",(0,v(2)),W); label("$9$",(0,v(3)),W);
+draw((0,v(1))--(1,v(1)),gray+dotted); draw((0,v(2))--(2,v(2)),gray+dotted); draw((0,v(3))--(3,v(3)),gray+dotted);
+label("$v=t^2$",(2.6,v(2.6)),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Adding, every interior value is counted twice:
+\[D_n=h\left(\sum_{i=0}^{n}v_i-\dfrac{v_0+v_n}{2}\right)=h^3\sum_{i=0}^{n}i^2-\dfrac{9h}{2}=\dfrac{27}{n^3}\cdot\dfrac{n(n+1)(2n+1)}{6}-\dfrac{27}{2n}.\]
+Simplifying,
+\[D_n=\dfrac{9(n+1)(2n+1)-27n}{2n^2}=\dfrac{9(2n^2+1)}{2n^2}=\boxed{9+\dfrac{9}{2n^2}} ,\qquad D_3=9+\dfrac{1}{2}=9.5 .\]
+
+(b) Clearly $D_n=9+\dfrac{9}{2n^2}>9$; this reflects the fact that the graph of $t^2$ bends upward, so each chord lies above the curve and each trapezoid overestimates its strip. As $n\to\infty$, $\dfrac{9}{2n^2}\to0$, so $D_n\to9$. The method in the post is the \emph{trapezoidal rule}, and its limit is exactly the area under the graph, $9$ m.

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3604187_random_question
+% Stable identity: aops-topic-3604187-q01
+(a) Take the smallest axis-parallel rectangle containing the triangle: $[x_{\min},x_{\max}]\times[y_{\min},y_{\max}]$, where these are the extreme coordinates of the three vertices. Each of the four sides of this rectangle contains a vertex of the triangle (the vertex attaining that extreme coordinate), and every vertex lies in the rectangle.
+
+Assign each of the four extremes $x_{\min}$, $x_{\max}$, $y_{\min}$, $y_{\max}$ to a vertex attaining it. Four extremes and three vertices: by the pigeonhole principle some vertex $V$ attains two of them. They cannot be $x_{\min}$ and $x_{\max}$, since then all three vertices would have the same $x$-coordinate and the triangle would be degenerate; likewise not $y_{\min}$ and $y_{\max}$. So $V$ attains one extreme $x$-coordinate and one extreme $y$-coordinate, which means $V$ is a corner of the rectangle.
+
+(b) Here $x_{\min}=10$, $x_{\max}=14$, $y_{\min}=0$, $y_{\max}=10$, so the rectangle has corners $(10,0)$, $(14,0)$, $(14,10)$, $(10,10)$. Two vertices of the triangle are corners: $A=(10,10)$ and $C=(14,0)$; $B=(12,3)$ lies inside the rectangle.
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair A=(10,10), B=(12,3), C=(14,0);
+draw((10,0)--(14,0)--(14,10)--(10,10)--cycle,gray+dashed);
+filldraw(A--B--C--cycle,paleblue,blue);
+dot(A,red); dot(B); dot(C,red);
+label("$A(10,10)$",A,NW,fontsize(8pt)); label("$B(12,3)$",B,W,fontsize(8pt)); label("$C(14,0)$",C,SE,fontsize(8pt));
+label("$(10,0)$",(10,0),SW,fontsize(8pt)); label("$(14,10)$",(14,10),NE,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the student's example is not a counterexample; the bounding box always works.

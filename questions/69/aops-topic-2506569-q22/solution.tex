@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2506569_greenturtle3141s_favorite_problems
+% Stable identity: aops-topic-2506569-q22
+The angles of the triangle are $A=103^\circ$, $C=26^\circ$, $B=51^\circ$. Let $\angle PBC=x$, so $\angle ABP=51^\circ-x$. Trigonometric Ceva gives
+\[\dfrac{\sin73^\circ}{\sin30^\circ}\cdot\dfrac{\sin13^\circ}{\sin13^\circ}\cdot\dfrac{\sin x}{\sin(51^\circ-x)}=1,\qquad\text{i.e.}\qquad\dfrac{\sin x}{\sin(51^\circ-x)}=\dfrac{1}{2\sin73^\circ}=\dfrac{1}{2\cos17^\circ}.\]
+For $x=17^\circ$: $\dfrac{\sin17^\circ}{\sin34^\circ}=\dfrac{\sin17^\circ}{2\sin17^\circ\cos17^\circ}=\dfrac{1}{2\cos17^\circ}$. The left side is strictly increasing in $x$ on $(0^\circ,51^\circ)$ (numerator increases, denominator decreases), so $x=17^\circ$ is the only solution. Hence
+\[\angle BPC=180^\circ-13^\circ-17^\circ=\boxed{150^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(1,0);
+real AC=Sin(51)/Sin(26);
+pair C=AC*dir(103);
+pair P=extension(A,A+dir(73),C,C+dir((degrees(A-C)+degrees(B-C))/2));
+draw(A--B--C--cycle);draw(A--P,blue);draw(B--P,blue);draw(C--P,blue);
+dot(P);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$P$",P,E);
+label("$150^\circ$",P,3*dir(42),red+fontsize(7pt));
+label("$30^\circ$",A,5*dir(88),fontsize(7pt));label("$73^\circ$",A,5*dir(36),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

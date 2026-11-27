@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3166838_2018_mmaths_individual_round__math_majors_of_america_tournament_for_high_school
+% Stable identity: aops-topic-3166838-q12
+Use curvatures (reciprocals of radii, negative for the enclosing circle): $C_1$ has $-1$, $C_2$ has $2$, and let $\omega_k$ have $c_k$, with $c_0=2$. The four mutually tangent circles $C_1,C_2,\omega_k,\omega_{k+1}$ satisfy Descartes' theorem, so
+\[c_{k+1}=-1+2+c_k+2\sqrt{(-1)(2)+2c_k+(-1)c_k}=1+c_k+2\sqrt{c_k-2}\]
+(the plus sign gives the new circle $\omega_{k+1}$, the minus sign gives $\omega_{k-1}$). We claim $c_k=k^2+2$: it holds for $k=0$, and if $c_k=k^2+2$ then $c_{k+1}=k^2+3+2k=(k+1)^2+2$. Hence $\omega_{100}$ has curvature $10002$ and radius $\boxed{\dfrac{1}{10002}}$.
+
+(Check: $\omega_1$ has radius $\dfrac{1}{3}$ and centre $\left(0,\dfrac{2}{3}\right)$ when $C_1$ is centred at the origin and $C_2$ at $\left(\dfrac{1}{2},0\right)$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,linewidth(0.9));
+draw(circle((0.5,0),0.5),blue);
+for(int k=0;k<6;++k){ real r=1/(k*k+2); real x=1-3r; real y=sqrt(max((1-r)^2-x^2,0)); draw(circle((x,y),r),red); }
+label("$C_2$",(0.5,0)); label("$\omega_0$",(-0.5,0)); label("$\omega_1$",(0,2/3));
+label("$C_1$",dir(225),SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

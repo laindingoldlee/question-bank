@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3474306_need_help_with_this_problem
+% Stable identity: aops-topic-3474306-q01
+Everything up to $\sin a=-2\sin\dfrac {b}{2}\cos\dfrac{3b}{2}$ is correct: $AQ$, $CQ$ come from the isosceles triangles $APQ$, $BCQ$; the base angle of $BCQ$ is $90^\circ-\dfrac {b}{2}$, so $\angle PCQ=b-\left(90^\circ-\dfrac {b}{2}\right)=\dfrac{3b}{2}-90^\circ$; and $\sin\left(\dfrac{3b}{2}-90^\circ\right)=-\cos\dfrac{3b}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.2cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(1,0),A=(0.5,0.5*Tan(80));
+pair Q=B+unit(A-B), Pp=A+unit(C-A);
+draw(A--B--C--cycle); draw(Q--Pp,blue); draw(Q--C,gray+dashed);
+dot(Pp);dot(Q);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$P$",Pp,E);label("$Q$",Q,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The error is the product-to-sum step.} Since $2\sin x\cos y=\sin(x+y)+\sin(x-y)$,
+\[2\sin\dfrac {b}{2}\cos\dfrac{3b}{2}=\sin2b+\sin(-b)=\sin2b-\sin b,\]
+so $\sin a=\sin b-\sin2b$, not $-(\sin2b+\sin b)$.
+
+\textbf{Corrected finish.} With $a=4b-180^\circ$, $\sin a=-\sin4b$, so
+\[\sin2b-\sin4b=\sin b\iff -2\cos3b\,\sin b=\sin b\iff\cos3b=-\dfrac{1}{2}\]
+(as $\sin b\ne0$). Since $\angle PCQ>0$ needs $b>60^\circ$ and $b<90^\circ$ (base angle), $3b\in(180^\circ,270^\circ)$, so $3b=240^\circ$ and $b=80^\circ$. Then $a=4\cdot80^\circ-180^\circ=140^\circ$, and $\angle A=20^\circ$ is consistent with both expressions $180^\circ-2b$ and $90^\circ-\dfrac {a}{2}$.
+
+Hence $r=\dfrac{\angle ACB}{\angle APQ}=\dfrac{80}{140}=\dfrac{4}{7}$ and $\lfloor1000r\rfloor=\lfloor571.43\ldots\rfloor=\boxed{571}$.

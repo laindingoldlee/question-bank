@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3507215_circle_question
+% Stable identity: aops-topic-3507215-q01
+Denote the arcs between consecutive points by $\stackrel{\frown}{AB}=\alpha$, $\stackrel{\frown}{BC}=\beta$, $\stackrel{\frown}{CD}+\stackrel{\frown}{DE}=\gamma$ (the arc $CE$ through $D$) and $\stackrel{\frown}{EA}=\delta$, all positive with $\alpha+\beta+\gamma+\delta=360^\circ$.
+
+\emph{The given angle.} The inscribed angle $\angle ADC$ subtends the arc $ABC$ not containing $D$, so $\alpha+\beta=260^\circ$ and $\gamma+\delta=100^\circ$.
+
+\emph{Equal chords.} A chord subtending an arc $\varphi$ has length $2R\sin\dfrac{\varphi}{2}$, so two chords are equal exactly when their arcs are equal or add up to $360^\circ$. Chord $BC$ cuts off the arc $\beta$; chord $BE$ cuts off the arc $BCDE$ of measure $\beta+\gamma$. They cannot be equal (as $\gamma>0$), so $\beta+(\beta+\gamma)=360^\circ$, i.e. $\beta=180^\circ-\dfrac{\gamma}{2}$.
+
+\emph{The answer.} $\angle CBE$ subtends the arc $CDE$, so $\angle CBE=\dfrac{\gamma}{2}$. The remaining arcs are $\alpha=260^\circ-\beta=80^\circ+\dfrac{\gamma}{2}$ and $\delta=100^\circ-\gamma$, and all arcs are positive exactly when $0<\gamma<100^\circ$; any such $\gamma$ (and any split of it at $D$) gives a valid configuration. So the angle is not determined by the data:
+\[\boxed{0^\circ<\angle CBE<50^\circ},\]
+and every value in this open interval occurs. The figure shows the case $\gamma=60^\circ$, $\angle CBE=30^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real[] ang={0,110,260,290,320};
+string[] nm={"$A$","$B$","$C$","$D$","$E$"};
+pair[] p;
+for(int i=0;i<5;++i){ p.push(dir(ang[i])); }
+draw(unitcircle);
+draw(p[0]--p[3]--p[2],blue); draw(p[2]--p[1]--p[4],red);
+for(int i=0;i<5;++i){ dot(p[i]); label(nm[i],p[i],dir(ang[i])); }
+label("$130^\circ$",p[3]+0.3*dir(150),blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

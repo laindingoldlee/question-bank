@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2874565_2022_smt_team_round__stanford_math_tournament
+% Stable identity: aops-topic-2874565-q12
+Let $G=E[A]$ be the centroid of $T$. For any fixed point $K$, expanding $|A-K|^2=|A-G|^2+2(A-G)\cdot(G-K)+|G-K|^2$ and using $E[A-G]=0$,
+\[E|A-K|^2=E|A-G|^2+|G-K|^2 .\]
+A randomised choice of $K$ (independent of $A$) averages this over $K$, so the minimum is attained at $K=G$ and equals $E|A-G|^2$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair B=(-3,0),C=(3,0),A=(0,4),G=(0,4/3),X=(1.1,0.7);
+draw(A--B--C--cycle); dot(G,red); dot(X,blue); draw(X--G,dashed);
+label("$G$",G,W,red); label("$A$",X,E,blue);
+label("$5$",(A+B)/2,NW); label("$5$",(A+C)/2,NE); label("$6$",(B+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Place $T$ with vertices $(-3,0)$, $(3,0)$, $(0,4)$, so $G=\left(0,\dfrac{4}{3}\right)$. At height $y$ the cross-section is $|x|\le3\left(1-\dfrac {y}{4}\right)$, so $y$ has density $\dfrac{1}{2}\left(1-\dfrac {y}{4}\right)$ on $[0,4]$ and, given $y$, $x$ is uniform. Then
+\[E[y^2]=\int_0^4\dfrac{y^2}{2}\left(1-\dfrac {y}{4}\right)dy=\dfrac{1}{2}\left(\dfrac{64}{3}-16\right)=\dfrac{8}{3},\qquad \operatorname{Var}(y)=\dfrac{8}{3}-\dfrac{16}{9}=\dfrac{8}{9},\]
+\[E[x^2]=\int_0^4 3\left(1-\dfrac {y}{4}\right)^2\cdot\dfrac{1}{2}\left(1-\dfrac {y}{4}\right)dy=\dfrac{3}{2}\cdot4\cdot\dfrac{1}{4}=\dfrac{3}{2} .\]
+So the minimum is $\dfrac{3}{2}+\dfrac{8}{9}=\boxed{\dfrac{43}{18}}$, in agreement with the general formula $\dfrac{a^2+b^2+c^2}{36}=\dfrac{86}{36}$.

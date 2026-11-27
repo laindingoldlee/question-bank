@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3719068_1st_pomo_1_ii12
+% Stable identity: aops-topic-3719068-q12
+Place $B=(0,0)$ and $C=(16,0)$. From $x^2+y^2=100$ and $(x-16)^2+y^2=196$ we get $x=5$, $y=5\sqrt3$, so $A=(5,5\sqrt3)$. The area of the triangle is $\dfrac{1}{2}\cdot16\cdot5\sqrt3=40\sqrt3$.
+
+The condition $PA<PB$ means $P$ is on $A$'s side of the perpendicular bisector of $AB$, and $PA<PC$ means $P$ is on $A$'s side of the perpendicular bisector of $AC$. Since $\cos A=\dfrac{100+196-256}{2\cdot10\cdot14}=\dfrac{1}{7}>0$, the triangle is acute and the two bisectors meet at the circumcentre $O$ inside the triangle. So the favourable region is the quadrilateral $AM_cOM_b$, where $M_c=\left(\dfrac{5}{2},\dfrac{5\sqrt3}{2}\right)$ and $M_b=\left(\dfrac{21}{2},\dfrac{5\sqrt3}{2}\right)$ are the midpoints of $AB$ and $AC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(16,0),A=(5,5*sqrt(3));
+pair Mc=(A+B)/2,Mb=(A+C)/2,O=(8,2*sqrt(3)/3);
+fill(A--Mc--O--Mb--cycle,rgb(0.8,0.88,1));
+draw(A--B--C--cycle,linewidth(1));
+draw(Mc--O--Mb,dashed); draw(O--(8,0),dotted);
+dot(O); dot(Mc); dot(Mb);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$O$",O,S);
+label("$M_c$",Mc,W); label("$M_b$",Mb,NE);
+label("$10$",0.25*A+0.75*B,W); label("$14$",0.3*A+0.7*C,NE); label("$16$",(8,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The circumcentre lies on $x=8$; from $OB=OA$, $64+y^2=9+(y-5\sqrt3)^2$, so $10\sqrt3\,y=20$ and $O=\left(8,\dfrac{2\sqrt3}{3}\right)$.
+
+By the shoelace formula with the vertices $A(5,5\sqrt3)$, $M_c\left(\dfrac{5}{2},\dfrac{5\sqrt3}{2}\right)$, $O\left(8,\dfrac{2\sqrt3}{3}\right)$, $M_b\left(\dfrac{21}{2},\dfrac{5\sqrt3}{2}\right)$,
+\[[AM_cOM_b]=\dfrac{1}{2}\left|\sum(x_iy_{i+1}-x_{i+1}y_i)\right|=\dfrac{52\sqrt3}{3}.\]
+(Equivalently, $[AM_cO]+[AOM_b]=\dfrac{1}{2}\cdot5\cdot OM_c+\dfrac{1}{2}\cdot7\cdot OM_b$ with $OM_c=\dfrac{11\sqrt3}{3}$ and $OM_b=\dfrac{7\sqrt3}{3}$, giving $\dfrac{55\sqrt3+49\sqrt3}{6}=\dfrac{52\sqrt3}{3}$.)
+
+The probability is
+\[\dfrac{52\sqrt3}{3}\cdot\dfrac{1}{40\sqrt3}=\boxed{\dfrac{13}{30}}\qquad\textbf{(a)}.\]

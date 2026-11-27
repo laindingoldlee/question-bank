@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3741558_2012_omk_muda_part_a_malaysia_intermediate
+% Stable identity: aops-topic-3741558-q01
+An $n$-gon has interior angle sum $(n-2)\cdot180^\circ$. The missing angle $x$ satisfies $0^\circ<x<180^\circ$, and
+\[(n-2)\cdot180^\circ=2012^\circ+x .\]
+So $(n-2)\cdot180$ is a multiple of $180$ strictly between $2012$ and $2192$. Since $11\cdot180=1980<2012$ and $12\cdot180=2160<2192<13\cdot180=2340$, the only possibility is $(n-2)\cdot180=2160$, giving $x=148^\circ$ and $n-2=12$. The polygon has $\boxed{14}$ sides.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+int n=14; pair[] P;
+for(int i=0;i<n;++i) P.push(dir(90+360*i/n));
+draw(operator--(...P)--cycle);
+for(int i=0;i<n;++i) dot(P[i]);
+draw(arc(P[0],0.16,degrees(P[1]-P[0]),degrees(P[n-1]-P[0])),red);
+label("$x$",P[0]+(0,-0.3),red);
+label("other $13$ angles: $2012^\circ$ in total",(0,-1.25));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

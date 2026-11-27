@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3526002_mathematica
+% Stable identity: aops-topic-3526002-q01
+\emph{Step 1: $PC$ and $PB$ are the two bisectors of the angle between $PA$ and $PD$.} In the circle $ACD$ the chords $CA$ and $CD$ are equal, so $C$ is the midpoint of one of the arcs $AD$; hence the line $PC$ bisects one of the angles formed by the lines $PA$ and $PD$. Since $P$ is on the circle with diameter $BC$, $PB\perp PC$, so $PB$ is the other bisector. Consequently
+\[\sin\angle APC=\sin\angle DPC=:\sigma,\qquad \sin\angle APB=\sin\angle DPB=:\tau .\]
+\emph{Step 2: Menelaus.} Express each ratio as a ratio of areas of triangles with apex $P$ (sines of angles between lines, so supplementary angles do not matter):
+\[\dfrac{AF}{FB}=\dfrac{PA\cdot\sin\angle APF}{PB\cdot\sin\angle FPB}=\dfrac{PA\,\sigma}{PB\cdot1},\qquad
+\dfrac{BD}{DC}=\dfrac{PB\sin\angle BPD}{PC\sin\angle DPC}=\dfrac{PB\,\tau}{PC\,\sigma},\]
+\[\dfrac{CE}{EA}=\dfrac{PC\sin\angle CPE}{PA\sin\angle EPA}=\dfrac{PC\cdot1}{PA\,\tau},\]
+using $\angle FPB=\angle CPE=90^\circ$ ($F$ is on line $PC$, $E$ on line $PB$). Multiplying,
+\[\dfrac{AF}{FB}\cdot\dfrac{BD}{DC}\cdot\dfrac{CE}{EA}=\dfrac{PA\,\sigma}{PB}\cdot\dfrac{PB\,\tau}{PC\,\sigma}\cdot\dfrac{PC}{PA\,\tau}=1 .\]
+\begin{asy}
+usepackage("amsmath");
+size(8.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(3,0), A=(1.2,2.4), D=(6,0), P=(1.5,1.5), Ep=(12/7,12/7), F=(1,2), O1=(4.5,3);
+draw(circle(O1,abs(A-O1)),blue); draw(circle((1.5,0),1.5),heavygreen);
+draw(A--B--D); draw(A--C); draw(B--Ep,gray); draw(C--F,gray); draw(F--D,red);
+dot(A); dot(B); dot(C); dot(D); dot(P); dot(Ep); dot(F);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,S); label("$D$",D,SE); label("$P$",P,W); label("$E$",Ep,NE); label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The point $D$ lies on line $BC$ outside segment $BC$, while $E$ and $F$ lie on the sides $CA$ and $AB$ (as in the figure). By the converse of Menelaus' theorem for triangle $ABC$, the points $D$, $E$, $F$ are collinear. $\blacksquare$

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3705402_altitude_angle_bisector_and_median_2002_spain_local_m_p7
+% Stable identity: aops-topic-3705402-q01
+Let $a=BC$. By the angle bisector theorem $BD=\dfrac{11}{19}a$, and $BM=\dfrac {a}{2}$, so
+\[MD=\dfrac{11a}{19}-\dfrac {a}{2}=\dfrac{3a}{38}=1\quad\Longrightarrow\quad a=\dfrac{38}{3},\qquad BD=\dfrac{22}{3}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=38/3,bh=1957/228; pair B=(0,0),C=(a,0),A=(bh,sqrt(121-bh^2)),D=(22/3,0),M=(19/3,0),H=(bh,0);
+draw(A--B--C--cycle,linewidth(1)); draw(A--H,red); draw(A--D,blue); draw(A--M,deepgreen);
+draw(H+(0.3,0)--H+(0.3,0.3)--H+(0,0.3),red);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$H$",H,S); label("$D$",D,S); label("$M$",M,S);
+label("$11$",(A+B)/2,NW); label("$8$",(A+C)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+From $AB^2-BH^2=AH^2=AC^2-(a-BH)^2$ we get $BH=\dfrac{a^2+AB^2-AC^2}{2a}$:
+\[BH=\dfrac{\dfrac{1444}{9}+121-64}{\dfrac{76}{3}}=\dfrac{1957}{9}\cdot\dfrac{3}{76}=\dfrac{1957}{228}.\]
+Hence
+\[DH=BH-BD=\dfrac{1957-1672}{228}=\dfrac{285}{228}=\boxed{\dfrac{5}{4}}.\]
+(The triangle is acute: $a^2=\dfrac{1444}{9}<121+64$, and the order on $BC$ is $B,M,D,H,C$.)

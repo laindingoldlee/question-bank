@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3651890_2024_smmt_guts_rounds_p10p18__summer_mission_math_tournament
+% Stable identity: aops-topic-3651890-q17
+In triangle $B_1D_1C_1$ the apex angle is $30^\circ$ and $B_1D_1=B_1C_1$, so its base angles are $75^\circ$. Then triangle $A_1C_1D_1$ has angles $45^\circ$ at $A_1$, $180^\circ-75^\circ=105^\circ$ at $D_1$ and $30^\circ$ at $C_1$. So $A_2B_2C_2$ (with $B_2=C_1$, $C_2=D_1$) again has angles $45^\circ,30^\circ,105^\circ$ at $A,B,C$: every triangle is similar to the first.
+
+So each step removes the same fraction $f$ of the current triangle:
+\[f=\dfrac{[B_1D_1C_1]}{[A_1B_1C_1]}=\dfrac{B_1D_1}{B_1A_1}=\dfrac{B_1C_1}{B_1A_1}=\dfrac{\sin45^\circ}{\sin105^\circ}=\dfrac{\dfrac{\sqrt2}{2}}{\dfrac{\sqrt6+\sqrt2}{4}}=\dfrac{2}{\sqrt3+1}=\sqrt3-1 .\]
+With $[A_1B_1C_1]=1$, the shaded areas are $f,\ f(1-f),\ f(1-f)^2,\ldots$, alternately black and white, so
+\[\dfrac{\text{black}}{\text{white}}=\dfrac{f\left(1+(1-f)^2+\cdots\right)}{f(1-f)\left(1+(1-f)^2+\cdots\right)}=\dfrac{1}{1-f}=\dfrac{1}{2-\sqrt3}=2+\sqrt3 .\]
+So $a+b=\boxed{5}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0); real c=4; pair A=(c,0);
+real bc=c*Sin(45)/Sin(105);
+pair C=bc*dir(30);
+pair D=(bc,0);
+fill(B--D--C--cycle,black);
+pair D2=C+abs(D-C)*unit(A-C);
+fill(C--D2--D--cycle,white); draw(C--D2--D);
+draw(A--B--C--cycle,linewidth(0.9));
+label("$B_1$",B,SW);label("$A_1$",A,SE);label("$C_1$",C,N);label("$D_1$",D,S);label("$D_2$",D2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

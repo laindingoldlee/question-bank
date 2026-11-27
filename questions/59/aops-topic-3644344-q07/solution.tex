@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3644344_farml_2020__team_event_10_problems
+% Stable identity: aops-topic-3644344-q07
+Tilting about a $12$-edge, look at the $10\times8$ cross-section. After spilling, the water surface is horizontal and passes through the lowered top rim, so in box coordinates (across $u\in[0,10]$, up $w\in[0,8]$) the water is below the line $w=8-u\tan45^\circ=8-u$, which reaches the floor at $u=8$: a triangle of area $32$. So $384=32\cdot12$ remains, which is half: the water volume is $768$ (depth $6.4$).
+
+Tilting about a $10$-edge, the $12\times8$ cross-section keeps the region below $w=8-u\tan\alpha$, and $\dfrac{3}{4}\cdot768=576=10\cdot(\text{area})$, so the area is $57.6$. If $12\tan\alpha\le8$ this region is a trapezoid of area $12\cdot\dfrac{8+(8-12\tan\alpha)}{2}=96-72\tan\alpha$; setting $96-72\tan\alpha=57.6$ gives $\tan\alpha=\dfrac{8}{15}$, which indeed satisfies $12\tan\alpha\le8$. So $\tan\alpha=\boxed{\dfrac{8}{15}}$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(12,0)--(12,8)--(0,8)--cycle);
+real t=8/15; fill((0,0)--(12,0)--(12,8-12*t)--(0,8)--cycle,lightblue);
+draw((0,8)--(12,8-12*t),blue);
+label("$12$",(6,0),S); label("$8$",(12,4),E); label("$\alpha$",(1.5,8),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

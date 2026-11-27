@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3497788_january_2025_mock_aime_12__deforestation_or_reforestation
+% Stable identity: aops-topic-3497788-q01
+$G$ is a complete binary tree with root $V_1$ and levels $0,1,\dots,9$ (level $d$ has $2^d$ vertices), and deleting a uniformly random subset of edges means each edge is kept independently with probability $\dfrac{1}{2}$.
+
+A vertex $v$ at level $d\ge1$ lies in $H$ exactly when the $d$ edges on its path to the root are kept: probability $2^{-d}$. Given that, its degree in $H$ is $1$ (the edge to its parent) plus the number of kept edges to its children, which are independent of the path.
+\begin{itemize}
+\item Levels $1$ to $8$: $v$ has two children; degree $1$ with probability $\dfrac{1}{4}$.
+\item Level $9$ (leaves): degree $1$ always.
+\item The root has degree $1$ in $H$ exactly when exactly one of its two edges is kept: probability $\dfrac{1}{2}$.
+\end{itemize}
+By linearity the expected number of degree-$1$ vertices is
+\[\dfrac{1}{2}+\sum_{d=1}^{8}2^d\cdot2^{-d}\cdot\dfrac{1}{4}+2^9\cdot2^{-9}\cdot1=\dfrac{1}{2}+2+1=\dfrac{7}{2},\]
+so $m+n=\boxed{9}$.

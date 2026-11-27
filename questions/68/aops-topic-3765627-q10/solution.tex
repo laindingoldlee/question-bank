@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3765627_2023_kazakhstan_junior_district_olympiad_8_grade_q115
+% Stable identity: aops-topic-3765627-q10
+Let $AC=2R=u$, $\angle BAC=\alpha$, $\angle CAD=\beta$. The angles at $B$ and $D$ are right, so $AB=u\cos\alpha$, $BC=u\sin\alpha$, $CD=u\sin\beta$, $AD=u\cos\beta$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=4.5; pair A=(-R,0),C=(R,0),B=(1.5,3*sqrt(2)),D=(3.5,-2*sqrt(2)),O=(0,0);
+draw(circle(O,R),gray); draw(A--C,dashed); draw(A--B--C--cycle,linewidth(1)); draw(B--D--C,blue+linewidth(1));
+label("$A$",A,W); label("$C$",C,E); label("$B$",B,N); label("$D$",D,SE);
+label("$3\sqrt6$",(A+B)/2,NW); label("$3$",(C+D)/2+(0.25,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Also $\angle BCD=\angle BCA+\angle ACD=(90^\circ-\alpha)+(90^\circ-\beta)$, so $\sin\angle BCD=\sin(\alpha+\beta)$. The area condition
+\[\dfrac{1}{2}AB\cdot BC=3\cdot\dfrac{1}{2}BC\cdot CD\sin\angle BCD\]
+gives $\sin(\alpha+\beta)=\dfrac{AB}{3CD}=\dfrac{\sqrt6}{3}$. With $\cos\alpha=\dfrac{3\sqrt6}{u}$ and $\sin\beta=\dfrac{3}{u}$:
+\[\sin\alpha\cos\beta+\cos\alpha\sin\beta=\dfrac{\sqrt{(u^2-54)(u^2-9)}+9\sqrt6}{u^2}=\dfrac{\sqrt6}{3}.\]
+So $\sqrt{(u^2-54)(u^2-9)}=\dfrac{\sqrt6}{3}\left(u^2-27\right)$. Squaring and writing $w=u^2$: $3(w^2-63w+486)=2(w^2-54w+729)$, i.e. $w^2-81w=0$, so $w=81$ (and $w\ge54$, so the right side is positive). Thus $u=9$ and $R=4.5$, answer $\textbf{(E)}$.

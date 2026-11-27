@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3594992_coloring_a_cubes_vertices_w_conditions
+% Stable identity: aops-topic-3594992-q01
+\textbf{Counting colourings of a fixed cube.} Write the vertices as $000,\dots,111$, two vertices being neighbours when they differ in one coordinate. Choose the special vertex $v$ ($8$ ways), the two neighbours $u,w$ sharing its colour ($3$ ways) and that colour $c$ ($3$ ways). By symmetry take $v=000$, $u=100$, $w=010$; the third neighbour $x=001$ must not have colour $c$.
+
+Now $u$ already has one neighbour of its own colour (namely $v$), so its other neighbours $110$ and $101$ are not coloured $c$; likewise $w$ forces $110,011\ne c$. So $x,101,011,110$ use only the two other colours $d,e$. Among the remaining vertices the edges are $x$--$101$, $x$--$011$, $101$--$111$, $011$--$111$, $110$--$111$, and every one of them may have at most one neighbour of its own colour.
+\begin{itemize}
+\item $111$ coloured $c$. Then $111$ has no neighbour of colour $c$, and $110$ is free ($2$ ways). On the path $101$--$x$--$011$ (two colours) only the case $101=x=011$ fails, leaving $8-2=6$. Total $12$.
+\item $111$ coloured $d$ or $e$. The $4$-cycle $x,101,111,011$ is $2$-coloured so that no vertex has both cycle-neighbours of its colour: alternating ($2$ ways, no equal neighbours) or two adjacent equal pairs such as $AABB$ ($4$ ways, each vertex with one equal neighbour). In the alternating case $110$ is free ($2$ ways); otherwise $111$ already has an equal neighbour and $110$ is forced ($1$ way). Total $2\cdot2+4\cdot1=8$.
+\end{itemize}
+So each choice of $(v,\{u,w\},c)$ completes in $20$ ways, and a fixed cube has $8\cdot3\cdot3\cdot20=1440$ valid colourings.
+
+\textbf{Rotations.} A rotation fixing a valid colouring must fix the unique special vertex $v$, so it is the identity or a rotation by $\pm120^\circ$ about the diagonal through $v$. The latter permutes the three neighbours of $v$ cyclically, but exactly two of them have the colour of $v$, so it cannot fix the colouring. Every colouring therefore lies in an orbit of size $24$ (the number of rotations of the cube), and the number of different colourings is
+\[\dfrac{1440}{24}=\boxed{60}.\]

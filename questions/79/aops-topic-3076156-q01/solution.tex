@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3076156_distance_of_line_to_equilateral_triangle
+% Stable identity: aops-topic-3076156-q01
+Take $\ell$ as the $x$-axis and let $y_A,y_B,y_C$ be the signed heights, so $|y_A|=39$, $|y_B|=35$, $|y_C|=13$. An equilateral triangle of side $s$ with centroid $G$ has vertices $G+\dfrac{s}{\sqrt3}(\cos\varphi_k,\sin\varphi_k)$ with $\varphi_k=\theta+120^\circ k$, so
+\[\sum\left(y_k-\bar y\right)^2=\dfrac{s^2}{3}\sum_{k}\sin^2\varphi_k=\dfrac{s^2}{3}\cdot\dfrac{3}{2}=\dfrac{s^2}{2}.\]
+Conversely, any three heights that are not all equal occur for exactly one side length (the deviations from the mean, summing to $0$, can be written as $\dfrac{s}{\sqrt3}\sin\varphi_k$ for suitable $\theta$ and $s$). Hence
+\[s^2=2\left(y_A^2+y_B^2+y_C^2-\dfrac{(y_A+y_B+y_C)^2}{3}\right)=2\left(2915-\dfrac{\Sigma^2}{3}\right),\]
+where $\Sigma=y_A+y_B+y_C$. Up to an overall sign, $\Sigma$ is $39+35+13=87$, $-39+35+13=9$, $39-35+13=17$ or $39+35-13=61$. The side is largest when $|\Sigma|$ is smallest, $\Sigma=9$: $s^2=2(2915-27)=5776$, so the largest side is $\boxed{76}$ (with $A$ on the other side of $\ell$ from $B$ and $C$).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(12.702,-39), B=(30.022,35), C=(-42.724,13);
+draw((-55,0)--(45,0),gray); label("$\ell$",(45,0),E);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(A--(A.x,0),dashed); draw(B--(B.x,0),dashed); draw(C--(C.x,0),dashed);
+dot(A);dot(B);dot(C);
+label("$A$",A,S); label("$B$",B,NE); label("$C$",C,W);
+label("$39$",(A.x,-12),W); label("$35$",(B.x,17.5),E); label("$13$",(C.x,6.5),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h2950781_ioqm_202223_p12
+% Stable identity: aops-topic-2950781-q01
+Put $B=(0,0)$, $C=(c,0)$; then $\angle A=90^\circ$, $BA=\dfrac {c}{2}$ and line $AC$ is $y=\dfrac{c-x}{\sqrt3}$. Let $BP=p$ with $0<p<\dfrac {c}{2}$, so $P=\left(\dfrac {p}{2},\dfrac{\sqrt3p}{2}\right)$ and the height of the trapezium is $h=\dfrac{\sqrt3p}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(12,0),A=(3,3*sqrt(3)); real p=4;
+pair P=p*dir(60),Q=(12-1.5*p,p*sqrt(3)/2),R=(12-p,0);
+draw(A--B--C--cycle,linewidth(1)); filldraw(B--P--Q--R--cycle,lightblue,blue);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$P$",P,NW); label("$Q$",Q,NE); label("$R$",R,S);
+label("$60^\circ$",B,(2.2,0.8),fontsize(7pt)); label("$30^\circ$",C,(-2.6,0.6),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$Q$ is on $AC$ at height $h$: $Q=\left(c-\dfrac{3p}{2},h\right)$. In an isosceles trapezium (not a parallelogram) the leg $QR$ is the mirror image of $BP$, so it descends at $60^\circ$ to the right: $R=\left(c-\dfrac{3p}{2}+\dfrac {p}{2},0\right)=(c-p,0)$, which lies on $BC$. Hence $PQ=c-2p$, $BR=c-p$ and
+\[[BPQR]=\dfrac{(c-2p)+(c-p)}{2}\cdot\dfrac{\sqrt3p}{2}=\dfrac{\sqrt3}{4}\,p(2c-3p).\]
+By AM-GM, $3p(2c-3p)\le c^2$, with equality at $p=\dfrac {c}{3}$, so $[BPQR]\le\dfrac{\sqrt3c^2}{12}$. Since $[ABC]=\dfrac{1}{2}\cdot\dfrac {c}{2}\cdot\dfrac{\sqrt3c}{2}=\dfrac{\sqrt3c^2}{8}$,
+\[\dfrac{2[ABC]}{[BPQR]}\ge\dfrac{2\cdot\dfrac{\sqrt3c^2}{8}}{\dfrac{\sqrt3c^2}{12}}=3,\]
+with equality for $BP=\dfrac{BC}{3}$. The minimum is $\boxed{3}$.
+
+The ratio has no maximum: as $p\to0$ the trapezium shrinks and the ratio tends to infinity. (If the parallelogram with $QR\parallel BP$ were allowed, its area $(c-2p)\dfrac{\sqrt3p}{2}$ is at most $\dfrac{\sqrt3c^2}{16}$, giving ratio at least $4$, so the overall minimum is still $3$.)

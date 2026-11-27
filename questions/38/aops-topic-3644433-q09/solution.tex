@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3644433_farml_2024__team_event_10_problems
+% Stable identity: aops-topic-3644433-q09
+Both planes contain the line $y=0$, $z=24$, parallel to the $x$-axis, so every piece is a prism along the $x$-axis (length $24$) over a cross-section in the square $[-12,12]^2$ of the $yz$-plane, cut by two lines through $(0,24)$. Each cross-section must have area $\dfrac{576}{3}=192$, and by symmetry the lines are $z=24\pm my$.
+
+The piece to the right of $z=24-my$ (for $m\ge3$ the line crosses the top edge at $y=\dfrac{12}{m}$ and the bottom edge at $y=\dfrac{36}{m}$) is a trapezoid of height $24$ with parallel sides $12-\dfrac{12}{m}$ and $12-\dfrac{36}{m}$, area $288-\dfrac{576}{m}=192$, so $m=6$. Its vertices are $(2,12),(12,12),(12,-12),(6,-12)$, perimeter $10+24+6+4\sqrt{37}=40+4\sqrt{37}$. The middle piece has vertices $(\pm2,12)$, $(\pm6,-12)$ and perimeter $4+12+8\sqrt{37}=16+8\sqrt{37}$, which is larger.
+
+The surface area of a prism piece is $2\cdot192+24\cdot(\text{perimeter})$, so the largest is
+\[384+24\left(16+8\sqrt{37}\right)=\boxed{768+192\sqrt{37}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw((-12,-12)--(12,-12)--(12,12)--(-12,12)--cycle);
+pair T=(0,24); dot(T); label("$(0,24)$",T,N);
+draw(T--(6,-12),dashed); draw(T--(-6,-12),dashed);
+fill((-2,12)--(2,12)--(6,-12)--(-6,-12)--cycle,lightgray);
+draw((-2,12)--(2,12)--(6,-12)--(-6,-12)--cycle,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

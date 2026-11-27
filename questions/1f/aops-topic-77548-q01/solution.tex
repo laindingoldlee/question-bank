@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h77548_peg_positions
+% Stable identity: aops-topic-77548-q01
+Number the rows $1$-$5$ from the top and the columns $1$-$5$ from the left; row $r$ has the holes $(r,1),\dots,(r,r)$.
+
+\textbf{Yellow.} The $5$ yellow pegs need $5$ different rows and $5$ different columns, so there is one in every row and every column. Row $1$ has only $(1,1)$, so it is yellow; then row $2$'s yellow is $(2,2)$, and inductively row $r$'s yellow is $(r,r)$ (columns $1,\dots,r-1$ are already used by the rows above). So yellow fills the diagonal.
+
+\textbf{Red.} The $4$ red pegs go in rows $2$-$5$ and columns $1$-$4$ (row $1$ and column $5$ are full), one in each. Row $2$ has only $(2,1)$ left, and inductively red fills $(r,r-1)$.
+
+Continuing the same way, green fills $(r,r-2)$, blue fills $(r,r-3)$ and orange goes to $(5,1)$; at each stage the placement is forced, and the result satisfies the conditions.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+string[] cl={"Y","R","G","B","O"};
+pen[] pc={yellow,red,green,blue,orange};
+for(int r=1;r<=5;++r) for(int c=1;c<=r;++c) { int k=r-c; filldraw(circle((c,-r),0.3),pc[k]+opacity(0.6),black); label("$\mathrm{"+cl[k]+"}$",(c,-r),fontsize(8pt)); }
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So there is exactly $\boxed{1}$ way $\textbf{(B)}$.

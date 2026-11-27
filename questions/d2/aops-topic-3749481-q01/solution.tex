@@ -1,0 +1,7 @@
+% Source: https://artofproblemsolving.com/community/c4h3749481_decimal_representation_of_a_rational_number
+% Stable identity: aops-topic-3749481-q01
+It suffices to treat $\dfrac {p}{q}$ with integers $0\le p<q$ (the integer part does not affect periodicity, and the sign can be ignored). The decimal digits are produced by long division: put $r_0=p$, and for $k\ge1$ let
+\[10r_{k-1}=q\,d_k+r_k,\qquad 0\le r_k<q,\]
+so that $d_k$ is the $k$-th digit after the decimal point and $r_k$ is the $k$-th remainder. (Indeed, by induction $\dfrac {p}{q}=0.d_1d_2\ldots d_k+\dfrac{r_k}{10^k q}$ with $0\le\dfrac{r_k}{10^kq}<10^{-k}$.)
+
+Each remainder $r_k$ lies in $\{0,1,\ldots,q-1\}$, so among $r_0,r_1,\ldots,r_q$ (which are $q+1$ numbers) two are equal by the pigeonhole principle: $r_i=r_j$ with $i<j$. The pair $(d_{k+1},r_{k+1})$ depends only on $r_k$. Hence $r_{i+t}=r_{j+t}$ and $d_{i+1+t}=d_{j+1+t}$ for all $t\ge0$, i.e. from position $i+1$ on the digits repeat with period $j-i$. (If some remainder is $0$, all later digits are $0$, which is the period $0$ and the case of a terminating decimal.) Therefore the decimal expansion is eventually periodic, with a period of length at most $q$.

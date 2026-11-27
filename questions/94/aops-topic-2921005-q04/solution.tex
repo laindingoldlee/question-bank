@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2921005_argentina_nmo_round_3_zonal_geo__level_2_1995__2005
+% Stable identity: aops-topic-2921005-q04
+Place $AB$ on the line $y=0$ and $CD$ on $y=14$. The midpoints $M$ and $N$ of the diagonals then lie on the line $y=7$ (the midline). Their $x$-coordinates are $\dfrac{x_A+x_C}{2}$ and $\dfrac{x_B+x_D}{2}$, so
+\[MN=\dfrac{\left|(x_C-x_D)-(x_B-x_A)\right|}{2}=\dfrac{24-15}{2}=\dfrac{9}{2} .\]
+The vertex $P$ lies on $AB$, at distance $7$ from the line $MN$. Hence
+\[[MNP]=\dfrac{1}{2}\cdot\dfrac{9}{2}\cdot7=\boxed{\dfrac{63}{4}}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(15,0), D=(-4,14), C=(20,14);
+pair M=(A+C)/2, Nn=(B+D)/2, P=(A+B)/2;
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,gray); draw(B--D,gray);
+draw((-2,7)--(17.5,7),dashed);
+fill(M--Nn--P--cycle,palegreen); draw(M--Nn--P--cycle);
+dot(M); dot(Nn); dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$M$",M,NE); label("$N$",Nn,NW); label("$P$",P,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

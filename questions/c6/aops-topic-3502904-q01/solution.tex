@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3502904_prove_that_191976__761976_is_1_divisible_by_the_4th_fermat_pri
+% Stable identity: aops-topic-3502904-q01
+Since $76=4\cdot19$, the number is $19^{1976}\left(1+4^{1976}\right)=19^{1976}A$ with $A=2^{3952}+1$, and $3952=16\cdot247=16\cdot13\cdot19$.
+
+\textbf{(1)} With $x=2^{16}$, $A=x^{247}+1$ and $247$ is odd, so $x+1=F_4$ divides $A$.
+
+\textbf{(2)} We use: if $u\mid v$ with $\dfrac {v}{u}$ odd, then $2^u+1\mid2^v+1$; and the lifting-the-exponent lemma: for an odd prime $q$ with $q\mid z+1$ and an odd $j$, $v_q\left(z^j+1\right)=v_q(z+1)+v_q(j)$.
+
+\emph{The prime $19$.} It divides $19^{1976}$. Also $19\nmid A$: $2^{18}\equiv1\pmod{19}$, $3952\equiv10\pmod{18}$ and $2^{10}=1024\equiv-2$, so $A\equiv-1\pmod{19}$.
+
+\emph{A prime $p$ from $2^{208}+1$.} We have $2^{208}+1=x^{13}+1=(x+1)Q$ with $Q=x^{12}-x^{11}+\cdots+1\equiv13\pmod{x+1}$. As $65537\equiv4\pmod{13}$, $\gcd(Q,F_4)=1$; take a prime $p\mid Q$. Then $p\mid2^{208}+1\mid A$ and $p\ne F_4$.
+
+\emph{A prime $q$ from $2^{304}+1$.} Similarly $2^{304}+1=x^{19}+1=(x+1)Q'$ with $Q'\equiv19\pmod{x+1}$ and $65537\equiv6\pmod{19}$; take a prime $q\mid Q'$, so $q\mid A$, $q\ne F_4$. Since $\gcd(208,304)=16$ with odd quotients, $\gcd\left(2^{208}+1,2^{304}+1\right)=2^{16}+1$; hence $p\ne q$ (otherwise $p\mid F_4$, but $p\nmid F_4$).
+
+\emph{A fourth prime $r$.} Let $U=2^{208}+1$, $V=2^{304}+1$; their only common prime is $F_4$. For a prime $\ell\mid U$, apply LTE to $A=\left(2^{208}\right)^{19}+1$: $v_\ell(A)=v_\ell(U)+v_\ell(19)=v_\ell(U)$, because $19\nmid U$ ($2^{208}\equiv2^{10}\equiv-2\pmod{19}$). For a prime $\ell\mid V$, apply LTE to $A=\left(2^{304}\right)^{13}+1$: $v_\ell(A)=v_\ell(V)$, because $13\nmid V$ ($2^{304}\equiv2^4\equiv3\pmod{13}$). If every prime factor of $A$ divided $UV$, then (counting $F_4$, which divides $A$ exactly once, only once)
+\[A=\dfrac{UV}{F_4}<2^{209}\cdot2^{305}=2^{514},\]
+contradicting $A>2^{3952}$. So some prime $r\mid A$ divides neither $U$ nor $V$; in particular $r\ne F_4,p,q$.
+
+Finally $p,q,r$ divide $A$ while $19\nmid A$, so $19,p,q,r$ are four distinct primes, all different from $F_4$, dividing $19^{1976}+76^{1976}$. $\blacksquare$

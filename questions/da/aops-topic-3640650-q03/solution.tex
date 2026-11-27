@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3640650_5th_cabri_clubs_1997_finals_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640650-q03
+A trapezoid inscribed in a circle is isosceles, so $AC=BD$, and by symmetry $PB=PC$ and $PA=PD$.
+
+Through $C$ draw the line parallel to $BD$, meeting line $AD$ at $Q$. Since $BC\parallel DQ$ and $CQ\parallel BD$, $BCQD$ is a parallelogram: $DQ=BC$ and $CQ=BD=AC$. As $\overrightarrow{DQ}=\overrightarrow{BC}$ has the direction of $\overrightarrow{AD}$, $D$ lies between $A$ and $Q$ and
+\[AQ=AD+DQ=DA+BC=AC .\]
+So triangle $ACQ$ is equilateral and $\angle ACQ=60^\circ$. Because $CQ\parallel BD$, the angle between the diagonals is $60^\circ$: $\angle BPC=60^\circ$ and $\angle APB=120^\circ$. Triangle $PBC$ is isosceles with apex angle $60^\circ$, hence equilateral, so $\angle ACB=\angle PCB=60^\circ$.
+
+Let $O'$ be the circumcentre of $PAB$. Since $\angle APB=120^\circ$ is obtuse, $O'$ lies on the opposite side of $AB$ from $P$, and $\angle AO'B=2\left(180^\circ-120^\circ\right)=120^\circ$. The point $C$ lies on the same side of $AB$ as $P$ (as $P$ is on segment $AC$), so $O'$ and $C$ are on opposite sides of $AB$ and
+\[\angle AO'B+\angle ACB=120^\circ+60^\circ=180^\circ .\]
+Therefore $A,O',B,C$ are concyclic: $O'$ lies on the circle through $A,B,C$, which is $\mathcal C$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(220),B=dir(340),C=dir(20),D=dir(140);
+pair P=extension(A,C,B,D);
+pair m1=(A+B)/2, m2=(A+P)/2;
+pair O1=extension(m1,m1+rotate(90)*(B-A),m2,m2+rotate(90)*(P-A));
+draw(unitcircle);
+draw(A--B--C--D--cycle); draw(A--C); draw(B--D);
+draw(circle(O1,abs(O1-A)),blue+dashed);
+dot(P);dot(O1,blue);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$P$",P,N);label("$O'$",O1,S,blue);
+label("$\mathcal{C}$",dir(80),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

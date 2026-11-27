@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3729364_2025_stanford_math_tournament_guts_rounds_68
+% Stable identity: aops-topic-3729364-q27
+Let $x_i=a_i^2\ge0$, sorted $x_1\ge x_2\ge\dots\ge x_{170}$, so $\sum x_i=170$, $\sum x_i^2=510$, and the $85$-expansion is $T=x_1+\dots+x_{85}$. Let $m=x_{85}$; the bottom half has sum $170-T$ with all values in $[0,m]$, so $170-T\le85m$.
+
+\textbf{Upper bound for $\sum x_i^2$ given $T$.} For values in $[0,m]$, $x^2\le mx$, so the bottom half contributes at most $m(170-T)$. In the top half, $x_2,\dots,x_{85}\ge m$ and $x_1\ge x_i$; with $y_i=x_i-m\ge0$,
+\[\sum_{i\le85}x_i^2=85m^2+2m\sum y_i+\sum y_i^2\le85m^2+2m(T-85m)+(T-85m)^2,\]
+since $\sum y_i^2\le(\sum y_i)^2$. Adding,
+\[510\le g(m):=(T-84m)^2+84m^2+(170-T)m\]
+(expanding shows that the two expressions agree). $g$ is a convex quadratic in $m$, and $m$ ranges over $\left[\dfrac{170-T}{85},\dfrac{T}{85}\right]$, so $g(m)\le\max\left(g\!\left(\dfrac{170-T}{85}\right),g\!\left(\dfrac{T}{85}\right)\right)$. At $m=\dfrac{T}{85}$: $g=\dfrac{T^2}{85}+\dfrac{T(170-T)}{85}=2T$, and $2T\ge510$ would need $T\ge255>170$, impossible. So $510\le g(v)$ with $v=\dfrac{170-T}{85}$, and $g(v)$ is exactly $\sum x_i^2$ for the configuration $x_1=T-84v$, $x_2=\dots=x_{170}=v$.
+
+\textbf{Solving.} With $T=170-85v$ and $x_1=170-169v$, the condition $169v^2+(170-169v)^2\ge510$ simplifies to $2873v^2-5746v+2839\ge0$, whose roots are $v=1\pm\dfrac{\sqrt2}{13}$. Since $T\ge85$ (the top half has at least the average), $v\le1$, so $v\le1-\dfrac{\sqrt2}{13}$ and $T=170-85v\ge85+\dfrac{85\sqrt2}{13}$.
+
+\textbf{Equality.} $x_1=1+13\sqrt2$ and $x_2=\dots=x_{170}=1-\dfrac{\sqrt2}{13}$ satisfy $\sum x_i=170$, $\sum x_i^2=510$ (check: $169(1-\dfrac{\sqrt2}{13})^2+(1+13\sqrt2)^2=169-26\sqrt2+2+1+26\sqrt2+338=510$), and give $T=85+\dfrac{85\sqrt2}{13}$. Take $a_i=\sqrt{x_i}$.
+
+The smallest $85$-expansion is $\boxed{85+\dfrac{85\sqrt2}{13}}$.

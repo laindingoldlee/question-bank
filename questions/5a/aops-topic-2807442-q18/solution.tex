@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2807442_2000_tamu__best_student_exam__texas_am_university_hs_mathematics_contest
+% Stable identity: aops-topic-2807442-q18
+By symmetry, compute the part in the first quadrant and multiply by $4$. A point $(x,y)$ with $x,y\ge0$ is closest to $(r,r)$ and farthest from $(-r,-r)$, and its distances to $(-r,r)$ and $(r,-r)$ are at most its distance to $(-r,-r)$. So in the first quadrant the region is
+\[\{x,y\ge0:\ (x+r)^2+(y+r)^2\le4r^2\}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r=1; pair[] c={(-1,-1),(-1,1),(1,1),(1,-1)};
+for(int i=0;i<4;++i){ draw(circle(c[i],2),gray); dot(c[i],gray);}
+path reg=arc((-1,-1),2,30,60)--arc((1,-1),2,120,150)--arc((1,1),2,210,240)--arc((-1,1),2,300,330)--cycle;
+filldraw(reg,paleblue,blue);
+draw((-3.3,0)--(3.3,0),gray,Arrow(5)); draw((0,-3.3)--(0,3.3),gray,Arrow(5));
+label("$\sqrt3-1$",(sqrt(3)-1,0),SE,fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Take $r=1$ and scale by $r^2$ at the end. The boundary arc meets the axes at $x=\sqrt3-1$ and $y=\sqrt3-1$. With $u=x+1$,
+\[\text{quarter}=\int_0^{\sqrt3-1}\left(\sqrt{4-(x+1)^2}-1\right)dx=\int_1^{\sqrt3}\sqrt{4-u^2}\,du-(\sqrt3-1).\]
+Using $\displaystyle\int\sqrt{4-u^2}\,du=\dfrac {u}{2}\sqrt{4-u^2}+2\arcsin\dfrac {u}{2}$, the integral equals $\left(\dfrac{\sqrt3}{2}+\dfrac{2\pi}{3}\right)-\left(\dfrac{\sqrt3}{2}+\dfrac{\pi}{3}\right)=\dfrac{\pi}{3}$. (Geometrically: the circular sector of angle $30^\circ$ from $u=1$ to $u=\sqrt3$ plus two congruent triangles cancelling.) So the quarter has area $\dfrac{\pi}{3}+1-\sqrt3$, and the whole region has area
+\[\boxed{\left(\dfrac{4\pi}{3}+4-4\sqrt3\right)r^2}\approx1.261r^2.\]

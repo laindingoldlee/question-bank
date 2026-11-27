@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2788406_1999_manhattan_mathematical_olympiad_grades_912_problems_14
+% Stable identity: aops-topic-2788406-q02
+Put the centre $O$ at the origin and use vectors, with vertices $\vec v_1,\dots,\vec v_6$ and $|\vec p|=|\vec v_k|=1$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray);
+pair[] V; for(int k=0;k<6;++k){ V.push(dir(60k)); }
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--cycle);
+pair P=dir(100); dot(P); label("$P$",P,N);
+for(int k=0;k<6;++k){ draw(P--V[k],blue); dot(V[k]); label("$V_{"+string(k+1)+"}$",V[k],dir(60k)); }
+dot((0,0)); label("$O$",(0,0),SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[S(P)=\sum_{k=1}^{6}|\vec p-\vec v_k|^2=\sum_{k=1}^6\bigl(|\vec p|^2+|\vec v_k|^2-2\,\vec p\cdot\vec v_k\bigr)=12-2\,\vec p\cdot\sum_{k=1}^6\vec v_k .\]
+The vertices of a regular hexagon come in opposite pairs $\vec v_{k+3}=-\vec v_k$, so $\sum\vec v_k=\vec0$ and $S(P)=12$ for every $P$. $\blacksquare$

@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3845279_2026_bmmt_individual_round
+% Stable identity: aops-topic-3845279-q17
+\textbf{Shape of the triangle.} The tangent $\ell_2$ at $C$ is perpendicular to $OC$ and to $\ell_1\parallel AB$, so $OC\parallel AB$. Let the base angles be $\angle A=\angle C=\alpha$, so $\angle B=180^\circ-2\alpha$. In the isosceles triangle $OBC$, $\angle BOC=2\alpha$, so $\angle OCB=90^\circ-\alpha$. The parallel lines $OC$ and $AB$ cut by $BC$ give either $\angle OCB=\angle ABC$ (alternate angles), i.e. $90^\circ-\alpha=180^\circ-2\alpha$, $\alpha=90^\circ$, impossible; or $\angle OCB+\angle ABC=180^\circ$ (co-interior angles), i.e. $270^\circ-3\alpha=180^\circ$, $\alpha=30^\circ$. So the triangle has angles $30^\circ,120^\circ,30^\circ$, the longest side is $AC=16$, and $AB=BC=\dfrac{16}{\sqrt3}$. The circumradius is $R=\dfrac{AC}{2\sin120^\circ}=\dfrac{16}{\sqrt3}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(-8,0),C=(8,0),B=(0,8/sqrt(3)),O=(0,-8/sqrt(3)); real R=16/sqrt(3);
+pair D=(-8/3,0); pair Pc=(-8/3,16/(3*sqrt(3))-16/(3*sqrt(3))*0);
+// centre of circle ABD: on perpendicular bisector of AD (x=-16/3) and of BD
+pair m1=(A+D)/2, m2=(B+D)/2;
+pair Pc=extension(m1,m1+(0,1),m2,m2+rotate(90)*(B-D)); real r=abs(Pc-A);
+draw(circle(O,R),blue); draw(circle(Pc,r),red);
+draw(A--B--C--cycle,linewidth(0.9));
+pair Ept=extension(D,D+(B-A),C,C+rotate(90)*(C-O));
+draw((D-0.3*(B-A))--(Ept+0.15*(B-A)),gray); draw(C--(C+1.2*(Ept-C)),gray); draw((C+0.6*(C-Ept))--C,gray);
+draw(O--C,dashed+blue);
+dot(A);dot(B);dot(C);dot(D);dot(O);dot(Pc);dot(Ept);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,SE); label("$D$",D,S); label("$O$",O,S); label("$P$",Pc,W); label("$E$",Ept,NE);
+label("$\ell_1$",D-0.3*(B-A),SW,gray); label("$\ell_2$",C+0.6*(C-Ept),E,gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Locating $D$.} Since $\ell_2\perp\ell_1$ at $E$, $EC$ is the distance from $C$ to $\ell_1$. The distance from $C$ to line $AB$ is $AC\sin30^\circ=8$, and $\ell_1\parallel AB$ passes through $D$ on $AC$, so $\dfrac{CD}{CA}=\dfrac{16\cdot3^{-1}}{8}=\dfrac{2}{3}$. Thus $CD=\dfrac{32}{3}$ and $AD=\dfrac{16}{3}$.
+
+\textbf{Circle $P$.} In triangle $ABD$, $\angle A=30^\circ$, and by the law of cosines
+\[BD^2=\dfrac{256}{3}+\dfrac{256}{9}-2\cdot\dfrac{16}{\sqrt3}\cdot\dfrac{16}{3}\cdot\dfrac{\sqrt3}{2}=\dfrac{256}{9},\]
+so $BD=AD=\dfrac{16}{3}$ and $\angle ADB=120^\circ$. Its circumradius is $r=\dfrac{AB}{2\sin120^\circ}=\dfrac{16}{3}$.
+
+Therefore $\dfrac{\pi R^2}{\pi r^2}=\dfrac{256\cdot3^{-1}}{256\cdot9^{-1}}=\boxed{3}$.

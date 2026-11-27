@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h2796067_2004_maryland_university_hs_mathematics_competition_part_ii
+% Stable identity: aops-topic-2796067-q03
+Choose discs greedily. Take a disc $D_1$ of largest radius, and discard $D_1$ together with every disc that meets it. From the remaining discs take one of largest radius $D_2$, discard it and every disc meeting it, and so on until no discs remain. The chosen discs $D_1,D_2,\ldots,D_k$ are pairwise disjoint, since each chosen disc does not meet the earlier chosen ones.
+
+Every disc $D$ of the collection was discarded at some step $i$, either as $D_i$ itself or because it meets $D_i$, and at that time its radius was at most that of $D_i$. If $D_i$ has centre $O_i$ and radius $r_i$, every point of $D$ is within $r_i+2r_i=3r_i$ of $O_i$. So $D$ lies inside the disc $3D_i$ with the same centre and radius $3r_i$.
+
+Hence the discs $3D_1,\ldots,3D_k$ cover the whole union, and
+\[1\le\sum_{i=1}^k\pi(3r_i)^2=9\sum_{i=1}^k\pi r_i^2 .\]
+So the chosen disjoint discs have total area at least $\dfrac{1}{9}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real r=1;
+filldraw(circle(O,r),lightblue,blue);
+draw(circle(O,3r),dashed);
+draw(circle((1.6,0.3),0.7));
+draw(O--(1,0)); label("$r_i$",(0.5,0),S);
+draw(O--3*dir(140),gray); label("$3r_i$",1.5*dir(140),NE);
+dot(O); label("$D_i$",(0,0.5));
+label("$D$",(1.6,0.3));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

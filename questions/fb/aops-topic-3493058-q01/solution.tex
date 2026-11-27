@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3493058_mock_junior_inamo_p55_d2
+% Stable identity: aops-topic-3493058-q01
+Let $N=\overline{abcd}$ and $R_1=\overline{bcda}$, $R_2=\overline{cdab}$, $R_3=\overline{dabc}$. Four numbers are terms of an arithmetic sequence with difference $j>0$ iff $j$ divides all their pairwise differences (start the sequence at the smallest of them). So $N$ is cool iff $G=\gcd(N-R_1,N-R_2,N-R_3)\ge10$.
+
+\textbf{Structure of $G$.} The rotations have the same digit sum, so $9\mid G$. Also $R_1=10N-9999a$, and similarly each rotation is $10\times$(previous)$-9999\times$(its leading digit). Modulo $G$ all four numbers are congruent, so $9N\equiv9999a\equiv9999b\equiv9999c\equiv9999d\pmod G$, i.e.
+\[G\mid9999(a-b),\ 9999(b-c),\ 9999(c-d),\qquad 9999=9\cdot11\cdot101 .\]
+Let $p$ be a prime dividing $G$.
+\begin{itemize}
+\item If $p\notin\{3,11,101\}$, then $p$ divides $a-b$, $b-c$, $c-d$: all four digits are congruent mod $p$. Conversely, if all digits are $\equiv a\pmod p$, then $N\equiv1111a$ and $9N\equiv9999a\equiv 9N-(N-R_1)$, so $p\mid N-R_1$, and likewise for the others. For $p\ge5$ this is impossible: the residue classes mod $5$ or $7$ within $\{1,\ldots,9\}$ have at most $2$ elements, and for $p\ge11$ distinct digits differ by less than $p$. For $p=2$: $2\mid G$ iff all four digits have the same parity.
+\item $p=101$: $G\mid N-R_2=99(\overline{ab}-\overline{cd})$, and $|\overline{ab}-\overline{cd}|<99$ is non-zero ($a\neq c$), so $101\nmid G$.
+\item $p=3$: $9\mid G$ always, and $27\mid G$ would give $3\mid1111(a-b)$, so all digits congruent mod $3$; but each class mod $3$ in $\{1,\ldots,9\}$ has only $3$ elements. So $27\nmid G$.
+\item $p=11$: $N\equiv d-c+b-a\pmod{11}$ and $R_1\equiv a-d+c-b\equiv-N$. So $11\mid N-R_1$ iff $11\mid 2N$ iff $11\mid N$, and then all rotations are $\equiv0$. Thus $11\mid G$ iff $11\mid a-b+c-d$, i.e. $a+c-b-d\in\{0,\pm11\}$.
+\end{itemize}
+Hence $G\in\{9,18,99,198,\ldots\}$ with only the primes $2$, $3$, $11$, $9\,\|\,G$, and $N$ is cool iff $2\mid G$ or $11\mid G$.
+
+\textbf{Counting.} Let $m_s$ be the number of 2-element subsets of $\{1,\ldots,9\}$ with sum $s$: $m_s=1,1,2,2,3,3,4,4,4,3,3,2,2,1,1$ for $s=3,\ldots,17$.
+\begin{itemize}
+\item Same parity: $5\cdot4\cdot3\cdot2+4\cdot3\cdot2\cdot1=144$.
+\item $a+c=b+d$: two different pairs with the same sum are automatically disjoint, so the count is $\sum_s 2m_s(2m_s-2)=4\sum_s m_s(m_s-1)=4(4\cdot2+4\cdot6+3\cdot12)=272$.
+\item $a+c-(b+d)=11$: the sums are $(14,3),(15,4),(16,5),(17,6)$, each giving $2\cdot2\cdot2=8$ ordered choices with disjoint pairs, total $32$; the case $-11$ gives another $32$. So $11\mid G$ for $272+64=336$ numbers.
+\item Both: all odd with $a+c=b+d$ (sums $8,10,12$ each have two odd pairs): $3\cdot8=24$; all even ($\{2,8\},\{4,6\}$): $8$. Total $32$ (a difference of $11$ is impossible when all digits have equal parity).
+\end{itemize}
+By inclusion-exclusion the number of cool numbers is $144+336-32=\boxed{448}$.

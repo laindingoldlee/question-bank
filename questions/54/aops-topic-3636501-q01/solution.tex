@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3636501_ab606o_30ob60o_2021_germany_r2_93
+% Stable identity: aops-topic-3636501-q01
+Since $P$ and $Q$ lie on $AC$ in the order $A,P,Q,C$, the rays $BA,BP,BQ,BC$ occur in this order, so
+\[\angle ABC=\angle ABP+\angle PBQ+\angle QBC=2\alpha+\beta,\]
+and since the triangle is isosceles with apex $C$, also $\angle BAC=2\alpha+\beta$.
+
+Because $PB=PQ$, triangle $PBQ$ is isosceles and $\angle PQB=\angle PBQ=\beta$. Now look at triangle $ABQ$: its angles are $\angle BAQ=2\alpha+\beta$, $\angle ABQ=\alpha+\beta$ and $\angle AQB=\angle PQB=\beta$. Hence
+\[(2\alpha+\beta)+(\alpha+\beta)+\beta=180^\circ\implies\alpha+\beta=60^\circ .\]
+For the bounds: the angle at $C$ is $180^\circ-2(2\alpha+\beta)>0$, so $2\alpha+\beta<90^\circ$, i.e. $\alpha+60^\circ<90^\circ$ and $\alpha<30^\circ$, so $\beta=60^\circ-\alpha>30^\circ$. And $\alpha>0$ because $P\ne A$, so $\beta<60^\circ$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real al=10, be=50; pair A=(0,0),B=(2,0); pair C=(1,tan(70*pi/180));
+pair P=extension(B,B+dir(180-al),A,C), Q=extension(B,B+dir(180-al-be),A,C);
+draw(A--B--C--cycle,linewidth(1)); draw(B--P,blue); draw(B--Q,blue);
+dot(P); dot(Q);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$P$",P,W); label("$Q$",Q,W);
+label("$\alpha$",B+0.55*dir(175),fontsize(8pt)); label("$\beta$",B+0.5*dir(145),fontsize(8pt)); label("$\alpha$",B+0.65*dir(115),fontsize(8pt));
+label("$\beta$",Q+0.35*dir(-40),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

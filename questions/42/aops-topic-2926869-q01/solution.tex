@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h2926869_help_on_this_geometry_problem
+% Stable identity: aops-topic-2926869-q01
+Let $\beta=\angle GBC=\angle DBC$ and $\gamma=\angle GCB=\angle ACB$. By inscribed angles, $\angle CAD=\angle CBD=\beta$ and $\angle BDA=\angle BCA=\gamma$.
+
+(a) Ray $GP$ is opposite to ray $GE$, and ray $GC$ is opposite to $GA$, so $\angle PGC=\angle EGA=90^\circ-\angle GAE=90^\circ-\beta$. Likewise $\angle PGB=\angle EGD=90^\circ-\angle GDE=90^\circ-\gamma$.
+
+The law of sines in triangles $GPC$ and $GPB$ gives
+\[PC=\dfrac{GP\sin\angle PGC}{\sin\gamma}=\dfrac{GP\cos\beta}{\sin\gamma},\qquad PB=\dfrac{GP\sin\angle PGB}{\sin\beta}=\dfrac{GP\cos\gamma}{\sin\beta}.\]
+From $PB=PC$ we get $\sin\beta\cos\beta=\sin\gamma\cos\gamma$, i.e. $\sin2\beta=\sin2\gamma$. Hence $\beta=\gamma$ or $\beta+\gamma=90^\circ$.
+
+If $\beta=\gamma$, then $\angle DBC=\angle BCA$, and with $\angle BDA=\angle BCA$ this gives $\angle DBC=\angle BDA$, alternate angles, so $AD\parallel BC$, which is excluded. Therefore $\beta+\gamma=90^\circ$, and in triangle $GBC$ the angle at $G$ is $180^\circ-\beta-\gamma=90^\circ$: $AC\perp BD$. $\blacksquare$
+
+(b) Let $ABCD$ be an isosceles trapezoid with $AD\parallel BC$ whose diagonals are not perpendicular, for example the points of the unit circle at angles $200^\circ,250^\circ,290^\circ,340^\circ$. The figure is symmetric about the common perpendicular bisector of $AD$ and $BC$; $G$ lies on it, so the altitude from $G$ to $AD$ is this axis and meets $BC$ at its midpoint. Thus $BP=PC$ holds, but $AC$ is not perpendicular to $BD$ (here $\angle AGD=60^\circ$).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(180),B=dir(230),C=dir(300),D=dir(70);
+pair G=extension(A,C,B,D);
+pair Ef=A+dot(G-A,unit(D-A))*unit(D-A);
+pair P=extension(G,Ef,B,C);
+draw(unitcircle,gray);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--C); draw(B--D);
+draw(Ef--P,blue);
+pair u=unit(D-A), v=unit(G-Ef);
+draw(Ef+0.07*u--Ef+0.07*u+0.07*v--Ef+0.07*v);
+dot(G); dot(Ef); dot(P);
+label("$A$",A,W); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,N);
+label("$G$",G,E); label("$E$",Ef,NW); label("$P$",P,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

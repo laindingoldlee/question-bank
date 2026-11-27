@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3717552_locus_semicircle_related_2017_german_lwm_22
+% Stable identity: aops-topic-3717552-q01
+Take coordinates with $A=(-1,0)$, $B=(1,0)$, centre $O=(0,0)$, so $C=(0,1)$ and $m$ is the $y$-axis. Write $D=(\cos\theta,\sin\theta)$ with $90^\circ<\theta\le180^\circ$.
+
+The line $BD$ meets $x=0$ at height $e=\dfrac{\sin\theta}{1-\cos\theta}=\cot\dfrac{\theta}{2}$, so $E=(0,e)$ with $0\le e<1$. With $u=\tan\dfrac{\theta}{2}=\dfrac{1}{e}$ we have
+\[\sin\theta=\dfrac{2e}{e^2+1},\qquad\cos\theta=\dfrac{e^2-1}{e^2+1}.\]
+The tangent at $D$ is $x\cos\theta+y\sin\theta=1$. At height $y=e$ it gives
+\[x=\dfrac{1-e\sin\theta}{\cos\theta}=\dfrac{\left(1-\dfrac{2e^2}{e^2+1}\right)(e^2+1)}{e^2-1}=\dfrac{1-e^2}{e^2-1}=-1 .\]
+So $F=(-1,e)$ always lies on the tangent to the semicircle at $A$, at the same height as $E$. As $D$ runs from $A$ towards $C$, $e$ increases continuously from $0$ to (but not reaching) $1$.
+
+The locus is the segment of the tangent at $A$ from $A$ up to the point $G$ at height $OA$, where $AOCG$ is a square, including $A$ (for $D=A$) and excluding $G$.
+
+(Geometric view: $FE\parallel AB$ and $F$ is on the tangent at $D$; the computation shows $FA=OE$, so $AOEF$ is a rectangle.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(-1,0),B=(1,0),O=(0,0),C=(0,1),G=(-1,1);
+draw(arc(O,1,0,180)); draw(A--B); draw((0,-0.1)--(0,1.25),gray); label("$m$",(0,1.25),N,gray);
+real th=128; pair D=dir(th);
+real e=Sin(th)/(1-Cos(th)); pair Ep=(0,e), F=(-1,e);
+draw(B--D); draw(D+0.9*dir(th+90)--D-1.1*dir(th+90),blue);
+draw(F--Ep,dashed);
+draw(A--G,red+linewidth(1.2)); draw(G--C,gray+dotted);
+dot(A); dot(B); dot(C); dot(D); dot(Ep); dot(F); dot(O);
+filldraw(circle(G,0.03),white,red);
+label("$A$",A,S); label("$B$",B,S); label("$O$",O,S); label("$C$",C,NE); label("$D$",D,N); label("$E$",Ep,E); label("$F$",F,W); label("$G$",G,W); label("$t$",D-1.1*dir(th+90),S,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3514042_pmo26_qualifying_ii8_quadrilaterals_and_a_semicircle
+% Stable identity: aops-topic-3514042-q01
+Let $O$ be the centre of the diameter and $R$ the radius, and let the rectangle have height $h$. Its two upper vertices are on the arc at the same height, so they are symmetric about the perpendicular to the diameter through $O$; thus the rectangle occupies $-17\le x\le17$ when $O$ is the origin. The square then occupies $17\le x\le18$, $0\le y\le1$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real R=sqrt(325); pair O=(0,0);
+draw(arc(O,R,0,180),linewidth(1)); draw((-R,0)--(R,0),linewidth(1));
+draw((-17,0)--(17,0)--(17,6)--(-17,6)--cycle,blue+linewidth(0.9));
+draw((17,0)--(18,0)--(18,1)--(17,1)--cycle,red+linewidth(0.9));
+draw(O--(17,6),dashed); draw(O--(18,1),dashed);
+dot(O); dot((17,6)); dot((18,1));
+label("$O$",O,S); label("$34$",(0,6),N); label("$h$",(-17,3),E);
+label("$1$",(18,0.5),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The upper right vertex of the square, $(18,1)$, is on the arc, so $R^2=18^2+1^2=325$. The upper right vertex of the rectangle, $(17,h)$, is also on the arc, so $17^2+h^2=325$, $h^2=36$, $h=6$.
+
+The area of the rectangle is $34\cdot6=\boxed{\text{(a) }204}$.

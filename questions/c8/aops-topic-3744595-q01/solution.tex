@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3744595_knmt_lower_geo_p1
+% Stable identity: aops-topic-3744595-q01
+The shortest path along the surface is the minor arc of the great circle through the two points, of length $R\theta$, where $R=\dfrac{1}{\pi}$ and $\theta\in[0,\pi]$ is the angle between the two radii.
+
+By symmetry fix the first point at the north pole. The second point is uniform on the sphere; the band of points at angle between $\theta$ and $\theta+d\theta$ from the pole has area $2\pi R^2\sin\theta\,d\theta$, out of the total $4\pi R^2$. So $\theta$ has density $\dfrac{1}{2}\sin\theta$ on $[0,\pi]$, which is symmetric about $\dfrac{\pi}{2}$ (the substitution $\theta\mapsto\pi-\theta$ leaves it unchanged). Hence $E[\theta]=\dfrac{\pi}{2}$; directly,
+\[E[\theta]=\int_0^\pi\dfrac{\theta\sin\theta}{2}\,d\theta=\dfrac{1}{2}\left[\sin\theta-\theta\cos\theta\right]_0^\pi=\dfrac{\pi}{2} .\]
+The expected distance is $\dfrac{1}{\pi}\cdot\dfrac{\pi}{2}=\boxed{\dfrac{1}{2}}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle);
+draw((-1,0)..(0,-0.3)..(1,0)); draw((-1,0)..(0,0.3)..(1,0),dashed);
+pair O=(0,0), P=(0,1), Q=dir(35);
+draw(O--P); draw(O--Q);
+draw(arc(O,1,35,90),red+linewidth(1.2));
+draw(arc(O,0.25,35,90));
+dot(O); dot(P); dot(Q);
+label("$\theta$",(0.15,0.33),N);
+label("$P$",P,N); label("$Q$",Q,NE); label("$O$",O,SW);
+label("$R\theta$",dir(62),NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

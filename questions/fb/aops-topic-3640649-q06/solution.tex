@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3640649_5th_cabri_clubs_1997_round_2_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640649-q06
+The quadrilateral $ACA'C'$ has diagonals $AA'$ and $CC'$ bisecting each other at $P$, so it is a parallelogram (possibly degenerate) with area $4[APC]$, where $[\cdot]$ denotes (unsigned) area. So the sum is
+\[S(P)=4\left([PAB]+[PBC]+[PCA]\right).\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(100),B=dir(215),C=dir(325),P=(0.05,-0.25);
+pair Ap=2P-A,Bp=2P-B,Cp=2P-C;
+draw(unitcircle,gray); draw(A--B--C--cycle,linewidth(0.9)); draw(Ap--Bp--Cp--cycle,gray+dashed);
+fill(A--C--Ap--Cp--cycle,palegreen+opacity(0.5)); draw(A--C--Ap--Cp--cycle,deepgreen);
+dot(P,red);dot(A);dot(B);dot(C);dot(Ap);dot(Bp);dot(Cp);
+label("$P$",P,E,red);label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$A'$",Ap,S);label("$B'$",Bp,E);label("$C'$",Cp,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Use signed areas $\{XYZ\}$, positive for counterclockwise $XYZ$, with $ABC$ counterclockwise. For every point $P$,
+\[\{PAB\}+\{PBC\}+\{PCA\}=\{ABC\}=[ABC] .\]
+If $P$ is inside or on the boundary of the triangle, all three signed areas are $\ge0$, so $[PAB]+[PBC]+[PCA]=[ABC]$ and $S(P)=4[ABC]$. If $P$ is outside, at least one signed area is negative, and
+\[[PAB]+[PBC]+[PCA]=[ABC]+2\sum_{\{\cdot\}<0}\left|\{\cdot\}\right|>[ABC],\]
+so $S(P)>4[ABC]$.
+
+Therefore the minimum value is $\boxed{4[ABC]}$, four times the area of the triangle, and the locus is the closed triangular region $ABC$ (on its sides some of the quadrilaterals degenerate, with area $0$).

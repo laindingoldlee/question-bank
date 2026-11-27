@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h2715411_indonesian_junior_mo_nationals_2018_day_2
+% Stable identity: aops-topic-2715411-q09
+The natural numbers are written in an infinite table as follows. The $d$th diagonal consists of the cells (row $r$, column $c$) with $r+c-1=d$; it contains $d$ cells, and the numbers are written diagonal by diagonal, each diagonal from its bottom-left cell (row $d$, column $1$) to its top-right cell (row $1$, column $d$). Thus $19$ is in row $3$, column $4$, on diagonal $6$, and $26$ is in row $3$, column $5$, on diagonal $7$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+for(int r=1;r<=6;++r) for(int c=1;c<=7-r;++c){
+  int d=r+c-1; int v=quotient(d*(d-1),2)+c;
+  label("$"+string(v)+"$",(c,-r));
+}
+for(int c=1;c<=6;++c) label("$"+string(c)+"$",(c,0),gray);
+for(int r=1;r<=6;++r) label("$"+string(r)+"$",(0,-r),gray);
+draw((0.5,0.4)--(0.5,-6.6),gray); draw((-0.4,-0.5)--(6.6,-0.5),gray);
+draw((0.7,-0.7)--(4.4,-4.4),blue+dashed);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{enumerate}
+\item[(a)] Find the row, column and diagonal of the number $2018$.
+\item[(b)] The ``main diagonal'' consists of the numbers in cells $(k,k)$: $1,5,13,25,\dots$. Find the average of the numbers on the main diagonal that are at most $2018$.
+\end{enumerate}

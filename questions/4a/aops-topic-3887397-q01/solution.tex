@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3887397_moving_snail
+% Stable identity: aops-topic-3887397-q01
+For $x<-2$ the graph is the line $y=x+1$, which reaches $(-2,-1)$; there it joins the middle piece, since $-1-\sqrt{4-4}=-1$. The middle piece $(x-0)^2+(y+1)^2=4$, $y\le-1$, is the lower semicircle with centre $(0,-1)$ and radius $2$, from $(-2,-1)$ to $(2,-1)$. The last piece starts just above $(2,0)$ (open end) and goes to $(3,1)$: it is not connected to $(2,-1)$, so the snail cannot get onto it.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+draw((-5.6,0)--(3.6,0),gray,Arrow(4)); draw((0,-4.5)--(0,1.6),gray,Arrow(4));
+path l1=(-5,-4)--(-2,-1); path arcp=arc((0,-1),2,180,360); path l2=(2,0)--(3,1);
+draw(l1,red+linewidth(1.5)); draw(arcp,red+linewidth(1.5)); draw(l2,blue+linewidth(1));
+filldraw(circle((2,0),0.09),white,blue); dot((3,1),blue);
+dot((-5,-4)); label("$M(-5,-4)$",(-5,-4),SE); dot((2,-1)); label("$N(2,-1)$",(2,-1),E);
+dot((-2,-1)); label("$(-2,-1)$",(-2,-1),NW); dot((0,-1),gray); label("$(0,-1)$",(0,-1),N,gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $N=(2,-1)$, and the snail travels along the segment from $M(-5,-4)$ to $(-2,-1)$, of length $3\sqrt2$, and then along the semicircle, of length $\pi\cdot2=2\pi$. The distance is
+\[3\sqrt2+2\pi\approx4.243+6.283=10.526\approx\boxed{10.5}.\]

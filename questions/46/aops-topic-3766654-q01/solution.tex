@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3766654_lots_of_equations_2026_gpime_p14
+% Stable identity: aops-topic-3766654-q01
+Let $\alpha\in(0^\circ,90^\circ)$ be the angle with $\tan\alpha=p=\dfrac{9}{4a}$ (legs $a$ and $\dfrac{9}{4}$):
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair P=(0,0), Q=(4,0), R=(4,2.25);
+draw(P--Q--R--cycle,linewidth(0.8));
+draw((3.75,0)--(3.75,0.25)--(4,0.25));
+draw(arc(P,0.8,0,degrees(atan(2.25/4))),blue);
+label("$a$",(P+Q)/2,S); label("$\dfrac{9}{4}$",(Q+R)/2,E); label("$\alpha$",0.8*dir(degrees(atan(2.25/4))/2),E,blue);
+label("$\sqrt{a^2+\dfrac{81}{16}}$",(P+R)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $\sin x^\circ=\dfrac{\dfrac{9}{2}a}{a^2+\dfrac{81}{16}}=\dfrac{2p}{1+p^2}=\sin2\alpha$, so $x\in\{2\alpha,\,180-2\alpha\}$ (in degrees; $x\in(0,180)$ because $\sin x^\circ>0$ and $x<360$). Define $\beta,q$ for $b$ and $\gamma,r$ for $c$ in the same way. Since $ab\ge29$, $pq=\dfrac{81}{16ab}<1$, so $\alpha+\beta<90^\circ$. Write $x+y+z=360$ according to how many of $x,y,z$ are of the form $180-2(\cdot)$.
+\begin{itemize}
+\item None: $\alpha+\beta+\gamma=180$, impossible since $\alpha+\beta<90$ and $\gamma<90$.
+\item One: if $z=180-2\gamma$, then $\alpha+\beta=90+\gamma$, impossible. If $x=180-2\alpha$ (the case of $y$ is symmetric), then $\beta+\gamma=90+\alpha$, so $\tan(\beta+\gamma)=-\dfrac{1}{p}$, which gives $r=\dfrac{1+pq}{q-p}$ and $c=\dfrac{9}{4r}=\dfrac{81(a-b)}{16ab+81}$. This needs $a>b$, and for $a=29,28,27,26$ we get $\dfrac{2268}{545},\dfrac{2106}{977},\dfrac{1944}{1377},\dfrac{1782}{1745}$, none an integer; for $a\le25$ it is less than $1$.
+\item Two: if $x,y$ are reflected, $\gamma=\alpha+\beta$ and $c=\dfrac{16ab-81}{480}$, not an integer since the numerator is odd. If $x,z$ are reflected (or $y,z$), $\beta=\alpha+\gamma$ and $c=\dfrac{16ab+81}{16(a-b)}$, again odd over even.
+\item Three: $\alpha+\beta+\gamma=90$, so $pq+qr+rp=1$ and $r=\dfrac{1-pq}{p+q}=\dfrac{16ab-81}{1080}$, i.e. $c=\dfrac{2430}{16ab-81}$. The odd divisors $d$ of $2430=2\cdot3^5\cdot5$ with $16\mid d+81$ are $d=15$ and $d=1215$, giving $ab=6$ (impossible with $a+b=30$) or $ab=81$, i.e. $\{a,b\}=\{3,27\}$ and $c=2$.
+\end{itemize}
+Check: $\arctan\dfrac{3}{4}+\arctan\dfrac{1}{12}=\arctan\dfrac{8}{9}$ and $\arctan\dfrac{8}{9}+\arctan\dfrac{9}{8}=90^\circ$, so the angles $x\approx106.26$, $y\approx170.47$, $z\approx83.27$ work. Then $abc(a+b+c)=162\cdot32=5184$, with last three digits $\boxed{184}$.

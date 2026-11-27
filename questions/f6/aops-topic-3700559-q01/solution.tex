@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3700559_2023_german_mo_r1_g1112_p1
+% Stable identity: aops-topic-3700559-q01
+Let the three cutting planes split the edges into $x_1,x_2$ (along $AB$), $y_1,y_2$ (along $AD$) and $z_1,z_2$ (along $AE$), with indices $1$ at $A$. The small cuboid at a vertex with indices $(i,j,k)$ has surface area
+\[O=2\left(x_iy_j+y_jz_k+z_kx_i\right).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair o=(0.45,0.3);
+pair P(real x,real y,real z){return (x,y)+z*o;}
+real X=12,Y=7,Z=11; real x1=2,y1=3,z1=5;
+pen th=linewidth(1), hid=dashed+gray(0.5);
+draw(P(0,0,0)--P(X,0,0)--P(X,Y,0)--P(0,Y,0)--cycle,th);
+draw(P(X,0,0)--P(X,0,Z)--P(X,Y,Z)--P(X,Y,0),th); draw(P(0,Y,0)--P(0,Y,Z)--P(X,Y,Z),th);
+draw(P(0,0,0)--P(0,0,Z)--P(X,0,Z),hid); draw(P(0,0,Z)--P(0,Y,Z),hid);
+draw(P(x1,0,0)--P(x1,Y,0)--P(x1,Y,Z),gray(0.4)); draw(P(0,y1,0)--P(X,y1,0)--P(X,y1,Z),gray(0.4)); draw(P(X,0,z1)--P(X,Y,z1)--P(0,Y,z1),gray(0.4));
+label("$A$",P(0,0,0),SW); label("$B$",P(X,0,0),SE); label("$C$",P(X,0,Z),E); label("$D$",P(0,0,Z),NW);
+label("$E$",P(0,Y,0),W); label("$F$",P(X,Y,0),E); label("$G$",P(X,Y,Z),NE); label("$H$",P(0,Y,Z),N);
+label("$x_1$",P(x1/2,0,0),S); label("$x_2$",P((x1+X)/2,0,0),S); label("$y_1$",P(0,y1/2,0),W); label("$y_2$",P(0,(y1+Y)/2,0),W);
+label("$z_1$",P(X,0,z1/2),SE); label("$z_2$",P(X,0,(z1+Z)/2),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(In the figure the box is drawn with $D$ and $C$ at the back; the labelling is only schematic.) The index triples are $A(1,1,1)$, $B(2,1,1)$, $C(2,2,1)$, $D(1,2,1)$, $E(1,1,2)$, $F(2,1,2)$, $G(2,2,2)$, $H(1,2,2)$. Call a vertex odd or even according to the parity of $i+j+k$: odd are $A,C,F,H$, even are $B,D,E,G$.
+
+Each product $x_iy_j$ occurs at exactly two vertices, $(i,j,1)$ and $(i,j,2)$, one odd and one even; the same holds for $y_jz_k$ and $z_kx_i$. Therefore the sum of the surface areas over the odd vertices equals the sum over the even vertices:
+\[O_A+O_C+O_F+O_H=O_B+O_D+O_E+O_G .\]
+So $62+220+216+88=190+O_D+72+248$, i.e. $586=510+O_D$, and
+\[O_D=\boxed{76}\ \text{cm}^2 .\]
+The data are consistent: $x_1=2$, $x_2=10$, $y_1=3$, $y_2=4$, $z_1=5$, $z_2=6$ give all seven given values and $O_D=2(2\cdot4+4\cdot5+5\cdot2)=76$.

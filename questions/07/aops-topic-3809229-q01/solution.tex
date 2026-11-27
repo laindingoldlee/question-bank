@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3809229_geometry_doubt
+% Stable identity: aops-topic-3809229-q01
+\textbf{Lemma.} If $X$ is a point and $Y$ lies on segment $UV$, then $XY\le\max(XU,XV)$.
+
+\emph{Proof.} If $Y$ is an endpoint, or $X$ lies on line $UV$, this is clear. Otherwise $\angle XYU+\angle XYV=180^\circ$, so one of them, say $\angle XYV$, is at least $90^\circ$. In triangle $XYV$ this is the largest angle, so the opposite side $XV$ is the longest side and $XY\le XV$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(5,0), A=(1.6,2.6);
+pair D=(3.4,0), Ep=A+0.45*(C-A);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(D--Ep,red+linewidth(0.9)); draw(D--A,dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Apply the lemma to $X=D$ and the segment $CA$ containing $E$: $DE\le\max(DC,DA)$.
+\begin{itemize}
+\item $DC\le BC$, since $D$ lies on segment $BC$.
+\item Apply the lemma to $X=A$ and the segment $BC$ containing $D$: $DA\le\max(AB,AC)\le BC$, because $BC$ is a longest side.
+\end{itemize}
+Hence $DE\le BC$.

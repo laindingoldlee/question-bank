@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3545662_challenging_trigonometric_sums__aops_volume_2_problem_277
+% Stable identity: aops-topic-3545662-q01
+Here $\cos x=\sqrt{1-\dfrac{1}{9}}=\dfrac{2\sqrt2}{3}$. Let $z=\dfrac{e^{ix}}{3}$, so $|z|=\dfrac{1}{3}<1$ and $\dfrac{\sin nx}{3^n}=\operatorname{Im}z^n$. The points $z^n$ spiral into $0$:
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw((-0.2,0)--(1.15,0),gray,Arrow(5)); draw((0,-0.1)--(0,0.45),gray,Arrow(5));
+real x=asin(1/3); pair z=dir(degrees(x))/3; pair p=(1,0);
+for(int n=0;n<6;++n){ pair q=p*z; draw(p--q,blue); dot(p,red); p=q; }
+label("$1$",(1,0),S,fontsize(8pt)); label("$z$",dir(degrees(x))/3,N,fontsize(8pt)); label("$z^2$",(dir(degrees(x))/3)^2,N,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Summing the geometric series,
+\[\sum_{n=0}^\infty z^n=\dfrac{1}{1-z}=\dfrac{1-\bar z}{|1-z|^2},\qquad \operatorname{Im}\dfrac{1}{1-z}=\dfrac{\operatorname{Im}z}{|1-z|^2}.\]
+Now $\operatorname{Im}z=\dfrac{\sin x}{3}=\dfrac{1}{9}$ and
+\[|1-z|^2=1-\dfrac{2}{3}\cos x+\dfrac{1}{9}=\dfrac{10}{9}-\dfrac{4\sqrt2}{9}=\dfrac{10-4\sqrt2}{9}.\]
+Therefore
+\[\sum_{n=0}^\infty\dfrac{\sin nx}{3^n}=\dfrac{1}{10-4\sqrt2}=\dfrac{10+4\sqrt2}{68}=\boxed{\dfrac{5+2\sqrt2}{34}}.\]

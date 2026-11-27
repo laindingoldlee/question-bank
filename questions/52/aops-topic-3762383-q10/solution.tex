@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3762383_cmm_2026_individual_round
+% Stable identity: aops-topic-3762383-q10
+Let the lowest vertex be at height $h$ and let the three edges from it be vectors $\mathbf v_1,\mathbf v_2,\mathbf v_3$, mutually perpendicular of length $s$. With $u_i\ge0$ the vertical components, the vertex heights are $h+\sum_{i\in I}u_i$ over subsets $I\subseteq\{1,2,3\}$. Since the vectors $\dfrac{\mathbf v_i}{s}$ form an orthonormal basis, the unit vertical vector satisfies $\sum\left(\dfrac{u_i}{s}\right)^2=1$, i.e.\ $u_1^2+u_2^2+u_3^2=s^2$.
+
+The heights are $1,\dots,8$, so $h=1$ and the eight subset sums of $u_1,u_2,u_3$ are $0,1,\dots,7$. The smallest nonzero ones are two of the $u_i$: $1$ and $2$; then $3=1+2$, so the third is $4$. Hence $s^2=1+4+16=21$ and $s=\boxed{\sqrt{21}}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.45*y, z+0.3*y);}
+draw((-0.6,-0.5)--(2.2,-0.5),gray+linewidth(1));
+draw(pr(0,0,0)--pr(1,0,0)--pr(1,0,1)--pr(0,0,1)--cycle);
+draw(pr(1,0,0)--pr(1,1,0)--pr(1,1,1)--pr(1,0,1)); draw(pr(0,0,1)--pr(0,1,1)--pr(1,1,1));
+draw(pr(0,0,0)--pr(0,1,0)--pr(0,1,1),dashed); draw(pr(0,1,0)--pr(1,1,0),dashed);
+label("$h$",pr(0,0,0),SW); label("$h+u_1$",pr(1,0,0),SE); label("$h+u_3$",pr(0,0,1),W);
+label("$h+u_1+u_2+u_3$",pr(1,1,1),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

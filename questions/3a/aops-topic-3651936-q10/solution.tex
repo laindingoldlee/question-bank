@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3651936_2025_smmt_guts_rounds_p10p18__summer_mission_math_tournament
+% Stable identity: aops-topic-3651936-q10
+For a circular arc on a chord of length $2\ell$ with radius $\rho$, the height (sagitta) is $\rho-\sqrt{\rho^2-\ell^2}$, which decreases as $\rho$ grows, so the radius is determined by the height.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(12,0),M=(6,0);
+draw(arc((3,-3*sqrt(3)),6,60,120),blue+linewidth(0.9));
+draw(arc((9,-3*sqrt(3)),6,60,120),blue+linewidth(0.9));
+draw(arc((6,6),6*sqrt(2),225,315),red+linewidth(0.9));
+draw(A--B,dashed);
+dot(A);dot(B);dot(M);
+label("$A$",A,W);label("$B$",B,E);label("$M$",M,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Small arcs.} Chord $6$ ($\ell=3$) and height $6-3\sqrt3=6-\sqrt{36-9}$ give $\rho=6$; the chord equals the radius, so the central angle is $60^\circ$. Each segment has area
+\[\dfrac{6^2}{2}\left(\dfrac{\pi}{3}-\sin60^\circ\right)=6\pi-9\sqrt3 .\]
+\textbf{Large arc.} Chord $12$ ($\ell=6$) and height $6\sqrt2-6=6\sqrt2-\sqrt{72-36}$ give $\rho=6\sqrt2$, central angle $90^\circ$, and segment area
+\[\dfrac{72}{2}\left(\dfrac{\pi}{2}-1\right)=18\pi-36 .\]
+The region consists of the large segment on one side of $AB$ and the two small segments on the other, so its area is
+\[18\pi-36+2(6\pi-9\sqrt3)=30\pi-36-18\sqrt3,\]
+and $a+b+c+d=30+36+18+3=\boxed{87}$.

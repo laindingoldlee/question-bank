@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3585356_tricky_angle_chasing_hhmo_2025_1
+% Stable identity: aops-topic-3585356-q01
+We have $\angle C=40^\circ$ and $\angle A=100^\circ$. Since $\angle ADC=120^\circ$, $\angle DAC=180^\circ-120^\circ-40^\circ=20^\circ$, so $\angle BAD=80^\circ$ and $\angle ADB=60^\circ$. The bisector gives $\angle ACE=\angle ECB=20^\circ$, and in triangle $AEC$, $\angle AEC=180^\circ-100^\circ-20^\circ=60^\circ$.
+
+Let $F=AD\cap CE$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real d=pi/180;
+pair B=(0,0), C=(6,0), A=(3,3*tan(40*d));
+real tE=tan(20*d); real xE=6*tE/(tan(40*d)+tE); pair Ep=(xE,xE*tan(40*d));
+pair D=(3+3*tan(40*d)/tan(60*d),0);
+pair F=extension(A,D,C,Ep);
+draw(A--B--C--cycle);
+draw(A--D,blue); draw(C--Ep,red); draw(Ep--D,heavygreen+linewidth(0.9)); draw(B--F,gray+dashed);
+dot(F);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,NW); label("$F$",F,dir(80));
+label("$20^\circ$",C+1.2*dir(171),red+fontsize(8pt));
+ label("$10^\circ$",B+1.7*dir(3.3),gray+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{$B,E,F,D$ are concyclic.} $\angle BEF=180^\circ-\angle AEC=120^\circ$ and $\angle BDF=\angle BDA=60^\circ$; these opposite angles of quadrilateral $BEFD$ add to $180^\circ$. Hence $\angle DEC=\angle DEF=\angle DBF$ (angles on the same arc $DF$).
+
+\emph{Finding $\angle DBF$.} The cevians $AD$, $CE$, $BF$ concur at $F$. Let $\angle FBC=x$, so $\angle ABF=40^\circ-x$. Trigonometric Ceva gives
+\[\dfrac{\sin\angle BAD}{\sin\angle DAC}\cdot\dfrac{\sin\angle ACE}{\sin\angle ECB}\cdot\dfrac{\sin\angle CBF}{\sin\angle FBA}=1
+\iff\dfrac{\sin x}{\sin(40^\circ-x)}=\dfrac{\sin20^\circ}{\sin80^\circ}.\]
+The left side increases with $x$, so there is one solution, and $x=10^\circ$ works: $\dfrac{\sin10^\circ}{\sin30^\circ}=2\sin10^\circ$ and $\dfrac{\sin20^\circ}{\sin80^\circ}=\dfrac{2\sin10^\circ\cos10^\circ}{\cos10^\circ}=2\sin10^\circ$.
+
+Therefore $\angle DEC=\angle DBF=\boxed{10^\circ}$.

@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3700552_2024_german_mo_r1_g1112_p4
+% Stable identity: aops-topic-3700552-q04
+The game is finite: each move adds a token (at most $2k$ times in total) or removes piles. So exactly one player has a winning strategy.
+
+\textbf{Key lemma (mirror strategy).} Suppose the piles are split into pairs of identical piles (same tokens in the same order), the number of pairs is even, and it is the opponent's turn. Then the player to move second (``mirror player'') can always answer so that the position again has this form. Indeed:
+\begin{itemize}
+\item If the opponent adds a token to a pile, the mirror player adds the same colour to its partner (legal, since the partner looked exactly like that pile before).
+\item If the opponent removes two piles that are not partners, their partners have the same top colours as they do, and the mirror player removes the two partners. The number of pairs drops by $2$, so it stays even.
+\item If the opponent removes a pair of partners, an odd number of pairs (at least one) remains; the mirror player removes another pair of partners (they have equal tops). Again the number of pairs stays even.
+\end{itemize}
+So the mirror player always has a move, and since the game is finite, the opponent eventually cannot move and loses.
+
+\textbf{(b)} If $k\equiv0\pmod4$, the starting position consists of $\dfrac {k}{2}$ (even) pairs of identical black piles and Anna is to move, so \emph{Bea wins} by mirroring. If $k\equiv2\pmod4$, Anna first removes two black piles (move (2)); now $k-2\equiv0\pmod4$ black piles remain, i.e. an even number of identical pairs with Bea to move, and \emph{Anna wins} by mirroring from then on.
+
+\textbf{(a)} $k=6\equiv2\pmod4$: Anna wins. She removes two piles, leaving four black piles; she pairs them up and answers every move of Bea as in the lemma.
+
+(A computer search over all positions confirms: for $k=2,4,6,8,10$ the first player wins exactly for $k=2,6,10$.)

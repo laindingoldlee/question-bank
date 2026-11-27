@@ -1,0 +1,44 @@
+% Source: https://artofproblemsolving.com/community/c3h3818065_volume_of_polyhedron
+% Stable identity: aops-topic-3818065-q01
+Suppose a convex polyhedron has $F=12$ faces and $E=18$ edges. By Euler's formula $V-E+F=2$, it has $V=2+18-12=8$ vertices.
+
+\textbf{Faces.} If every face is an $m$-gon, counting edge--face incidences gives $mF=2E$, so $12m=36$ and $m=3$: all faces are triangles.
+
+\textbf{Vertices.} If every vertex lies on $k$ edges, counting edge--vertex incidences gives $kV=2E$, so $8k=36$ and $k=\dfrac{9}{2}$, which is not an integer. This is a contradiction, so no polyhedron with $12$ faces and $18$ edges has the same number of edges at every vertex; in particular none is regular. (The five Platonic solids have $(V,E,F)=(4,6,4),(8,12,6),(6,12,8),(20,30,12),(12,30,20)$; the one with $12$ faces, the dodecahedron, has $30$ edges.)
+
+\textbf{Polyhedra with $12$ faces and $18$ edges do exist}, but they are not regular. Gluing a low triangular pyramid onto each face of a regular tetrahedron gives the triakis tetrahedron: $12$ congruent isosceles triangular faces, $18$ edges, and $8$ vertices, four of degree $6$ and four of degree $3$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw((0.123,0.222)--(-1.409,-0.941),blue);
+draw((0.123,0.222)--(1.409,-0.825),blue);
+draw((0.123,0.222)--(-0.123,1.544),blue);
+draw((0.123,0.222)--(0.067,-0.834),blue);
+draw((0.123,0.222)--(-0.761,0.446),blue);
+draw((0.123,0.222)--(0.761,0.508),blue);
+draw((-1.409,-0.941)--(1.409,-0.825),blue);
+draw((-1.409,-0.941)--(-0.123,1.544),gray+dashed);
+draw((-1.409,-0.941)--(0.067,-0.834),blue);
+draw((-1.409,-0.941)--(-0.761,0.446),blue);
+draw((-1.409,-0.941)--(-0.067,-0.120),gray+dashed);
+draw((1.409,-0.825)--(-0.123,1.544),gray+dashed);
+draw((1.409,-0.825)--(0.067,-0.834),blue);
+draw((1.409,-0.825)--(0.761,0.508),blue);
+draw((1.409,-0.825)--(-0.067,-0.120),gray+dashed);
+draw((-0.123,1.544)--(-0.761,0.446),blue);
+draw((-0.123,1.544)--(0.761,0.508),blue);
+draw((-0.123,1.544)--(-0.067,-0.120),gray+dashed);
+dot((0.123,0.222),red);
+dot((-1.409,-0.941),red);
+dot((1.409,-0.825),red);
+dot((-0.123,1.544),red);
+dot((0.067,-0.834),heavygreen);
+dot((-0.761,0.446),heavygreen);
+dot((0.761,0.508),heavygreen);
+dot((-0.067,-0.120),heavygreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+There is also a convex polyhedron with $12$ equilateral faces of edge $10$ (the snub disphenoid), but it has four vertices of degree $4$ and four of degree $5$, so it is not regular either. Hence "the volume of the regular polyhedron with $18$ edges and $12$ faces" is not defined.

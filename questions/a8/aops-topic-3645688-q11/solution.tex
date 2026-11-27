@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3645688_2024_gim_team_round_girls_in_math_at_yale
+% Stable identity: aops-topic-3645688-q11
+Put $w=x^3$ and note $-\dfrac{\sqrt2}{2}+\dfrac{\sqrt2}{2}i=e^{\dfrac{3\pi i}{4}}$. Multiplying by $-i$: $w^2+\dfrac{37}{64}e^{\dfrac{\pi i}{4}}w-\dfrac{27}{64}i=0$. Substituting $w=e^{\dfrac{\pi i}{4}}u$ and dividing by $e^{\dfrac{\pi i}{2}}=i$:
+\[u^2+\dfrac{37}{64}u-\dfrac{27}{64}=0,\qquad(64u-27)(u+1)=0 .\]
+So $w=\dfrac{27}{64}e^{\dfrac{\pi i}{4}}$ or $w=-e^{\dfrac{\pi i}{4}}=e^{\dfrac{5\pi i}{4}}$. The cube roots are: modulus $\dfrac{3}{4}$ at arguments $15^\circ,135^\circ,255^\circ$, and modulus $1$ at $75^\circ,195^\circ,315^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] Z; real[] rr={0.75,1,0.75,1,0.75,1}; real[] ang={15,75,135,195,255,315};
+for(int k=0;k<6;++k) Z.push(rr[k]*dir(ang[k]));
+fill(Z[0]--Z[1]--Z[2]--Z[3]--Z[4]--Z[5]--cycle,rgb(0.85,0.9,1));
+draw(Z[0]--Z[1]--Z[2]--Z[3]--Z[4]--Z[5]--cycle,linewidth(1));
+draw(circle((0,0),1),gray+dashed); draw(circle((0,0),0.75),gray+dashed);
+draw((-1.2,0)--(1.25,0),gray,Arrow); draw((0,-1.2)--(0,1.25),gray,Arrow);
+for(int k=0;k<6;++k){dot(Z[k]); draw((0,0)--Z[k],gray);}
+label("$15^\circ$",0.75*dir(15),E,fontsize(8pt)); label("$75^\circ$",dir(75),N,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In angular order the moduli alternate $\dfrac{3}{4},1,\dfrac{3}{4},1,\ldots$ with consecutive roots $60^\circ$ apart, so the hexagon is the union of $6$ triangles from the origin, each of area $\dfrac{1}{2}\cdot\dfrac{3}{4}\cdot1\cdot\sin60^\circ=\dfrac{3\sqrt3}{16}$. The area is $\dfrac{18\sqrt3}{16}=\dfrac{9\sqrt3}{8}$, and $a+b+c=9+3+8=\boxed{20}$.

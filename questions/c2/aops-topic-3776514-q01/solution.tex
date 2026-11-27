@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c3h3776514_difficult_graphing_problem
+% Stable identity: aops-topic-3776514-q01
+The graph of $x=w+|y|$ is a "$<$"-shaped curve opening to the right: its vertex is $(w,0)$ and its arms are the rays $x-y=w$ ($y\ge0$) and $x+y=w$ ($y\le0$), of slopes $\pm1$. The circle has radius $\sqrt{50}\approx7.07$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real s=sqrt(50);
+draw((-11,0)--(9,0),Arrow(TeXHead)); draw((0,-9)--(0,9),Arrow(TeXHead));
+label("$x$",(9,0),E); label("$y$",(0,9),E);
+draw(circle((0,0),s),black+linewidth(1));
+real w1=3; draw((w1+8,8)--(w1,0)--(w1+8,-8),blue+linewidth(0.9));
+real w2=-8.5; draw((w2+8.5,8.5)--(w2,0)--(w2+8.5,-8.5),red+linewidth(0.9));
+real w3=-10; draw((w3+8,8)--(w3,0)--(w3+8,-8),deepgreen+dashed);
+dot((-5,5),deepgreen); dot((-5,-5),deepgreen);
+label("$w=3$",(w1+8,8),E,blue); label("$w=-8.5$",(0,8.5),NW,red); label("$w=-10$",(w3,0),W,deepgreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item $-\sqrt{50}<w<\sqrt{50}$: the vertex is inside the circle, and each arm leaves the circle exactly once: $2$ points.
+\item $w=\sqrt{50}$: only the vertex, $1$ point; $w>\sqrt{50}$: no points.
+\item $w=-\sqrt{50}$: the vertex is on the circle and both arms cross it again: $3$ points.
+\item The arm $x-y=w$ is tangent to the circle when its distance $\dfrac{|w|}{\sqrt2}$ from the origin equals $\sqrt{50}$, i.e. $w=-10$; the tangency point $(-5,5)$ does lie on the arm. So for $-10<w<-\sqrt{50}$ each arm meets the circle twice ($4$ points), for $w=-10$ there are $2$ tangency points, and for $w<-10$ there are none.
+\end{itemize}
+So there are exactly two intersection points for $w\in(-\sqrt{50},\sqrt{50})$ and for the single value $w=-10$, which has probability $0$. The probability is
+\[\dfrac{2\sqrt{50}}{40}=\dfrac{\sqrt2}{4}\approx\boxed{0.35}.\]

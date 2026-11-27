@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c3h3589518_geometry_exercises
+% Stable identity: aops-topic-3589518-q14
+Let the arms $CB$ and $CA$ meet the boundary of the square at $P$ and $Q$, and extend both arms backwards through $C$ (dashed).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0);
+path sq=box((-1,-1),(1,1));
+real t=22;
+pair P1=(1,Tan(t)), P2=(-Tan(t),1);
+fill(C--P1--(1,1)--P2--cycle,lightgray);
+draw(sq,linewidth(0.8));
+draw(C--1.9*dir(t),linewidth(0.8)); draw(C--1.9*dir(t+90),linewidth(0.8));
+draw(C--(-1,-Tan(t)),dashed); draw(C--(Tan(t),-1),dashed);
+pair A=1.9*dir(t+90), B=1.9*dir(t);
+dot(C); label("$C$",C,SW); label("$A$",A,NW); label("$B$",B,NE);
+label("$P$",P1,E); label("$Q$",P2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The four rays from $C$ are obtained from one another by rotations of $90^\circ$ about $C$, and the rotation by $90^\circ$ about the centre maps the square onto itself. So the four lines cut the square into four congruent pieces, one of which is the shaded region. Its area is therefore a quarter of the square's area, whatever the position of the angle:
+\[\dfrac{1}{4}\cdot1^2=\boxed{\dfrac{1}{4}}\ \text{cm}^2 .\]

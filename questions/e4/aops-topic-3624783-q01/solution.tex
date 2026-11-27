@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3624783_summer_mission_math_tournament_warrior_round_p8
+% Stable identity: aops-topic-3624783-q01
+Let $R(P)$ be the largest distance from $P$ to a point of the tetrahedron; since distance from $P$ is a convex function, it is attained at a vertex. Every rotated copy stays within distance $R(P)$ of $P$, and the segment from $P$ to the farthest vertex lies in the tetrahedron, so rotating it reaches every point at distance at most $R(P)$. Hence the swept region is the ball of radius $R(P)$ and $V=\dfrac{4}{3}\pi R(P)^3$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(2.2,-0.5), C=(3.0,0.4), D=(1.5,2.4);
+pair O=(A+B+C+D)/4;
+draw(A--B--D--cycle,linewidth(0.9)); draw(B--C--D,linewidth(0.9)); draw(A--C,dashed);
+draw(O--A,blue+dashed); draw(O--B,blue+dashed); draw(O--C,blue+dashed); draw(O--D,blue+dashed);
+draw(A--D,red+linewidth(1.2));
+dot(O,blue); dot(A,red);
+label("$O$",O,dir(235)); label("$P=A$",A,W); label("$B$",B,S); label("$C$",C,E); label("$D$",D,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+
+\textbf{Largest $V$.} Any two points of the tetrahedron are at distance at most $1$ (its diameter is an edge), so $R(P)\le1$, with equality when $P$ is a vertex (red).
+
+\textbf{Smallest $V$.} Let $O$ be the centre and $\rho=\dfrac{\sqrt6}{4}$ the circumradius. For any $P$, with vertices $V_1,\dots,V_4$,
+\[\sum_{i=1}^4|PV_i|^2=4|PO|^2+\sum_{i=1}^4|OV_i|^2\ge4\rho^2,\]
+because $\sum(V_i-O)=0$. So some $|PV_i|\ge\rho$, i.e. $R(P)\ge\rho$, with equality at $P=O$ (blue).
+
+The ratio is
+\[\left(\dfrac{1}{\rho}\right)^3=\left(\dfrac{4}{\sqrt6}\right)^3=\dfrac{64}{6\sqrt6}=\dfrac{16\sqrt6}{9},\]
+so $a+b+c=16+6+9=\boxed{31}$.

@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3706055_fill_a_regukar_polygon_with_regular_polygons_2023_spain_oma_andalusia_p4
+% Stable identity: aops-topic-3706055-q01
+Answer: $\boxed{n=3,4,6,12}$.
+
+\textbf{Constructions.} A triangle splits into $4$ equilateral triangles, a square into $4$ squares, a hexagon into $6$ equilateral triangles. A regular dodecagon of side $1$ is a regular hexagon of side $1$ surrounded by $6$ unit squares on its sides and $6$ equilateral triangles in the gaps:
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] h; for(int i=0;i<6;++i) h.push(dir(60i+30));
+fill(h[0]--h[1]--h[2]--h[3]--h[4]--h[5]--cycle,rgb(0.85,0.9,1));
+for(int i=0;i<6;++i){ pair p=h[i],q=h[(i+1)%6]; pair n=unit((p+q)/2);
+  pair r=h[(i+2)%6]; pair n2=unit((q+r)/2);
+  filldraw(p--q--q+n--p+n--cycle,rgb(1,0.92,0.75),black);
+  filldraw(q--q+n--q+n2--cycle,rgb(0.85,1,0.85),black);}
+draw(h[0]--h[1]--h[2]--h[3]--h[4]--h[5]--cycle,black);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Angles.} Interior angles of regular polygons are $180^\circ-\dfrac{360^\circ}{k}\ge60^\circ$. At a point on the boundary of a tile that is not a vertex of it, the tile fills $180^\circ$.
+
+\textbf{Corners.} At a corner $V$ of the $n$-gon (angle $180^\circ-\dfrac{360^\circ}{n}<180^\circ$) every tile there has a vertex at $V$, and since $3\cdot60^\circ\ge180^\circ$ there are one or two tiles.
+
+\emph{One tile} $T$: it has the same angle, so $T$ is a smaller regular $n$-gon with a side along the side $VV'$ of the big polygon. (If $T$'s side equalled $VV'$, $T$ would be the whole polygon.) Its next vertex $U$ lies inside side $VV'$; at $U$ the remaining angle $180^\circ-\left(180^\circ-\dfrac{360^\circ}{n}\right)=\dfrac{360^\circ}{n}$ must be filled by tile angles, each at least $60^\circ$. So $\dfrac{360^\circ}{n}\in\{60^\circ,90^\circ,120^\circ\}$ (a sum of angles from $\{60,90,108,120,\ldots\}$ below $180$), i.e. $n\in\{6,4,3\}$; $n=5$ (needing $72^\circ$) is impossible.
+
+\emph{Two tiles}, a $k_1$-gon and a $k_2$-gon: $360^\circ-\dfrac{360^\circ}{k_1}-\dfrac{360^\circ}{k_2}=180^\circ-\dfrac{360^\circ}{n}$, i.e. $\dfrac{1}{k_1}+\dfrac{1}{k_2}=\dfrac{1}{2}+\dfrac{1}{n}>\dfrac{1}{2}$. With $3\le k_1\le k_2$ this forces $k_1=3$ and $\dfrac{1}{k_2}=\dfrac{1}{6}+\dfrac{1}{n}$, so $n=\dfrac{6k_2}{6-k_2}$ with $k_2\in\{3,4,5\}$: $n=6,12,30$.
+
+So $n\in\{3,4,6,12,30\}$, and it remains to exclude $n=30$.
+
+\textbf{$n=30$.} Every corner (angle $168^\circ$) is covered by an equilateral triangle and a regular pentagon ($60^\circ+108^\circ$), each with a side along one of the two big sides at that corner. Let the side length be $L$. The pentagon's vertex $U$ along its big side cannot be inside that side, because there the remaining angle $180^\circ-108^\circ=72^\circ$ cannot be filled. So the pentagon's side is the whole big side: each pentagon covers a big side $V_1V_2$ together with both corners. As each corner has exactly one pentagon, the big sides alternate between \emph{pentagon sides} and sides covered at both ends by triangles.
+
+Take a big side $V_2V_3$ of the second kind, with pentagon $P$ on $V_1V_2$ and pentagon $P'$ on $V_3V_4$. At $V_2$ the side $V_2Z$ of $P$ makes the angle $168^\circ-108^\circ=60^\circ$ with $V_2V_3$, and similarly the side $V_3Z'$ of $P'$ makes $60^\circ$ with $V_3V_2$. These two rays meet at the apex of the equilateral triangle on $V_2V_3$, at distance $L$ from $V_2$ and $V_3$; since $V_2Z=V_3Z'=L$, both $Z$ and $Z'$ are this apex. So the vertex $Z=Z'$, interior to the big polygon, is a vertex of both pentagons, and the region $V_2V_3Z$ (angle $60^\circ$ at $Z$) is filled by other tiles. Around $Z$ the angle left over is
+\[360^\circ-108^\circ-108^\circ-60^\circ=84^\circ,\]
+which would have to be filled by tiles with angles at least $60^\circ$; but $84^\circ$ is not an interior angle of a regular polygon ($180-\dfrac{360}{k}=84$ gives $k=3.75$) and is less than $2\cdot60^\circ$. Contradiction. Hence $n=30$ is impossible, and the answer is $n=3,4,6,12$.

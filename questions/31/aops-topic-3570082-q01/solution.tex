@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3570082_trapezium_problem_very_nice
+% Stable identity: aops-topic-3570082-q01
+Write $[\cdot]$ for area, $x=\dfrac{CE}{CB}$ and $y=\dfrac{AF}{AD}$, and let $P=[ABC]$, $Q=[ACD]$. Since $AB\parallel CD$, also $[ABD]=P$ and $[BCD]=Q$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(4.6,3),D=(1.2,3);
+pair Ep=B+0.42*(C-B);
+pair F=extension(A,D,C,C+(Ep-A));
+draw(A--B--C--D--cycle);
+draw(A--Ep,blue);draw(F--C,blue);draw(D--Ep,red);draw(F--B,red);
+dot(Ep);dot(F);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,E);label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Areas involving $E$ and $F$.} As $E$ moves from $C$ to $B$, the area $[ADE]$ changes linearly from $[ADC]=Q$ to $[ADB]=P$, so $[ADE]=(1-x)Q+xP=:R$. Then
+\[[ACE]=x\,[ACB]=xP,\qquad [AFE]=y\,[ADE]=yR,\]
+\[[DBE]=(1-x)\,[DBC]=(1-x)Q,\qquad [DFE]=(1-y)\,[DAE]=(1-y)R .\]
+\textbf{Parallel conditions.} $F$ and $C$ lie on the same side of line $AE$, so $FC\parallel AE$ iff $F$ and $C$ are equally far from $AE$, iff $[AFE]=[ACE]$, i.e. $yR=xP$. Likewise $F$ and $B$ lie on the same side of line $DE$, so $FB\parallel DE$ iff $[DFE]=[DBE]$, i.e. $(1-y)R=(1-x)Q$.
+
+Adding the two equations gives the identity $R=xP+(1-x)Q$, which is true. Hence each equation holds iff the other does: from $AE\parallel FC$, i.e. $yR=xP$, we get $(1-y)R=R-xP=(1-x)Q$, so $DE\parallel FB$. $\blacksquare$

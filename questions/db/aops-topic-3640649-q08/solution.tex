@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3640649_5th_cabri_clubs_1997_round_2_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640649-q08
+Use position vectors. For the quadrilateral $ABCD$ the midpoints of the diagonals are $\dfrac{A+C}{2}$ and $\dfrac{B+D}{2}$, so its centroid is
+\[G=\dfrac{1}{2}\left(\dfrac{A+C}{2}+\dfrac{B+D}{2}\right)=\dfrac{A+B+C+D}{4}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,-0.5),C=(6,3),D=(1.2,3.6);
+pair P=(A+B)/2,Q=(B+C)/2,R=(C+D)/2,T=(D+A)/2,G=(A+B+C+D)/4;
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(P--Q--R--T--cycle,blue); draw(A--C,gray+dashed); draw(B--D,gray+dashed);
+draw(P--R,blue+dashed); draw(Q--T,blue+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(P);dot(Q);dot(R);dot(T);dot(G,red);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$P$",P,S);label("$Q$",Q,E);label("$R$",R,N);label("$T$",T,W);label("$G$",G,SE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The midpoint quadrilateral has vertices $P=\dfrac{A+B}{2}$, $Q=\dfrac{B+C}{2}$, $R=\dfrac{C+D}{2}$, $T=\dfrac{D+A}{2}$. Its diagonals $PR$ and $QT$ have midpoints
+\[\dfrac{P+R}{2}=\dfrac{A+B+C+D}{4},\qquad \dfrac{Q+T}{2}=\dfrac{A+B+C+D}{4},\]
+which coincide (the midpoint quadrilateral is a parallelogram). So its centroid is also $\dfrac{A+B+C+D}{4}=G$.

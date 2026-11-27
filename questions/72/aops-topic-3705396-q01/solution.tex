@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3705396_abrr_in_right_isosceles_triangle_1999_spain_local_p5
+% Stable identity: aops-topic-3705396-q01
+Let the legs be $CA=CB=a$ with the right angle at $C$; the hypotenuse is $AB=a\sqrt2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real a=3; pair C=(0,0),A=(0,a),B=(a,0); real r=a*(2-sqrt(2))/2; pair I=(r,r),O=(A+B)/2;
+draw(A--B--C--cycle,linewidth(1)); draw(circle(I,r),blue); draw(circle(O,abs(A-O)),deepgreen);
+draw(C+(0.2,0)--C+(0.2,0.2)--C+(0,0.2)); dot(I); dot(O);
+label("$C$",C,SW); label("$A$",A,NW); label("$B$",B,SE); label("$I$",I,NE); label("$O$",O,NE);
+draw(I--(r,0),blue+dashed); label("$r$",(r,r/2),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Circumradius.} The hypotenuse subtends a right angle at $C$, so it is a diameter of the circumcircle (Thales): $R=\dfrac{a\sqrt2}{2}$.
+
+\textbf{Inradius.} The tangent lengths from $C$ to the incircle are both $r$ (the incentre $I$ and the two touch points on the legs form a square with $C$). The tangent lengths from $A$ and $B$ are then $a-r$ each, and together they make up the hypotenuse: $2(a-r)=a\sqrt2$, so $r=\dfrac{a(2-\sqrt2)}{2}$.
+
+Therefore
+\[r+R=\dfrac{a(2-\sqrt2)}{2}+\dfrac{a\sqrt2}{2}=a .\qquad\blacksquare\]

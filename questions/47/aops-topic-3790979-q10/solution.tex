@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c3h3790979_2020_test_round_of_ity_zhautykov_olympiad_8_grade
+% Stable identity: aops-topic-3790979-q10
+Let the side be $s$. Each perpendicular is a height onto the base $AP=4$:
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real s=sqrt(12); pair A=(0,0),B=(s,0),C=(s,s),D=(0,s),P=(s,2);
+pair f(pair Q){return dot(Q,unit(P))*unit(P);}
+fill(A--P--D--cycle,paleblue); draw(A--B--C--D--cycle,linewidth(1)); draw(A--(1.25*P),blue);
+draw(B--f(B),red); draw(C--f(C),red); draw(D--f(D),red);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,E);
+label("$B_1$",f(B),NW); label("$C_1$",f(C),SE); label("$D_1$",f(D),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[[ABP]=2\,BB_1,\qquad[APC]=2\,CC_1,\qquad[APD]=2\,DD_1 .\]
+Triangles $ABP$ and $APC$ together form triangle $ABC$ of area $\dfrac{s^2}{2}$, and $[APD]=\dfrac{s^2}{2}$ (base $AD$, height $s$). So $2(BB_1+CC_1+DD_1)=s^2$, i.e. $s^2=12$, and $[APD]=\dfrac{s^2}{2}=\boxed{6}$. (This is consistent: $s=2\sqrt3\le AP=4\le s\sqrt2$.)

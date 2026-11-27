@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3762403_wire_frame_fitted_around_sphere
+% Stable identity: aops-topic-3762403-q01
+Put $D$ at the origin and $A=(3,0,0)$, $B=(0,3,0)$, $C=(0,0,3)$. The arc joining $A$ and $B$ lies on the circle $\Gamma_{AB}$ with centre $(3,3,0)$ and radius $3$ in the plane $z=0$; similarly $\Gamma_{AC}$ has centre $(3,0,3)$ in the plane $y=0$, and $\Gamma_{BC}$ has centre $(0,3,3)$ in the plane $x=0$.
+
+\emph{Claim: the centre of the sphere is $Q=(3,3,3)$.} A sphere containing a whole arc of a circle contains the whole circle (a sphere meets a plane in a circle, and two circles in a plane sharing an arc coincide). The centre of a sphere containing a circle lies on the line through the circle's centre perpendicular to its plane. For $\Gamma_{AB}$ this is the line $x=3$, $y=3$; for $\Gamma_{AC}$ it is $x=3$, $z=3$; for $\Gamma_{BC}$ it is $y=3$, $z=3$. These lines meet only at $Q=(3,3,3)$, so the centre is $Q$, which is equidistant from the three arcs by symmetry.
+
+\emph{Radius.} The sphere passes through $A$, so its radius is $QA=\sqrt{0^2+3^2+3^2}=\boxed{3\sqrt2}$ cm. Every point of $\Gamma_{AB}$ is at distance $\sqrt{3^2+3^2}=3\sqrt2$ from $Q$ (radius $3$ in the plane $z=0$, plus height $3$), so the arcs do lie on this sphere. The straight segments touch it only at their ends: a point $(t,0,0)$ of $DA$ is at distance $\sqrt{(t-3)^2+18}\ge3\sqrt2$ from $Q$, with equality only at $A$. So the frame sits on the sphere like a three-legged cap, with $D$ outside it.
+
+(If the arcs were instead centred at $D$, they would lie on the sphere of radius $3$ centred at $D$, with the segments as radii inside that sphere; then the frame could not rest against a solid sphere.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair pr(triple p){return (p.y-0.55*p.x, p.z-0.35*p.x);}
+triple Dt=(0,0,0), At=(3,0,0), Bt=(0,3,0), Ct=(0,0,3), Qt=(3,3,3);
+path arcp(triple c, triple u, triple v){ // quarter circle c+3(u cos t + v sin t)... bowing towards D
+  guide g; for(int i=0;i<=40;++i){ real t=pi/2*i/40; g=g..pr(c-3*cos(t)*u-3*sin(t)*v);} return g;}
+draw(circle(pr(Qt),3*sqrt(2)),gray+dashed);
+draw(pr(Dt)--pr(At),black+linewidth(0.9)); draw(pr(Dt)--pr(Bt),black+linewidth(0.9)); draw(pr(Dt)--pr(Ct),black+linewidth(0.9));
+draw(arcp((3,3,0),(1,0,0),(0,1,0)),blue+linewidth(0.9));
+draw(arcp((3,0,3),(1,0,0),(0,0,1)),blue+linewidth(0.9));
+draw(arcp((0,3,3),(0,1,0),(0,0,1)),blue+linewidth(0.9));
+draw(pr(Qt)--pr(At),red+dashed);
+dot(pr(Dt)); dot(pr(At)); dot(pr(Bt)); dot(pr(Ct)); dot(pr(Qt),red);
+label("$D$",pr(Dt),SW); label("$A$",pr(At),SW); label("$B$",pr(Bt),E); label("$C$",pr(Ct),N);
+label("$Q$",pr(Qt),NE,red); label("$3\sqrt2$",(pr(Qt)+pr(At))/2,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

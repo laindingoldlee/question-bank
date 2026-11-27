@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3800229_equilateral_triangles_in_triangular_grid_onmaps_2015_p1
+% Stable identity: aops-topic-3800229-q01
+Use the grid lines as coordinates. A triangle with sides on grid lines has sides parallel to the big triangle's sides, so it either points up (like the big triangle) or down. Below, in a grid of $4$ stories, an upward triangle of side $2$ and a downward triangle of side $1$ are shaded.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real h=sqrt(3)/2; int n=4;
+for(int k=0;k<=n;++k){ draw((k/2,k*h)--(n-k/2,k*h)); draw((k,0)--(k+(n-k)/2,(n-k)*h)); draw((n-k,0)--((n-k)/2,(n-k)*h)); }
+filldraw((1,0)--(3,0)--(2,2h)--cycle,paleblue+opacity(0.6),blue+linewidth(1));
+filldraw((2,2h)--(1.5,3h)--(2.5,3h)--cycle,pink+opacity(0.7),red+linewidth(1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Upward triangles of side $s$.} Such a triangle is determined by its top vertex, which can be any grid point in the top $n-s+1$ rows of points, that is, $1+2+\dots+(n-s+1)=\dbinom{n-s+2}2$ positions. For $n=10$:
+\[\sum_{s=1}^{10}\dbinom{12-s}2=\dbinom22+\dbinom32+\dots+\dbinom{11}2=\dbinom{12}3=220 .\]
+\textbf{Downward triangles of side $s$.} Such a triangle together with three upward triangles of side $s$ forms an upward triangle of side $2s$, whose position determines it; so there are $\dbinom{n-2s+2}2$ of them, for $s\le\dfrac {n}{2}$. For $n=10$:
+\[\dbinom{10}2+\dbinom82+\dbinom62+\dbinom42+\dbinom22=45+28+15+6+1=95 .\]
+The total is $220+95=\boxed{315}$. (For the $4$-story grid of the original figure the same count gives $20+7=27$.)

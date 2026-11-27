@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3565667_angle_formed_by_points_on_the_sides_of_a_triangle
+% Stable identity: aops-topic-3565667-q01
+The sides are $BC=35$, $CA=21$, $AB=28$, and $21^2+28^2=441+784=1225=35^2$, so $\angle A=90^\circ$. Place $A=(0,0)$, $B=(28,0)$, $C=(0,21)$. Then $F=(6,0)$, $E=(0,8)$, and
+\[D=B+\dfrac{20}{35}(C-B)=(28,0)+\dfrac{4}{7}(-28,21)=(12,12).\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(28,0),C=(0,21),D=(12,12),Ep=(0,8),F=(6,0);
+draw(A--B--C--cycle);draw(Ep--D--F,blue);
+draw((0,0)--(1.4,0)--(1.4,1.4)--(0,1.4));
+draw(arc(D,2.5,degrees(F-D),degrees(Ep-D)),red);
+dot(D);dot(Ep);dot(F);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$D$",D,NE);label("$E$",Ep,W);label("$F$",F,S);
+label("$45^\circ$",D+3.2*dir(225),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $\overrightarrow{DE}=(-12,-4)$ and $\overrightarrow{DF}=(-6,-12)$, with
+\[\cos\angle EDF=\dfrac{72+48}{\sqrt{160}\,\sqrt{180}}=\dfrac{120}{\sqrt{28800}}=\dfrac{120}{120\sqrt2}=\dfrac{1}{\sqrt2}.\]
+Hence $\angle EDF=\boxed{45^\circ}$.

@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3554779_2024_pumac_team_round_question_14_inquiry
+% Stable identity: aops-topic-3554779-q01
+Write numbers in base $17$. By Lucas' theorem, if $a=\overline{a_2a_1a_0}_{17}$ and $c=\overline{c_2c_1c_0}_{17}$ then
+\[\dbinom ac\equiv\dbinom{a_2}{c_2}\dbinom{a_1}{c_1}\dbinom{a_0}{c_0}\pmod{17},\]
+so $17\nmid\dbinom ac$ exactly when $c$ is digitwise at most $a$ ($c_k\le a_k$ for all $k$); call this $c\preceq a$. If $c\preceq a$ and $c\ne a$ then $c<a$. Hence the condition (for every pair $a_j<a_i$, $a_j\not\preceq a_i$) says exactly that the chosen numbers are pairwise incomparable under $\preceq$: an antichain.
+
+Since $2023=7\cdot17^2=\overline{700}_{17}$, the numbers $0,1,\ldots,2023$ are the $7\cdot17\cdot17$ numbers with digits $(h,t,u)\in[0,6]\times[0,16]\times[0,16]$, together with $2023=(7,0,0)$.
+
+Upper bound. The box $[0,6]\times[0,16]\times[0,16]$ with the digitwise order is a product of chains, and by the de Bruijn-Tengbergen-Kruyswijk theorem it can be partitioned into symmetric chains, one through each element of its middle level, the elements of digit sum $\dfrac{6+16+16}{2}=19$. An antichain meets each chain at most once, so it has at most as many elements of the box as that middle level, and at most one more element ($2023$).
+
+The middle level: for $h=0,1,\ldots,6$ the number of $(t,u)$ with $t+u=19-h$, $0\le t,u\le16$, is $14,15,16,17,16,15,14$, a total of $107$.
+
+Construction. Take the $107$ numbers below $2023$ with base-$17$ digit sum $19$ (pairwise incomparable, as they have equal digit sum), together with $2023=\overline{700}_{17}$: a number $\preceq\overline{700}_{17}$ has digit sum at most $7$, and nothing in the box has first digit $7$, so $2023$ is incomparable with all of them. This gives $108$ numbers.
+
+The answer is $\boxed{108}$.

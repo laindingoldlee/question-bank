@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3255666_2024_lime__late_invitational_math_exam_14_max_area_x4_10x335x2_51x26
+% Stable identity: aops-topic-3255666-q01
+First, the roots are suitable lengths: $P(x)=(x-2)\left(x^3-8x^2+19x-13\right)$, and the cubic $c$ has $c(1)=-1$, $c(2)=1$, $c(3)=-1$, $c(4)=-1$, $c(5)=7$, so the roots of $P$ are $2$ and three numbers in $(1,2)$, $(2,3)$, $(4,5)$. Their sum is $10$, so each is less than $5$, the sum of the other three; hence a quadrilateral with these sides exists.
+
+For a quadrilateral with sides $r_1,r_2,r_3,r_4$, semiperimeter $s$ and opposite angles summing to $2\theta$, Bretschneider's formula gives
+\[K^2=(s-r_1)(s-r_2)(s-r_3)(s-r_4)-r_1r_2r_3r_4\cos^2\theta,\]
+so the area is largest for the cyclic quadrilateral, where Brahmagupta's formula $K^2=\prod(s-r_i)$ applies. Here $s=\dfrac{10}{2}=5$ and
+\[\prod(5-r_i)=P(5)=625-1250+875-255+26=21 .\]
+So the maximum area is $\sqrt{21}$ and $n=\boxed{21}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real[] s={1.19806226419516,2,2.55495813208737,4.24697960371747};
+// cyclic quadrilateral with these sides: solve radius by bisection
+real F(real R){real t=0; for(real x:s) t+=2*asin(x/(2*R)); return t-2*pi;}
+real lo=2.124,hi=50; for(int k=0;k<80;++k){real m=(lo+hi)/2; if(F(m)>0) lo=m; else hi=m;}
+real R=lo; real ang=0; pair[] V;
+for(int k=0;k<4;++k){V.push(R*dir(ang*180/pi)); ang+=2*asin(s[k]/(2*R));}
+draw(circle((0,0),R),gray); draw(V[0]--V[1]--V[2]--V[3]--cycle,blue+linewidth(0.9));
+string[] lb={"r_1","r_2","r_3","r_4"};
+for(int k=0;k<4;++k) label("$"+lb[k]+"$",(V[k]+V[(k+1)%4])/2,unit(V[k]+V[(k+1)%4]),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

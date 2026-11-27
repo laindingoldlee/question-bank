@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3498235_hmmt_2021_g6
+% Stable identity: aops-topic-3498235-q06
+Put $O$ at the origin and write $a,b,c$ for the position vectors of $A,B,C$, so $|a|=|b|=|c|=11$. Then $H=a+b+c$, $M=\dfrac{b+c}{2}$. Let $u=b+c$, so $H=a+u$ and
+\[N=2H-M=2a+\dfrac{3}{2}u .\]
+With $X=a\cdot u$ and $Y=|u|^2$:
+\[|H|^2=121+2X+Y=49,\qquad |N|^2=4\cdot121+6X+\dfrac{9}{4}Y=121 .\]
+The first gives $2X=-72-Y$; substituting into the second, $484-216-3Y+\dfrac{9}{4}Y=121$, so $\dfrac{3}{4}Y=147$ and $Y=196$. Thus $|u|=14$ and $OM=\dfrac{|u|}{2}=7$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=11; pair O=(0,0), B=(-sqrt(72),-7), C=(sqrt(72),-7), A=(12*sqrt(10)/7,67/7);
+pair H=A+B+C, M=(B+C)/2, Np=2*H-M;
+draw(circle(O,R),gray); draw(A--B--C--cycle);
+draw(M--Np,blue+dashed); draw(O--A,red); draw(O--Np,red); draw(O--M,gray);
+dot(O);dot(H);dot(M);dot(Np);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$O$",O,W); label("$H$",H,NE); label("$M$",M,S); label("$N$",Np,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $OM\perp BC$,
+\[BC^2=4\left(OB^2-OM^2\right)=4(121-49)=\boxed{288}.\]
+(A triangle with these data exists, e.g. $B=(-6\sqrt2,-7)$, $C=(6\sqrt2,-7)$, $A=\left(\dfrac{12\sqrt{10}}{7},\dfrac{67}{7}\right)$.)

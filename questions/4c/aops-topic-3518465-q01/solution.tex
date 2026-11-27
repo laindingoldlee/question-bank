@@ -1,0 +1,36 @@
+% Source: https://artofproblemsolving.com/community/c4h3518465_dandelin_spheres
+% Stable identity: aops-topic-3518465-q01
+Let $V$ be the apex. A point of the lateral surface at distance $\rho$ from $V$ (measured along a generatrix) lies on a circle of radius $\rho\sin30^\circ=\dfrac{\rho}{2}$. So $\odot C_1$ and $\odot C_2$ consist of the points with $\rho=2$ and $\rho=10$. (A sphere touching the cone along the circle at slant distance $L$ has radius $L\tan30^\circ=\dfrac{L}{\sqrt3}$ and centre on the axis at distance $\dfrac{L}{\cos30^\circ}=\dfrac{2L}{\sqrt3}$ from $V$; for $L=2$ and $L=10$ the radii are $\dfrac{2}{\sqrt3},\dfrac{10}{\sqrt3}$ and the centres are $\dfrac{16}{\sqrt3}$ apart, more than the sum $\dfrac{12}{\sqrt3}$ of the radii, so a plane can separate them.)
+
+Let $P$ be on the ellipse, at distance $\rho$ from $V$, and let the generatrix $VP$ meet $\odot C_1$, $\odot C_2$ at $Q_1$, $Q_2$; then $2<\rho<10$ and $P$ lies between them. Tangent segments from $P$ to a sphere are equal, so
+\[PF_1=PQ_1=\rho-2,\qquad PF_2=PQ_2=10-\rho\]
+(in particular $PF_1+PF_2=8$, which is Dandelin's proof that the section is an ellipse).
+
+Any path on the surface from $P$ to $M$ starts at distance $\rho$ from $V$ and ends at distance $10$, and the distance to $V$ changes by at most the length travelled; so $d(P,M)\ge10-\rho$. Hence
+\[d(P,M)+PF_1\ge(10-\rho)+(\rho-2)=8.\]
+Equality holds when $P$ is the point where the ellipse meets the generatrix $VM$ (every generatrix meets the ellipse exactly once): then the segment $PM$ of that generatrix has length $10-\rho$. The minimum is $\boxed{8}$.
+
+The figure shows the cross-section through the axis containing the major axis of the ellipse.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real r1=2/sqrt(3), r2=10/sqrt(3);
+pair V=(0,0), c1=(0,-2*r1), c2=(0,-2*r2);
+pair L=19*dir(-120), R=19*dir(-60);
+draw(V--L); draw(V--R);
+draw(circle(c1,r1)); draw(circle(c2,r2));
+draw(2*dir(-120)--2*dir(-60),dashed); draw(10*dir(-120)--10*dir(-60),dashed);
+pair H=(r2*c1+r1*c2)/(r1+r2);
+real phi=acos(r1/abs(H-c1));
+pair T1=c1+r1*(rotate(degrees(phi))*unit(H-c1));
+pair T2=H+(-r2/r1)*(T1-H);
+pair X1=extension(T1,T2,V,L), X2=extension(T1,T2,V,R);
+draw(X1--X2,blue+linewidth(0.9));
+dot(V);dot(T1);dot(T2);dot(c1);dot(c2);
+label("$V$",V,N); label("$F_1$",T1,SE); label("$F_2$",T2,NW);
+label("$O_1$",c1-(r1,0),W); label("$O_2$",c2,W);
+label("$C_1$",2*dir(-60)+(0.3,0),E); label("$C_2$",10*dir(-60),E);
+label("$\alpha$",X1,W,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

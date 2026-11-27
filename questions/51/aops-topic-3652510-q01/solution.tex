@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3652510_2017_farml_tiebreaker__geo_with_tan
+% Stable identity: aops-topic-3652510-q01
+The answer does not depend on the scale, so put $B=(-5,0)$, $D=(5,0)$, $A=(0,12)$; then $\tan B=\dfrac{12}{5}$ and $AB=AD=13$. The tangent length from $A$ to the incircle of $ABD$ is $\dfrac{AB+AD-BD}{2}=8$, so $P$ is the point of $AD$ with $AP=8$, $DP=5$:
+\[P=A+\dfrac{8}{13}(5,-12)=\left(\dfrac{40}{13},\dfrac{60}{13}\right).\]
+The centre $E$ lies on the perpendicular to $AD$ at $P$. The incentre of $ABD$ is the solution on the side of $B$; the circle on the other side is centred at $E=P+r\cdot\dfrac{(12,5)}{13}$, with radius $r$ equal to its distance from $BC$ (the $x$-axis):
+\[\dfrac{60}{13}+\dfrac{5r}{13}=r\ \Longrightarrow\ r=\dfrac{15}{2},\qquad E=\left(\dfrac{40+90}{13},\dfrac{60+37.5}{13}\right)=\left(10,\dfrac{15}{2}\right).\]
+It touches $BC$ at $Q=(10,0)$, beyond $D$. The line $AE$ has slope $\dfrac{\dfrac{15}{2}-12}{10}=-\dfrac{9}{20}$ and meets the $x$-axis at $C=\left(\dfrac{80}{3},0\right)$. Hence
+\[\tan C=\dfrac{12}{\dfrac{80}{3}}=\boxed{\dfrac{9}{20}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair B=(-5,0), D=(5,0), A=(0,12), C=(80/3,0), P=(40/13,60/13), Ep=(10,7.5), Q=(10,0);
+pair I=(0,10/3);
+draw(A--B--C--cycle); draw(A--D);
+draw(circle(I,10/3),gray); draw(circle(Ep,7.5),blue);
+dot(P); dot(Ep); dot(Q);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$P$",P,W); label("$E$",Ep,NE); label("$Q$",Q,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

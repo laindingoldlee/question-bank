@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3830963_consider_a_pyramid
+% Stable identity: aops-topic-3830963-q01
+Triangle $ABC$ has $AB=BC=2$ and $\angle ABC=60^\circ$, so it is equilateral and $AC=2$. Let $O$ be the centre of the rhombus. Take coordinates with $O$ at the origin, $AC$ on the $x$-axis and $BD$ on the $y$-axis:
+\[A=(-1,0,0),\ C=(1,0,0),\ B=(0,-\sqrt3,0),\ D=(0,\sqrt3,0),\ H=\left(0,-\dfrac{\sqrt3}{3},0\right),\ S=\left(0,-\dfrac{\sqrt3}{3},\sqrt3\right).\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.42*y,0.32*y+z);}
+real s3=sqrt(3);
+pair A=pr(-1,0,0),C=pr(1,0,0),B=pr(0,-s3,0),D=pr(0,s3,0),H=pr(0,-s3/3,0),Sp=pr(0,-s3/3,s3),O=pr(0,0,0);
+pair K=pr(0,27/(25*s3),12*s3/25);
+draw(A--B--C,linewidth(0.9)); draw(C--D--A,dashed);
+draw(Sp--A,linewidth(0.9)); draw(Sp--B,linewidth(0.9)); draw(Sp--C,linewidth(0.9)); draw(Sp--D,linewidth(0.9));
+draw(A--C,dashed); draw(B--D,gray+dotted); draw(Sp--H,dashed);
+draw(O--K,red+linewidth(1));
+dot(H);dot(O);dot(K,red);
+label("$S$",Sp,N); label("$A$",A,W); label("$B$",B,S); label("$C$",C,E); label("$D$",D,NE);
+label("$H$",H,SE); label("$O$",O,SE); label("$K$",K,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The points $S$, $D$, $O$, $H$ all lie in the plane $x=0$, which is perpendicular to the line $AC$ (the $x$-axis) and meets it at $O$. Hence the distance between $AC$ and $SD$ equals the distance from $O$ to the line $SD$ within this plane; the common perpendicular is $OK$ with $K$ the foot on $SD$.
+
+In the $(y,z)$-plane, $S=\left(-\dfrac{1}{\sqrt3},\sqrt3\right)$ and $D=(\sqrt3,0)$. Then
+\[SD=\sqrt{\left(\dfrac{4}{\sqrt3}\right)^2+3}=\sqrt{\dfrac{25}{3}}=\dfrac{5}{\sqrt3},\qquad 2[OSD]=\left|y_Sz_D-z_Sy_D\right|=\sqrt3\cdot\sqrt3=3 .\]
+So
+\[d(AC,SD)=OK=\dfrac{2[OSD]}{SD}=\dfrac{3\sqrt3}{5}\approx\boxed{1.04}.\]

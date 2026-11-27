@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3696875_fun_problem_i_made
+% Stable identity: aops-topic-3696875-q01
+\textbf{One step.} If $x$ is even, $x-p$ is uniform on $(x-5,x)$, so $\lfloor x-p\rfloor$ takes each of the values $x-1,\ldots,x-5$ with probability $\dfrac{1}{5}$: the mean change is $-3$. If $x$ is odd, $\lceil x+p\rceil$ takes each of $x+1,\ldots,x+5$ with probability $\dfrac{1}{5}$: the mean change is $+3$. In both cases the new value has the same parity as $x$ with probability $\dfrac{2}{5}$ (changes by $2$ or $4$) and the other parity with probability $\dfrac{3}{5}$.
+
+\textbf{Parities.} Let $\delta_n=\Pr(X_n\text{ odd})-\Pr(X_n\text{ even})$. Then $\delta_{n+1}=\left(\dfrac{2}{5}-\dfrac{3}{5}\right)\delta_n=-\dfrac{1}{5}\delta_n$, and $\delta_0=1$ since $2025$ is odd, so $\delta_n=\left(-\dfrac{1}{5}\right)^n$.
+
+\textbf{Expectation.} $\mathbb E[X_{n+1}-X_n]=3\Pr(X_n\text{ odd})-3\Pr(X_n\text{ even})=3\delta_n$, so
+\[\mathbb E[X_n]=2025+3\sum_{k=0}^{n-1}\left(-\dfrac{1}{5}\right)^k\ \longrightarrow\ 2025+3\cdot\dfrac{1}{1+\dfrac{1}{5}}=2025+\dfrac{5}{2}=\boxed{\dfrac{4055}{2}}.\]
+(The process itself is a random walk whose spread grows without bound, so "the value after infinitely many iterations" does not exist; only the limit of the expectations does.)

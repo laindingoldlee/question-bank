@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3564023_cone_problem
+% Stable identity: aops-topic-3564023-q01
+Let $H$ be the height and $V$ the volume of the cone. Resting on its base, the empty part is a small cone at the tip of height $8$, similar to the whole, so the liquid has volume $V\left(1-\dfrac{8^3}{H^3}\right)$. Upside down, the liquid itself fills a cone at the tip of height $H-2$, of volume $V\dfrac{(H-2)^3}{H^3}$. Equating,
+\[H^3-512=(H-2)^3=H^3-6H^2+12H-8\iff6H^2-12H-504=0\iff H^2-2H-84=0,\]
+so $H=1+\sqrt{85}$ (the positive root; note $H\approx10.2>8$). The height is $\boxed{1+\sqrt{85}\text{ cm}}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real H=10.2195, R=2.2;
+pair T=(0,H), L=(-R,0), Rr=(R,0);
+picture p;
+draw(L--T--Rr); draw(ellipse((0,0),R,0.35));
+real y=H-8; real w=R*(H-y)/H;
+fill((-w,y)--(w,y)--Rr--L--cycle,paleblue); draw(L--T--Rr); draw(ellipse((0,0),R,0.35)); draw((-w,y)--(w,y),blue);
+draw((R+0.4,y)--(R+0.4,H),Arrows(4)); label("$8$",(R+0.4,(y+H)/2),E);
+real dx=6.2;
+pair T2=(dx,0); real Hb=H;
+fill((dx-R*(Hb-2)/Hb,Hb-2)--(dx+R*(Hb-2)/Hb,Hb-2)--T2--cycle,paleblue);
+draw((dx-R,Hb)--T2--(dx+R,Hb)); draw(ellipse((dx,Hb),R,0.35));
+draw((dx-R*(Hb-2)/Hb,Hb-2)--(dx+R*(Hb-2)/Hb,Hb-2),blue);
+draw((dx+R+0.4,Hb-2)--(dx+R+0.4,Hb),Arrows(4)); label("$2$",(dx+R+0.4,Hb-1),E);
+label("$H$",(-R-0.2,H/2),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

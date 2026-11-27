@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c3h3750414_dumb_math_problem
+% Stable identity: aops-topic-3750414-q01
+Let $a,b,c$ be the side lengths, $h_a,h_b,h_c$ the altitudes and $K$ the area. For an interior point $D$ with distances $d_a,d_b,d_c$ to $BC,CA,AB$, splitting the triangle into $DBC$, $DCA$, $DAB$ gives $ad_a+bd_b+cd_c=2K$.
+
+Let $D$ approach vertex $A$ from inside: then $d_b,d_c\to0$ and $d_a\to h_a$. Since $d_a+d_b+d_c$ is constantly $6\sqrt3$, we get $h_a=6\sqrt3$, and likewise $h_b=h_c=6\sqrt3$. As $a=\dfrac{2K}{h_a}$ etc., all three sides are equal: the triangle is equilateral. (Conversely, for an equilateral triangle the sum is constant by Viviani's theorem.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,6*sqrt(3)), B=(-6,0), C=(6,0), D=(1,2.5);
+draw(A--B--C--cycle,linewidth(0.8));
+pair fa=(D.x,0);
+pair u=unit(C-A), v=unit(B-A);
+pair fb=A+dot(D-A,u)*u, fc=A+dot(D-A,v)*v;
+draw(D--fa,red); draw(D--fb,red); draw(D--fc,red);
+dot(D); dot(fa); dot(fb); dot(fc);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+An equilateral triangle with altitude $6\sqrt3$ has side $\dfrac{2\cdot6\sqrt3}{\sqrt3}=12$, so its area is
+\[\dfrac{\sqrt3}{4}\cdot12^2=\boxed{36\sqrt3}.\]

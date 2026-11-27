@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3680619_pmo20_areas_i17
+% Stable identity: aops-topic-3680619-q01
+Since $\angle ABD=90^\circ$, $AD$ is a diameter, $AD=\sqrt{8^2+6^2}=10$. Put the centre at the origin with $A=(-5,0)$, $D=(5,0)$. The foot of the altitude from $B$ is at distance $\dfrac{AB^2}{AD}=6.4$ from $A$ and the altitude is $\dfrac{8\cdot6}{10}=4.8$, so $B=\left(\dfrac{7}{5},\dfrac{24}{5}\right)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(-5,0),D=(5,0),B=(1.4,4.8),C=(4,3),Ep=(1.76,-4.68);
+draw(circle((0,0),5),gray); draw(A--B--C--D--Ep--cycle,linewidth(0.9)); draw(A--D,dashed); draw(B--D,dashed);
+pair u=unit(A-B),v=unit(D-B); draw(B+0.5*u--B+0.5*u+0.5*v--B+0.5*v);
+label("$A$",A,W);label("$B$",B,N);label("$C$",C,NE);label("$D$",D,E);label("$E$",Ep,S);
+label("$8$",(A+B)/2,NW);label("$6$",(B+D)/2,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$C$ is the midpoint of arc $BD$ not containing $A$ (as $BC=CD$ and the vertices are in order). The ray to $C$ bisects the angle between the rays to $B$ and $D$; with $\cos\beta=\dfrac{7}{25}$ for the direction of $B$, the half-angle has $\cos\dfrac{\beta}{2}=\sqrt{\dfrac{1+\dfrac{7}{25}}{2}}=\dfrac{4}{5}$, so $C=(4,3)$.
+
+Chords $AE$ and $BC$ are parallel, so they have a common perpendicular bisector through the centre, and $E$ is the reflection of $A$ in the line through the origin perpendicular to $BC$. Now $C-B=\left(\dfrac{13}{5},-\dfrac{9}{5}\right)$, so that line has direction $(9,13)$. Reflecting $A=(-5,0)$:
+\[E=2\cdot\dfrac{(-5)\cdot9}{9^2+13^2}(9,13)-(-5,0)=-\dfrac{9}{25}(9,13)+(5,0)=\left(\dfrac{44}{25},-\dfrac{117}{25}\right).\]
+Then
+\[AE^2=\left(\dfrac{169}{25}\right)^2+\left(\dfrac{117}{25}\right)^2=\dfrac{13^2(13^2+9^2)}{625}=\dfrac{169\cdot250}{625}=\boxed{\dfrac{338}{5}}.\]

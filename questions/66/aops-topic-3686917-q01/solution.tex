@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3686917_klm_ab__bc__2ac__lithuania_mo_2016_ixx_p2
+% Stable identity: aops-topic-3686917-q01
+Let $AB=c$, $BC=a$, $AC=b$ with $a+c=2b$. By the angle bisector theorem $AL:LC=c:a$, so
+\[AL=\dfrac{bc}{a+c}=\dfrac {c}{2}=AK,\qquad CL=\dfrac{ab}{a+c}=\dfrac {a}{2}=CM .\]
+So triangles $AKL$ and $CML$ are isosceles, and
+\[\angle ALK=\dfrac{180^\circ-\angle A}{2},\qquad \angle CLM=\dfrac{180^\circ-\angle C}{2}.\]
+The points $A$, $L$, $C$ are collinear and $K$, $M$ lie on the same side of line $AC$ (the side of $B$), so $\angle ALK+\angle KLM+\angle MLC=180^\circ$ along the line $AC$, so
+\[\angle KLM=180^\circ-\dfrac{180^\circ-\angle A}{2}-\dfrac{180^\circ-\angle C}{2}=\dfrac{\angle A+\angle C}{2}=\dfrac{180^\circ-30^\circ}{2}=\boxed{75^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real cc=3; real aa;
+{ real lo=0.1, hi=3; for(int i=0;i<80;++i){ real m=(lo+hi)/2; real bb=sqrt(m^2+cc^2-2*m*cc*Cos(30)); if(m+cc-2*bb>0) hi=m; else lo=m;} aa=(lo+hi)/2; }
+pair Bp=(0,0), Cp=(aa,0), Ap=cc*dir(30);
+real bb=abs(Ap-Cp);
+pair Lp=Ap+(cc/(aa+cc))*(Cp-Ap), Kp=(Ap+Bp)/2, Mp=(Bp+Cp)/2;
+draw(Ap--Bp--Cp--cycle,linewidth(0.9)); draw(Bp--Lp,dashed);
+draw(Kp--Lp--Mp,blue);
+dot(Kp);dot(Lp);dot(Mp);
+label("$A$",Ap,N);label("$B$",Bp,SW);label("$C$",Cp,SE);label("$K$",Kp,NW);label("$M$",Mp,S);label("$L$",Lp,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

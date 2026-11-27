@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3756349_assam_mathematics_olympiad_2024_p2
+% Stable identity: aops-topic-3756349-q01
+Extend $AO$ beyond $O$ to meet side $BC$ at $D$ (it meets $BC$ because $O$ is inside the triangle).
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(1.8,3), C=(5,0), O=(2.3,1.0);
+pair D=extension(A,O,B,C);
+draw(A--B--C--cycle);
+draw(A--O); draw(O--D,dashed); draw(O--C);
+dot(O); dot(D);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE);
+label("$O$",O,S); label("$D$",D,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the triangle inequality in triangle $ODC$, $OC<OD+DC$, so
+\[AO+OC<AO+OD+DC=AD+DC.\]
+By the triangle inequality in triangle $ABD$, $AD<AB+BD$, so
+\[AD+DC<AB+BD+DC=AB+BC.\]
+Combining, $AO+OC<AB+BC$.

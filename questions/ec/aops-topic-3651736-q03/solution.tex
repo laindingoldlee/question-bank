@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3651736_2024_gmc__gunn_math_competition_guts_rounds_58_a_adv_b_starters
+% Stable identity: aops-topic-3651736-q03
+Let the rectangle be $[-a,a]\times[-b,b]$ with $a\ne b$, and let $d=\sqrt{a^2+b^2}$. By symmetry it suffices to look at the quadrant $x,y\ge0$. The diagonal through $(a,b)$ meets the rhombus side from $(a,0)$ to $(0,b)$ at $\left(\dfrac {a}{2},\dfrac {b}{2}\right)$, and the quadrant contains four triangles:
+\begin{itemize}
+\item $(a,0),(a,b),\left(\dfrac {a}{2},\dfrac {b}{2}\right)$ with sides $b,\dfrac {d}{2},\dfrac {d}{2}$;
+\item $(0,0),(0,b),\left(\dfrac {a}{2},\dfrac {b}{2}\right)$ with sides $b,\dfrac {d}{2},\dfrac {d}{2}$;
+\item $(0,b),(a,b),\left(\dfrac {a}{2},\dfrac {b}{2}\right)$ with sides $a,\dfrac {d}{2},\dfrac {d}{2}$;
+\item $(0,0),(a,0),\left(\dfrac {a}{2},\dfrac {b}{2}\right)$ with sides $a,\dfrac {d}{2},\dfrac {d}{2}$.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=3,b=2; pair[] M={(a,0),(0,b),(-a,0),(0,-b)};
+draw((-a,-b)--(a,-b)--(a,b)--(-a,b)--cycle,linewidth(1));
+draw((-a,-b)--(a,b)); draw((-a,b)--(a,-b)); draw((-a,0)--(a,0)); draw((0,-b)--(0,b));
+draw(M[0]--M[1]--M[2]--M[3]--cycle);
+fill((a,0)--(a,b)--(a/2,b/2)--cycle,lightred); fill((0,0)--(0,b)--(a/2,b/2)--cycle,lightred);
+fill((0,b)--(a,b)--(a/2,b/2)--cycle,lightblue); fill((0,0)--(a,0)--(a/2,b/2)--cycle,lightblue);
+draw((-a,-b)--(a,b)); draw((-a,0)--(a,0)); draw((0,-b)--(0,b)); draw(M[0]--M[1]);
+label("$2a$",(0,-b),S); label("$2b$",(a,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the $16$ triangles are $8$ congruent isosceles triangles with sides $b,\dfrac {d}{2},\dfrac {d}{2}$ and $8$ congruent isosceles triangles with sides $a,\dfrac {d}{2},\dfrac {d}{2}$. Two triangles of different types are not similar: both are isosceles with equal legs $\dfrac {d}{2}$, so similarity would force equal bases, $a=b$. Hence the similar pairs are the pairs within a type:
+\[\dbinom82+\dbinom82=28+28=\boxed{56}.\]

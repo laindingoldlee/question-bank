@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3767507_rmo_2013_q4_paper_1
+% Stable identity: aops-topic-3767507-q02
+\emph{Why it cannot be right.} The argument never uses the ratio $1:2:\sqrt3$, so it would prove $\angle DAE=45^\circ$ for \emph{all} points $D,E$ on $BC$. That is false: for $D$ close to $B$ and $E$ close to $D$, the angle $DAE$ is close to $0^\circ$ (in the figure, $\angle DAE$ is clearly smaller than $45^\circ$).
+
+\emph{The error.} The computation $\angle GAD=90^\circ$ is correct (it only uses $\angle BAC=90^\circ$), but "$\angle GAD=90^\circ$, so $AD$ is tangent to $\omega$" is not valid. A line through a point $A$ of a circle is tangent there iff it is perpendicular to the \emph{radius} through $A$, i.e.\ to the diameter through $A$. Here $AD\perp AG$, and $AG$ is a chord of $\omega$, not in general a diameter. So $AD$ is tangent to $\omega$ only in the special case where $AG$ is a diameter, and the alternate segment theorem cannot be applied. (In fact $AD$ is tangent to $\omega$ exactly when $\angle DAE=\angle ACE=45^\circ$, so assuming tangency assumes what was to be proved.) A correct proof is given in part 1.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(-1,-1), C=(1,-1); real k=0.3;
+pair D=B+(C-B)*0.25, Ep=B+(C-B)*0.55;
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D,blue); draw(A--Ep,blue);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,S);
+label("$\angle DAE\ne45^\circ$",(0,-1.35));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

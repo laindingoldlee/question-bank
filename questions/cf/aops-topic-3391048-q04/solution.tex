@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3391048_1967_leningrad_math_olympiad__grade_8
+% Stable identity: aops-topic-3391048-q04
+Place $A=(0,0)$, $B=(w,0)$, $C=(w,h)$, $D=(0,h)$; the line is $y=t$ with $0\le t\le h$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real w=6,h=4; pair A=(0,0),B=(w,0),C=(w,h),D=(0,h),O=(0,6.5);
+real yr=6.5-sqrt(6.5^2-9); pair R=(3,yr), Q=(0,yr), P=(w,yr);
+path a1=arc(O,A,R), a2=arc(O,R,C);
+fill(A--Q--R..reverse(a1)..cycle,palegreen);
+fill(C--P--R..a2..cycle,palegreen);
+draw(A--B--C--D--cycle,linewidth(0.9));
+draw(a1,blue+linewidth(0.9)); draw(a2,blue+linewidth(0.9));
+draw(Q--P,red+linewidth(0.8)); draw((3,0)--(3,h),gray+dashed);
+dot(R); label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$Q$",Q,W); label("$P$",P,E); label("$R$",R,dir(120));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The arc is a graph.} The arc lies in the rectangle and joins $x=0$ to $x=w$. If its $x$-coordinate were not monotonic along the arc, some value $v\in(0,w)$ would be taken three times (going up past $v$, back down past $v$, and up again to reach $w$), so the vertical line $x=v$ would meet the circle in three points, which is impossible. The same argument applies to $y$. Hence each horizontal line $y=t$ meets the arc in exactly one point $R=(g(t),t)$, where $g$ is continuous and strictly increasing with $g(0)=0$, $g(h)=w$.
+
+\textbf{The area as a function of $t$.} The figure $AQR$ lies between the side $AD$ and the arc for $0\le y\le t$, and $CPR$ lies between the arc and the side $BC$ for $t\le y\le h$. So
+\[F(t)=\int_0^t g(y)\,dy+\int_t^h\big(w-g(y)\big)\,dy ,\qquad F'(t)=g(t)-\big(w-g(t)\big)=2g(t)-w .\]
+Because $g$ increases from $0$ to $w$, $F'$ is negative while $g(t)<\dfrac {w}{2}$ and positive afterwards. So $F$ is smallest at the unique $t$ with $g(t)=\dfrac {w}{2}$.
+
+\textbf{Answer.} Draw the line through the point $R$ where the arc meets the line joining the midpoints of $AB$ and $CD$ (the dashed line). Equivalently, $R$ must be the midpoint of $PQ$.
+
+(Geometric check: moving the line up by a small $\varepsilon$ adds a strip of length $QR$ to $AQR$ and removes a strip of length $RP$ from $CPR$; the total does not change to first order exactly when $QR=RP$.)

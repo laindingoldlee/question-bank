@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3649480_old_otis_mock_aime_proposal
+% Stable identity: aops-topic-3649480-q01
+Use directed angles between lines, modulo $180^\circ$. In a pretty triangle the three side lines have directions $\varphi$ (the line $B_1C_1$ through $A$), $\varphi+120^\circ$ (through $B$) and $\varphi+240^\circ$ (through $C$) for some $\varphi$; the orientation condition fixes this order. Turning $\varphi$ through all values gives all pretty triangles.
+
+\emph{The vertices move on circles.} $B_1$ is the intersection of the lines through $C$ and $A$, which meet at a fixed directed angle, so $B_1$ lies on a fixed circle $\omega_B$ through $A$ and $C$. Its centre $O_B$ is the centre of the equilateral triangle erected on $AC$ outside $ABC$. Similarly $C_1$ lies on the circle $\omega_C$ through $A,B$ with centre $O_C$, the centre of the outer equilateral triangle on $AB$, and $A_1$ lies on $\omega_A$ through $B,C$. Since $B_1$ lies on the line through $A$ of direction $\varphi$, the radius $O_BB_1$ is the reflection of $O_BA$ in the line through $O_B$ perpendicular to the chord $AB_1$. So the direction of $O_BB_1$ is $2\varphi+180^\circ-\operatorname{dir}(O_BA)$. Likewise $O_CC_1$ has direction $2\varphi+180^\circ-\operatorname{dir}(O_CA)$, because $C_1$ is also on the line through $A$. So all three vertices turn about their centres at the same rate $2\varphi$.
+
+\emph{The centroid condition.} Hence the centroid of $A_1B_1C_1$ is $\dfrac{O_A+O_B+O_C}{3}+w\,e^{2i\varphi}$ for a fixed complex number $w$. By Napoleon's theorem $\dfrac{O_A+O_B+O_C}{3}$ is the centroid $G$ of $ABC$. The circle has positive radius $|w|$: with $A=(0,16)$, $B=(-12,0)$, $C=(12,0)$ and $\varphi=0$ the pretty triangle has vertices $(0,-12\sqrt3)$, $\left(12+\dfrac{16}{\sqrt3},16\right)$, $\left(-12-\dfrac{16}{\sqrt3},16\right)$. Its centroid is $\left(0,\dfrac{32}{3}-4\sqrt3\right)$, which is not $G=\left(0,\dfrac{16}{3}\right)$. So $G$ is the midpoint of the two centroids exactly when the two values of $2\varphi$ differ by $180^\circ$. Then $Y_1,Y_2$ are diametrically opposite on $\omega_B$, and $Z_1,Z_2$ are diametrically opposite on $\omega_C$.
+
+\emph{The angle.} So line $Y_1Y_2$ is the line $O_BY_1$ and line $Z_1Z_2$ is the line $O_CZ_1$. The angle between them is the difference of their directions, $\operatorname{dir}(O_CA)-\operatorname{dir}(O_BA)$, which is $\angle O_BAO_C$. Since $\angle O_BAC=\angle O_CAB=30^\circ$ with both centres outside, this is $\angle A+60^\circ$. Here $\cos A=\dfrac{20^2+20^2-24^2}{2\cdot20\cdot20}=\dfrac{7}{25}$ and $\sin A=\dfrac{24}{25}$, so
+\[|\cos\angle Y_1TZ_1|=\left|\cos(A+60^\circ)\right|=\left|\dfrac{7}{25}\cdot\dfrac{1}{2}-\dfrac{24}{25}\cdot\dfrac{\sqrt3}{2}\right|=\dfrac{24\sqrt3-7}{50}.\]
+Then $100|\cos\angle Y_1TZ_1|=48\sqrt3-14\approx69.14$, and the answer is $\boxed{69}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,16), B=(-12,0), C=(12,0);
+pair X1=(0,-12*sqrt(3)), Y1=(12+16/sqrt(3),16), Z1=(-12-16/sqrt(3),16);
+pair G=(A+B+C)/3;
+draw(X1--Y1--Z1--cycle,blue);
+draw(A--B--C--cycle);
+dot(A); dot(B); dot(C); dot(G);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$G$",G,S);
+label("$X_1$",X1,S); label("$Y_1$",Y1,NE); label("$Z_1$",Z1,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

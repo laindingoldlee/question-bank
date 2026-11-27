@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c3h3790960_2020_test_round_of_city_zhautykov_olympiad_7_grade
+% Stable identity: aops-topic-3790960-q08
+Let $Q=AC\cap BE$ and $P=AD\cap BE$. In a convex pentagon the rays $AB,AC,AD,AE$ come in this order, so the segment $BE$ meets $AC$ and then $AD$: the points lie in the order $B,Q,P,E$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(1,0),C=(1.4488,1.3452),D=(-0.3266,1.4288),Ep=(-0.5833,0.4878);
+pair Q=extension(A,C,B,Ep), P=extension(A,D,B,Ep);
+draw(A--B--C--D--Ep--cycle,linewidth(1)); draw(A--C,blue); draw(A--D,blue); draw(B--Ep,red); draw(B--D,gray); draw(C--Ep,gray);
+dot(P); dot(Q);
+label("$A$",A,S); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,N); label("$E$",Ep,W); label("$Q$",Q,S); label("$P$",P,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item In triangle $PBD$: $\angle PBD=\angle EBD=\dfrac{3}{2}x$ and $\angle PDB=\angle ADB=\dfrac{3}{2}x$, so $\angle BPD=180^\circ-3x$ and therefore $\angle APQ=\angle APB=3x$.
+\item In triangle $QCE$: $\angle QCE=\angle ACE=x$ and $\angle QEC=\angle BEC=2x$, so the exterior angle at $Q$ is $\angle AQE=3x$; as $P$ lies on ray $QE$, $\angle AQP=3x$.
+\item $\angle QAP=\angle CAD=3x$.
+\end{itemize}
+So triangle $AQP$ has all three angles equal to $3x$, and $9x=180^\circ$: $x=\boxed{20^\circ}$. (Such pentagons exist; the sketch is drawn to scale from one of them.)

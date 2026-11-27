@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3643739_2024_cubrmc_proof_1_right_angle_wanted_similar_triangles
+% Stable identity: aops-topic-3643739-q01
+Write $\alpha,\beta,\gamma$ for the angles of $\triangle ABC$ at $A,B,C$. Since each small triangle is similar to $ABC$, each of its angles equals one of $\alpha,\beta,\gamma$. In particular $\angle APB$ and $\angle APC$ each equal one of $\alpha,\beta,\gamma$, and $\angle APB+\angle APC=180^\circ$ because $P$ lies on segment $BC$ strictly between $B$ and $C$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(5,0),A=(16/5,12/5),P=(16/5,0);
+draw(A--B--C--cycle,linewidth(1)); draw(A--P,blue);
+draw(P+(0,0.25)--P+(0.25,0.25)--P+(0.25,0),blue);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$P$",P,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\angle APB$ is an exterior angle of triangle $APC$, $\angle APB=\angle PAC+\gamma>\gamma$; similarly $\angle APC=\angle PAB+\beta>\beta$. Hence the value of $\angle APB$ is $\alpha$ or $\beta$ (it is not the value $\gamma$), and the value of $\angle APC$ is $\alpha$ or $\gamma$. Check the four cases using $\alpha+\beta+\gamma=180^\circ$:
+\begin{itemize}
+\item $\angle APB=\alpha$, $\angle APC=\alpha$: then $2\alpha=180^\circ$, so $\alpha=90^\circ$.
+\item $\angle APB=\alpha$, $\angle APC=\gamma$: then $\alpha+\gamma=180^\circ$, so $\beta=0$, impossible.
+\item $\angle APB=\beta$, $\angle APC=\alpha$: then $\alpha+\beta=180^\circ$, so $\gamma=0$, impossible.
+\item $\angle APB=\beta$, $\angle APC=\gamma$: then $\beta+\gamma=180^\circ$, so $\alpha=0$, impossible.
+\end{itemize}
+Therefore $\angle BAC=\alpha=90^\circ$.

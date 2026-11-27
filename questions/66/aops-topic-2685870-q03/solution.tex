@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h2685870_indonesia_regional_mo_2017_part_b
+% Stable identity: aops-topic-2685870-q03
+Let $M$ be the midpoint of $BC$, $D$ the foot of the altitude from $A$, and $O$ the circumcentre.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.6,2.6), B=(0,0), C=(4,0);
+pair H=(A.x, (A.x-B.x)*(C.x-A.x)/A.y);
+pair O=extension((B+C)/2,(B+C)/2+(0,1),(A+B)/2,(A+B)/2+rotate(90)*(B-A));
+real R=length(A-O);
+pair M=(B+C)/2, D=(A.x,0);
+pair A2=2*M-H, H2=2*D-H;
+draw(circle(O,R),gray); draw(A--B--C--cycle,linewidth(0.9));
+draw(A--D,dashed); draw(H--A2,red); draw(H--H2,blue);
+dot(H);dot(M);dot(D);dot(A2);dot(H2);dot(O);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$H$",H,E); label("$M$",M,S); label("$D$",D,SW);
+label("$A'$",A2,SE); label("$H_D$",H2,S); label("$O$",O,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Two points that work.}
+\begin{itemize}
+\item $X=M$. Let $A'$ be the point diametrically opposite $A$. Then $A'B\perp AB$ and $CH\perp AB$, so $A'B\parallel CH$; similarly $A'C\parallel BH$. So $BHCA'$ is a parallelogram, and its diagonals bisect each other: $M$ is the midpoint of $HA'$. The reflection of $H$ in $M$ is $A'$, on the circle.
+\item $X=D$ (when $D$ lies on side $BC$). Since $HD\perp BC$, reflecting $H$ in the point $D$ is the same as reflecting it in the line $BC$. The reflection $H_D$ of $H$ in $BC$ lies on the circumcircle: $\angle BH_DC=\angle BHC=180^\circ-\angle A$, so $ABH_DC$ is cyclic.
+\end{itemize}
+
+\textbf{No other points.} As $X$ runs along line $BC$, the reflection $2X-H$ runs along the line $\ell$ obtained from $BC$ by the homothety with centre $H$ and ratio $2$, and different $X$ give different points. A line meets a circle in at most two points, so at most two values of $X$ work, and these are $M$ and $D$ (they coincide when $AB=AC$).
+
+\textbf{Answer.} $X$ is the midpoint of $BC$, or the foot of the altitude from $A$; the foot lies on side $BC$ exactly when the angles $B$ and $C$ are not obtuse, and otherwise only the midpoint works.

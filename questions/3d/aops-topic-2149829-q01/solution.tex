@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2149829_angle_wanted_ap23bp2aq23bq2_ad__ac_2016_argentina_oma_l2_p2
+% Stable identity: aops-topic-2149829-q01
+Let $c=AB$ and measure positions on $AB$ from $A$: $P$ at $p$, $Q$ at $q$, both in $[0,c]$. The function $f(t)=t^2+3(c-t)^2=4t^2-6ct+3c^2$ satisfies $f(p)=f(q)$, and $p\ne q$ because $D\ne C$ lie on line $BC$, which is not perpendicular to $AB$ (as $\angle B<90^\circ$). A quadratic takes equal values only at points symmetric about its vertex $t=\dfrac{3c}{4}$, so $\dfrac{p+q}{2}=\dfrac{3c}{4}$.
+
+Since $AD=AC$, the foot $H$ of the altitude from $A$ to $BC$ is the midpoint of $CD$; projecting onto $AB$, the projection of $H$ is the midpoint of $PQ$, at distance $\dfrac{3c}{4}$ from $A$, i.e. $\dfrac {c}{4}$ from $B$. On the other hand $BH=c\cos B$ and the projection of $BH$ onto $AB$ has length $BH\cos B=c\cos^2B$. Hence
+\[c\cos^2B=\dfrac {c}{4},\qquad \cos B=\dfrac{1}{2},\qquad \angle ABC=\boxed{60^\circ}.\]
+Such triangles exist: $D$ (the reflection of $C$ in $H$) lies on side $BC$ exactly when $BH\ge HC$, i.e. $\angle C\ge\angle B$; e.g. $\angle B=60^\circ$, $\angle C=70^\circ$, $\angle A=50^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real c=6; pair A=(0,0), B=(c,0); real bb=c*Sin(60)/Sin(70); pair C=bb*dir(50);
+pair H=B+dot(A-B,unit(C-B))*unit(C-B); pair Dp=2*H-C;
+pair P=(C.x,0), Q=(Dp.x,0);
+draw(A--B--C--cycle); draw(A--Dp,blue); draw(A--H,dotted);
+draw(C--P,gray); draw(Dp--Q,gray);
+dot(A);dot(B);dot(C);dot(Dp);dot(P);dot(Q);dot(H);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",Dp,NE); label("$P$",P,S); label("$Q$",Q,S); label("$H$",H,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

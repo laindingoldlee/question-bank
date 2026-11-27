@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3833046_tough_ioqm_geometry_question
+% Stable identity: aops-topic-3833046-q01
+\textbf{Reduction.} Since $\Delta=rs$, the condition is $rs=6r+2s$, so $s>6$, $r=\dfrac{2s}{s-6}$ and
+\[\Delta=rs=\dfrac{2s^2}{s-6}.\]
+
+\textbf{The perimeter is even.} We have $16\Delta^2=2(a^2b^2+b^2c^2+c^2a^2)-(a^4+b^4+c^4)$, an integer, and $\Delta$ is rational. So $4\Delta$ is a rational number whose square is an integer, hence an integer. Suppose $a+b+c$ were odd. Then either all three sides are odd, or exactly one is odd.
+\begin{itemize}
+\item All odd: odd squares are $1\pmod8$, so $16\Delta^2\equiv2\cdot3-3=3\pmod8$.
+\item Only $a$ odd: then $2a^2(b^2+c^2)\equiv0$, $2b^2c^2\equiv0$, $a^4\equiv1$ and $b^4\equiv c^4\equiv0\pmod8$, so $16\Delta^2\equiv-1\equiv7\pmod8$.
+\end{itemize}
+In both cases $16\Delta^2$ is odd but not $1\pmod8$, so it is not a square, a contradiction. Hence $s$ is an integer, and then $\Delta$ is a rational number with $\Delta^2=s(s-a)(s-b)(s-c)$ an integer, so $\Delta$ is an integer.
+
+\textbf{Finitely many $s$.} Since $s-6\mid2s^2$ and $2s^2=2(s-6)(s+6)+72$, we get $s-6\mid72$. Put $x=s-a$, $y=s-b$, $z=s-c$. These are positive integers with $x>y>z$, $x+y+z=s$ and $xyz=\dfrac{\Delta^2}{s}=\dfrac{4s^3}{(s-6)^2}$. By AM-GM, $xyz\le\dfrac{s^3}{27}$, so $(s-6)^2\ge108$ and $s\ge17$. The divisors of $72$ give
+\[s-6\in\{12,18,24,36,72\},\qquad s\in\{18,24,30,42,78\}.\]
+Then $xyz=\dfrac{\Delta^2}{s}$ equals $162$, $\dfrac{512}{3}$, $\dfrac{375}{2}$, $\dfrac{686}{3}$ and $\dfrac{2197}{6}$ respectively; only $s=18$ gives an integer.
+
+\textbf{The case $s=18$.} We need $x+y+z=18$ and $xyz=162=2\cdot3^4$ with $x>y>z$. If $z=1$ then $y+x=17$ and $xy=162$; if $z=2$ then $x+y=16$ and $xy=81$. Both systems have negative discriminant. For $z=3$: $x+y=15$, $xy=54$, so $(x,y)=(9,6)$. The value $z\ge4$ is impossible, because $z$ is the smallest and $z^3<162$ forces $z\le5$, and $4,5\nmid162$. So $(x,y,z)=(9,6,3)$ and $(a,b,c)=(9,12,15)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), B=(9,0), A=(0,12), I=(3,3);
+draw(A--B--C--cycle,linewidth(0.8)); draw(circle(I,3),blue); draw(I--(3,0),dashed);
+draw((0.6,0)--(0.6,0.6)--(0,0.6));
+dot(A);dot(B);dot(C);dot(I);
+label("$A$",A,N); label("$B$",B,E); label("$C$",C,SW); label("$I$",I,NE); label("$r=3$",(3,1.5),E,fontsize(8pt));
+label("$9$",(B+C)/2,S,fontsize(8pt)); label("$12$",(A+C)/2,W,fontsize(8pt)); label("$15$",(A+B)/2,NE,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Check: this right triangle has $\Delta=54$, $s=18$, $r=3$ and $6r+2s=18+36=54$. There is exactly $\boxed{1}$ such triangle.

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h1837725_geo_probabilitywith_trapezoids_thats_new_bmt_2019_geo_7
+% Stable identity: aops-topic-1837725-q01
+Put $D=(0,0)$, $C=(2,0)$, $A=\left(\dfrac{1}{2},h\right)$, $B=\left(\dfrac{3}{2},h\right)$ with $h=\dfrac{\sqrt3}{2}$, and $E=(e,0)$, $0\le e\le2$. Then $F=(2-e,0)$ is the mirror image of $E$ in the axis $x=1$, so $G$ lies on the axis $x=1$ and triangle $AGB$ is isosceles with apex $G$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real h=sqrt(3)/2; pair D=(0,0), C=(2,0), A=(0.5,h), B=(1.5,h);
+pair Ep=(1.25,0), F=(0.75,0); pair G=extension(A,Ep,B,F);
+real t=sqrt(3)-1.5;
+draw((0.5-t,0)--(0.5+t,0),orange+2.5);
+draw(A--B--C--D--cycle,black+1); draw(A--Ep,blue); draw(B--F,blue);
+draw((1,-0.1)--(1,h+0.1),gray+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(G);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,SE); label("$D$",D,SW); label("$E$",Ep,S); label("$F$",F,S); label("$G$",G,(0,-1.6));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The line $AE$ meets $x=1$ where the horizontal distance $\dfrac{1}{2}$ from $A$ has been covered, so the vertical distance from $G$ to $AB$ is
+\[d=\dfrac{h\cdot\dfrac{1}{2}}{\left|e-\dfrac{1}{2}\right|}\qquad(e\ne\dfrac{1}{2};\ \text{for }e=\dfrac{1}{2}\text{ the lines are parallel}).\]
+Half of $\angle AGB$ satisfies $\tan\dfrac{\angle AGB}{2}=\dfrac{1}{2d}$, so $\angle AGB>30^\circ$ iff $d<\dfrac{1}{2\tan15^\circ}=\dfrac{2+\sqrt3}{2}$, i.e.
+\[\left|e-\dfrac{1}{2}\right|>\dfrac{h}{2+\sqrt3}=\dfrac{\sqrt3}{2}(2-\sqrt3)=\sqrt3-\dfrac{3}{2}\approx0.232 .\]
+The bad set $\left|e-\dfrac{1}{2}\right|\le\sqrt3-\dfrac{3}{2}$ (orange in the figure) is an interval of length $2\sqrt3-3$ lying inside $[0,2]$. Hence the probability is
+\[1-\dfrac{2\sqrt3-3}{2}=\boxed{\dfrac{5}{2}-\sqrt3}\approx0.768 .\]

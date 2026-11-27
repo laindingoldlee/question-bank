@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h2733074_17th_cabri_clubs_2002_round_1_level_c_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-2733074-q09
+Since $\angle B=\angle C=90^\circ$, $AB\parallel CD$ (both perpendicular to $BC$), and $ABCD$ is a right trapezoid with parallel sides $10$ and $15$ and height $12$: area $\dfrac{(10+15)\cdot12}{2}=150$. Its fourth side is $AD=\sqrt{12^2+5^2}=13$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,10),C=(12,0),D=(12,15); pair M=(A+D)/2; real r=abs(D-A)/2; pair Ep=M+r*dir(degrees(D-A)+180-2*degrees(acos(12/13)));
+pair Ep2=A+12*dir(degrees(D-A)+aSin(5/13)*1); 
+draw(A--B--C--D--Ep2--cycle,linewidth(1)); draw(A--D,dashed);
+label("$A$",A,W); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep2,N);
+label("$10$",(0,5),W); label("$12$",(6,0),S); label("$15$",(12,7.5),E); label("$12$",(A+Ep2)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $AED$ is right-angled at $E$ with hypotenuse $AD=13$ and leg $EA=12$, so $ED=5$ and its area is $30$. It lies outside the trapezoid (the pentagon is convex). The area of the pentagon is $150+30=\boxed{180}$ cm$^2$.

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3706054_trapezoid_has_hald_area_than_the_triangle_2022_spain_oma_andalusia_p2
+% Stable identity: aops-topic-3706054-q01
+Use coordinates with $BC$ on the $x$-axis: $B=(-u,0)$, $C=(u,0)$, $A=(0,h)$ (the foot of the altitude from $A$ is the midpoint of $BC$, since $AB=AC$), and $P=(p,0)$ with $-u<p<u$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(-3,0),C=(3,0),A=(0,4),P=(1.2,0),Nn=(A+P)/2,M1=(B+P)/2,M2=(P+C)/2;
+real s=0.3; pair N1=(M1.x,Nn.y+s*(M1.x-Nn.x)),N2=(M2.x,Nn.y+s*(M2.x-Nn.x));
+fill(M1--M2--N2--N1--cycle,rgb(0.85,0.9,1));
+draw(A--B--C--cycle,linewidth(1)); draw(A--P,gray); draw(M1--N1,blue); draw(M2--N2,blue); draw(N1--N2,blue);
+draw(A--(0,0),dotted); dot(Nn); dot(P);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$P$",P,S); label("$N$",Nn,NE);
+label("$M_1$",M1,S); label("$M_2$",M2,S); label("$N_1$",N1,NW); label("$N_2$",N2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $N=\left(\dfrac {p}{2},\dfrac {h}{2}\right)$, $M_1=\left(\dfrac{p-u}{2},0\right)$, $M_2=\left(\dfrac{p+u}{2},0\right)$, so $M_1M_2=u$ and the abscissa $\dfrac {p}{2}$ of $N$ is the average of the abscissas of $M_1$ and $M_2$. On the line $N_1N_2$ the height is a linear function of $x$, so $N$ is the midpoint of $N_1N_2$ and
+\[M_1N_1+M_2N_2=2\cdot\dfrac {h}{2}=h .\]
+The trapezoid has parallel sides $M_1N_1$, $M_2N_2$ and height $M_1M_2=u$, so its area is
+\[\dfrac{M_1N_1+M_2N_2}{2}\cdot u=\dfrac{uh}{2}=\dfrac{1}{2}\cdot\dfrac{2u\cdot h}{2}=\dfrac{1}{2}[ABC].\qquad\blacksquare\]
+(The result holds for every line through $N$ giving such a trapezoid, as the statement implicitly claims.)

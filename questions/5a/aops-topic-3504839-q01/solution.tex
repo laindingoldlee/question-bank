@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3504839_inequalities
+% Stable identity: aops-topic-3504839-q01
+Put $x=\dfrac {a}{b}>0$ and $y=\dfrac {b}{c}>0$. Expanding,
+\[(a+c)\left(\dfrac{1}{b}+\dfrac{b}{ac}\right)=\dfrac {a}{b}+\dfrac {c}{b}+\dfrac {b}{c}+\dfrac {b}{a}=x+\dfrac{1}{x}+y+\dfrac{1}{y}.\]
+Each part has the form: $x^n+y^n=2w^n$ for some $n\in\{1,2,3\}$ and $0<w<1$, and we claim $x+\dfrac{1}{x}+y+\dfrac{1}{y}\ge2\left(w+\dfrac{1}{w}\right)$.
+
+\emph{Lemma.} For $n\in\{1,2,3\}$ the function $h_n(u)=u^{\dfrac{1}{n}}+u^{-\dfrac{1}{n}}$ is convex on $0<u<1$. For $n=1$, $h_1''(u)=\dfrac{2}{u^3}>0$. In general
+\[h_n''(u)=\dfrac{1}{n^2}u^{-\dfrac{1}{n}-2}\left((n+1)-(n-1)u^{\dfrac{2}{n}}\right),\]
+which is positive for $0<u<1$ since $(n-1)u^{\dfrac{2}{n}}<n-1<n+1$.
+
+With $u=x^n$, $v=y^n$ (both in $(0,1)$ since $u+v=2w^n<2$ and in each part $2w^n<1$), Jensen's inequality gives
+\[x+\dfrac{1}{x}+y+\dfrac{1}{y}=h_n(u)+h_n(v)\ge2h_n\left(\dfrac{u+v}{2}\right)=2h_n(w^n)=2\left(w+\dfrac{1}{w}\right),\]
+with equality when $x=y=w$.
+
+\emph{The five cases.}
+\begin{itemize}
+\item (a) $n=2$, $w^2=\dfrac{1}{4}$, $w=\dfrac{1}{2}$: bound $2\left(\dfrac{1}{2}+2\right)=5$.
+\item (b) $n=3$, $w^3=\dfrac{1}{8}$, $w=\dfrac{1}{2}$: bound $5$.
+\item (c), (d), (e): put $w=\dfrac{3-\sqrt5}{2}$. Then $\dfrac{1}{w}=\dfrac{2}{3-\sqrt5}=\dfrac{3+\sqrt5}{2}$, so $w+\dfrac{1}{w}=3$ and the bound is $6$. It remains to check the constraints: $2w=3-\sqrt5$ for (c); $w^2=\dfrac{14-6\sqrt5}{4}=\dfrac{7-3\sqrt5}{2}$, so $2w^2=7-3\sqrt5$ for (d); $w^3=w\cdot w^2=\dfrac{(3-\sqrt5)(7-3\sqrt5)}{4}=\dfrac{36-16\sqrt5}{4}=9-4\sqrt5$, so $2w^3=18-8\sqrt5$ for (e).
+\end{itemize}
+In every part equality holds when $\dfrac {a}{b}=\dfrac {b}{c}=w$. In (a)--(e) the sums of $u$ and $v$ are $\dfrac{1}{2}$, $\dfrac{1}{4}$ and about $0.76$, $0.29$, $0.11$, all less than $1$, so $u,v\in(0,1)$ as required. $\blacksquare$

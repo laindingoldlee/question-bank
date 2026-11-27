@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3599878_let_n4_be_an_integer
+% Stable identity: aops-topic-3599878-q01
+Write $C(x_1,\dots,x_n)$ for the cyclic sum on the right and $S$ for $x_1+\dots+x_n$. We use induction on $n$.
+
+\textbf{Base $n=4$.} $C=x_1x_2+x_2x_3+x_3x_4+x_4x_1=(x_1+x_3)(x_2+x_4)$, and by AM-GM $4(x_1+x_3)(x_2+x_4)\le(x_1+x_2+x_3+x_4)^2$.
+
+\textbf{Step $n\ge5$.} Let $x_j$ be a smallest number (indices mod $n$), and merge $x_{j-1}$ and $x_j$ into one number $y=x_{j-1}+x_j$, giving $n-1\ge4$ numbers in cyclic order $\dots,x_{j-2},y,x_{j+1},\dots$ with the same sum $S$. Only the terms near the merged place change in the cyclic sum:
+\[\text{old: }x_{j-2}x_{j-1}+x_{j-1}x_j+x_jx_{j+1},\qquad\text{new: }x_{j-2}(x_{j-1}+x_j)+(x_{j-1}+x_j)x_{j+1}.\]
+(For $n\ge5$ the indices $j-2,j-1,j,j+1$ are distinct and the merged cycle has at least $4$ terms.) The new minus the old is
+\[x_{j-2}x_j+x_{j-1}x_{j+1}-x_{j-1}x_j\ge x_{j-1}(x_{j+1}-x_j)\ge0,\]
+since $x_j$ is the smallest. So $C$ does not decrease, and by the induction hypothesis for $n-1$ numbers,
+\[4C(x_1,\dots,x_n)\le4C(\text{merged})\le S^2 .\]
+This proves the inequality for all $n\ge4$. (For $n=3$ it fails: $x_1=x_2=x_3=1$ gives $9<12$.)

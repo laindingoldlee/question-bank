@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h2796887_ioqm_2022_p1
+% Stable identity: aops-topic-2796887-q01
+Take $L_2$ as the $x$-axis, $L_1:y=3$, $L_3:y=-3$, and $A=(0,3)$, $B=(u,-3)$. Then $\overrightarrow{AB}=(u,-6)$, and $\overrightarrow{BC}$ is $\overrightarrow{AB}$ turned through $\pm90^\circ$: $(6,u)$ or $(-6,-u)$. The point $C=B+\overrightarrow{BC}$ has $y$-coordinate $-3+u$ or $-3-u$, which must be $0$; so $u=3$ or $u=-3$ (the two mirror-image squares).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw((-4,3)--(10,3),gray); draw((-4,0)--(10,0),gray); draw((-4,-3)--(10,-3),gray);
+label("$L_1$",(10,3),E); label("$L_2$",(10,0),E); label("$L_3$",(10,-3),E);
+pair A=(0,3),B=(3,-3),C=(9,0),D=(6,6);
+draw(A--B--C--D--cycle,linewidth(1)+blue);
+label("$A$",A,NW); label("$B$",B,S); label("$C$",C,NE); label("$D$",D,N);
+draw(B--(9,-3),dashed); draw((9,-3)--C,dashed); label("$6$",(6,-3),S); label("$3$",(9,-1.5),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In both cases the side is $|AB|=\sqrt{3^2+6^2}$, and the area is $9+36=\boxed{45}$. (Geometrically: the right triangles cut off by the horizontal through $B$ are congruent, with legs $6$ and $3$.)

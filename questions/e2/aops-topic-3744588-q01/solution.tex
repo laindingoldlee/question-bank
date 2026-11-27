@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3744588_knmt_upper_geo_p1__lower_p3
+% Stable identity: aops-topic-3744588-q01
+Since $48^2+64^2=80^2$, the angle at $C$ is right, and $[ABC]=\dfrac{1}{2}\cdot48\cdot64=1536$. Put $A=(0,0)$, $B=(80,0)$; then $C=\left(\dfrac{256}{5},\dfrac{192}{5}\right)$ and $X=(30,0)$.
+
+Since $XB=50$ is a diameter of $\omega_1$, its centre is $O_1=(55,0)$. The centre of $\omega_2$ lies on $x=15$ at distance $\sqrt{25^2-15^2}=20$ from $AB$: $(15,20)$ or $(15,-20)$. With $(15,20)$ the circles meet again at $(40,20)$, inside the triangle; with $O_2=(15,-20)$ they meet at $(40,-20)$, outside. So $O_2=(15,-20)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(80,0),C=(51.2,38.4),X=(30,0),O1=(55,0),O2=(15,-20);
+fill(A--B--C--cycle,rgb(0.8,0.88,1));
+fill(circle(O1,25),white); fill(circle(O2,25),white);
+draw(circle(O1,25),red); draw(circle(O2,25),deepgreen);
+draw(A--B--C--cycle,linewidth(1));
+dot(X); dot(O1); dot(O2); dot((62,24));
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,N); label("$X$",X,NW);
+label("$O_1$",O1,S); label("$O_2$",O2,S); label("$Y$",(62,24),NE);
+label("$\omega_1$",O1+25*dir(-60),SE,red); label("$\omega_2$",O2+25*dir(220),SW,deepgreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Inside the triangle:
+\begin{itemize}
+\item $\omega_2$ contributes only the circular segment above the chord $AX$ (distance $20$ from $O_2$, half-chord $15$). Line $AC$ is $3x-4y=0$, at distance $\dfrac{|45+80|}{5}=25$ from $O_2$, so $\omega_2$ is tangent to $AC$ and does not cross it.
+\item $\omega_1$ contributes its upper half-disc minus the part beyond line $BC$. Line $BC$ is $4x+3y=320$, at distance $\dfrac{|220-320|}{5}=20$ from $O_1$; it cuts $\omega_1$ along the chord $BY$ with $Y=(62,24)$, of half-length $15$. The upper half-disc lies on the far side of $AC$ (distance $33>25$).
+\end{itemize}
+The two pieces of the circles inside the triangle do not overlap (one lies over $0\le x\le30$, the other over $x\ge30$).
+
+The cap of $\omega_1$ beyond $BC$ and the segment of $\omega_2$ above $AB$ are congruent: both are cut off from a circle of radius $25$ by a chord at distance $20$ from the centre. Call their common area $\sigma$. Then
+\[\text{area}=1536-\left(\dfrac{625\pi}{2}-\sigma\right)-\sigma=1536-\dfrac{625}{2}\pi .\]
+So $p=1536$, $q=\dfrac{625}{2}$ and $pq=\boxed{480000}$.

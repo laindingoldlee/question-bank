@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c3h3476183_i_need_help_on_problem_how_to_approach
+% Stable identity: aops-topic-3476183-q01
+Place the sheet with $A=(0,0)$, $B=\left(\dfrac{17}{2},0\right)$, $C=\left(\dfrac{17}{2},11\right)$, $D=(0,11)$ and fold $A$ onto $C$. The crease is the perpendicular bisector of $AC$; it meets $AD$ at $P$ and $BC$ at $Q$.
+
+From $PA=PC$ with $P=(0,y)$: $y^2=\left(\dfrac{17}{2}\right)^2+(11-y)^2$, so $22y=\dfrac{289}{4}+121$ and $y=\dfrac{773}{88}$. Hence $PD=11-\dfrac{773}{88}=\dfrac{195}{88}$, and by the half-turn symmetry about the centre, $BQ=PD=\dfrac{195}{88}$.
+
+The flap $ABQP$ folds over the crease onto $CB'QP$, where $B'$ is the image of $B$. The folded shape is the pentagon $PDCB'Q$ with sides
+\[PD=\dfrac{195}{88},\quad DC=\dfrac{17}{2},\quad CB'=AB=\dfrac{17}{2},\quad B'Q=BQ=\dfrac{195}{88},\quad QP .\]
+The crease has horizontal extent $\dfrac{17}{2}$ and vertical extent $\dfrac{773-195}{88}=\dfrac{289}{44}$, so
+\[QP=\sqrt{\left(\dfrac{17}{2}\right)^2+\left(\dfrac{289}{44}\right)^2}=\dfrac{17}{44}\sqrt{22^2+17^2}=\dfrac{17\sqrt{773}}{44}\approx10.742 .\]
+The perimeter is
+\[\dfrac{195}{44}+17+\dfrac{17\sqrt{773}}{44}=\dfrac{943+17\sqrt{773}}{44}\approx\boxed{32.2}\text{ inches}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real w=8.5,h=11;
+pair A=(0,0),B=(w,0),C=(w,h),D=(0,h),P=(0,773/88),Q=(w,195/88);
+pair Bp=reflect(P,Q)*B;
+draw(A--B--C--D--cycle,gray+dashed);
+filldraw(P--D--C--Bp--Q--cycle,lightblue,blue+1);
+draw(P--Q,red+1); draw(P--C,blue+dashed);
+label("$A$",A,SW,gray); label("$B$",B,SE,gray); label("$C$",C,N); label("$D$",D,NW); label("$P$",P,W); label("$Q$",Q,SW); label("$B'$",Bp,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

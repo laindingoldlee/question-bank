@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3807803_daily_geometry_on_square_abcd
+% Stable identity: aops-topic-3807803-q02
+Add the lines one at a time. Each line meets the (convex) square in a segment. When a line is added, it is cut by the points where it crosses the earlier lines \emph{inside} the square into some number $j+1$ of pieces ($j$ = number of distinct such crossing points), and each piece splits one region into two. So the number of regions is
+\[n=1+(1+j_1)+(1+j_2)+(1+j_3)=4+j_2+j_3,\]
+with $j_1=0$, $j_2\in\{0,1\}$, $j_3\in\{0,1,2\}$. Hence $4\le n\le7$, and every value occurs:
+
+\begin{asy}
+usepackage("amsmath");
+size(12cm);
+defaultpen(fontsize(10pt));
+picture p1,p2,p3,p4;
+path sq=(0,0)--(6,0)--(6,6)--(0,6)--cycle;
+draw(p1,sq); draw(p1,(1.5,0)--(1.5,6)); draw(p1,(3,0)--(3,6)); draw(p1,(4.5,0)--(4.5,6)); label(p1,"$n=4$",(3,-1));
+draw(p2,sq); draw(p2,(0,2)--(6,5)); draw(p2,(2,0)--(4,6)); draw(p2,(4.4,0)--(6,1.6)); label(p2,"$n=5$",(3,-1));
+draw(p3,sq); draw(p3,(0,0)--(6,6)); draw(p3,(0,6)--(6,0)); draw(p3,(3,0)--(3,6)); label(p3,"$n=6$",(3,-1));
+draw(p4,sq); draw(p4,(0,1)--(6,4)); draw(p4,(0,5)--(6,2)); draw(p4,(2,0)--(3.5,6)); label(p4,"$n=7$",(3,-1));
+add(p1); add(shift(8,0)*p2); add(shift(16,0)*p3); add(shift(24,0)*p4);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item $n=4$: three parallel lines;
+\item $n=5$: two lines crossing inside the square and a third line crossing neither of them inside the square (e.g. near a corner);
+\item $n=6$: three lines through one interior point (or two parallel lines and a transversal);
+\item $n=7$: three lines in general position with all three crossing points inside.
+\end{itemize}
+The sum of all possible values is $4+5+6+7=\boxed{22}$.

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3585366_grid_aligned_equilateral_triangles_hhmo_2025_8
+% Stable identity: aops-topic-3585366-q01
+Let $n=15$ and count separately the triangles pointing the same way as $ABC$ ("up") and those pointing the opposite way ("down"). The figure shows the case $n=4$, with an up-triangle of side $2$ (blue) and a down-triangle of side $1$ (red).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+int n=4; pair u=(1,0), v=dir(60);
+for(int i=1;i<n;++i){ draw((i*v)--(i*v+(n-i)*u),gray); draw((i*u)--(i*u+(n-i)*v),gray); draw((i*u)--(i*v),gray); }
+fill((1*u)--(3*u)--(1*u+2*v)--cycle,blue+opacity(0.3));
+fill((1*u+2*v)--(2*u+2*v)--(2*u+1*v)--cycle,red+opacity(0.4));
+draw((0,0)--(n*u)--(n*v)--cycle,linewidth(0.8));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Up-triangles.} An up-triangle of side $k$ is determined by its top vertex, which can be any lattice point in the top part of the figure forming a triangle of side $n-k$; there are $1+2+\dots+(n-k+1)=\dbinom{n-k+2}{2}$ such points. So the number of up-triangles is
+\[\sum_{k=1}^{n}\dbinom{n-k+2}{2}=\sum_{j=2}^{n+1}\dbinom{j}{2}=\dbinom{n+2}{3}=\dbinom{17}{3}=680 .\]
+\textbf{Down-triangles.} A down-triangle of side $k$ needs room $k$ above and below its horizontal side in the strip, which leaves a triangle of side $n-2k$ for its position, i.e. $\dbinom{n-2k+2}{2}$ positions, for $1\le k\le\left\lfloor\dfrac {n}{2}\right\rfloor=7$:
+\[\dbinom{15}{2}+\dbinom{13}{2}+\dbinom{11}{2}+\dbinom{9}{2}+\dbinom{7}{2}+\dbinom{5}{2}+\dbinom{3}{2}=105+78+55+36+21+10+3=308 .\]
+The total is $680+308=\boxed{988}$. (This agrees with the closed form $\left\lfloor\dfrac{n(n+2)(2n+1)}{8}\right\rfloor$ at $n=15$.)

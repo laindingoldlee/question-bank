@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3799311_mtrp_2026_junior_mcq_2
+% Stable identity: aops-topic-3799311-q01
+Since $F$ and $G$ are midpoints of chords, $OF\perp AB$ and $OG\perp CD$, so $\angle OFE=\angle OGE=90^\circ$ and $O,F,E,G$ lie on the circle with diameter $OE$. In this cyclic quadrilateral $OFEG$ the diagonals $OE$ and $FG$ meet at $M$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0);
+pair A=dir(110), B=dir(35), C=dir(-120), D=dir(-30);
+pair Ep=extension(A,B,C,D);
+pair F=(A+B)/2, G=(C+D)/2;
+pair M=extension(O,Ep,F,G);
+draw(unitcircle,linewidth(0.8));
+draw(A--Ep,linewidth(0.8)); draw(C--Ep,linewidth(0.8));
+draw(O--Ep,blue); draw(F--G,red); draw(O--F,dashed); draw(O--G,dashed);
+draw(circle((O+Ep)/2,abs(Ep)/2),gray+dotted);
+dot(O);dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(G);dot(M);
+label("$O$",O,dir(200)); label("$A$",A,N); label("$B$",B,N); label("$C$",C,S); label("$D$",D,S); label("$E$",Ep,E); label("$F$",F,N); label("$G$",G,S); label("$M$",M,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item In triangle $FME$: $\angle FME=180^\circ-\angle MFE-\angle MEF=180^\circ-\angle GFE-\angle OEF$.
+\item Inscribed angles on the arc $OF$: $\angle OEF=\angle OGF$.
+\item $\angle OGF+\angle FGE=\angle OGE=90^\circ$, since the diagonal $GF$ splits the angle $OGE$ of the convex quadrilateral.
+\end{itemize}
+Therefore
+\[\angle GFE+\angle FME-\angle FGE=180^\circ-\angle OEF-\angle FGE=180^\circ-(\angle OGF+\angle FGE)=90^\circ=\dfrac{\pi}{2}.\]
+The answer is $\boxed{\textbf{(B)}}$.

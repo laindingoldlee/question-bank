@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3624793_summer_mission_math_tournament_warrior_round_p14
+% Stable identity: aops-topic-3624793-q01
+Triangle $CQX$ has $CQ=CX$ and apex angle $60^\circ$, so it is equilateral: $QX=2$ and $\angle CQX=60^\circ$. Then $BQ=9$, and in triangle $BCQ$ (with $\angle CQB=60^\circ$)
+\[BC^2=2^2+9^2-2\cdot2\cdot9\cdot\dfrac{1}{2}=67,\qquad BC=\sqrt{67},\quad PB=\sqrt{67}-2 .\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),Q=(2,0),X=(1,sqrt(3)); pair B=X+3.5*(X-Q); pair P=2*unit(B); pair A=(9+sqrt(67),0);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--P,blue); draw(B--Q,red); draw(C--X,gray);
+dot(A);dot(B);dot(C);dot(P);dot(Q);dot(X);
+label("$A$",A,SE); label("$B$",B,N); label("$C$",C,SW); label("$P$",P,W); label("$Q$",Q,S); label("$X$",X,NE);
+draw(arc(C,0.6,0,60),gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Menelaus in triangle $BQC$ with the line $A$--$X$--$P$:
+\[\dfrac{BX}{XQ}\cdot\dfrac{QA}{AC}\cdot\dfrac{CP}{PB}=1\ \Longrightarrow\ \dfrac{7}{2}\cdot\dfrac{AC-2}{AC}\cdot\dfrac{2}{\sqrt{67}-2}=1,\]
+so $7(AC-2)=AC(\sqrt{67}-2)$, $AC=\dfrac{14}{9-\sqrt{67}}=9+\sqrt{67}$ and $QA=7+\sqrt{67}$.
+
+Menelaus in triangle $APC$ with the line $B$--$X$--$Q$:
+\[\dfrac{AX}{XP}\cdot\dfrac{PB}{BC}\cdot\dfrac{CQ}{QA}=1\ \Longrightarrow\ \dfrac{AX}{XP}=\dfrac{\sqrt{67}}{\sqrt{67}-2}\cdot\dfrac{7+\sqrt{67}}{2}=\dfrac{67+7\sqrt{67}}{2(\sqrt{67}-2)}.\]
+Multiplying numerator and denominator by $\sqrt{67}+2$:
+\[\dfrac{AX}{XP}=\dfrac{(67+7\sqrt{67})(\sqrt{67}+2)}{126}=\dfrac{603+81\sqrt{67}}{126}=\dfrac{9\sqrt{67}+67}{14}.\]
+So $a=9$, $b=67$, $c=14$ and $a+b+c=\boxed{90}$.

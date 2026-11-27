@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3695149_rectangle_on_3_concentric_circles_2024_polish_jmo_r1_p5
+% Stable identity: aops-topic-3695149-q01
+Let the radii be $r_1=OA$, $r_2=OB$, $r_3=OC$. In rectangle $ABCO$ the sides at $O$ are $OA$ and $OC$, the side $AB$ equals $OC$, and $OB$ is a diagonal.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),A=(3,0),B=(3,2),C=(0,2);
+draw(circle(O,3),blue); draw(circle(O,abs(B)),red); draw(circle(O,2),heavygreen); draw(O--A--B--C--cycle,linewidth(1)); draw(O--B,dashed);
+dot(O);dot(A);dot(B);dot(C); label("$O$",O,SW); label("$A$",A,SE); label("$B$",B,NE); label("$C$",C,NW);
+label("$o_1$",3*dir(-60),SE,blue); label("$o_2$",abs(B)*dir(120),NW,red); label("$o_3$",2*dir(230),SW,heavygreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In the right triangle $OAB$ (right angle at $A$),
+\[r_2^2=OB^2=OA^2+AB^2=r_1^2+r_3^2 .\]
+So $r_2>r_3$, and the ring between $o_2$ and $o_3$ has area
+\[\pi r_2^2-\pi r_3^2=\pi r_1^2,\]
+the area of the disc bounded by $o_1$. $\blacksquare$

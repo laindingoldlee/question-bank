@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3645688_2024_gim_team_round_girls_in_math_at_yale
+% Stable identity: aops-topic-3645688-q05
+In each roll the dot moves on a quarter circle about the pivot edge, of radius equal to its distance from that edge.
+
+\textbf{Roll 1 (north).} The pivot is the north bottom edge; the dot is $\dfrac{1}{2}$ horizontally from it and $2$ above it, so the radius is $\sqrt{\dfrac{1}{4}+4}=\dfrac{\sqrt{17}}{2}$ and the path is $\dfrac{\pi}{2}\cdot\dfrac{\sqrt{17}}{2}$. The brick now lies flat, and the dot is at the centre of its north end face ($1\times1$, vertical), at height $\dfrac{1}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(1,0)--(1,2)--(0,2)--cycle,linewidth(1)); dot((0.5,2),red);
+pair p=(1,0); draw(p+((0.5,2)-p)--p,gray+dashed);
+draw(arc(p,sqrt(17)/2,degrees((0.5,2)-p),degrees((0.5,2)-p)-90),red,Arrow);
+draw((1,0)--(3,0)--(3,1)--(1,1)--cycle,dashed); dot((3,0.5),red);
+draw((-0.5,0)--(3.6,0),gray); label("pivot",p,S); label("N",(3.6,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Roll 2 (east).} The pivot is the long east bottom edge (running north-south). The dot is $\dfrac{1}{2}$ west of it and $\dfrac{1}{2}$ above it: radius $\dfrac{\sqrt2}{2}$, path $\dfrac{\pi}{2}\cdot\dfrac{\sqrt2}{2}$. The dot is still at the centre of the north end face.
+
+\textbf{Roll 3 (north).} The pivot is the bottom edge of the north end face, and the dot is directly $\dfrac{1}{2}$ above it: path $\dfrac{\pi}{2}\cdot\dfrac{1}{2}$.
+
+Total: $\dfrac{\pi}{4}\left(\sqrt{17}+\sqrt2+1\right)=\dfrac{1+\sqrt{17}+\sqrt2}{4}\pi$, so $a+b+c+d=1+17+2+4=\boxed{24}$.

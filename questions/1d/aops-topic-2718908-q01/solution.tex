@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h2718908_2_player_game_with_numbers_2018_2018_auckland_mo_s4
+% Stable identity: aops-topic-2718908-q01
+$\boxed{\text{Bob}}$ wins. Call two numbers $u,v$ on the board \emph{dangerous} if a third number $w\in\{1,\ldots,2018\}$ completes an arithmetic progression with them, i.e. one of $2u-v$, $2v-u$, $\dfrac{u+v}{2}$ is an integer in $[1,2018]$ different from $u,v$. A player wins immediately if the board contains a dangerous pair whose completing number is not yet written.
+
+By the symmetry $x\mapsto2019-x$ we may assume Alice's first number satisfies $a\le1009$.
+
+\textbf{Bob's reply.} Bob writes $b$ with $b\ge2a$, $2b-a\ge2019$ and $a+b$ odd. Such $b$ exists: for $a=1009$ take $b=2018$; for $a<1009$ the interval $\left[\max\left(2a,\dfrac{a+2019}{2}\right),2018\right]$ contains at least two consecutive integers, one of parity opposite to $a$. Then $2a-b\le0$, $2b-a\ge2019$ and $\dfrac{a+b}{2}$ is not an integer, so the pair $a,b$ is not dangerous and Alice cannot win on her second move. Note $b\ge\dfrac{a+2019}{2}\ge1010$.
+
+\textbf{Alice's second move $c$ creates a dangerous pair.} Suppose neither $\{a,c\}$ nor $\{b,c\}$ is dangerous.
+\begin{itemize}
+\item For $\{a,c\}$: $2a-c\notin[1,2018]$ and $2a-c\le2017$, so $c\ge2a$; and $2c-a\notin[1,2018]$ with $c\ge2a>\dfrac {a}{2}$, so $2c-a\ge2019$, i.e. $c\ge\dfrac{a+2019}{2}\ge1010$.
+\item For $\{b,c\}$: $2b-c\ge2020-2018>0$, so $2b-c\ge2019$, i.e. $c\le2b-2019$; and $2c-b\ge2020-2018>0$, so $2c-b\ge2019$, i.e. $c\ge\dfrac{b+2019}{2}$.
+\end{itemize}
+Then $\dfrac{b+2019}{2}\le2b-2019$, i.e. $b\ge2019$, a contradiction. So one of the pairs $\{a,c\}$, $\{b,c\}$ is dangerous. Its completing number is not on the board: it is not $a$, $b$ or $c$, since $a,b,c$ would then be an arithmetic progression, which is impossible because $\{a,b\}$ is not dangerous. Bob writes it and wins on his second move.

@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3741079_2009_omk_sulong_part_a_malaysia_seniors
+% Stable identity: aops-topic-3741079-q06
+In a cyclic quadrilateral $\angle A+\angle C=180^\circ$, so $\cos C=-\cos A$. The law of cosines for $BD$ in triangles $ABD$ and $CBD$ gives
+\[25^2+60^2-2\cdot25\cdot60\cos A=39^2+52^2+2\cdot39\cdot52\cos A .\]
+Since $25^2+60^2=4225=39^2+52^2$, this forces $\cos A=0$. So $\angle A=90^\circ$, $BD=\sqrt{4225}=65$ is a diameter, and the diameter is $\boxed{65}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(-32.5,0),D=(32.5,0); pair A=B+25*dir(aCos(25/65)), C=B+39*dir(-aCos(39/65));
+draw(circle((0,0),32.5)); draw(A--B--C--D--cycle); draw(B--D,red);
+draw(A+3*unit(B-A)--A+3*unit(B-A)+3*unit(D-A)--A+3*unit(D-A)); draw(C+3*unit(B-C)--C+3*unit(B-C)+3*unit(D-C)--C+3*unit(D-C));
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,S);label("$D$",D,E);
+label("$25$",(A+B)/2,NW);label("$60$",(A+D)/2,NE);label("$39$",(B+C)/2,SW);label("$52$",(C+D)/2,SE);label("$65$",(0,0),N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3640372_max_length_2_incircles__2025_adygea_teachers_geometry_olympiad_p3
+% Stable identity: aops-topic-3640372-q01
+The tangent length from $B$ to the incircle of a triangle with sides $BX$, $BP$, $XP$ is $\dfrac{BX+BP-XP}{2}$. So
+\[BT=\dfrac{AB+BP-AP}{2},\qquad BN=\dfrac{CB+BP-CP}{2},\qquad NT=|BT-BN|=\dfrac{|(AB-CB)-(AP-CP)|}{2}.\]
+If $P$ is beyond $C$, then $AP-CP=AC=13$ and $NT=\dfrac{|-4-13|}{2}=\dfrac{17}{2}$. If $P$ is beyond $A$, then $AP-CP=-13$ and $NT=\dfrac{|-4+13|}{2}=\dfrac{9}{2}$. So $NT$ is constant on each side, and the greatest length is $\boxed{\dfrac{17}{2}}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real c=7,a=11,bb=13;
+pair A=(0,0),C=(bb,0);
+real xb=(c^2-a^2+bb^2)/(2bb); pair B=(xb,sqrt(c^2-xb^2));
+pair P=(19,0);
+pair inc(pair X,pair Y,pair Z){real x=abs(Y-Z),y=abs(Z-X),z=abs(X-Y); return (x*X+y*Y+z*Z)/(x+y+z);}
+real inr(pair X,pair Y,pair Z){real x=abs(Y-Z),y=abs(Z-X),z=abs(X-Y); real s=(x+y+z)/2; return sqrt((s-x)*(s-y)*(s-z)/s);}
+pair I1=inc(A,B,P), I2=inc(C,B,P);
+pair u=unit(P-B);
+pair T=B+dot(I1-B,u)*u, Nn=B+dot(I2-B,u)*u;
+draw(A--B--C); draw(A--P); draw(B--P);
+draw(circle(I1,inr(A,B,P)),gray); draw(circle(I2,inr(C,B,P)),blue);
+draw(T--Nn,red+linewidth(1.2));
+dot(T);dot(Nn);
+label("$A$",A,SW);label("$B$",B,N);label("$C$",C,S);label("$P$",P,SE);label("$T$",T,NE);label("$N$",Nn,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

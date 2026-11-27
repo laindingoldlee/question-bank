@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3633128_vimc_2025_a4_two_circles_in_a_triangle_what_is_the_radius
+% Stable identity: aops-topic-3633128-q01
+Since $5^2+12^2=13^2$, the angle at $C$ is right. Let $r$ be the common radius. Both circles touch $BC$, so their centres $O_1$ (near $B$) and $O_2$ (near $C$) are at height $r$ above $BC$, and $O_1O_2=2r$ is parallel to $BC$.
+
+$O_1$ lies on the bisector of $\angle B$, so its foot on $BC$ is at distance $r\cot\dfrac {B}{2}$ from $B$. With $\sin B=\dfrac{5}{13}$, $\cos B=\dfrac{12}{13}$: $\tan\dfrac {B}{2}=\dfrac{\sin B}{1+\cos B}=\dfrac{5}{25}=\dfrac{1}{5}$, so this distance is $5r$. $O_2$ touches the perpendicular sides $CA$ and $CB$, so its foot is at distance $r$ from $C$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(12,0),A=(0,5); real r=1.5;
+pair O1=(4.5,1.5),O2=(1.5,1.5);
+draw(A--B--C--cycle,linewidth(1));
+draw(circle(O1,r),blue); draw(circle(O2,r),red);
+draw(O2--O1,dashed); draw(O1--(4.5,0),dotted); draw(O2--(1.5,0),dotted);
+draw(B--O1,gray+dashed);
+dot(O1);dot(O2);
+draw((0,0.5)--(0.5,0.5)--(0.5,0));
+label("$A$",A,NW); label("$B$",B,SE); label("$C$",C,SW);
+label("$5$",(A+C)/2,W); label("$13$",(A+B)/2,NE); label("$12$",(B+C)/2+(2.5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Along $BC$: $5r+2r+r=12$, so $r=\boxed{\dfrac{3}{2}}$ cm. (Check: $O_1=(4.5,1.5)$ with $C$ at the origin, and its distance to $AB$, the line $5x+12y=60$, is $\dfrac{|22.5+18-60|}{13}=1.5$.)

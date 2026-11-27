@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3644770_2025_scmc_spring_team_round_a_southern_california_math_competition
+% Stable identity: aops-topic-3644770-q10
+Since $\dfrac{AD}{DB}=\dfrac{AE}{EC}$, $DE\parallel BC$. In the circumcircle, $\angle APC=\angle ABC$ (same arc $AC$), so $\angle APD=\angle ABC=\angle ADE$. By the converse of the tangent-chord angle theorem, $DE$ is tangent to the circle $(ADP)$ at $D$. Similarly $\angle AQB=\angle ACB=\angle AED$, so $DE$ is tangent to $(AEQ)$ at $E$.
+
+The radical axis $AT$ of the two circles bisects their common tangent segment $DE$ (equal tangent lengths from its midpoint). The midpoint of $DE$ lies on the median from $A$, because $DE\parallel BC$; hence $AT$ is the $A$-median and $R$ is the midpoint of $BC$.
+
+So the median is $16$: $16^2=\dfrac{2\cdot12^2+2\cdot22^2-BC^2}{4}$ gives $BC^2=1256-1024=232$. Then
+\[16[ABC]^2=4\cdot12^2\cdot22^2-\left(12^2+22^2-232\right)^2=278784-156816=121968,\]
+so $[ABC]^2=7623=33^2\cdot7$ and $[ABC]=33\sqrt7$. The answer is $33+7=\boxed{40}$. (The ratio $3$ plays no role.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=sqrt(232);
+pair A=(0,0),B=(12,0); real cA=(144+484-232)/(2*12*22); pair C=22*(cA,sqrt(1-cA^2));
+pair D=0.75*B, Ep=0.75*C, R=(B+C)/2;
+draw(A--B--C--cycle); draw(D--Ep,blue); draw(A--R,red);
+dot(D); dot(Ep); dot(R); dot((D+Ep)/2,red);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,S); label("$E$",Ep,W); label("$R$",R,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

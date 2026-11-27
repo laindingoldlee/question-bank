@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3205505_2018_geo_mock_hmmt_by_tovi_wen_8_orthogonal_circles
+% Stable identity: aops-topic-3205505-q01
+Since $\angle ATB=90^\circ$, $AB=\sqrt{5^2+12^2}=13$.
+
+The line of the common chord is the radical axis of the two circles. If an external tangent touches $\omega_A$ at $T_1$ and $\omega_B$ at $T_2$, the point $P$ where it meets the radical axis has equal tangent lengths $PT_1=PT_2$, so $P$ is the midpoint of $T_1T_2$. Similarly $Q$ is the midpoint of the tangent segment on the other external tangent.
+
+Put $A=(0,0)$, $B=(13,0)$. Let $\mathbf n=(\cos\theta,\sin\theta)$ be the unit normal of one external tangent pointing away from the centres, so $T_1=5\mathbf n$ and $T_2=B+12\mathbf n$. The segment $T_1T_2$ is perpendicular to $\mathbf n$:
+\[(B+7\mathbf n)\cdot\mathbf n=0\quad\Longrightarrow\quad 13\cos\theta+7=0,\qquad\cos\theta=-\dfrac{7}{13},\ \sin\theta=\dfrac{\sqrt{120}}{13}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(13,0);
+real c=-7/13, s=sqrt(120)/13;
+pair n1=(c,s), n2=(c,-s);
+pair T1=5*n1, T2=B+12*n1, U1=5*n2, U2=B+12*n2;
+pair P=(T1+T2)/2, Q=(U1+U2)/2;
+draw(circle(A,5)); draw(circle(B,12));
+draw(T1+(T1-T2)*0.25--T2+(T2-T1)*0.1); draw(U1+(U1-U2)*0.25--U2+(U2-U1)*0.1);
+draw((25/13,-15)--(25/13,15),red);
+draw(A--B,dashed); draw(A--T1,gray); draw(B--T2,gray);
+dot(A);dot(B);dot(P,red);dot(Q,red);dot(T1);dot(T2);
+label("$A$",A,SW);label("$B$",B,SE);label("$P$",P,NE,red);label("$Q$",Q,SE,red);
+label("$T_1$",T1,NW);label("$T_2$",T2,N);
+label("$5$",(A+T1)/2,W);label("$12$",(B+T2)/2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The midpoint is
+\[P=\dfrac{T_1+T_2}{2}=\dfrac {B}{2}+\dfrac{17}{2}\mathbf n=\left(\dfrac{13}{2}-\dfrac{119}{26},\ \dfrac{17\sqrt{120}}{26}\right)=\left(\dfrac{25}{13},\ \dfrac{17\sqrt{30}}{13}\right),\]
+and indeed $x=\dfrac{25}{13}$ is the radical axis ($x^2-25=(x-13)^2-144$ gives $26x=50$). By symmetry in $AB$, $Q=\left(\dfrac{25}{13},-\dfrac{17\sqrt{30}}{13}\right)$, so
+\[PQ=\boxed{\dfrac{34\sqrt{30}}{13}}.\]

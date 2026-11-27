@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h1891117_2018_prermo_p5_computational_with_a_tangential_trapezium
+% Stable identity: aops-topic-1891117-q01
+Let $I$ be the centre and $r$ the radius of the incircle, and $T$ its point of contact with $BC$. Tangent lengths give $CT=CP=36$ and $BT=BQ=49$. Since $AB\parallel CD$, $\angle B+\angle C=180^\circ$, and $IB$, $IC$ bisect these angles, so $\angle BIC=90^\circ$. In the right triangle $BIC$ the altitude is $IT=r$, so
+\[r^2=CT\cdot TB=36\cdot49,\qquad r=42 .\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(91,0),C=(78,84),D=(0,84),I=(42,42),Q=(42,0),P=(42,84);
+pair T=C+36/85*(B-C);
+draw(A--B--C--D--cycle); draw(circle(I,42),blue);
+draw(P--Q,red); draw(I--B,gray); draw(I--C,gray); draw(I--T,gray+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(P);dot(Q);dot(I);dot(T);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$P$",P,N);label("$Q$",Q,S);label("$I$",I,W);label("$T$",T,E);
+label("$36$",(P+C)/2,N);label("$49$",(Q+B)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The points of contact with the two parallel sides are the ends of the diameter perpendicular to them, so $PQ=2r=\boxed{84}$. (Check: $AB=42+49=91$, $CD=42+36=78$, $BC=85$, $AD=84$, and $AB+CD=169=BC+AD$.)

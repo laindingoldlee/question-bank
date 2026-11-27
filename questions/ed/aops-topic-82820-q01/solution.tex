@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h82820_conics_rectangular_hyperbola
+% Stable identity: aops-topic-82820-q01
+A point $X$ is on the circle with diameter $PQ$ iff $\overrightarrow{XP}\cdot\overrightarrow{XQ}=0$. For $X=\left(ct,\dfrac {c}{t}\right)$ on the curve:
+\[c^2(t-p)(t-q)+c^2\left(\dfrac{1}{t}-\dfrac{1}{p}\right)\left(\dfrac{1}{t}-\dfrac{1}{q}\right)=0 .\]
+Since $\left(\dfrac{1}{t}-\dfrac{1}{p}\right)\left(\dfrac{1}{t}-\dfrac{1}{q}\right)=\dfrac{(p-t)(q-t)}{t^2pq}=\dfrac{(t-p)(t-q)}{t^2pq}$, this is
+\[(t-p)(t-q)\left(1+\dfrac{1}{t^2pq}\right)=0\iff(t-p)(t-q)\left(t^2pq+1\right)=0 .\]
+Besides $t=p$ and $t=q$ (the points $P$, $Q$), the remaining intersections satisfy $t^2=-\dfrac{1}{pq}$. Because $P$ and $Q$ are on opposite branches, $pq<0$, so this has the two distinct real roots $t=\pm\dfrac{1}{\sqrt{-pq}}$, giving two distinct points $R,S$, symmetric about the origin.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real p=2, q=-1;
+pair P=(p,1/p), Q=(q,1/q); pair M=(P+Q)/2; real rad=abs(P-Q)/2;
+real t=1/sqrt(-p*q); pair R=(t,1/t), Sp=(-t,-1/t);
+real f(real x){return 1/x;}
+draw(graph(f,0.22,3.4),linewidth(0.9)); draw(graph(f,-3.4,-0.22),linewidth(0.9));
+draw((-3.5,0)--(3.5,0),gray); draw((0,-3.5)--(0,3.5),gray);
+draw(circle(M,rad),blue); draw(P--Q,dashed+blue);
+dot(P);dot(Q);dot(R,red);dot(Sp,red);
+label("$P$",P,NE); label("$Q$",Q,W); label("$R$",R,NE,red); label("$S$",Sp,SW,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+These are new points unless one of them coincides with $P$ or $Q$: $t=\pm p$ is a root iff $p^2=-\dfrac{1}{pq}$, i.e. $p^3q=-1$, and similarly $t=\pm q$ iff $pq^3=-1$. So if $p^3q\ne-1$ and $pq^3\ne-1$ the circle meets the curve again at exactly two further points.
+
+If $p^3q=-1$, the roots are $t=p$ (a double root: the circle is tangent to the curve at $P$) and $t=-p$; the point $t=-p$ is new unless also $-p=q$, i.e. $p=\pm1$, $q=\mp1$, in which case the circle (centre the origin, radius $c\sqrt2$) touches the curve at $P$ and $Q$ and meets it nowhere else. (The figure shows $c=1$, $p=2$, $q=-1$.)

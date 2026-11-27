@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c3h3847563_one_thousand_posts_bashogray
+% Stable identity: aops-topic-3847563-q41
+In triangle $ABC$, the bisectors from $A$ and $B$ meet at a point $I$ inside the triangle (each bisector crosses the opposite side, and the two cevians cross inside). A point on the bisector of an angle is equidistant from the two sides of the angle, so $I$ is at the same distance from $AB$ and $AC$, and from $BA$ and $BC$. Hence $I$ is equidistant from $CA$ and $CB$; a point inside angle $C$ equidistant from its sides lies on its bisector. So all three bisectors pass through $I$ (the incentre).
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3),B=(0,0),C=(4,0);real a=abs(B-C),b=abs(A-C),c=abs(A-B); pair I=(a*A+b*B+c*C)/(a+b+c); real r=abs((C-B).x*(I-B).y-(C-B).y*(I-B).x)/a;
+draw(A--B--C--cycle,linewidth(1)); draw(circle(I,r),gray); draw(A--I,blue); draw(B--I,blue); draw(C--I,blue); dot(I); label("$I$",I,S);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+$\blacksquare$

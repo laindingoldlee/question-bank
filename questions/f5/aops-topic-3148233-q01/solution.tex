@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3148233_ioqm_202324_p15
+% Stable identity: aops-topic-3148233-q01
+\textbf{Step 1: $\angle MAN=45^\circ$.} Let $BM=u$ and $DN=v$. Then $CM=1-u$, $CN=1-v$, and the perimeter condition gives $MN=2-(1-u)-(1-v)=u+v$. Rotate triangle $ABM$ about $A$ by $90^\circ$ so that $B$ goes to $D$; $M$ goes to a point $M'$ on line $CD$ beyond $D$ with $DM'=u$ and $AM'=AM$. Then $M'N=u+v=MN$, so triangles $AMN$ and $AM'N$ are congruent (SSS), and
+\[\angle MAN=\angle M'AN=\angle M'AD+\angle DAN=\angle BAM+\angle DAN=90^\circ-\angle MAN,\]
+so $\angle MAN=45^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real u=Tan(15), v=Tan(30);
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1),M=(1,u),Nn=(v,1);
+pair cc(pair a,pair b,pair c){ pair m1=(a+b)/2, m2=(a+c)/2; return extension(m1,m1+(b-a)*dir(90),m2,m2+(c-a)*dir(90)); }
+pair O=cc(A,M,Nn), P=(M+Nn)/2;
+draw(A--B--C--D--cycle); draw(A--M--Nn--cycle,blue);
+draw(circle(O,abs(O-A)),gray); draw(M--O--Nn,red); draw(O--P,red+dashed);
+dot(A);dot(M);dot(Nn);dot(O);dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$M$",M,E); label("$N$",Nn,N); label("$O$",O,W); label("$P$",P,NE);
+label("$45^\circ$",A,(2.2,1.4),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Step 2.} Let $R=OA=OM=ON$. Since the inscribed angle $\angle MAN=45^\circ$ is acute, the central angle is $\angle MON=90^\circ$. Triangle $MON$ is right-angled at $O$ with legs $R$, so its circumcentre $P$ is the midpoint of the hypotenuse $MN$ and
+\[OP=\dfrac{MN}{2}=\dfrac{R\sqrt2}{2}.\]
+Hence $\left(\dfrac{OP}{OA}\right)^2=\dfrac{1}{2}$, and $m+n=\boxed{3}$. (The figure uses $\angle BAM=15^\circ$, $\angle DAN=30^\circ$.)

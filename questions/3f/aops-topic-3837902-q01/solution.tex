@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3837902_z_1z_2z_30_and_z_1z_2z_30
+% Stable identity: aops-topic-3837902-q01
+Let $R=|z_1|=|z_2|=|z_3|$. The points lie on the circle of radius $R$ about $0$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray);
+pair z1=dir(80), z2=dir(200), z3=dir(320), O=(0,0);
+draw(z1--z2--z3--cycle,blue+linewidth(0.9));
+draw(O--z1,dashed); draw(O--z2,dashed); draw(O--z3,dashed);
+dot(O); dot(z1); dot(z2); dot(z3);
+label("$0$",O,S); label("$z_1$",z1,N); label("$z_2$",z2,W); label("$z_3$",z3,E);
+label("$R$",0.5*z1,E,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the parallelogram law, $|z_1-z_2|^2+|z_1+z_2|^2=2|z_1|^2+2|z_2|^2=4R^2$. Since $z_1+z_2=-z_3$, we get $|z_1+z_2|=R$, and so
+\[|z_1-z_2|^2=4R^2-R^2=3R^2 .\]
+By symmetry the same argument gives $|z_2-z_3|^2=|z_3-z_1|^2=3R^2$. All three sides equal $\sqrt3\,R>0$, so the three points are distinct and form an equilateral triangle.
+
+(Geometrically: the centroid $\dfrac{z_1+z_2+z_3}{3}=0$ coincides with the circumcentre, which forces the triangle to be equilateral.)

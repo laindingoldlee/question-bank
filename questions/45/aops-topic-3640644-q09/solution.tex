@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3640644_5th_cabri_clubs_1997_round_1_level_2_5_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640644-q09
+Let $M$ be the midpoint of $O_1O_2$. Writing $A=O_1+r\mathbf u$, $B=O_2+r\mathbf v$ with unit vectors $\mathbf u,\mathbf v$,
+\[P=\dfrac{A+B}{2}=M+r\cdot\dfrac{\mathbf u+\mathbf v}{2}.\]
+Now $\left|\dfrac{\mathbf u+\mathbf v}{2}\right|\le1$, and every vector $\mathbf w$ with $|\mathbf w|\le1$ arises: take $\mathbf u,\mathbf v$ symmetric about the direction of $\mathbf w$, each making the angle $\varphi$ with it, where $\cos\varphi=|\mathbf w|$ (any direction if $\mathbf w=\mathbf 0$). So the locus is the $\boxed{\text{closed disc with centre }M\text{ and radius }r}$, whatever the position of the circles.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0),O2=(3,0.6),M=(O1+O2)/2; real r=1;
+filldraw(circle(M,r),paleblue,blue+dashed);
+draw(circle(O1,r)); draw(circle(O2,r));
+pair A=O1+r*dir(130), B=O2+r*dir(-20);
+draw(A--B,gray); dot((A+B)/2); label("$P$",(A+B)/2,N);
+dot(A);dot(B);dot(O1);dot(O2);dot(M);
+label("$A$",A,NW);label("$B$",B,SE);label("$O_1$",O1,SW);label("$O_2$",O2,NE);label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

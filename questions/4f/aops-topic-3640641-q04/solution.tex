@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3640641_5th_cabri_clubs_1997_round_1_level_1_5_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640641-q04
+In the rectangle, $AD\perp AB$, and line $CD$ is the line through $D$ parallel to $AB$. Since $P$ lies on it, $PD\parallel AB$ (or $P=D$), so $PD\perp AD$: $D$ is the foot of the perpendicular from $P$ to the line $\ell$ through $A$ perpendicular to $AB$. By Thales' theorem the feet of perpendiculars from $P$ to lines through $A$ are exactly the points of the circle with diameter $AP$.
+
+As $B$ moves on the circle, the direction of $AB$, hence of $\ell$, takes every value, so $D$ takes every point of that circle; but $D=A$ (when $\ell\perp AP$) gives a degenerate rectangle with $AD=0$. The locus is the $\boxed{\text{circle with diameter }AP\text{, without the point }A}$. (The radius of the circle on which $B$ moves plays no role.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),P=(3,1);
+pair B=1.6*dir(-50);
+pair u=unit(rotate(90)*B);
+pair D=dot(P-A,u)*u;
+pair C=D+B;
+draw(circle(A,1.6),gray);
+draw(circle((A+P)/2,abs(P-A)/2),blue+dashed);
+draw(A--B--C--D--cycle);
+draw(D--P,dashed);
+dot(A);dot(P);dot(B);dot(C);dot(D);
+label("$A$",A,W);label("$P$",P,NE);label("$B$",B,S);label("$C$",C,SE);label("$D$",D,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

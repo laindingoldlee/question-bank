@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3533443_2_math_problems
+% Stable identity: aops-topic-3533443-q01
+Since $D$ and $E$ lie on the perpendicular bisector of $CF$, $DC=DF$ and $EC=EF$. Then $\angle DFC=\angle DCF=\angle FCE$, so $DF\parallel CE$; similarly $EF\parallel CD$. Hence $CDFE$ is a rhombus; let $s$ be its side.
+
+From $DF\parallel CA$, triangles $BDF$ and $BCA$ are similar:
+\[\dfrac{s}{8}=\dfrac{14-s}{14}\ \Longrightarrow\ 22s=112\ \Longrightarrow\ s=\dfrac{56}{11}.\]
+By the law of cosines, $\cos C=\dfrac{14^2+8^2-20^2}{2\cdot14\cdot8}=-\dfrac{5}{8}$, so $\sin C=\dfrac{\sqrt{39}}{8}$ and $[ABC]=\dfrac{1}{2}\cdot14\cdot8\cdot\dfrac{\sqrt{39}}{8}=7\sqrt{39}$.
+
+The quadrilateral $AEDF$ is triangle $ABC$ minus triangles $BDF$ and $CDE$:
+\[[BDF]=\left(\dfrac{14-s}{14}\right)^2[ABC]=\left(\dfrac{7}{11}\right)^2\cdot7\sqrt{39}=\dfrac{343\sqrt{39}}{121},\qquad [CDE]=\dfrac{1}{2}s^2\sin C=\dfrac{196\sqrt{39}}{121}.\]
+Therefore
+\[[AEDF]=7\sqrt{39}-\dfrac{343\sqrt{39}}{121}-\dfrac{196\sqrt{39}}{121}=\dfrac{308\sqrt{39}}{121}=\boxed{\dfrac{28\sqrt{39}}{11}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), B=(14,0), A=(-5,sqrt(39));
+pair F=A+(B-A)*8/22, D=(56/11,0), Ep=(7/11)*A;
+filldraw(A--Ep--D--F--cycle,lightblue,blue);
+draw(A--B--C--cycle);
+draw(C--F,red);
+draw(Ep--D,deepgreen+dashed);
+draw(C--Ep^^D--F,gray);
+dot(D);dot(Ep);dot(F);
+label("$A$",A,NW);label("$B$",B,SE);label("$C$",C,S);label("$D$",D,S);label("$E$",Ep,N);label("$F$",F,NE);
+label("$8$",(A+C)/2,2*SW);label("$14$",(B+D)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

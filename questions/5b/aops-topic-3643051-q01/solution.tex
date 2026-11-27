@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3643051_2024_georgia_tech_hsmc_proof_test__high_school_math_competition
+% Stable identity: aops-topic-3643051-q01
+Let $AB=AC=1$. Then $BC=2\sin50^\circ$, so $AD=2\sin50^\circ$. In $\triangle ADC$, $\angle DAC=100^\circ$; let $x=\angle ADC$, so $\angle ACD=80^\circ-x$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=dir(-50),C=dir(50); real a=abs(B-C); pair D=a*dir(-50);
+draw(A--D--C--cycle,linewidth(1)); draw(B--C);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,N); label("$D$",D,SE);
+draw(arc(A,0.25,-50,50)); label("$100^\circ$",A,6*E,fontsize(8pt));
+draw(arc(D,0.3,degrees(A-D),degrees(C-D)),red); label("$x$",D+0.42*dir((degrees(A-D)+degrees(C-D))/2),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The law of sines in $\triangle ADC$ gives $\dfrac{AD}{\sin(80^\circ-x)}=\dfrac{AC}{\sin x}$, i.e.
+\[2\sin50^\circ\sin x=\sin(80^\circ-x).\]
+For $x=30^\circ$ both sides equal $\sin50^\circ$. The function $\dfrac{\sin(80^\circ-x)}{\sin x}$ is strictly decreasing on $(0^\circ,80^\circ)$ (numerator decreasing, denominator increasing, both positive), so the solution is unique. Hence $\angle ADC=\boxed{30^\circ}$.

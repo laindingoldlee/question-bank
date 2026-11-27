@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3644169_2025_tmt_team_round_tennessee_math_tournament
+% Stable identity: aops-topic-3644169-q16
+Take the vertices $\mathbf0$ and $\mathbf1=(1,1,1,1)$ of $[0,1]^4$. The hypersurface is $\mathcal A\cup\mathcal B$, where $\mathcal A$ is the union of the cells $\{x_i=0\}$ and $\mathcal B$ the union of the cells $\{x_j=1\}$; both are closed, the path starts in $\mathcal A\setminus\mathcal B$ and ends in $\mathcal B\setminus\mathcal A$, so by connectedness it passes through a point $Q\in\mathcal A\cap\mathcal B$, with $Q_i=0$ and $Q_j=1$ for some $i\ne j$. Let the other two coordinates be $u,v$. The path is at least as long as $|Q|+|\mathbf1-Q|$, and by the triangle inequality for vectors
+\[|Q|+|\mathbf1-Q|=\left|(1,u,v)\right|+\left|(1,1-u,1-v)\right|\ge\left|(2,1,1)\right|=\sqrt6 .\]
+This is attained: go straight from $\mathbf0$ to $Q=\left(0,\dfrac{1}{2},\dfrac{1}{2},1\right)$ inside the cell $x_1=0$, then straight to $\mathbf1$ inside the cell $x_4=1$; each segment has length $\sqrt{\dfrac{1}{4}+\dfrac{1}{4}+1}=\sqrt{\dfrac{3}{2}}$, total $\sqrt6$. The answer is $\boxed{6}$.
+
+(This is the analogue of the cube, where the shortest surface path between opposite vertices is $\sqrt5$, crossing two faces.)
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(2,0)--(2,1)--(0,1)--cycle); draw((1,0)--(1,1));
+draw((0,0)--(2,1),blue); dot((0,0)); dot((2,1)); dot((1,0.5),blue);
+label("$\mathbf{0}$",(0,0),SW); label("$\mathbf{1}$",(2,1),NE); label("$Q$",(1,0.5),NW,blue);
+label("cell $x_1=0$",(0.5,0.8),fontsize(8pt)); label("cell $x_4=1$",(1.5,0.2),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

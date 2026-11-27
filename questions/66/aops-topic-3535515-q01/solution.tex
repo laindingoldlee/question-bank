@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3535515_find_the_midpoint_of_the_chord_of_a_conic
+% Stable identity: aops-topic-3535515-q01
+The chord of contact from $P(x_1,y_1)$ to $3x^2+4y^2=1$ is $3x_1x+4y_1y=1$; here
+\[AB:\ 12x+20y=1 .\]
+The chord of the ellipse with midpoint $(h,k)$ is $T=S_1$: $3hx+4ky=3h^2+4k^2$. This must be the same line as $12x+20y=1$, so the coefficients are proportional: $3h=12\mu$, $4k=20\mu$, $3h^2+4k^2=\mu$ for some $\mu$. Then $h=4\mu$, $k=5\mu$ and
+\[3(4\mu)^2+4(5\mu)^2=148\mu^2=\mu\ \Longrightarrow\ \mu=\dfrac{1}{148}\quad(\mu\ne0).\]
+So the midpoint is $\boxed{\left(\dfrac{1}{37},\dfrac{5}{148}\right)}$. (It lies on line $OP$, as it must, and on $AB$: $\dfrac{12}{37}+\dfrac{100}{148}=1$. A common slip is to compare $T(h,k)=S_1(h,k)$ with $12x+20y=1$ without allowing the proportionality constant $\mu$, or to forget that the constant term of $T=S_1$ is $3h^2+4k^2$, not $1$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair P=(4,5),T1=(0.5,-0.25),T2=(-0.44595,0.31757),M=(1/37,5/148);
+draw(scale(1/sqrt(3),1/2)*unitcircle,blue); draw((-1,0)--(4.5,0),gray); draw((0,-0.8)--(0,5.4),gray);
+draw(P--T1); draw(P--T2); draw(T2--T1,red); draw((0,0)--P,dashed);
+dot(P); dot(T1); dot(T2); dot(M);
+label("$P(4,5)$",P,NE); label("$A$",T1,SE); label("$B$",T2,W); draw((0.3,-0.9)--M,Arrow(4)); label("$M$",(0.3,-0.9),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The tangency points are $A=\left(\dfrac{1}{2},-\dfrac{1}{4}\right)$ and $B\approx(-0.446,0.318)$; their midpoint is indeed $\left(\dfrac{1}{37},\dfrac{5}{148}\right)$.

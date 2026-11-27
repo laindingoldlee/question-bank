@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3640325_aef_tangent_to_bc_2021_mock_aime_2021_by_tovi_wen_p7
+% Stable identity: aops-topic-3640325-q01
+Let $AE=AF=x$. Triangle $AEF$ is equilateral, so $EF=x$ and its circumcentre $O'$ lies on the bisector of angle $A$ at distance $\rho=\dfrac{x}{\sqrt3}$ from $A$, which is also the radius.
+
+$BC^2=25+64-40=49$, so $BC=7$; the area is $\dfrac{1}{2}\cdot5\cdot8\cdot\dfrac{\sqrt3}{2}=10\sqrt3$, so the altitude from $A$ is $h_A=\dfrac{20\sqrt3}{7}$. The bisector from $A$ has length $\ell_A=\dfrac{2\cdot5\cdot8\cos30^\circ}{13}=\dfrac{40\sqrt3}{13}$. A point on the bisector at distance $\rho<\ell_A$ from $A$ is at distance $h_A\left(1-\dfrac{\rho}{\ell_A}\right)$ from $BC$. Tangency means this equals $\rho$:
+\[\rho\left(1+\dfrac{h_A}{\ell_A}\right)=h_A,\qquad \dfrac{h_A}{\ell_A}=\dfrac{13}{14},\qquad \rho=\dfrac{20\sqrt3}{7}\cdot\dfrac{14}{27}=\dfrac{40\sqrt3}{27}.\]
+So $EF=x=\sqrt3\rho=\dfrac{40}{9}$ (and $x<5$, so $E,F$ are on the sides). Hence $m+n=\boxed{49}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),C=(8,0),B=5*dir(60);
+real x=40/9; pair Ep=x*dir(60),F=(x,0);
+pair O1=(x/sqrt(3))*dir(30);
+draw(A--B--C--cycle); draw(Ep--F,blue);
+draw(circle(O1,x/sqrt(3)),blue);
+dot(O1);dot(Ep);dot(F);
+label("$A$",A,SW);label("$B$",B,N);label("$C$",C,SE);label("$E$",Ep,NW);label("$F$",F,S);label("$O'$",O1,E);
+label("$60^\circ$",A,dir(30)*2.2);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

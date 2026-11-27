@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3544559_a_geometry_problem
+% Stable identity: aops-topic-3544559-q01
+Let $R$ be the circumradius. By the extended law of sines in triangles $ABD$ and $ABC$, $BD=2R\sin A$ and $AC=2R\sin B$, so $\dfrac{AC}{BD}=\dfrac{\sin B}{\sin A}$.
+
+Compute the area $K$ of $ABCD$ in two ways. Since $\angle C=180^\circ-\angle A$ and $\angle D=180^\circ-\angle B$,
+\[K=[ABD]+[CBD]=\dfrac{1}{2}\sin A\,(AB\cdot AD+CB\cdot CD),\qquad K=[BAC]+[DAC]=\dfrac{1}{2}\sin B\,(BA\cdot BC+DA\cdot DC).\]
+Hence
+\[\dfrac{AC}{BD}=\dfrac{\sin B}{\sin A}=\dfrac{AB\cdot AD+CB\cdot CD}{BA\cdot BC+DA\cdot DC}=\dfrac{8\cdot5+7\cdot6}{8\cdot7+5\cdot6}=\dfrac{82}{86}=\boxed{\dfrac{41}{43}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real R=sqrt(86*83*82/1680)/4;
+real tA=200; real ang(real s){return 2*aSin(s/(2*R));}
+real tB=tA+ang(8), tC=tB+ang(7), tD=tC+ang(6);
+pair A=R*dir(tA), B=R*dir(tB), C=R*dir(tC), D=R*dir(tD);
+draw(circle((0,0),R),gray);
+draw(A--B--C--D--cycle); draw(A--C,blue); draw(B--D,red);
+label("$A$",A,dir(tA)); label("$B$",B,dir(tB)); label("$C$",C,dir(tC)); label("$D$",D,dir(tD));
+label("$8$",(A+B)/2,-dir((tA+tB)/2)); label("$7$",(B+C)/2,-dir((tB+tC)/2)); label("$6$",(C+D)/2,-dir((tC+tD)/2)); label("$5$",(D+A)/2,dir((tD+tA+360)/2));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h1850110_incenter_doesnt_lie_on_euler_line_in_acute_triangle_chile_tst_ibero_2015
+% Stable identity: aops-topic-1850110-q01
+Let $ABC$ be acute and scalene, with angles $\alpha,\beta,\gamma$ and circumradius $R$. Then $O$ and $H$ lie inside the triangle, and $O\ne H$ (they coincide only for an equilateral triangle).
+
+\textbf{$AI$ bisects $\angle OAH$.} In the isosceles triangle $OAB$, $\angle OAB=90^\circ-\gamma$; in the right triangle formed by $A$, $C$ and the foot of the altitude from $A$, $\angle HAC=90^\circ-\gamma$. Both rays $AO$ and $AH$ lie inside $\angle BAC$, so they are symmetric with respect to the bisector $AI$.
+
+\textbf{$A$ is not on line $OH$.} If it were, the altitude from $A$ (the line $AH$) would pass through $O$; the altitude is perpendicular to $BC$ and passes through $O$, so it is the perpendicular bisector of $BC$, giving $AB=AC$, which is excluded. The same holds for $B$.
+
+Now suppose $I$ lies on line $OH$. The bisector of angle $OAH$ meets line $OH$ in exactly one point, the point $P$ of segment $OH$ with $\dfrac{OP}{PH}=\dfrac{AO}{AH}$ (angle bisector theorem in triangle $AOH$). As $I$ is on both lines, $I=P$, and using $AO=R$, $AH=2R\cos\alpha$,
+\[\dfrac{OI}{IH}=\dfrac{R}{2R\cos\alpha}=\dfrac{1}{2\cos\alpha}.\]
+The same argument at vertex $B$ gives $\dfrac{OI}{IH}=\dfrac{1}{2\cos\beta}$. Hence $\cos\alpha=\cos\beta$, so $\alpha=\beta$ and the triangle is isosceles: a contradiction. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.6,2.6), B=(0,0), C=(3.4,0);
+real a=abs(B-C), bb=abs(C-A), c=abs(A-B);
+pair I=(a*A+bb*B+c*C)/(a+bb+c);
+// circumcentre
+pair mid1=(B+C)/2; real ox=mid1.x;
+real oy=( (A.x-ox)^2+A.y^2 - (B.x-ox)^2 )/(2*A.y);
+pair O=(ox,oy);
+pair H=A+B+C-2*O;
+draw(A--B--C--cycle,linewidth(0.9));
+draw(A--O,blue); draw(A--H,blue); draw(A--I,red+dashed);
+draw(O--H,gray);
+dot(O);dot(H);dot(I);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);
+label("$O$",O,E);label("$H$",H,W);label("$I$",I,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

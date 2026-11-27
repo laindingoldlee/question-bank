@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3216523_2013_aast_mock_aime__shortlisted_14th_alternative2_axyayxbacdcxdydxxdb
+% Stable identity: aops-topic-3216523-q01
+Write $a=BC$, $b=CA$, $c=AB$, let $H$ be the foot of the altitude from $A$, $h=AH$ and $\Delta$ the area. Use a coordinate $x$ on line $BC$ with $H$ at $0$, $B$ at $-p$ and $C$ at $q$, where
+\[p=\dfrac{a^2+c^2-b^2}{2a},\qquad q=\dfrac{a^2+b^2-c^2}{2a},\qquad p+q=a,\qquad q-p=\dfrac{b^2-c^2}{a}.\]
+Since triangle $AXY$ is isosceles with base angles $\angle A$, $X$ and $Y$ are at $\mp d$ with
+\[d=h\cot A=\dfrac{2\Delta}{a}\cdot\dfrac{b^2+c^2-a^2}{4\Delta}=\dfrac{b^2+c^2-a^2}{2a}.\]
+(For these side lengths $d$ is slightly larger than $p$, so $X$ actually lies just beyond $B$: the order on the line is $X,B,C,Y$.)
+
+Let $D$ be at $x$ with $-p<x<q$. Then $DB=x+p$, $DC=q-x$, $DX=x+d$, $DY=d-x$, and the condition becomes
+\[(q-x)(d-x)=(x+d)(x+p)\iff d(q-p)=x(p+q+2d)\iff x=\dfrac{d(q-p)}{a+2d}.\]
+Here $a+2d=\dfrac{b^2+c^2}{a}$, so $x=\dfrac{(b^2+c^2-a^2)(b^2-c^2)}{2a(b^2+c^2)}$ and
+\[DB=x+p=\dfrac{(b^2+c^2-a^2)(b^2-c^2)+(a^2+c^2-b^2)(b^2+c^2)}{2a(b^2+c^2)}=\dfrac{2a^2c^2}{2a(b^2+c^2)}=\dfrac{ac^2}{b^2+c^2},\]
+and similarly $DC=a-DB=\dfrac{ab^2}{b^2+c^2}$. (So $D$ is the foot of the $A$-symmedian.) Hence
+\[\dfrac{BD}{DC}=\dfrac{c^2}{b^2}=\dfrac{2013^2}{2012^2}=\dfrac{4052169}{4048144},\]
+in lowest terms because $2012$ and $2013$ are coprime. Then $m+n=8100313$, and the remainder is $\boxed{313}$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real a=5, bb=4.2, c=4.4;
+pair B=(0,0), C=(a,0);
+real p=(a^2+c^2-bb^2)/(2*a); real h=sqrt(c^2-p^2);
+pair H=(p,0), A=(p,h);
+real d=(bb^2+c^2-a^2)/(2*a);
+pair X=(p-d,0), Y=(p+d,0);
+real x=d*((a-p)-p)/(a+2*d); pair D=(p+x,0);
+draw((X.x-0.3,0)--(Y.x+0.3,0),gray);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--X,blue); draw(A--Y,blue); draw(A--D,red);
+draw(arc(A,abs(A-X),200,340),gray+dashed);
+dot(X);dot(Y);dot(D);
+label("$A$",A,N);label("$B$",B,S);label("$C$",C,S);label("$X$",X,S);label("$Y$",Y,S);label("$D$",D,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

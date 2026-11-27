@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3487327_pmo27_areas_i3_locus_around_a_rectangle
+% Stable identity: aops-topic-3487327-q01
+The region around a $w\times h$ rectangle at distance at most $d$ consists of the rectangle, four strips of width $d$ along the sides, and four quarter discs of radius $d$ at the corners, with total area $wh+2d(w+h)+\pi d^2$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real w=15, h=4, d=1.6;
+path rr=(0,-d)--(w,-d){right}..{up}(w+d,0)--(w+d,h){up}..{left}(w,h+d)--(0,h+d){left}..{down}(-d,h)--(-d,0){down}..{right}cycle;
+fill(rr,paleblue); draw(rr,blue);
+fill((0,0)--(w,0)--(w,h)--(0,h)--cycle,white); draw((0,0)--(w,0)--(w,h)--(0,h)--cycle,linewidth(0.9));
+draw((w,h)--(w,h)+d*dir(45),red); label("$a$",(w,h)+0.5*d*dir(45),NW,red);
+label("$15$",(w/2,0),N); label("$4$",(0,h/2),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So
+\[[\mathcal A]=60+38a+\pi a^2,\qquad[\mathcal B]=60+46b+\pi b^2,\]
+and $[\mathcal B]=\dfrac{36}{25}[\mathcal A]$. Since $\pi$ is irrational and $a,b$ are integers, the rational parts and the coefficients of $\pi$ must match separately:
+\[b^2=\dfrac{36}{25}a^2,\qquad 60+46b=\dfrac{36}{25}(60+38a).\]
+The first gives $b=\dfrac{6}{5}a$; then $25(60+46b)=1500+1380a$ and $36(60+38a)=2160+1368a$, so $12a=660$, $a=55$ and $b=66$. Hence $a+b=\boxed{121}$.

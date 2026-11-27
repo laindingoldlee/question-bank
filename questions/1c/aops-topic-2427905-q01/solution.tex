@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2427905_triangle_construction_isosceles_circumcircle___1973_unsw_s3_australia
+% Stable identity: aops-topic-2427905-q01
+The circumcircle has diameter $AC$. Take its centre $O$ as the origin, radius $1$, $A=(-1,0)$, $C=(1,0)$, $B=(0,1)$; then $BC=\sqrt2$. Let $M=(\cos t,\sin t)$, $M\ne A,C$ (otherwise one length is $0$). Then $\angle AMC=90^\circ$, $MA^2+MC^2=4$ and $MA\cdot MC=2\cdot\text{(area of }AMC)=2|\sin t|$.
+
+A triangle with sides $\sqrt2,MA,MC$ exists iff $|MA-MC|<\sqrt2<MA+MC$. The right inequality always holds, since $(MA+MC)^2=4+2MA\cdot MC>2$. The left one: $(MA-MC)^2=4-2MA\cdot MC=4-4|\sin t|<2$ iff $|\sin t|>\dfrac{1}{2}$.
+
+So the required points are those $M$ on the circumcircle whose distance from the line $AC$ exceeds half the radius, i.e. $30^\circ<\angle MOC<150^\circ$ on either side of $AC$; equivalently $15^\circ<\angle MAC<75^\circ$. These are two open arcs, each of $120^\circ$, centred at $B$ and at the point diametrically opposite $B$. (For instance $M=B$ gives an equilateral triangle.)
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(-1,0), C=(1,0), B=(0,1), O=(0,0);
+draw(circle(O,1),gray);
+draw(arc(O,1,30,150),blue+linewidth(2)); draw(arc(O,1,210,330),blue+linewidth(2));
+draw(A--B--C--cycle,linewidth(0.8)); draw(A--C);
+draw((-1.2,0.5)--(1.2,0.5),dashed); draw((-1.2,-0.5)--(1.2,-0.5),dashed);
+pair M=dir(115); draw(M--A,red); draw(M--C,red); dot(M,red);
+dot(O); label("$O$",O,S); label("$A$",A,W); label("$C$",C,E); label("$B$",B,N); label("$M$",M,NW,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

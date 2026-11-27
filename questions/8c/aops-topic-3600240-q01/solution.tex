@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3600240_pmo22_areas_i17
+% Stable identity: aops-topic-3600240-q01
+Put $A=0$, $B=4$, $C=12$, $D=16$ on the $x$-axis. Then $\Omega_2$ has centre $O_2=(8,0)$ and radius $4$, and $\Omega_3$ has centre $O_3=(14,0)$ and radius $2$. If the tangent makes angle $\theta$ with the line, then $\sin\theta=\dfrac{2}{AO_3}=\dfrac{2}{14}=\dfrac{1}{7}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(12,0),D=(16,0),O2=(8,0),O3=(14,0);
+real th=aSin(1/7);
+pair T=A+sqrt(14^2-4)*dir(th);
+path L=A--(A+17*dir(th));
+pair[] I=intersectionpoints(L,circle(O2,4));
+draw(circle((2,0),2),gray); draw(circle(O2,4),blue); draw(circle(O3,2),heavygreen);
+draw((-0.5,0)--(16.5,0)); draw(L,red);
+pair Fp=A+8*cos(th*pi/180)*dir(th);
+draw(O2--Fp,dashed); draw(O3--T,dashed);
+dot(A);dot(B);dot(C);dot(D);dot(O2);dot(O3);dot(I[0]);dot(I[1]);dot(T);
+label("$A$",A,SW);label("$B$",B,S);label("$C$",C,S);label("$D$",D,SE);label("$X$",I[0],NW);label("$Y$",I[1],N);label("$O_2$",O2,S);label("$O_3$",O3,S);
+label("$\Omega_1$",(2,2),N,gray);label("$\Omega_2$",(8,-4),S,blue);label("$\Omega_3$",(14,-2),S,heavygreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The distance from $O_2$ to the line is $AO_2\sin\theta=\dfrac{8}{7}$, so
+\[XY=2\sqrt{4^2-\left(\dfrac{8}{7}\right)^2}=2\sqrt{\dfrac{720}{49}}=\boxed{\dfrac{24\sqrt5}{7}}.\]

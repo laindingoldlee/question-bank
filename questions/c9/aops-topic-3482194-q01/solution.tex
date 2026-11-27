@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3482194_math_problem
+% Stable identity: aops-topic-3482194-q01
+Let $O_1,O_2$ be the centres and $O$ the midpoint of $O_1O_2$. Since the circles are equal, $O_1AO_2B$ is a rhombus, so $O$ is also the midpoint of $AB$ and $AB\perp O_1O_2$.
+
+Let $U,V$ be the feet of the perpendiculars from $O_1,O_2$ to $\ell$; then $U$ is the midpoint of $CE$ and $V$ is the midpoint of $DF$. Let $X$ and $Y$ be the midpoints of $CD$ and $EF$. Using position vectors,
+\[X+Y=\dfrac{C+D+E+F}{2}=U+V=2Z,\]
+where $Z$ is the midpoint of $UV$. Orthogonal projection onto $\ell$ preserves midpoints, so $Z$ is the foot of the perpendicular from $O$ to $\ell$.
+
+The perpendicular bisectors $g$ (through $X$) and $h$ (through $Y$) are perpendicular to $\ell$. Consider the half-turn $\sigma$ about $O$. It maps $\ell$ to the parallel line $\ell'$ and maps a line perpendicular to $\ell$ to a line perpendicular to $\ell$. If $u$ is a unit vector along $\ell$, the line $g$ is $\{P: P\cdot u=X\cdot u\}$, and $\sigma(g)=\{P: (2O-P)\cdot u=X\cdot u\}=\{P:P\cdot u=2O\cdot u-X\cdot u\}$. Since $O\cdot u=Z\cdot u$ and $X+Y=2Z$, this is $\{P:P\cdot u=Y\cdot u\}=h$. So $\sigma(g)=h$.
+
+$\sigma$ also maps line $AB$ (through $O$) to itself and swaps $A$ and $B$. Since $\ell$ is not parallel to $O_1O_2$, the lines $g,h$ are not parallel to $AB$, so $G=g\cap AB$ exists and $\sigma(G)=h\cap AB=H$. Hence $\sigma$ maps segment $AG$ to segment $BH$, and $AG=BH$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O1=(-1,0), O2=(1,0); real r=1.6;
+real m=0.35, c0=0.9;
+pair L(real x){return (x,m*x+c0);}
+pair C=L(-2.5999688), Ep=L(0.2569844), D=L(-0.4098287), F=L(1.6303187);
+pair A=(0,sqrt(r^2-1)), B=(0,-sqrt(r^2-1));
+pair X=(C+D)/2, Y=(Ep+F)/2; pair n=(-m,1);
+pair G=extension(X,X+rotate(90)*(1,m),A,B), H=extension(Y,Y+rotate(90)*(1,m),A,B);
+draw(circle(O1,r)); draw(circle(O2,r));
+draw(L(-3.1)--L(2.3)); draw((0,-2.4)--(0,2.9),gray);
+draw(X--G,blue+dashed); draw(Y--H,red+dashed);
+dot(C);dot(D);dot(Ep);dot(F);dot(A);dot(B);dot(G);dot(H);dot((0,0));
+label("$C$",C,NW); label("$D$",D,SW); label("$E$",Ep,SE); label("$F$",F,NE);
+label("$A$",A,NW); label("$B$",B,SE); label("$G$",G,E); label("$H$",H,W); label("$O$",(0,0),E);
+label("$\ell$",L(2.3),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

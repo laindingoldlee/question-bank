@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3205508_2018_geo_mock_hmmt_by_tovi_wen_9_internally_tangent_circles
+% Stable identity: aops-topic-3205508-q01
+\textbf{$AD$ bisects $\angle BAC$.} The homothety centred at $A$ taking $\omega$ to $\Omega$ takes $D$ to a point $M$ of $\Omega$ on line $AD$, and takes the tangent $BC$ of $\omega$ at $D$ to the tangent of $\Omega$ at $M$, which is parallel to $BC$. A point of $\Omega$ where the tangent is parallel to the chord $BC$ is the midpoint of one of the arcs $BC$. Since $D$ lies on the chord $BC$ strictly between $B$ and $C$, the point $M$ lies beyond $BC$ as seen from $A$, so $M$ is the midpoint of the arc $BC$ not containing $A$, and $AM$, hence $AD$, bisects $\angle BAC$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(54,0);
+real x=(28^2-35^2+54^2)/(2*54);
+pair A=(x,sqrt(28^2-x^2));
+pair O=(27,((A.x-27)^2+A.y^2-729)/(2*A.y));
+pair D=(24,0);
+pair K=extension(O,A,D,D+(0,1));
+draw(circle(O,abs(O-B)));
+draw(circle(K,abs(K-D)),blue);
+draw(A--B--C--cycle); draw(A--D,red);
+pair M=extension(A,D,(0,-100),(54,-100));
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$D$",D,S);
+label("$28$",(A+B)/2,NW);label("$35$",(A+C)/2,NE);label("$24$",(B+D)/2,S);label("$30$",(D+C)/2,S);
+label("$\omega$",K+abs(K-D)*dir(150),NW,blue);label("$\Omega$",O+abs(O-B)*dir(-60),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Lengths.} By the angle bisector theorem $BD:DC=28:35=4:5$, so $BD=24$ and $DC=30$. Stewart's theorem for the cevian $AD$ gives
+\[AD^2=AB\cdot AC-BD\cdot DC=28\cdot35-24\cdot30=980-720=\boxed{260}.\]

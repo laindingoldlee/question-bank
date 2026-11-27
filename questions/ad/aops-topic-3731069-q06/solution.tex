@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3731069_6th_cabri_clubs_1997_finals_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731069-q06
+Use position vectors. $P=A+\dfrac{1}{4}(S-A)=\dfrac{3A+S}{4}$ and $Q=B+\dfrac{3}{4}(S-B)=\dfrac{B+3S}{4}$, so
+\[Q-P=\dfrac{2S-3A+B}{4}=\dfrac{1}{2}\left(S-X\right),\qquad X=\dfrac{3A-B}{2}=A+\dfrac{1}{2}(A-B).\]
+Hence $PQ=\dfrac{1}{2}SX$, and $PQ=CD$ holds iff $SX=2\,CD$.
+
+So: mark $X$ on line $AB$ beyond $A$ with $AX=\dfrac{1}{2}AB$, and draw the circle with centre $X$ and radius $2\,CD$. The triangles $ABS$ are exactly those with $S$ on this circle and not on line $AB$ (where the triangle would degenerate). The circle always has such points, so there are infinitely many solutions, one for each point of the circle off the line $AB$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),X=(3A-B)/2; real cd=2.2;
+draw(circle(X,2*cd),gray+dashed); draw((-6.5,0)--(5,0),gray);
+pair Sp=X+2*cd*dir(70); pair P=A+(Sp-A)/4,Q=B+3*(Sp-B)/4;
+draw(A--B--Sp--cycle,linewidth(0.9)); draw(P--Q,red);
+dot(X);dot(P);dot(Q);dot(Sp);
+label("$A$",A,S);label("$B$",B,S);label("$X$",X,S);label("$S$",Sp,N);label("$P$",P,W);label("$Q$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

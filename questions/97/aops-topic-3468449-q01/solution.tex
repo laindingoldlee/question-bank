@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3468449_100_prisoners_riddle_with_a_magic_solution_included
+% Stable identity: aops-topic-3468449-q01
+Let $\pi(i)$ be the number in drawer $i$; $\pi$ is a permutation of $\{1,\dots,100\}$.
+
+\textbf{(a)} Prisoner $k$ opens drawers $k,\pi(k),\pi^2(k),\dots$, i.e. he walks around the cycle of $\pi$ containing $k$. The drawer containing $k$ is the one just before $k$ on this cycle, so he finds his number on his $L$-th draw, where $L$ is the length of his cycle. He succeeds iff $L\le50$. So everyone succeeds iff all cycles have length at most $50$.
+
+A permutation of $100$ elements has at most one cycle of length $L>50$. The number of permutations with a cycle of a given length $L>50$ is
+\[\binom{100}{L}(L-1)!\,(100-L)!=\dfrac{100!}{L},\]
+(choose the elements, arrange them in a cycle, permute the rest arbitrarily), and these events are disjoint for different $L>50$. So
+\[P(\text{failure})=\sum_{L=51}^{100}\dfrac{1}{L},\qquad P(\text{success})=1-\sum_{L=51}^{100}\dfrac{1}{L}\approx1-0.68817=0.31183 .\]
+
+\textbf{(b)} The same argument gives $P_n=1-\sum_{L=n+1}^{2n}\dfrac{1}{L}$. Since $\dfrac{1}{L}$ lies between $\displaystyle\int_L^{L+1}\dfrac{dt}{t}$ and $\displaystyle\int_{L-1}^{L}\dfrac{dt}{t}$,
+\[\ln\dfrac{2n+1}{n+1}<\sum_{L=n+1}^{2n}\dfrac{1}{L}<\ln\dfrac{2n}{n}=\ln2,\]
+and both bounds tend to $\ln2$. Hence $P_n\to1-\ln2\approx0.307$: the probability stays above $30\%$ however many prisoners there are.
+
+\textbf{(c)} If all cycles have length at most $50$ nothing needs to be done. Otherwise there is exactly one cycle $a_1\to a_2\to\dots\to a_L\to a_1$ with $L>50$ (here $\pi(a_i)=a_{i+1}$). Swapping the contents of drawers $a_{50}$ and $a_L$ makes $\pi(a_{50})=a_1$ and $\pi(a_L)=a_{51}$, which splits the cycle into $a_1\to\dots\to a_{50}\to a_1$ of length $50$ and $a_{51}\to\dots\to a_L\to a_{51}$ of length $L-50\le50$. Now every cycle has length at most $50$ and all prisoners succeed.
+
+\textbf{(d)} Before entering, the prisoners secretly choose a uniformly random permutation $\sigma$ of $\{1,\dots,100\}$ and treat drawer $\sigma(i)$ as "drawer $i$": prisoner $k$ first opens drawer $\sigma(k)$, and whenever he finds number $j$ he next opens drawer $\sigma(j)$. The numbers he finds are $\tau(k),\tau^2(k),\dots$ with $\tau=\pi\circ\sigma$, so by (a) everyone succeeds iff $\tau$ has no cycle longer than $50$. For any fixed $\pi$, the permutation $\pi\circ\sigma$ is uniformly random when $\sigma$ is, so whatever arrangement the director chooses, the success probability is exactly the value in (a).

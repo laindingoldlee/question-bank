@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3794677_2022_test_round_of_city_zhautykov_olympiad_7_grade
+% Stable identity: aops-topic-3794677-q15
+The interior and exterior angles at $C$ are supplementary, so their bisectors make an angle of $\dfrac{180^\circ}{2}=90^\circ$. Let the interior bisector meet $AB$ at $D$ and the exterior bisector meet line $AB$ at $F$ (an exterior bisector parallel to $AB$ would need $CA=CB$, but then the interior bisector would be perpendicular to $AB$, not at $36^\circ$).
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(5,0); pair C=extension(A,A+dir(120),B,B+dir(168));
+pair D=extension(C,C+dir(degrees(A-C)+0.5*(degrees(B-C)-degrees(A-C))),A,B);
+pair Fp=extension(C,C+dir(degrees(D-C)+90),A,B);
+draw(A--B--C--cycle,linewidth(0.9)); draw(Fp--A,dashed);
+draw(C--D,blue); draw(Fp--C,red);
+dot(A);dot(B);dot(C);dot(D);dot(Fp);
+label("$A$",A,S); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,S); label("$F$",Fp,S);
+label("$36^\circ$",D+0.62*dir(171),fontsize(7pt)+blue);
+label("$54^\circ$",Fp+0.85*dir(22),fontsize(7pt)+red);
+draw(C+0.35*unit(D-C)--C+0.35*unit(D-C)+0.35*unit(Fp-C)--C+0.35*unit(Fp-C));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $CDF$ has a right angle at $C$ and the angle $36^\circ$ at $D$, so the angle at $F$ is $90^\circ-36^\circ=\boxed{54^\circ}$.

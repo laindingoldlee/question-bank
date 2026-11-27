@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3681531_at__2_am_iff_a60o_2023_alberta_hs_mc_r2_p5
+% Stable identity: aops-topic-3681531-q01
+Let $O$ and $R$ be the circumcentre and circumradius, and write $\alpha=\angle A$, $c=\cos\alpha>0$, $s=\sin\alpha$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=2; pair O=(0,0);
+pair B=R*dir(215),C=R*dir(325),A=R*dir(95);
+pair M=(B+C)/2; real c=length(M-O)/R; pair T=O+(M-O)/(c*c);
+draw(circle(O,R)); draw(A--B--C--cycle,linewidth(0.9));
+draw(B--T--C,blue); draw(A--T,red); draw(A--M,deepgreen); draw(O--T,dashed);
+dot(O);dot(M);dot(T);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$M$",M,NE);label("$T$",T,S);label("$O$",O,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Positions on the line $OM$.} $\angle BOC=2\alpha$, so $OM=Rc$; and since $OB\perp BT$, $OT=\dfrac{R}{c}$. Because the triangle is acute, $O$ is on the same side of $BC$ as $A$, and $T$ on the other side, so
+\[MT=OT-OM=\dfrac{R}{c}-Rc=\dfrac{Rs^2}{c}.\]
+Take coordinates with $M=(0,0)$, $BC$ on the $x$-axis, $O=(0,Rc)$, $T=(0,-MT)$ and $A=(x,y)$ with $y>0$. Since $A$ is on the circumcircle, $x^2+(y-Rc)^2=R^2$, so
+\[AM^2=x^2+y^2=R^2s^2+2Rcy .\]
+Then
+\[AT^2-4AM^2=x^2+(y+MT)^2-4(x^2+y^2)=-3AM^2+2y\,MT+MT^2 .\]
+Substituting $AM^2$ and $MT=\dfrac{Rs^2}{c}$:
+\[AT^2-4AM^2=-3R^2s^2-6Rcy+\dfrac{2Rs^2y}{c}+\dfrac{R^2s^4}{c^2}=(s^2-3c^2)\left(\dfrac{R^2s^2}{c^2}+\dfrac{2Ry}{c}\right).\]
+The second factor is positive. Hence $AT=2AM$ if and only if $s^2=3c^2$, i.e. $\tan\alpha=\sqrt3$, i.e. $\angle A=60^\circ$ (as $\alpha$ is acute).

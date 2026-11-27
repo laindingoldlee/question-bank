@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3529962_geometry__ellipses
+% Stable identity: aops-topic-3529962-q01
+An ellipse with foci $F_1,F_2$ through $P$ has major axis $PF_1+PF_2$, so its semi-major axis is $\dfrac{PF_1+PF_2}{2}$. The sum of the three semi-major axes is
+\[\dfrac{(PA+PB)+(PB+PC)+(PC+PA)}{2}=PA+PB+PC .\]
+So we must minimise $PA+PB+PC$.
+
+Rotate the plane about $B$ through $60^\circ$, so that $A\mapsto A'$ and $P\mapsto P'$ with $A'$ on the opposite side of $AB$ from $C$. Triangles $BPP'$ and $BAA'$ are equilateral, so $PP'=PB$, and $P'A'=PA$. Hence
+\[PA+PB+PC=A'P'+P'P+PC\ge A'C,\]
+a fixed length, with equality exactly when $A',P',P,C$ lie on a line in this order.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(6,0), C=(2,4.5), P=(2.29299,1.65913);
+pair Ap=(3,-5.19615), Pp=(2.70964,-2.38080);
+draw(A--B--C--cycle);
+draw(P--A,blue); draw(P--B,blue); draw(P--C,blue);
+draw(B--Ap--A,gray+dashed); draw(B--Pp,gray+dashed); draw(Ap--Pp--P,red); draw(P--Pp,red);
+dot(A); dot(B); dot(C); dot(P); dot(Ap); dot(Pp);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,N); label("$P$",P,NW); label("$A'$",Ap,S); label("$P'$",Pp,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Equality holds when $\angle BPC=120^\circ$ and $\angle BP'A'=\angle BPA=120^\circ$ (then $\angle BPP'=60^\circ$ makes $P'$, $P$, $C$ collinear, and $\angle BP'P=60^\circ$ makes $A'$, $P'$, $P$ collinear). Because every angle of the acute triangle is less than $120^\circ$, the point inside $ABC$ with
+\[\angle APB=\angle BPC=\angle CPA=120^\circ\]
+exists (it is where the arcs over $AB$ and $BC$ that see these sides under $120^\circ$ meet inside the triangle), and for it all the collinearities hold. So the sum of the semi-major axes is minimal exactly at the \textbf{Fermat point} of the triangle, the point from which each side is seen under $120^\circ$; the minimum value is $A'C$, where $A'$ is the apex of the equilateral triangle erected outwards on $AB$.

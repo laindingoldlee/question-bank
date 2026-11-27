@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c3h3807364_the_23_people_and_the_stone_statue_puzzle
+% Stable identity: aops-topic-3807364-q01
+\textbf{Encoding.} Describe a direction by two bits $(a,b)$: North $=(0,0)$, East $=(1,0)$, South $=(1,1)$, West $=(0,1)$. A quarter turn moves to a neighbouring direction, which changes exactly one bit, and from any direction one of the two turns changes $a$ and the other changes $b$. So a prisoner in the room can choose which bit to flip. Call $a=1$ (statue facing East or South) ``the flag is up''.
+
+\textbf{Strategy.} One prisoner is the Counter; the other $22$ are ordinary.
+\begin{itemize}
+\item An ordinary prisoner who finds the flag down and has raised it fewer than $2$ times so far raises it (flips $a$ to $1$). Otherwise he flips $b$.
+\item The Counter, finding the flag up, adds $1$ to his count; if the count is now $44$ he destroys the statue, otherwise he lowers the flag (flips $a$ to $0$). Finding the flag down, he flips $b$.
+\end{itemize}
+
+\textbf{Safety.} Only ordinary prisoners raise the flag, each at most twice, and only the Counter lowers it. So every count after the first is preceded by a raise, and the first count may come from the unknown starting position: the count is at most $1+(\text{number of raises})$. If the count reaches $44$, there were at least $43$ raises. If some ordinary prisoner had never entered, the other $21$ could have raised at most $42$ times. Hence all $22$ ordinary prisoners, and of course the Counter, have been in the room.
+
+\textbf{Liveness.} A raise happens only when the flag is down, and the flag goes down only when the Counter counts, so every raise is eventually counted (the Counter keeps returning). Suppose the count never reached $44$; then some ordinary prisoner $P$ raises fewer than $2$ times. The total number of raises is finite (at most $44$), so after some moment nobody raises any more, and after the Counter's next visit the flag is down for ever. When $P$ next visits he finds the flag down and raises it, a contradiction. So eventually all $44$ raises happen, the count reaches $44$ (or reaches it earlier thanks to a flag initially up), and the statue is destroyed with everyone having visited.

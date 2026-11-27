@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3806600_easy_3d_geo_sdmo_2026_ms_p4
+% Stable identity: aops-topic-3806600-q01
+By the midline theorem in triangle $ABC$, $MN\parallel BC$ and $MN=4$. Also $ED\parallel BC$ and $ED=8$, so $DEMN$ is a trapezoid with parallel sides $MN=4$ and $DE=8$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.45*y,z+0.32*y);}
+real h=4*sqrt(2);
+pair B=pr(0,8,0), C=pr(8,8,0), D=pr(8,0,0), Ep=pr(0,0,0), A=pr(4,4,h);
+pair M=(A+B)/2, Nn=(A+C)/2;
+fill(D--Ep--M--Nn--cycle,paleblue);
+draw(B--C,dashed); draw(C--D--Ep--B,linewidth(0.8));
+draw(A--B,linewidth(0.8)); draw(A--C,dashed); draw(A--D,linewidth(0.8)); draw(A--Ep,linewidth(0.8));
+draw(D--Ep,blue); draw(Ep--M,blue); draw(M--Nn,blue+dashed); draw(Nn--D,blue+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(M);dot(Nn);
+label("$A$",A,N); label("$B$",B,NW); label("$C$",C,NE); label("$D$",D,SE); label("$E$",Ep,SW); label("$M$",M,W); label("$N$",Nn,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $ABE$ is equilateral with side $8$ ($B$ and $E$ are adjacent base vertices), so the median $EM=4\sqrt3$; similarly $DN=4\sqrt3$. The trapezoid is isosceles, so each leg projects onto the direction of $DE$ a length $\dfrac{8-4}{2}=2$, and the height is
+\[\sqrt{(4\sqrt3)^2-2^2}=\sqrt{44}=2\sqrt{11}.\]
+The area is $\dfrac{4+8}{2}\cdot2\sqrt{11}=\boxed{12\sqrt{11}}$.

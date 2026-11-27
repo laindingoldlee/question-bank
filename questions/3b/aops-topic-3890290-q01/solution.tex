@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3890290_amsp_admission_test_2006_a7_square_inscribed_in_right_triangle
+% Stable identity: aops-topic-3890290-q01
+Let the legs be $a,b$, the hypotenuse $c$ and the altitude to the hypotenuse $h=\dfrac{ab}{c}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+real a=4, bb=3; real s1=a*bb/(a+bb), c=5, s2=a*bb*c/(c*c+a*bb);
+pair C=(0,0), A=(a,0), B=(0,bb);
+draw(A--B--C--cycle,black+1); filldraw(C--(s1,0)--(s1,s1)--(0,s1)--cycle,paleblue,blue);
+label("$s_1$",(s1/2,0),S); label("$C$",C,SW); label("$A$",A,SE); label("$B$",B,N);
+pair o=(5.5,0); pair C2=o, A2=o+(a,0), B2=o+(0,bb);
+pair u=unit(A2-B2); pair H=B2+dot(C2-B2,u)*u; real hh=abs(C2-H);
+pair P1=H+((c*hh/(c+hh))/hh)*(C2-H);
+pair X1=extension(P1,P1+u,C2,B2), X2=extension(P1,P1+u,C2,A2);
+pair Y1=X1+s2*unit(H-C2), Y2=X2+s2*unit(H-C2);
+draw(A2--B2--C2--cycle,black+1); filldraw(X1--X2--Y2--Y1--cycle,palered,red);
+label("$s_2$",(X1+X2)/2,(0,-1.2),fontsize(8pt)); label("$C$",C2,SW); label("$A$",A2,SE); label("$B$",B2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Square at the right angle}, side $s_1$. Its far vertex lies on the hypotenuse; the small triangle above the square is similar to the whole one, so $\dfrac{b-s_1}{s_1}=\dfrac {b}{a}$, giving
+\[s_1=\dfrac{ab}{a+b}.\]
+\emph{Square on the hypotenuse}, side $s_2$. The triangle cut off above the square is similar to the whole triangle with height $h-s_2$ and base $s_2$, so $\dfrac{s_2}{c}=\dfrac{h-s_2}{h}$, giving
+\[s_2=\dfrac{ch}{c+h}=\dfrac{ab}{c+\dfrac{ab}{c}}=\dfrac{abc}{c^2+ab}.\]
+Compare: $s_1>s_2\iff c^2+ab>c(a+b)\iff c^2-c(a+b)+ab>0\iff(c-a)(c-b)>0$, which holds since the hypotenuse is longer than each leg.
+
+So the square with a vertex at the right angle is \textbf{always strictly larger}. (For the $3$-$4$-$5$ triangle: $s_1=\dfrac{12}{7}\approx1.714$ and $s_2=\dfrac{60}{37}\approx1.622$.)

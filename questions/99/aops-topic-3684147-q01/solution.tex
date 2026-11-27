@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3684147_2_equal_circles_in_a_right_triangle_2024_jwo_flanders_juniors_mo_p3
+% Stable identity: aops-topic-3684147-q01
+The hypotenuse is $35$. Let the acute angles be $\alpha$ (opposite the leg $21$, at the end of the leg $28$) and $\beta$ (opposite the leg $28$), so
+\[\sin\alpha=\dfrac{3}{5},\ \cos\alpha=\dfrac{4}{5},\qquad \sin\beta=\dfrac{4}{5},\ \cos\beta=\dfrac{3}{5} .\]
+A circle of radius $r$ inscribed in an angle $\theta$ touches each side at distance $r\cot\dfrac{\theta}{2}$ from the vertex, and
+\[\cot\dfrac{\alpha}{2}=\dfrac{1+\cos\alpha}{\sin\alpha}=3,\qquad\cot\dfrac{\beta}{2}=\dfrac{1+\cos\beta}{\sin\beta}=2 .\]
+Along the hypotenuse we meet: the distance $3r$ from the vertex of $\alpha$ to the first point of tangency, the distance $2r$ between the two points of tangency (the centres are $2r$ apart on a line parallel to the hypotenuse), and the distance $2r$ to the vertex of $\beta$. Hence
+\[3r+2r+2r=35,\qquad r=\boxed{5}.\]
+(With the right angle at $(0,0)$ and the legs on the axes, the centres are $(13,5)$ and $(5,11)$, at distance $10=2r$ from each other and at distance $5$ from the hypotenuse $3x+4y=84$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), A=(28,0), B=(0,21);
+draw(A--B--C--cycle);
+draw(circle((13,5),5),blue); draw(circle((5,11),5),blue);
+dot((13,5)); dot((5,11)); draw((13,5)--(5,11),dashed);
+label("$28$",(14,0),S); label("$21$",(0,10.5),W); label("$35$",(14,10.5),NE);
+label("$r$",(13,2.5),E);
+draw((13,5)--(13,0),gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

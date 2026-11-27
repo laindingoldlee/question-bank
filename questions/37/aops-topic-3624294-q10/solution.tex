@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3624294_1000th_post_problems
+% Stable identity: aops-topic-3624294-q10
+Call a round \emph{split} if its first two points are shared $1$-$1$; this happens with probability $\dfrac{1}{2}$, and then the third point decides the round. Otherwise the round is already decided after two points (won with probability $\dfrac{1}{4}$, lost with probability $\dfrac{1}{4}$).
+
+\textbf{Strategy.} Claim the third point of the first split round. This turns that round into a sure win. Without the advantage, a game state with rounds $(1,0)$ is won with probability $\dfrac{3}{4}$, $(0,1)$ with $\dfrac{1}{4}$, and $(1,1)$ with $\dfrac{1}{2}$. With the advantage still held, a deciding round is won with probability $1-\dfrac{1}{4}=\dfrac{3}{4}$ (it is lost only if the first two points both go to Beta). Hence, with the advantage still unused:
+\begin{itemize}
+\item at $(1,0)$: $\dfrac{1}{4}+\dfrac{1}{2}+\dfrac{1}{4}\cdot\dfrac{3}{4}=\dfrac{15}{16}$;
+\item at $(0,1)$: $\dfrac{1}{4}\cdot\dfrac{3}{4}+\dfrac{1}{2}\cdot\dfrac{1}{2}+\dfrac{1}{4}\cdot0=\dfrac{7}{16}$;
+\item at the start: $\dfrac{1}{4}\cdot\dfrac{15}{16}+\dfrac{1}{4}\cdot\dfrac{7}{16}+\dfrac{1}{2}\cdot\dfrac{3}{4}=\dfrac{15+7+24}{64}=\dfrac{23}{32}$.
+\end{itemize}
+
+\textbf{Optimality.} Claiming a point changes the result only if that point would otherwise be lost and matters. Backward induction over all states (round score, point score within the round, advantage used or not) confirms that the strategy is optimal: for example at the start, claiming the first point immediately gives only $\dfrac{3}{4}\cdot\dfrac{3}{4}+\dfrac{1}{4}\cdot\dfrac{1}{4}=\dfrac{5}{8}$; after Alpha wins the first point of round $1$, claiming the next one gives $\dfrac{3}{4}<\dfrac{27}{32}$, the value of waiting; and at $1$-$1$ in a round, claiming gives a sure round win, worth more than the coin flip it replaces in every state (e.g. $\dfrac{3}{4}$ versus $\dfrac{11}{16}$ in round $1$).
+
+The maximum probability is $\boxed{\dfrac{23}{32}}$.

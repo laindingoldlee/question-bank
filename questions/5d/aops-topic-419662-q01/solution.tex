@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c3h419662_amc_8_2004_problem_25
+% Stable identity: aops-topic-419662-q01
+Each square is cut by the other at the midpoints of two of its sides, so the overlap is a $2\times2$ square, and the region covered by the squares has area $16+16-4=28$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+path s1=(0,0)--(4,0)--(4,4)--(0,4)--cycle, s2=(2,-2)--(6,-2)--(6,2)--(2,2)--cycle;
+pair c=(3,1); real r=sqrt(2);
+fill((0,0)--(2,0)--(2,-2)--(6,-2)--(6,2)--(4,2)--(4,4)--(0,4)--cycle,gray(0.75));
+fill(circle(c,r),white);
+draw(s1,linewidth(0.9)); draw(s2,linewidth(0.9)); draw(circle(c,r));
+draw((2,0)--(4,2),dashed); dot((2,0)); dot((4,2)); dot(c);
+label("$P$",(2,0),SW); label("$Q$",(4,2),NE); label("$4$",(0,2),W); label("$4$",(4,-2),S); label("$2$",(4,1),E); label("$2$",(3,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The two intersection points $P$ and $Q$ are opposite corners of the overlap square, so the diameter $PQ=2\sqrt2$ and the radius is $\sqrt2$; the circle has area $2\pi$. The circle lies inside the union: its points beyond $Q$ would have to satisfy $x+y>6$ in the coordinates of the figure, but every point of a circle with diameter $PQ$ lies on the side of the tangent at $Q$ facing $P$ (and similarly at $P$). So the shaded area is $\boxed{\textbf{(D)}\ 28-2\pi}$.

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3540467_geometry
+% Stable identity: aops-topic-3540467-q01
+Let $M$ be the midpoint of $BC$, and let $P$ be the foot of the perpendicular from $H$ to line $AM$. We show $P=R$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(6,0),A=(2,4); pair H=(2,2); pair M=(3,0);
+pair R=A+dot(H-A,M-A)/dot(M-A,M-A)*(M-A);
+draw(circle((0,2.5),2.5),gray); draw(circle((6,4),4),gray);
+draw(A--B--C--cycle,linewidth(1)); draw(A--M,blue); draw(H--R,red);
+draw(A--(2,0),dashed); draw(B--(B+1.25*(H-B)),dashed);
+dot(H); dot(M); dot(R);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$H$",H,NW); label("$M$",M,S); label("$R$",R,E);
+label("$\omega_1$",(0,2.5)+2.5*dir(150),NW); label("$\omega_2$",(6,4)+4*dir(20),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Step 1: $MP\cdot MA=MB^2$.} Let $BE$ and $CF$ be altitudes ($E$ on $AC$, $F$ on $AB$). The circle $\Gamma$ with diameter $AH$ passes through $E$, $F$ (right angles at $E$, $F$) and through $P$ (right angle $\angle APH$). Since $\angle BEC=90^\circ$, $M$ is the centre of the circle on diameter $BC$, so $ME=MB$ and $\angle MEB=\angle MBE=90^\circ-C$. Also $\angle EAH=90^\circ-C$ (in the right triangle formed by $A$, $C$ and the foot of the altitude from $A$). So the angle between chord $EH$ of $\Gamma$ and line $EM$ equals the inscribed angle $\angle EAH$ on that chord; by the converse of the tangent-chord theorem, $ME$ is tangent to $\Gamma$. Power of the point $M$ with respect to $\Gamma$, along line $MA$ which meets $\Gamma$ at $A$ and $P$:
+\[MP\cdot MA=ME^2=MB^2=MC^2 .\]
+
+\textbf{Step 2: $P$ lies on $\omega_1$ and $\omega_2$.} From $MB^2=MP\cdot MA$, triangles $MBP$ and $MAB$ are similar (common angle at $M$, $MB:MP=MA:MB$), so $\angle MBP=\angle MAB$, i.e. the angle between the line $BC$ and the chord $BP$ equals the inscribed angle $\angle BAP$. By the converse of the tangent-chord theorem, the circle through $A$, $B$, $P$ is tangent to $BC$ at $B$; this circle is $\omega_1$ (there is only one circle through $A$ tangent to $BC$ at $B$). Likewise $P\in\omega_2$. Since $AB\ne AC$, the median $AM$ is not the altitude, so $H\notin AM$ and $P\ne A$ (as $AH\not\perp AM$). Hence $P=R$.
+
+Since $HP\perp AM$ and $R=P$ lies on $AM$, we get $HR\perp AR$. $\blacksquare$
+
+(Equivalently: $AR$ is the radical axis of $\omega_1$, $\omega_2$, and it passes through $M$ because $M$ has equal power $MB^2=MC^2$; the point $R$ is the $A$-Humpty point.)

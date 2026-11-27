@@ -1,0 +1,36 @@
+% Source: https://artofproblemsolving.com/community/c4h3683805_3_circles_in_the_grid_with_tangents_connecting_them
+% Stable identity: aops-topic-3683805-q01
+Let the circles be $\omega_i$ with centres $O_i$ and radii $r_i$ ($i=1,2,3$).
+
+\textbf{Tangent points are centres of homothety.} For the pair $\omega_1,\omega_2$ the two external tangents are symmetric in the line $O_1O_2$, so they meet at a point $E_{12}$ on this line; the homothety with centre $E_{12}$ taking one tangent point on $\omega_1$ to the corresponding one on $\omega_2$ maps $\omega_1$ to $\omega_2$ with a positive ratio $\dfrac{r_2}{r_1}$. So $E_{12}$ is the external centre of similitude, dividing $O_1O_2$ externally:
+\[\dfrac{\overline{O_1E_{12}}}{\overline{E_{12}O_2}}=-\dfrac{r_1}{r_2}\qquad\text{(signed ratio)}.\]
+Likewise the two internal tangents meet at the internal centre of similitude $I_{12}$, on segment $O_1O_2$, with $\dfrac{\overline{O_1I_{12}}}{\overline{I_{12}O_2}}=+\dfrac{r_1}{r_2}$. The same holds for the other pairs.
+
+\textbf{Menelaus.} For points on the lines $O_1O_2$, $O_2O_3$, $O_3O_1$ of the (non-degenerate) triangle $O_1O_2O_3$, Menelaus' theorem says they are collinear if and only if the product of the three signed ratios is $-1$.
+
+(a) For $E_{12},E_{23},E_{31}$ the product is
+\[\left(-\dfrac{r_1}{r_2}\right)\left(-\dfrac{r_2}{r_3}\right)\left(-\dfrac{r_3}{r_1}\right)=-1,\]
+so they are collinear.
+
+(b) For $I_{12},I_{23},E_{31}$ the product is $\left(+\dfrac{r_1}{r_2}\right)\left(+\dfrac{r_2}{r_3}\right)\left(-\dfrac{r_3}{r_1}\right)=-1$, so they are collinear; the same computation works for any choice of the two pairs taken with internal tangents. $\blacksquare$
+
+(This is Monge's theorem. The hint in the post refers to the 3D proof: put cones over the circles with apex height proportional to the radii; the external centres lie on the line where the plane of the circles meets the plane tangent to the three cones.)
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0), O2=(6,0.5), O3=(2.5,4.5); real r1=0.8, r2=1.6, r3=1.2;
+pair ex(pair P, real a, pair Q, real b){ return (b*P-a*Q)/(b-a); }
+pair E12=ex(O1,r1,O2,r2), E23=ex(O2,r2,O3,r3), E13=ex(O1,r1,O3,r3);
+void tang(pair Ep, pair O, real r, real ext){
+  real d=abs(O-Ep), th=aSin(r/d);
+  for(int s=-1; s<=1; s+=2){ pair dir0=rotate(s*th)*unit(O-Ep); real L=sqrt(d*d-r*r); draw(Ep--Ep+(L+ext)*dir0,gray); }
+}
+tang(E12,O2,r2,2); tang(E23,O2,r2,2); tang(E13,O3,r3,2);
+draw(circle(O1,r1),blue); draw(circle(O2,r2),blue); draw(circle(O3,r3),blue);
+draw(E12--E13,red+linewidth(1)); draw(E12--E23,red+linewidth(1));
+dot(O1);dot(O2);dot(O3); dot(E12,red); dot(E23,red); dot(E13,red);
+label("$O_1$",O1,S); label("$O_2$",O2,S); label("$O_3$",O3,N);
+label("$E_{12}$",E12,S); label("$E_{23}$",E23,NE); label("$E_{13}$",E13,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

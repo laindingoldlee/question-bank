@@ -1,0 +1,40 @@
+% Source: https://artofproblemsolving.com/community/c4h3695841_triangle_construction_given_a_h_b_h_c_2007_germany_r4_83
+% Stable identity: aops-topic-3695841-q01
+\textbf{Key facts.} Since $\angle BH_bC=\angle BH_cC=90^\circ$, both feet lie on the Thales circle $k$ with diameter $BC$, with $BH_b=h_b$ and $CH_c=h_c$. In any triangle, $h_b=a\sin C$ and $h_c=a\sin B$ (the altitude from $B$ is $BC\sin C$, also when $C$ is obtuse).
+
+\textbf{(a) Construction.}
+\begin{enumerate}
+\item Draw $BC=8$ cm and the Thales circle $k$ over $BC$.
+\item The circle about $C$ with radius $4.5$ cm meets $k$ at $H_c$ (choose the point above $BC$).
+\item The circle about $B$ with radius $7.5$ cm meets $k$ at two points, $H_b$ above $BC$ and $H_b'$ below.
+\item $A_1$ is the intersection of ray $BH_c$ with line $CH_b$; $A_2$ is the intersection of ray $BH_c$ with line $CH_b'$ (beyond $C$).
+\end{enumerate}
+The triangles $A_1BC$ and $A_2BC$ are the two solutions.
+
+\begin{asy}
+usepackage("amsmath");
+size(7.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(8,0); real g0=aSin(7.5/8), b0=aSin(4.5/8);
+draw(arc((4,0),4,0,180),gray); draw(arc((4,0),4,180,360),gray+dotted);
+pair Hb=(8,0)+sqrt(64-56.25)*dir(180-g0), Hc=4.5*dir(90-b0)*0+B+sqrt(64-20.25)*dir(b0);
+pair Hb2=(Hb.x,-Hb.y);
+pair A1=extension(B,Hc,C,Hb), A2=extension(B,Hc,C,Hb2);
+draw(B--C,linewidth(1)); draw(B--A2,linewidth(1)); draw(C--A1,blue+linewidth(1)); draw(C--A2,red+linewidth(1)); draw(Hb2--A2,red+dashed);
+draw(B--Hb,blue+dashed); draw(C--Hc,dashed); draw(B--Hb2,red+dashed);
+dot(Hb);dot(Hc);dot(Hb2);dot(A1);dot(A2);
+label("$B$",B,SW); label("$C$",C,S); label("$H_b$",Hb,E,blue); label("$H_c$",Hc,NW); label("$H_b'$",Hb2,S,red);
+label("$A_1$",A1,N,blue); label("$A_2$",A2,NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Why they work.} In both triangles $H_c$ lies on line $AB$ with $CH_c\perp AB$ and $CH_c=4.5$, and $H_b$ (resp.\ $H_b'$) lies on line $AC$ with $BH_b\perp AC$ and length $7.5$, so (1)--(3) hold. They are not congruent: $\angle C=\arcsin\dfrac{15}{16}\approx69.6^\circ$ in $A_1BC$ and $\approx110.4^\circ$ in $A_2BC$, while $\angle B=\arcsin\dfrac{9}{16}\approx34.2^\circ$ in both.
+
+\textbf{(b)} Let $ABC$ satisfy (1)--(3). Then $H_b,H_c$ lie on $k$ with $BH_b=7.5$ and $CH_c=4.5$, so they are among the constructed points, and $A$ is the intersection of lines $BH_c$ and $CH_b$. After a reflection in $BC$ we may take $H_c$ above $BC$; then $H_b$ is $H_b$ or $H_b'$, and $A$ is $A_1$ or $A_2$ (the obtuse choice $\angle B\approx145.8^\circ$ is impossible, since together with $\angle C\ge69.6^\circ$ it exceeds $180^\circ$). So every solution is congruent to $A_1BC$ or $A_2BC$.
+
+\textbf{(c)} By the key facts we need $\sin C=\dfrac{h_b}{a}$ and $\sin B=\dfrac{h_c}{a}$, with $B+C<180^\circ$, and $a,B,C$ determine the triangle. Let $\gamma_0=\arcsin\dfrac{h_b}{a}\ge\beta_0=\arcsin\dfrac{h_c}{a}$ (when defined). The candidates are $(B,C)=(\beta_0,\gamma_0)$, $(\beta_0,180^\circ-\gamma_0)$, $(180^\circ-\beta_0,\gamma_0)$, $(180^\circ-\beta_0,180^\circ-\gamma_0)$. The third needs $\gamma_0<\beta_0$ and the fourth has angle sum at least $180^\circ$, so they never occur. Hence:
+\begin{itemize}
+\item $h_b>a$, or $h_b=h_c=a$: \textbf{no} triangle (in the second case $B=C=90^\circ$).
+\item $h_b=a>h_c$ ($C=90^\circ$), or $h_b=h_c<a$ (isosceles, $B=C$): exactly \textbf{one} triangle.
+\item $h_c<h_b<a$: exactly \textbf{two} triangles, with $C$ acute or obtuse.
+\end{itemize}

@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3624790_summer_mission_math_tournament_warrior_round_p11
+% Stable identity: aops-topic-3624790-q01
+We have $AC=2AE=32$ and $BC=2BD=34$, so $AB=\sqrt{34^2-32^2}=30$ and $BE=\sqrt{30^2+16^2}=34$.
+
+Since $F$ lies on segment $BE$, $\angle DFB=180^\circ-\angle EFD=\angle BAD$. The points $A$ and $F$ lie on the same side of line $BD$ (the segment $BE$ starts at $B$ and $E$ is on the same side as $A$), and they see the segment $BD$ under the same angle, so $A$, $B$, $D$, $F$ are concyclic.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(30,0),C=(0,32),D=(15,16),Ep=(0,16);
+real t=0.805363; pair F=B+t*(Ep-B);
+pair O=(15,31/32); real R=abs(A-O);
+draw(circle(O,R),dashed+gray);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D,gray); draw(B--Ep,blue); draw(F--D,red); draw(Ep--D,gray);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F,red);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,NE); label("$E$",Ep,W); label("$F$",F,S);
+label("$16$",(0,8),W); label("$16$",(0,24),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Put $A=(0,0)$, $B=(30,0)$, $C=(0,32)$, so $D=(15,16)$ and $E=(0,16)$. The circle through $A$, $B$, $D$ is
+\[x^2+y^2-30x-\dfrac{31}{16}y=0\]
+(it passes through $A$ and $B$, and $225+256-450-31=0$ at $D$). The power of $E$ with respect to this circle is
+\[0+256-0-\dfrac{31}{16}\cdot16=225 .\]
+The line $EB$ meets the circle at $B$ and $F$, with $E$ outside, so $EF\cdot EB=225$ and
+\[EF=\dfrac{225}{34}.\]
+This is less than $EB=34$, so $F$ is indeed on segment $BE$. Hence $m+n=225+34=\boxed{259}$.

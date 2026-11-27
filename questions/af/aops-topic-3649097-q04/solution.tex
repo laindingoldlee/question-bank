@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3649097_2023_gmc__gunn_math_competition_individual_divisions_a_adv_b_starters
+% Stable identity: aops-topic-3649097-q04
+Put the vertex at the origin with the cube occupying $x,y,z\ge0$ near it (the cube is huge, so only this corner matters). A point at distance at most $6$ from the origin with some negative coordinate can be reached with a straight rope: every point of the segment from the origin to it, except the origin, has that coordinate negative, so the segment avoids the cube. Points with all coordinates positive are inside the cube. So $S$ is the ball of radius $6$ centred at the vertex minus the octant occupied by the cube: $\dfrac{7}{8}$ of the ball.
+
+\emph{Volume:} $\dfrac{7}{8}\cdot\dfrac{4}{3}\pi\cdot6^3=252\pi$.
+
+\emph{Surface area:} the curved part is $\dfrac{7}{8}\cdot4\pi\cdot6^2=126\pi$; the flat part consists of three quarter-discs of radius $6$ on the faces of the cube, $3\cdot\dfrac{1}{4}\pi\cdot36=27\pi$. Total $153\pi$.
+
+The difference is $252\pi-153\pi=\boxed{99\pi}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+fill((0,0)--(6,0)..6*dir(45)..(0,6)--cycle,lightgray);
+fill((0,0)--(0,6)..6*dir(135)..(-6,0)..6*dir(225)..(0,-6)..6*dir(315)..(6,0)--cycle,lightblue);
+draw(circle((0,0),6),blue);
+filldraw((0,0)--(9,0)--(9,9)--(0,9)--cycle,gray(0.75),black);
+label("cube",(4.5,4.5));
+draw((0,0)--6*dir(200)); label("$6$",3*dir(200),N);
+dot((0,0));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

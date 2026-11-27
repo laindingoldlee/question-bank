@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h2834072_rotating_triangle_2015_mock_aime_ii_5
+% Stable identity: aops-topic-2834072-q01
+The rotation takes ray $XY$ to ray $XZ$, so its angle is $\theta=\angle YXZ$, and $W'$ makes the angle $\angle YXW+\theta$ with ray $XY$.
+
+Since $XW=XW'$, triangle $XWW'$ is isosceles, and $WW'\perp XZ$ means that line $XZ$ bisects $\angle WXW'$. Measuring angles from ray $XY$, the bisector direction is $\angle YXW+\dfrac{\theta}{2}$, and it equals $\theta$; so $\angle YXW=\dfrac{\theta}{2}$, i.e. $XW$ bisects $\angle YXZ$.
+
+By the angle bisector theorem $\dfrac{ZW}{WY}=\dfrac{XZ}{XY}=\dfrac{15}{13}$, so $p+q=\boxed{28}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair Y=(0,0), Z=(14,0), X=(5,12), W=(6.5,0);
+real th=degrees(Z-X)-degrees(Y-X);
+pair Yp=rotate(th,X)*Y, Wp=rotate(th,X)*W;
+draw(X--Y--Z--cycle);
+draw(X--Yp--Wp--cycle,blue);
+draw(X--W,red);
+draw(W--Wp,deepgreen+dashed);
+dot(W);dot(Wp);dot(Yp);
+label("$X$",X,N);label("$Y$",Y,SW);label("$Z$",Z,SE);label("$W$",W,S);label("$W'$",Wp,E);label("$Y'$",Yp,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

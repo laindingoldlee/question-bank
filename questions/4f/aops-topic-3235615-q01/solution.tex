@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3235615_expected_value_of_oh2_otis_mock_aime_2024_9
+% Stable identity: aops-topic-3235615-q01
+Put $O$ at the origin and write $\vec A,\vec B,\vec C$ for the position vectors, each of length $12$. For a triangle inscribed in a circle centred at the origin, the orthocenter is $\vec H=\vec A+\vec B+\vec C$: indeed $(\vec H-\vec A)\cdot(\vec B-\vec C)=(\vec B+\vec C)\cdot(\vec B-\vec C)=|\vec B|^2-|\vec C|^2=0$, and similarly for the other altitudes.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=dir(100), B=dir(220), C=dir(300); pair H=A+B+C;
+draw(unitcircle); draw(A--B--C--cycle,linewidth(0.8));
+pair fa=B+dot(A-B,unit(C-B))*unit(C-B), fb=C+dot(B-C,unit(A-C))*unit(A-C);
+draw(A--fa,gray+dashed); draw(B--fb,gray+dashed);
+draw(O--H,red+linewidth(0.9)); draw(O--A,blue);
+dot(O);dot(H);dot(A);dot(B);dot(C);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,SE); label("$O$",O,NE); label("$H$",H,SW);
+label("$12$",(O+A)/2,W,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence
+\[OH^2=|\vec A|^2+|\vec B|^2+|\vec C|^2+2(\vec A\cdot\vec B+\vec B\cdot\vec C+\vec C\cdot\vec A)=432+2(\vec A\cdot\vec B+\vec B\cdot\vec C+\vec C\cdot\vec A).\]
+For independent uniform points, $E[\vec A\cdot\vec B]=E[\vec A]\cdot E[\vec B]=0$, and likewise for the other products. (Degenerate triangles occur with probability $0$.) Therefore $E[OH^2]=\boxed{432}$.

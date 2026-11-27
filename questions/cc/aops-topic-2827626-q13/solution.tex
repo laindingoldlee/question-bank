@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h2827626_2010_tamu__best_student_exam__texas_am_university_hs_mathematics_contest
+% Stable identity: aops-topic-2827626-q13
+Use mass points. To balance $C$ and $B$ at $D$ with $CD:DB=3:1$, take masses $m_C=1$, $m_B=3$. To balance $A$ and $B$ at $E$ with $AE:EB=3:2$, we need $m_A\cdot3=m_B\cdot2$, so $m_A=2$. Then $E$ carries mass $m_A+m_B=5$, and on segment $CE$ the balance point $P$ satisfies
+\[\dfrac{CP}{PE}=\dfrac{m_E}{m_C}=\boxed{5}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(2,4.5); pair D=C+3/4*(B-C), Ep=A+3/5*(B-A); pair P=extension(A,D,C,Ep);
+draw(A--B--C--cycle,linewidth(1)); draw(A--D,blue); draw(C--Ep,red); dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,NE); label("$E$",Ep,S); label("$P$",P,NW);
+label("$m_A=2$",A,2*N+W,fontsize(8pt)); label("$m_B=3$",B,2*N+E,fontsize(8pt)); label("$m_C=1$",C,2*E,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(Check with areal coordinates: $P=\dfrac{2A+3B+1\cdot C}{6}$ lies on $AD$ since $D=\dfrac{3B+C}{4}$, and $P=\dfrac{5E+C}{6}$ with $E=\dfrac{2A+3B}{5}$, so $CP:PE=5:1$.)

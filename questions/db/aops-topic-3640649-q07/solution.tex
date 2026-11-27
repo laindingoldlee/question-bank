@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3640649_5th_cabri_clubs_1997_round_2_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640649-q07
+\emph{Construction.} Let $M$ be the midpoint of $AC$. The ray from $M$ making $60^\circ$ with $MA$ meets $AB$ at $C'$; let $A'$ be the mirror image of $C'$ in the axis $BM$, and $B'=M$. Then $MC'=MA'$ and $\angle C'MA'=180^\circ-60^\circ-60^\circ=60^\circ$, so $A'B'C'$ is equilateral, with $A'C'\parallel AC$. We show it has the least perimeter.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(-2,0),C=(2,0),B=(0,3.2),M=(0,0);
+pair Cp=extension(M,M+dir(120),A,B), Ap=(-Cp.x,Cp.y);
+pair Q=extension(B,M,Cp,Cp+rotate(90)*(B-A));
+draw(A--B--C--cycle,linewidth(0.9)); draw(M--Cp--Ap--cycle,blue); draw(B--M,dashed);
+draw(Q--Cp,red+dashed); draw(Q--Ap,red+dashed);
+dot(A);dot(B);dot(C);dot(M);dot(Cp);dot(Ap);dot(Q,red);
+label("$A$",A,SW);label("$B$",B,N);label("$C$",C,SE);label("$B'=M$",M,S);label("$C'$",Cp,W);label("$A'$",Ap,E);label("$Q$",Q,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{A fixed point.} Let $A_1B_1C_1$ be any inscribed equilateral triangle ($A_1\in BC$, $B_1\in CA$, $C_1\in AB$). By Miquel's theorem the circles $AB_1C_1$, $BC_1A_1$, $CA_1B_1$ pass through a common point $Q$ (in the usual configuration, inside the triangle). Using inscribed angles in the circles $BC_1A_1Q$ and $CA_1B_1Q$,
+\[\angle BQC=\angle BQA_1+\angle A_1QC=\angle BC_1A_1+\angle CB_1A_1=360^\circ-\left(\angle AC_1A_1+\angle AB_1A_1\right)=\angle A+\angle C_1A_1B_1=\angle A+60^\circ,\]
+the last steps by the angle sum of quadrilateral $AC_1A_1B_1$. Similarly $\angle CQA=\angle B+60^\circ$ and $\angle AQB=\angle C+60^\circ$. These angles do not depend on the chosen triangle, and they determine a unique point inside $ABC$. So $Q$ is the same point for every inscribed equilateral triangle.
+
+\emph{Comparison with the pedal triangle.} In the cyclic quadrilaterals $QA_1CB_1$ and $QB_1AC_1$, $\angle QA_1C=180^\circ-\angle QB_1C=\angle QB_1A$ and $\angle QB_1A=\angle QC_1B$. So $QA_1$, $QB_1$, $QC_1$ make the same angle $\varphi$ with $BC$, $CA$, $AB$, in the same rotational sense. If $d_a,d_b,d_c$ are the distances from $Q$ to the sides, then $QA_1=\dfrac{d_a}{\sin\varphi}$, etc., and $A_1B_1C_1$ is the image of the pedal triangle of $Q$ under the rotation about $Q$ through $90^\circ-\varphi$ followed by the enlargement with factor $\dfrac{1}{\sin\varphi}\ge1$. Hence its perimeter is at least that of the pedal triangle of $Q$, with equality exactly when $\varphi=90^\circ$, i.e.\ when $A_1B_1C_1$ is the pedal triangle of $Q$.
+
+\emph{The isosceles case.} The conditions $\angle CQA=\angle B+60^\circ$ and $\angle AQB=\angle C+60^\circ=\angle A+60^\circ=\angle BQC$ are symmetric in the axis $BM$, so by uniqueness $Q$ lies on $BM$. For the constructed triangle, $B'=M$ and $QM\perp AC$, so $\varphi=90^\circ$: the constructed triangle is the pedal triangle of $Q$ (in the figure $QC'\perp AB$ and $QA'\perp BC$). Therefore it has the minimum perimeter among all inscribed equilateral triangles.

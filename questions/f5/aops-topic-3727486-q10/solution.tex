@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3727486_2021_chile_classification__qualifying_nmo_seniors
+% Stable identity: aops-topic-3727486-q10
+Three edges are only partially visible, so exactly one vertex $V$ of the cube is above the water and the water plane cuts the three edges at $V$ at distances $24$, $25$ and $27$ from $V$ (each less than the edge). The part above water is the tetrahedron with three mutually perpendicular edges $24,25,27$ at $V$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real a=3; pair v=(1.2,0.8);
+pair P0=(0,0),P1=(a,0),P2=(a,a),P3=(0,a); pair Q0=P0+v,Q1=P1+v,Q2=P2+v,Q3=P3+v;
+draw(P0--P1--P2--P3--cycle); draw(Q1--Q2--Q3); draw(P1--Q1); draw(P2--Q2); draw(P3--Q3);
+draw(P0--Q0--Q1,dashed); draw(Q0--Q3,dashed);
+pair T=Q2; pair U1=T+0.8*(P2-T), U2=T+0.25*(Q1-T)*3.3, U3=T+0.27*(Q3-T)*3.3;
+U2=T+0.8*(Q1-T); U3=T+0.9*(Q3-T); U1=T+0.83*(P2-T);
+filldraw(U1--U2--U3--cycle,rgb(0.8,0.9,1),blue);
+dot(T); label("$V$",T,NE); label("$24$",(T+U2)/2,E); label("$25$",(T+U1)/2,SE); label("$27$",(T+U3)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Its volume is $\dfrac{1}{6}\cdot24\cdot25\cdot27=2700$, and this is $10\%$ of the cube's volume. So $a^3=27000$ and $a=\boxed{30}$ m (indeed $24,25,27<30$).

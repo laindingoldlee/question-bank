@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3846077_ktom_monthly_june_2016
+% Stable identity: aops-topic-3846077-q05
+The circumcentre $(x,y)$ is equidistant from the three vertices. Equidistance from $(0,0)$ and $(2,6)$ gives $x^2+y^2=(x-2)^2+(y-6)^2$, i.e. $x+3y=10$. Equidistance from $(0,0)$ and $(9,1)$ gives $18x+2y=82$, i.e. $9x+y=41$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(2,6),C=(9,1),O=(113/26,49/26);
+draw(A--B--C--cycle,linewidth(0.9)); draw(circle(O,abs(O-A)),blue);
+draw((A+B)/2--O,dashed); draw((A+C)/2--O,dashed);
+dot(A);dot(B);dot(C);dot(O);
+label("$(0,0)$",A,SW); label("$(2,6)$",B,N); label("$(9,1)$",C,E); label("$O$",O,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Solving, $y=41-9x$ and $x+123-27x=10$, so $x=\dfrac{113}{26}$ and $y=41-\dfrac{1017}{26}=\dfrac{49}{26}$. Since $\gcd(113,26)=\gcd(49,26)=1$, we get $a+b+c=113+49+26=\boxed{188}$.

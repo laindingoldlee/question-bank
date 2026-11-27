@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3895114_problem_of_the_day_83126
+% Stable identity: aops-topic-3895114-q01
+Let $P=(x,0)$ and let the line touch the circles at $T_1$ and $T_2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7.5cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0),O2=(15,0); real r1=2,r2=7; pair P=(10/3,0);
+draw(circle(O1,r1),linewidth(0.9)); draw(circle(O2,r2),linewidth(0.9));
+real d1=abs(P-O1); real t1=acos(r1/d1); pair T1=O1+r1*dir(degrees(t1)); pair T2=O2+r2*dir(180+degrees(t1));
+draw((-3,0)--(23,0),gray); draw(T1--T2,blue); draw(O1--T1,dashed); draw(O2--T2,dashed);
+dot(O1);dot(O2);dot(P);dot(T1);dot(T2);
+label("$O_1$",O1,SW);label("$O_2$",O2,NE);label("$P$",P,S);label("$2$",(O1+T1)/2,NW);label("$7$",(O2+T2)/2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The radii to the points of tangency are perpendicular to the line, so the right triangles $O_1T_1P$ and $O_2T_2P$ are similar (vertical angles at $P$). Hence
+\[\dfrac{O_1P}{O_2P}=\dfrac{2}{7},\qquad \dfrac{x}{15-x}=\dfrac{2}{7},\qquad 7x=30-2x,\qquad x=\boxed{\dfrac{10}{3}}.\]
+This is the meeting point of the two internal common tangents. The external common tangents meet the axis where $\dfrac{x}{x-15}=\dfrac{2}{7}$, i.e.\ at $x=-6$, which is to the left of the origin, so the answer is unique.

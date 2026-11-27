@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3533979_digit_reversing_and_divisibility
+% Stable identity: aops-topic-3533979-q01
+\emph{The divisors of $99$ work.} Write $N=\sum_{i=0}^{L}d_i10^i$ with $d_L\ne0$; its reversal is $R=\sum_{i=0}^{L}d_i10^{L-i}$. Since $10^2\equiv1\pmod{99}$, we have $10^{-i}\equiv10^{i}\pmod{99}$, so
+\[R\equiv10^{L}\sum d_i10^{-i}\equiv10^{L}\sum d_i10^{i}=10^LN\pmod{99}.\]
+Hence if $k\mid99$ and $k\mid N$, then $k\mid R$.
+
+\emph{No other $k$ works.} Suppose $k$ has the property and $k>1$.
+
+First, $\gcd(k,10)=1$: choose $J$ with $10^J>k$. Among the $k$ consecutive numbers $10^J,\dots,10^J+k-1$ one is a multiple $N$ of $k$, and its leading digit is $1$, so its reversal ends in the digit $1$ and is divisible by neither $2$ nor $5$. Thus $2\nmid k$ and $5\nmid k$.
+
+Now let $e$ be the order of $10$ modulo $k$. If $e=1$ then $k\mid9\mid99$. Suppose $e\ge2$. Pick a positive integer $c\equiv-10\pmod k$ and form the number $N$ whose decimal digits are $1$ in position $1$ and in the $c$ positions $0,e,2e,\dots,(c-1)e$, and $0$ elsewhere (positions $1$ and $ie$ are distinct since $e\ge2$). Then $N\equiv10+c\equiv0\pmod k$. Its top position is $D=(c-1)e$, and the reversal has $1$s in positions $D-1$ and $D-ie$, so modulo $k$
+\[R\equiv10^{D-1}+c\cdot1\equiv10^{-1}-10\pmod k,\]
+using $10^{D}\equiv1$. The property forces $k\mid10^{-1}-10$, i.e. $k\mid1-100$, so $k\mid99$.
+
+Therefore the answer is exactly the divisors of $99$: $\boxed{k\in\{1,3,9,11,33,99\}}$. In particular there are only finitely many such $k$.

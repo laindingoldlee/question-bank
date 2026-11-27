@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3640364_convex_ngon_with_equal_diagonals_2024_adygea_teachers_geometry_olympiad_p2
+% Stable identity: aops-topic-3640364-q01
+For $n=4$ a square works (both diagonals equal), and for $n=5$ the regular pentagon works (all five diagonals are equal by symmetry).
+
+Let $n\ge6$ and let $A_1,A_2,\ldots,A_n$ be the vertices in order. The points $A_1,A_2,A_4,A_5$ form a convex quadrilateral (in this order) with diagonals $A_1A_4$ and $A_2A_5$, which cross at a point $O$. By the triangle inequality in triangles $A_1OA_5$ and $A_2OA_4$,
+\[A_1A_4+A_2A_5=(A_1O+OA_5)+(A_2O+OA_4)>A_1A_5+A_2A_4 .\]
+But $A_1A_4$, $A_2A_5$, $A_2A_4$ are diagonals of the $n$-gon, and so is $A_1A_5$ because $n\ge6$ ($A_5$ and $A_1$ are not adjacent). If all diagonals had the same length $d$ we would get $2d>2d$, a contradiction.
+
+So the answer is $\boxed{n=4\text{ and }n=5}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] P; for(int k=0;k<6;++k) P.push(dir(90+60*k)*(1+0.08*(k%2)));
+draw(P[0]--P[1]--P[2]--P[3]--P[4]--P[5]--cycle);
+draw(P[0]--P[3],blue); draw(P[1]--P[4],blue); draw(P[0]--P[4],red); draw(P[1]--P[3],red);
+for(int k=0;k<6;++k){dot(P[k]); label("$A_"+string(k+1)+"$",P[k],dir(90+60*k));}
+pair O=extension(P[0],P[3],P[1],P[4]); dot(O); label("$O$",O,dir(0));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

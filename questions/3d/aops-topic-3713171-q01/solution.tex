@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3713171_pov_my_amc_10_homework
+% Stable identity: aops-topic-3713171-q01
+$EFGH$ is the Varignon parallelogram: $EF\parallel AC$ with $EF=\dfrac{AC}{2}$, and $FG\parallel BD$ with $FG=\dfrac{BD}{2}$. Its diagonals $EG$, $FH$ are equal and perpendicular, so $EFGH$ is a square. Hence $AC=BD$ and $AC\perp BD$, and $a=EG=\sqrt2\cdot\dfrac{AC}{2}$, so $a^2=\dfrac{AC^2}{2}$.
+
+Let the diagonals meet at $O$ with $OA=p$, $OC=q$, $OB=r$, $OD=s$ (all positive by convexity) and $p+q=r+s=L$. With right angles at $O$:
+\[p^2+r^2=20,\quad q^2+r^2=80,\quad q^2+s^2=100,\quad p^2+s^2=x^2 .\]
+The first three give $x^2=20+100-80=40$. Also $q^2-p^2=60$ and $s^2-r^2=20$, so $q-p=\dfrac{60}{L}$ and $s-r=\dfrac{20}{L}$, hence $p=\dfrac{1}{2}\left(L-\dfrac{60}{L}\right)$, $r=\dfrac{1}{2}\left(L-\dfrac{20}{L}\right)$. Substituting into $p^2+r^2=20$:
+\[2L^2-160+\dfrac{4000}{L^2}=80\iff L^4-120L^2+2000=0\iff L^2=100\text{ or }20 .\]
+$L^2=20$ would make $p<0$, so $L=10$, giving $p=2$, $q=8$, $r=4$, $s=6$. Thus $AC=10$, $a^2=50$, and $a^2+x^2=50+40=\boxed{90}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(-2,0),B=(0,-4),C=(8,0),D=(0,6);
+pair Ep=(A+B)/2,F=(B+C)/2,G=(C+D)/2,H=(D+A)/2;
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--C,gray); draw(B--D,gray);
+draw(Ep--F--G--H--cycle,blue); draw(Ep--G,blue+dashed); draw(F--H,blue+dashed);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,E); label("$D$",D,N);
+label("$E$",Ep,SW); label("$F$",F,SE); label("$G$",G,NE); label("$H$",H,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

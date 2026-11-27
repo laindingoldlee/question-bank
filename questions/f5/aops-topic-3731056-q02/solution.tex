@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3731056_6th_cabri_clubs_1997_round_2_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731056-q02
+Let $\vec n_1,\vec n_2$ be unit normal vectors of the lines and write $\ell_i:\ \vec n_i\cdot X=c_i$. Then $d(X,\ell_i)=|\vec n_i\cdot X-c_i|$, and the condition is
+\[\vec n_2\cdot X-c_2=\pm2\left(\vec n_1\cdot X-c_1\right).\]
+Each sign gives the equation $(\vec n_2\mp2\vec n_1)\cdot X=c_2\mp2c_1$, and $\vec n_2\mp2\vec n_1\ne\vec0$ because $|\vec n_2|=1\ne2=|2\vec n_1|$. So each sign gives a line, and the locus is the union of two lines.
+
+\textbf{Intersecting lines.} If $\ell_1,\ell_2$ meet at $O$, then $O$ (where both distances are $0$) satisfies both equations, so the locus consists of two lines through $O$, one inside each pair of vertical angles formed by $\ell_1,\ell_2$; each of them is closer to $\ell_1$ than to $\ell_2$. Explicitly, if the angle between the lines is $\varphi$ and $\theta$ is the angle from $\ell_1$ to a line $m$ through $O$, the points of $m$ satisfy the condition exactly when $|\sin(\theta-\varphi)|=2|\sin\theta|$; this has one solution $\theta$ in $(0,\varphi)$ and one in $(\varphi,180^\circ)$ (the two dashed lines in the figure).
+
+\textbf{Parallel lines.} Take $\ell_1:y=0$ and $\ell_2:y=h$ with $h>0$. The condition $|y-h|=2|y|$ gives $y-h=2y$ or $y-h=-2y$, i.e.
+\[y=-h\qquad\text{or}\qquad y=\dfrac {h}{3} .\]
+The locus is two lines parallel to the given ones: one between them at a third of the way from $\ell_1$ to $\ell_2$, and one on the far side of $\ell_1$ at distance $h$ from it.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real a1=0,a2=50;
+draw((-3,0)--(3,0),linewidth(0.9)); draw(-3*dir(a2)--3*dir(a2),linewidth(0.9));
+// locus lines: d2 = 2 d1 with d1 = |sin(t)|, d2 = |sin(t-50)|
+real f(real t){return abs(sin((t-a2)*pi/180))-2*abs(sin(t*pi/180));}
+real root(real lo,real hi){for(int k=0;k<60;++k){real m=(lo+hi)/2; if(f(lo)*f(m)<=0) hi=m; else lo=m;} return lo;}
+real t1=root(1,49), t2=root(51,179);
+draw(-3*dir(t1)--3*dir(t1),red+dashed); draw(-3*dir(t2)--3*dir(t2),red+dashed);
+dot(O); label("$O$",O,S);
+label("$\ell_1$",(3,0),E); label("$\ell_2$",3*dir(a2),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

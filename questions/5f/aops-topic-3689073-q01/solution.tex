@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3689073_angle_wanted_pacpcbpba__90o_p_in_aic_2023_armenia_nmo_84
+% Stable identity: aops-topic-3689073-q01
+Write $\angle A,\angle B,\angle C$ for the angles of the triangle.
+
+First, $P$ is the circumcentre $O$. Since $PA=PC$, $\angle PAC=\angle PCA=x$, so $\angle PCB=\angle C-x$ ($P$ is inside the triangle), and the condition gives $\angle PBA=90^\circ-x-(\angle C-x)=90^\circ-\angle C$. The circumcentre also satisfies $\angle OBA=90^\circ-\angle C$ (the triangle is acute). So $P$ lies on line $BO$. Since $BA\ne BC$, line $BO$ is not the perpendicular bisector of $AC$ and meets it only at $O$. Hence $P=O$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),C=(6,0); real Bq=60; pair Oc=(3,3/tan(radians(Bq))); real R=abs(Oc-A); pair B=Oc+R*dir(105);
+real a=abs(B-C),b=abs(C-A),c=abs(A-B); pair I=(a*A+b*B+c*C)/(a+b+c);
+draw(A--B--C--cycle); draw(circle(Oc,R),gray); draw((3,-0.5)--(3,4.5),dashed);
+pair M=(3,Oc.y-R); draw(circle(M,abs(A-M)),blue);
+dot(Oc);dot(I); label("$A$",A,SW);label("$B$",B,N);label("$C$",C,SE);label("$P=O$",Oc,NE);label("$I$",I,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Now $O$ and $I$ lie on the same side of $AC$ as $B$, and $\angle AOC=2\angle B$ while $\angle AIC=180^\circ-\dfrac{\angle A+\angle C}{2}=90^\circ+\dfrac{\angle B}{2}$. Points $A,I,O,C$ are concyclic iff these angles are equal:
+\[2\angle B=90^\circ+\dfrac{\angle B}{2}\iff\angle B=\boxed{60^\circ}.\]
+(Conversely, for $\angle B=60^\circ$ the circle $AIC$, centred at the midpoint of arc $AC$, passes through $O$.)

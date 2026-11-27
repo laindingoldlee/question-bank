@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3235532_2024_pmo_part_i_20
+% Stable identity: aops-topic-3235532-q20
+The diagonals from $A$ cut the octagon into the triangles $ABC$, $ACD$, $ADE$, $AEF$, $AFG$, $AGH$. Let $x=[ABC]$. Using the distances from $A$ to the sides (for side $1$, these are the heights of the triangles),
+\[[ABC]=[AGH]=x,\quad [ACD]=[AFG]=(1+\sqrt2)x,\quad [ADE]=[AEF]=(2+\sqrt2)x,\]
+so the octagon has area $T=(8+4\sqrt2)x$. No point can lie on $AB$ or $AH$. Going round from $B$, the area swept by segment $AP$ grows linearly along each side, so the points are where the swept area is $\dfrac{kT}{m}$, $k=1,\ldots,n$, with $m=n+1$. The swept area at $C,D,E,F,G$ is $\dfrac{T}{8+4\sqrt2},\ \dfrac {T}{4},\ \dfrac {T}{2},\ \dfrac{3T}{4},\ T-\dfrac{T}{8+4\sqrt2}$.
+
+\textbf{Which sides.} The pairs of opposite sides that can both hold points are $BC,FG$ and $CD,GH$; by symmetry in line $AE$ both cases are the same, with the $4$ points on the small side ($BC$, area $x$) and the $9$ on the large one ($FG$, area $(1+\sqrt2)x$). Let $\lambda=\dfrac{m}{8+4\sqrt2}$, which is irrational.
+
+\textbf{Side $BC$.} The points are the $k$ with $0<k<\lambda$, so there are $\lfloor\lambda\rfloor=4$ of them: $4<\lambda<5$, i.e. $54.6<m<68.3$.
+
+\textbf{Side $FG$.} The points are the $k$ with $\dfrac{3m}{4}<k<m-\lambda$. Since $m-5<m-\lambda<m-4$, the largest such $k$ is $m-5$, so the count is $m-5-\left\lfloor\dfrac{3m}{4}\right\rfloor=9$, i.e. $\left\lfloor\dfrac{3m}{4}\right\rfloor=m-14$. For $m=55,56,57,58,\ldots$ the left side is $41,42,42,43,\ldots$ and the right side is $41,42,43,44,\ldots$; the right side grows faster, so only $m=55$ or $m=56$.
+
+\textbf{No vertex.} If $4\mid m$, then $k=\dfrac {m}{4}$ gives a point at the vertex $D$, which is forbidden; so $m\ne56$. For $m=55$, no $\dfrac{kT}{55}$ equals a vertex value ($\dfrac {T}{4},\dfrac {T}{2},\dfrac{3T}{4}$ need $4\mid55$ or $2\mid55$, and the others are irrational multiples). The counts on the six sides are then $4,9,14,14,9,4$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<8;++k) V.push(dir(112.5+45k));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--cycle);
+string[] nm={"A","B","C","D","E","F","G","H"};
+for(int k=0;k<8;++k) label("$"+nm[k]+"$",V[k],V[k]);
+draw(V[0]--V[2],gray); draw(V[0]--V[3],gray+dashed); draw(V[0]--V[4],gray+dashed); draw(V[0]--V[5],gray+dashed); draw(V[0]--V[6],gray);
+for(int j=1;j<=4;++j) draw(V[0]--(V[1]+(V[2]-V[1])*j/4.4),blue+0.4);
+for(int j=1;j<=9;++j) draw(V[0]--(V[5]+(V[6]-V[5])*j/9.7),red+0.4);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $n=m-1=\boxed{54}$.

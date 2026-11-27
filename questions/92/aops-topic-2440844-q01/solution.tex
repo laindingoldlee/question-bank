@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h2440844_intersection_of_hyperbola_and_line
+% Stable identity: aops-topic-2440844-q01
+Let $P=(x_0,y_0)$ and let $\ell$ be $(x_0+t\cos\theta,\ y_0+t\sin\theta)$. Substituting into $x^2-y^2=1$ and using $x_0^2-y_0^2=1$:
+\[t^2\cos2\theta+2t(x_0\cos\theta-y_0\sin\theta)=0 .\]
+So besides $t=0$ (the point $P$) there is at most one further intersection with the whole hyperbola. There is none when $\cos2\theta=0$ (lines parallel to the asymptotes), and it coincides with $P$ when $x_0\cos\theta=y_0\sin\theta$ (the tangent line, a single direction). Otherwise there is exactly one further point $Q$, and we must decide which branch it lies on.
+
+Use $u=x-y$ and $v=x+y$, so the hyperbola is $uv=1$, with $u,v>0$ on $H$ and $u,v<0$ on the left branch. Along $\ell$, $u$ and $v$ change at rates $\cos\theta-\sin\theta$ and $\cos\theta+\sin\theta$, whose product is $\cos2\theta$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real t){return sqrt(t*t+1);}
+path H=graph(f,-2.6,2.6); // x as function of y: plot swapped
+path Hs=reflect((0,0),(1,1))*H;
+draw(Hs,blue+1);
+draw((-0.5,-0.5)--(2.8,2.8),dashed+gray); draw((-0.5,0.5)--(2.8,-2.8),dashed+gray);
+pair P=(sqrt(2),1); dot(P); label("$P$",P,NW);
+draw(P+(-1.5,-3)*0.6--P+(1.5,3)*0.45,red);
+draw(P+(-3,-0.6)*0.6--P+(3,0.6)*0.45,darkgreen);
+draw((-0.5,0)--(3,0),Arrow); draw((0,-2.8)--(0,2.8),Arrow);
+label("$x$",(3,0),S); label("$y$",(0,2.8),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item If $\cos2\theta<0$ (steep lines, $45^\circ<\theta<135^\circ$; red in the figure): suppose $Q$ were on the left branch. Then $u$ and $v$ both change sign between $P$ and $Q$, so $t_Q(\cos\theta-\sin\theta)<0$ and $t_Q(\cos\theta+\sin\theta)<0$. Multiplying gives $t_Q^2\cos2\theta>0$, a contradiction. So $Q\in H$ and $\ell$ meets $H$ twice (except for the tangent direction).
+\item If $\cos2\theta>0$ (green): the region $\{u>0,\ v>0,\ uv\ge1\}$ inside $H$ is convex. If $Q$ were on $H$, the segment $PQ$ would lie in it, so $uv-1\ge0$ between $P$ and $Q$. But along $\ell$, $uv-1$ is a quadratic in $t$ with positive leading coefficient $\cos2\theta$ and roots $0$ and $t_Q$, so it is negative between them. Contradiction: $Q$ is on the left branch, and $\ell$ meets $H$ only at $P$.
+\end{itemize}
+So $\ell$ meets $H$ exactly twice precisely for $\theta\in(45^\circ,135^\circ)$, apart from the single tangent direction. The probability is $\dfrac{90^\circ}{180^\circ}=\dfrac{1}{2}$. $\blacksquare$

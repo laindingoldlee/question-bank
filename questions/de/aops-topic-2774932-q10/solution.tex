@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2774932_2019_smt_team_round__stanford_math_tournament
+% Stable identity: aops-topic-2774932-q10
+Unfold the box: reflect it repeatedly across its sides, tiling the plane with $\dfrac{22}{7}\times24$ rectangles. The puck's path becomes the straight ray from $(0,0)$ in direction $\left(\dfrac{22}{7},a\right)$, i.e. the points $\left(\dfrac{22}{7}t,\,at\right)$, and it reaches a vertex when $\dfrac{22}{7}t$ is a multiple of $\dfrac{22}{7}$ and $at$ a multiple of $24$: first at $t=m$, where $m$ is the least positive integer with $24\mid am$. With $g=\gcd(a,24)$, this is $m=\dfrac{24}{g}$, and then $at=k\cdot24$ with $k=\dfrac {a}{g}$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<=3;++i) draw((i,0)--(i,2),gray);
+for(int j=0;j<=2;++j) draw((0,j)--(3,j),gray);
+pair O=(0,0),Z=(3,2);
+draw(O--Z,blue+1);
+dot(O);dot(Z);dot((1,2/3));dot((2,4/3));dot((1.5,1));
+label("start",O,SW);label("corner",Z,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Along the way the ray crosses $m-1$ vertical grid lines and $k-1$ horizontal grid lines, never two at once (since $\gcd(m,k)=1$). Each crossing is one bounce. Adding the start and the end, the number of contacts is
+\[(m-1)+(k-1)+2=m+k=\dfrac{24+a}{\gcd(a,24)} .\]
+Group the values of $a$ by $d=\dfrac{24}{g}$, a divisor of $24$: then $a=g\,a'$ with $1\le a'\le d$, $\gcd(a',d)=1$, and the count is $d+a'$. For $d\ge2$ the $\varphi(d)$ admissible $a'$ have sum $\dfrac{d\varphi(d)}{2}$, so the contribution is $d\varphi(d)+\dfrac{d\varphi(d)}{2}=\dfrac{3}{2}d\varphi(d)$; for $d=1$ ($a=24$) it is $2$. With $d\varphi(d)=2,6,8,12,32,48,192$ for $d=2,3,4,6,8,12,24$ (total $300$), the sum of all counts is $\dfrac{3}{2}\cdot300+2=452$, and the expected value is
+\[\dfrac{452}{24}=\boxed{\dfrac{113}{6}}.\]

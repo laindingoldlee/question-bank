@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3591210_i_flip_15_fair_coins_n_of_them_land_heads_find_the_expected_value_of_n4
+% Stable identity: aops-topic-3591210-q01
+Write $N=X_1+\dots+X_{15}$, where $X_i=1$ if coin $i$ shows heads and $0$ otherwise. The key tool is
+\[N^4=\binom N1+14\binom N2+36\binom N3+24\binom N4,\]
+which is $x^4=\sum_k S(4,k)\,k!\binom xk$ with the Stirling numbers $S(4,1)=1$, $S(4,2)=7$, $S(4,3)=6$, $S(4,4)=1$. (Check at $x=2$: $2+14=16$; at $x=3$: $3+42+36=81$.)
+
+$\dbinom Nk$ counts the $k$-element sets of coins that all show heads, so by linearity
+\[E\left[\binom Nk\right]=\binom{15}{k}\cdot\dfrac{1}{2^k}.\]
+Hence
+\[E[N^4]=\dfrac{15}{2}+14\cdot\dfrac{105}{4}+36\cdot\dfrac{455}{8}+24\cdot\dfrac{1365}{16}=\dfrac{15}{2}+\dfrac{735}{2}+\dfrac{4095}{2}+\dfrac{4095}{2}=\boxed{4470}.\]
+
+The same method scales: for $n$ fair coins, $E[N^m]=\sum_{k=1}^{m}S(m,k)\,k!\dbinom nk\,2^{-k}$, a sum of only $m$ terms.

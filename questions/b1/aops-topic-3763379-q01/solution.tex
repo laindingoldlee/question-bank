@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3763379_i_suck_at_3d_geometry
+% Stable identity: aops-topic-3763379-q01
+Set up coordinates with $AB$ on the $x$-axis and $CD$ in the plane $z=2$, so the common perpendicular has length $2$; the direction of $CD$ makes angle $60^\circ$ with that of $AB$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.45*y,z+0.3*y);}
+real q=sqrt(3)/2;
+pair A=pr(-0.5,0,0), B=pr(0.5,0,0), C=pr(-q*0.5,-q*sqrt(3)/2,2), D=pr(q*0.5,q*sqrt(3)/2,2);
+draw(A--B,linewidth(1)); draw(C--D,linewidth(1));
+draw(A--C); draw(A--D); draw(B--C); draw(B--D,dashed);
+draw(pr(0,0,0)--pr(0,0,2),red+dashed); label("$2$",pr(0,0,1),E,red);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,W); label("$D$",D,NE);
+label("$1$",(A+B)/2,S); label("$\sqrt3$",(C+D)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Complete the tetrahedron to the parallelepiped spanned by $\overrightarrow{AB}$, $\overrightarrow{CD}$ and the common perpendicular; its volume is $AB\cdot CD\cdot\sin60^\circ\cdot2$, and the tetrahedron is $\dfrac{1}{6}$ of it. Equivalently $V=\dfrac{1}{6}\left|(\overrightarrow{AB}\times\overrightarrow{CD})\cdot\overrightarrow{AC}\right|$ with $|\overrightarrow{AB}\times\overrightarrow{CD}|=AB\cdot CD\sin60^\circ$ and the component of $\overrightarrow{AC}$ along the common normal equal to $2$. So
+\[V=\dfrac{1}{6}\cdot1\cdot\sqrt3\cdot2\cdot\dfrac{\sqrt3}{2}=\boxed{\dfrac{1}{2}}.\]

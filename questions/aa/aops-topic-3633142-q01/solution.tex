@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3633142_vimc_2025_a10_proceed_with_caution_hard_problem_ahead
+% Stable identity: aops-topic-3633142-q01
+\textbf{Pairs.} Crossing is symmetric, so the drawn diagonals split into $k$ crossing pairs $\{AC,BD\}$, with $A,B,C,D$ in cyclic order; the number of diagonals is $2k$. Let $Q$ be the quadrilateral $ABCD$ of a pair.
+
+\textbf{The quadrilaterals have disjoint interiors.} Take another pair with quadrilateral $Q'$. Each diagonal of $Q'$ crosses neither $AC$ nor $BD$, so both its endpoints lie in one of the closed arcs $AB$, $BC$, $CD$, $DA$ of the polygon's boundary. The two diagonals of $Q'$ cross each other, so their endpoints alternate; two chords lying in two different closed arcs (which share at most one endpoint) cannot alternate. Hence all four vertices of $Q'$ lie in one closed arc, say $AB$, and $Q'$ lies on the far side of the chord $AB$ from $Q$.
+
+\textbf{Angle count.} The $k$ quadrilaterals have pairwise disjoint interiors and their vertices are vertices of the polygon, so at each vertex their angles are non-overlapping parts of the polygon's angle. Adding up, $k\cdot360^\circ\le(2025-2)\cdot180^\circ$, so $2k\le2023$, and as $2k$ is even, $2k\le2022$.
+
+\textbf{Construction.} Label the vertices in order $w,t_0,t_1,\ldots,t_{1011},u_{1011},u_{1010},\ldots,u_0$ ($1+1012+1012=2025$ vertices). For $j=0,\ldots,1010$ draw the two diagonals $t_ju_{j+1}$ and $t_{j+1}u_j$ of the ``rung'' quadrilateral $t_jt_{j+1}u_{j+1}u_j$. None of them is a side, each crosses its partner, and diagonals from different rungs lie in different strips between consecutive rungs $t_ju_j$ and so meet at most at endpoints. This gives $2\cdot1011=2022$ diagonals (the figure shows the same construction for a $9$-gon, with $6$ diagonals).
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int i=0;i<9;++i) V.push(dir(180-40*i));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--V[8]--cycle,linewidth(1));
+pen[] col={red,blue,deepgreen};
+int[][] pr={{1,7,2,8},{2,6,3,7},{3,5,4,6}};
+for(int j=0;j<3;++j){draw(V[pr[j][0]]--V[pr[j][1]],col[j]+linewidth(0.9)); draw(V[pr[j][2]]--V[pr[j][3]],col[j]+linewidth(0.9));}
+for(int i=0;i<9;++i) dot(V[i]);
+label("$w$",V[0],W); label("$t_0$",V[1],NW); label("$t_1$",V[2],N); label("$t_2$",V[3],NE); label("$t_3$",V[4],E);
+label("$u_3$",V[5],E); label("$u_2$",V[6],SE); label("$u_1$",V[7],S); label("$u_0$",V[8],SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The maximum is $\boxed{2022}$. (In general the answer is $n-2$ for even $n$ and $n-3$ for odd $n$; a computer search confirms this for $4\le n\le10$.)

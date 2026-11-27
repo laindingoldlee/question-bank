@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3645677_2024_scmc_spring_team_round_b_southern_california_math_competition
+% Stable identity: aops-topic-3645677-q09
+The distances from $(a,b)$ to the lines are $\dfrac{|2a-b+1|}{\sqrt5}=2$ and $\dfrac{|a-2b+5|}{\sqrt5}=2$, so $2a-b=-1\pm2\sqrt5$ and $a-2b=-5\pm2\sqrt5$. The four solutions are
+\[a=\dfrac{3+4\epsilon_1\sqrt5-2\epsilon_2\sqrt5}{3},\qquad b=\dfrac{9+2\epsilon_1\sqrt5-4\epsilon_2\sqrt5}{3}\qquad(\epsilon_1,\epsilon_2=\pm1).\]
+For $\epsilon_1=-1$ we get $a<0$. For $(\epsilon_1,\epsilon_2)=(1,1)$ the centre is about $(2.49,1.51)$, and since $b<2$ the circle crosses the $x$-axis. Only $(\epsilon_1,\epsilon_2)=(1,-1)$, with centre $\left(\dfrac{3+6\sqrt5}{3},\dfrac{9+6\sqrt5}{3}\right)\approx(5.47,7.47)$, gives a circle inside the first quadrant.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real s5=sqrt(5); pair Ctr=((3+6*s5)/3,(9+6*s5)/3);
+draw((-1,0)--(11,0),gray,Arrow); draw((0,-1)--(0,11),gray,Arrow);
+draw((-0.5,0)--(5,11),blue); draw((-1,2)--(11,8),red);
+draw(circle(Ctr,2),linewidth(1)); dot(Ctr); dot((1,3));
+label("$2x-y=-1$",(5,11),E,blue); label("$x-2y=-5$",(11,8),E,red); label("$(a,b)$",Ctr,E,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then
+\[ab=\dfrac{(3+6\sqrt5)(9+6\sqrt5)}{9}=\dfrac{27+72\sqrt5+180}{9}=\boxed{23+8\sqrt5}.\]

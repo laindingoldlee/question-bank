@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3547577_vietnam_mock_test
+% Stable identity: aops-topic-3547577-q05
+Since $\angle AEI=\angle AFI=90^\circ$, the points $E$, $F$ lie on $\omega$. We use directed angles $\measuredangle$ modulo $180^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.3),B=(0,0),C=(4.6,0),I=(1.6866,1.1814),D=(1.6866,0),Ep=(2.5094,2.0291),F=(0.5764,1.5851);
+pair O=(2.3,1.0318),K=(0.5245,2.8213),P=(1.2,1.1814),Q=(-3.4566,0),M=(2.3,-1.4890),Wc=(1.4433,2.2407);
+real R=2.5208, rw=1.0869, rm=abs(I-M);
+draw(circle(O,R),gray); draw(circle(Wc,rw),deepgreen);
+draw(arc(M,rm,degrees(C-M),degrees(B-M)),orange+dashed);
+draw(A--B--C--cycle); draw(Q--B,gray);
+draw(A--M,gray+dashed); draw(K--M,blue); draw(A--P,red); draw(Q--K,purple);
+draw(Q--(I+0.6*(I-Q)),orange);
+dot(A);dot(B);dot(C);dot(I);dot(D);dot(Ep);dot(F);dot(K);dot(P);dot(Q);dot(M);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$I$",I,NE);label("$D$",D,S);label("$E$",Ep,NE);label("$F$",F,W);
+label("$K$",K,NW);label("$P$",P,W);label("$Q$",Q,S);label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{(a)} On $\Gamma$: $\measuredangle KBF=\measuredangle KBA=\measuredangle KCA=\measuredangle KCE$. On $\omega$: $\measuredangle KFB=\measuredangle KFA=\measuredangle KEA=\measuredangle KEC$. So triangles $KFB$ and $KEC$ are (directly) similar, and
+\[\dfrac{KB}{KC}=\dfrac{BF}{CE}=\dfrac{BD}{CD},\]
+using the equal tangent lengths $BF=BD$ and $CE=CD$. As $D$ lies between $B$ and $C$, the converse of the angle bisector theorem shows that $KD$ is the internal bisector of $\angle BKC$.
+
+\textbf{$K$ is on the same side of $BC$ as $A$.} Every point of $\omega$ is within distance $AI$ of $A$. Now $AI=\dfrac{r}{\sin\dfrac{A}{2}}$ and the altitude is $h_a=\dfrac{r(a+b+c)}{a}=r\left(1+\dfrac{\cos\dfrac{B-C}{2}}{\sin\dfrac{A}{2}}\right)$, so $h_a>AI$ is equivalent to $\cos\dfrac{B+C}{2}+\cos\dfrac{B-C}{2}>1$, i.e. $2\cos\dfrac{B}{2}\cos\dfrac{C}{2}>1$, which holds because $B,C<90^\circ$ gives $\cos\dfrac{B}{2},\cos\dfrac{C}{2}>\dfrac{1}{\sqrt2}$. Hence $\omega$, and so $K$, lies strictly on $A$'s side of $BC$.
+
+\textbf{(b)} The internal bisector $KD$ crosses $BC$ at $D$ and meets $\Gamma$ again at the midpoint of the arc $BC$ not containing $K$, which (by the previous paragraph) is the arc not containing $A$. That point is $M$, where $AI$ meets $\Gamma$ again. So $K,D,P,M$ are collinear and $A,I,M$ are collinear. Two standard facts:
+\begin{itemize}
+\item $MB=MI$ (incentre-excentre lemma), and $\angle MBD=\angle MBC=\angle MKB$ (both subtend arc $MC=MB$), so triangles $MBD$ and $MKB$ are similar and $MI^2=MB^2=MD\cdot MK$.
+\item $M$ lies outside $\omega$ on line $AI$ (beyond $I$), so its power gives $MI\cdot MA=MP\cdot MK$.
+\end{itemize}
+Dividing, $\dfrac{MD}{MP}=\dfrac{MI}{MA}$, with $D,P$ on the same ray from $M$ and $I,A$ on the same ray from $M$. By the converse of the intercept theorem $DI\parallel PA$. Since $ID\perp BC$, we get $AP\perp BC$.
+
+\textbf{(c)} The circumcentre of $IBC$ is $M$ (again $MB=MI=MC$), which lies on line $AI$; the centre of $\omega$ is the midpoint of $AI$. Both circles pass through $I$ and have centres on line $AI$, so they are tangent at $I$, and their radical axis is the line $\ell$ through $I$ perpendicular to $AI$, the common tangent. Now $Q$ lies on line $AK$, the radical axis of $\Gamma$ and $\omega$, and on line $BC$, the radical axis of $\Gamma$ and circle $(IBC)$. Since $AB\ne AC$, the centres $O$, $M$ and the midpoint of $AI$ are not collinear, so the three radical axes meet at one point, and $Q$ lies on $\ell$. As $Q\ne I$ ($I$ is not on $BC$), line $QI=\ell$ is tangent to the circle $(IBC)$ at $I$. $\blacksquare$

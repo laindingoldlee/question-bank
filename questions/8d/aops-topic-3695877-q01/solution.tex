@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3695877_triangle_and_quad_have_same_area_in_a_square__2014_germany_r4_82
+% Stable identity: aops-topic-3695877-q01
+(a) Since $E$ lies on the semicircle with diameter $AB$, $\angle AEB=90^\circ$, so $AE\perp BF$. Also $BE=AB\cos\angle ABF<AB=BF$, so $E$ lies between $B$ and $F$. Triangle $ABF$ is isosceles with $BA=BF$, hence $\angle BAF=\angle BFA$. In the right triangle $AEF$,
+\[\angle EAF=90^\circ-\angle AFE=90^\circ-\angle BFA=90^\circ-\angle BAF.\]
+Since $F$ lies inside the right angle $BAD$, $\angle FAD=90^\circ-\angle BAF$. Therefore $\angle EAF=\angle FAD$.
+
+(b) If $\angle FBA=60^\circ$, triangle $ABF$ is isosceles with a $60^\circ$ apex angle, so it is equilateral with side $s=AB$, and $[ABF]=\dfrac{\sqrt3}{4}s^2$. The foot $E$ of the altitude from $A$ is the midpoint of $BF$, so $[AEF]=\dfrac{1}{2}[ABF]$. Moreover $\angle FAD=90^\circ-60^\circ=30^\circ$, so the right triangle $AHF$ (right angle at $H$) has hypotenuse $AF=s$ and legs $FH=\dfrac {s}{2}$, $AH=\dfrac{\sqrt3}{2}s$; its area is $\dfrac{1}{2}\cdot\dfrac {s}{2}\cdot\dfrac{\sqrt3}{2}s=\dfrac{\sqrt3}{8}s^2=\dfrac{1}{2}[ABF]$. The triangles $AEF$ and $AFH$ lie on opposite sides of $AF$, so
+\[[AEFH]=[AEF]+[AFH]=\dfrac{1}{2}[ABF]+\dfrac{1}{2}[ABF]=[ABF].\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real s=4; pair A=(0,0),B=(s,0),C=(s,s),D=(0,s);
+pair F=B+s*dir(120), Ep=(B+F)/2, H=(0,F.y);
+fill(A--Ep--F--H--cycle,rgb(0.85,0.9,1));
+draw(A--B--C--D--cycle,linewidth(0.9));
+draw(arc((s/2,0),s/2,0,180),gray);
+draw(arc(B,s,90,180),gray);
+draw(B--(B+1.15*s*dir(120)),blue);
+draw(A--F); draw(A--Ep); draw(F--H,dashed);
+dot(Ep);dot(F);dot(H);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$E$",Ep,NE);label("$F$",F,NE);label("$H$",H,W);label("$g$",B+1.15*s*dir(120),W,blue);
+label("$60^\circ$",B,(-2.2,1.3));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

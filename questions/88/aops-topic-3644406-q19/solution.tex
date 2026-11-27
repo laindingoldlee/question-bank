@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3644406_2024_cmwmc_individual_round__carnegie_mellon_university_womens_competition
+% Stable identity: aops-topic-3644406-q19
+Since $24^2+32^2=40^2$, the angle at $B$ is right. Put $B=(0,0)$, $A=(0,24)$, $C=(32,0)$, $D=(7,0)$.
+
+$\triangle ABC$ has inradius $\dfrac{24+32-40}{2}=8$, so $N=(8,8)$. $\triangle ABD$ is right-angled at $B$ with legs $24,7$ and hypotenuse $25$, inradius $\dfrac{24+7-25}{2}=3$, so $M=(3,3)$.
+
+With $D=(7,0)$, the shoelace formula gives
+\[[NDM]=\dfrac{1}{2}\left|(8-7)(3-0)-(8-0)(3-7)\right|=\dfrac{1}{2}|3+32|=\boxed{\dfrac{35}{2}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,24),C=(32,0),D=(7,0),N=(8,8),M=(3,3);
+draw(A--B--C--cycle); draw(A--D);
+draw(circle(N,8),gray); draw(circle(M,3),gray);
+fill(N--D--M--cycle,lightblue); draw(N--D--M--cycle,blue);
+dot(N); dot(M); dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$N$",N,NE); label("$M$",M,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

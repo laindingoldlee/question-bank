@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3520982_ellipse_area_and_eccentricity
+% Stable identity: aops-topic-3520982-q01
+The four points are $(\pm a,0)$ and $(0,\pm b)$; they form a rhombus with diagonals $2a$ and $2b$, of area $\dfrac{2a\cdot2b}{2}=2ab$. So $ab=\sqrt3$.
+
+The eccentricity gives $e^2=1-\dfrac{b^2}{a^2}=\dfrac{2}{3}$, so $a^2=3b^2$, $a=\sqrt3\,b$. Then $\sqrt3\,b^2=\sqrt3$, so $b=1$, $a=\sqrt3$, and $C$ is $\dfrac{x^2}{3}+y^2=1$. The major axis has length $2a=\boxed{2\sqrt3}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real a=sqrt(3);
+draw(ellipse((0,0),a,1),blue+linewidth(0.9));
+draw((-2.3,0)--(3.2,0),gray,Arrow(5));draw((0,-1.5)--(0,1.5),gray,Arrow(5));
+pair P1=(a,0),P2=(0,1),P3=(-a,0),P4=(0,-1);
+draw(P1--P2--P3--P4--cycle,red+linewidth(0.8));
+dot(P1);dot(P2);dot(P3);dot(P4);
+label("$(a,0)$",P1,SE);label("$(0,b)$",P2,NE);label("$(-a,0)$",P3,SW);label("$(0,-b)$",P4,SE);
+label("$x$",(3.2,0),S);label("$y$",(0,1.5),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

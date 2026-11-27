@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3583122_find_the_value_of_pqrspsqr
+% Stable identity: aops-topic-3583122-q01
+Let $d=\sqrt{p^2+s^2-ps}$. By the law of cosines, $d$ is the third side of a triangle $ABD$ with $AB=p$, $AD=s$ and $\angle BAD=60^\circ$, and also of a triangle $CBD$ with $CB=q$, $CD=r$ and $\angle BCD=120^\circ$ (because $q^2+r^2-2qr\cos120^\circ=q^2+r^2+qr=d^2$). Put the two triangles on opposite sides of the common side $BD$. Since $\angle A+\angle C=180^\circ$, the quadrilateral $ABCD$ (sides $AB=p$, $BC=q$, $CD=r$, $DA=s$) is cyclic.
+
+Now compute $AC$ in triangles $ABC$ and $ADC$, using $\angle D=180^\circ-\angle B$:
+\[AC^2=p^2+q^2-2pq\cos B=r^2+s^2+2rs\cos B .\]
+With $p^2+q^2=r^2+s^2$ this gives $2(pq+rs)\cos B=0$, so $\cos B=0$: $\angle B=\angle D=90^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(-1,0),C=(1,0);real th=25;
+pair B=A+2*Cos(th)*dir(-th), D=A+2*Cos(60-th)*dir(60-th);
+draw(unitcircle,gray);
+draw(A--B--C--D--cycle,blue+1); draw(A--C,dashed); draw(B--D,gray+dashed);
+draw(B+0.12*unit(A-B)--B+0.12*unit(A-B)+0.12*unit(C-B)--B+0.12*unit(C-B));
+draw(D+0.12*unit(A-D)--D+0.12*unit(A-D)+0.12*unit(C-D)--D+0.12*unit(C-D));
+draw(arc(A,0.3,-th,60-th),red); label("$60^\circ$",A+0.45*dir(17.5),red+fontsize(8pt));
+label("$A$",A,W);label("$B$",B,S);label("$C$",C,E);label("$D$",D,N);
+label("$p$",(A+B)/2,SW);label("$q$",(B+C)/2,SE);label("$r$",(C+D)/2,NE);label("$s$",(A+D)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Compute the area of $ABCD$ in two ways. Splitting along $AC$ gives two right triangles: area $=\dfrac{pq+rs}{2}$. Splitting along $BD$:
+\[\text{area}=\dfrac{1}{2}ps\sin60^\circ+\dfrac{1}{2}qr\sin120^\circ=\dfrac{\sqrt3}{4}(ps+qr).\]
+Hence $\dfrac{pq+rs}{ps+qr}=\boxed{\dfrac{\sqrt3}{2}}$.
+
+Such numbers exist: take $AC$ a diameter of length $1$ and $\angle BAC=\theta\in(0^\circ,60^\circ)$; then $p=\cos\theta$, $q=\sin\theta$, $s=\cos(60^\circ-\theta)$, $r=\sin(60^\circ-\theta)$ satisfy both equations.

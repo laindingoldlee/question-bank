@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h125804_area_of_a_rhombus
+% Stable identity: aops-topic-125804-q01
+Let the diagonals meet at $O$, with $AO=OC=p$, $BO=OD=q$, and side $s$, so $s^2=p^2+q^2$ (the diagonals of a rhombus are perpendicular bisectors of each other).
+
+Triangle $ABD$ is isosceles with legs $AB=AD=s$, and its height from $A$ is $AO=p$. By $R=\dfrac{abc}{4K}$,
+\[R_{ABD}=\dfrac{s\cdot s\cdot2q}{4\cdot pq}=\dfrac{s^2}{2p}.\]
+Similarly $R_{ACD}=\dfrac{s^2}{2q}$ (legs $DA=DC=s$, height $DO=q$). Hence
+\[\dfrac{s^2}{2p}=\dfrac{25}{2},\qquad\dfrac{s^2}{2q}=25,\]
+so $p=\dfrac{s^2}{25}$ and $q=\dfrac{s^2}{50}$, i.e. $p=2q$. Then $s^2=p^2+q^2=5q^2$ and $q=\dfrac{5q^2}{50}$ give $q=10$, $p=20$, $s^2=500$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(-20,0), B=(0,10), C=(20,0), D=(0,-10), O=(0,0);
+pair O1=(-7.5,0), O2=(0,15);
+draw(circle(O1,12.5),blue); draw(circle(O2,25),red);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,dashed); draw(B--D,dashed);
+dot(O1,blue); dot(O2,red); dot(O);
+label("$A$",A,W); label("$B$",B,NE); label("$C$",C,E); label("$D$",D,S); label("$O$",O,SE);
+label("$20$",(-10,0),N); label("$10$",(0,5),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(Check: the circumcentre of $ABD$ is on $AC$ at $(-7.5,0)$ when $O$ is the origin, at distance $12.5$ from $A$, $B$, $D$; that of $ACD$ is $(0,15)$, at distance $25$ from $A$, $C$, $D$.) The area is
+\[\dfrac{AC\cdot BD}{2}=\dfrac{40\cdot20}{2}=\boxed{400}.\]

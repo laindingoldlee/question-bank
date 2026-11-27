@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h1841468_equal_segments_wanted_altitudes_and_circumcircle__2007_rioplatense_l2_p2
+% Stable identity: aops-topic-1841468-q01
+We use directed angles $\measuredangle(\ell,m)$ between lines, modulo $180^\circ$.
+
+\emph{Step 1: $K$, $L$, $S$ are collinear} (the Simson line of $P$), and \emph{$KL\parallel CM$ and $KL\parallel BN$.} Since $\angle PKB=\angle PSB=90^\circ$, the points $P,K,B,S$ lie on the circle with diameter $PB$. Hence
+\[\measuredangle(KS,KP)=\measuredangle(BS,BP)=\measuredangle(BC,BP)=\measuredangle(MC,MP),\]
+the last step because $B,M,C,P$ lie on $\Gamma$. As $K$, $M$, $P$ are collinear, the lines $KS$ and $MC$ make the same directed angle with the line $MP$, so $KS\parallel MC$. In the same way (using the circle with diameter $PC$ through $L$ and $S$) $LS\parallel NB$. Moreover the Simson line theorem says $K,L,S$ are collinear (this also follows from the same computation applied to both $K$ and $L$). So the line $\ell=KLS$ is parallel to both $CM$ and $BN$.
+
+\emph{Step 2: a symmetry.} The chords $BN$ and $CM$ of $\Gamma$ are parallel, so the diameter $d$ of $\Gamma$ perpendicular to them is an axis of symmetry of $\Gamma$ that swaps $B\leftrightarrow N$ and $C\leftrightarrow M$. The reflection in $d$ therefore maps the line $BC$ to the line $NM$. The line $\ell$ is perpendicular to $d$, so the reflection maps $\ell$ to itself.
+
+\emph{Step 3.} $S$ is the intersection of $\ell$ and $BC$, so its mirror image is the intersection of $\ell$ and $NM$, which is $T$. Since $O$ lies on the axis $d$, it is equidistant from a point and its mirror image: $OS=OT$. $\blacksquare$
+
+(If $BN$ and $CM$ coincide as lines the configuration degenerates; for $P$ strictly inside the arc this does not happen.)
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=dir(100), B=dir(205), C=dir(335), P=dir(262);
+pair ft(pair P, pair X, pair Y){ pair d=Y-X; return X+dot(P-X,d)/dot(d,d)*d; }
+pair sec(pair P, pair Q){ pair d=Q-P; real t=-2*dot(P,d)/dot(d,d); return P+t*d; }
+pair K=ft(P,A,B), L=ft(P,A,C), Sp=ft(P,B,C);
+pair Mm=sec(P,K), Nn=sec(P,L);
+pair T=extension(K,L,Mm,Nn);
+draw(unitcircle,gray); draw(A--B--C--cycle,linewidth(0.9));
+draw(P--Mm,gray); draw(P--Nn,gray); draw(P--Sp,gray);
+draw(Mm--Nn,red); draw(B--Nn,deepgreen); draw(C--Mm,deepgreen);
+draw(K--T,blue+linewidth(1)); draw(B--Sp,gray);
+pair O=(0,0); draw(O--Sp,dashed); draw(O--T,dashed);
+dot(O); dot(K); dot(L); dot(Sp); dot(T); dot(P); dot(Mm); dot(Nn);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$P$",P,S); label("$O$",O,N);
+label("$K$",K,W); label("$L$",L,NE); label("$S$",Sp,SW); label("$T$",T,SE); label("$M$",Mm,NW); label("$N$",Nn,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

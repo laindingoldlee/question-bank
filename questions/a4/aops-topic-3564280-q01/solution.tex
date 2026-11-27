@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3564280_unknown_triangle_area
+% Stable identity: aops-topic-3564280-q01
+Write $[\cdot]$ for area.
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(9,0),C=(10.5,6),D=(1.5,7);
+pair Ep=A+(B-A)/3,F=A+2(B-A)/3,G=C+(D-C)/3,H=C+2(D-C)/3;
+pair I=extension(A,H,Ep,D),J=extension(C,F,B,G);
+fill(A--I--D--cycle,palered);fill(Ep--H--I--cycle,paleblue);fill(F--J--G--cycle,paleblue);fill(B--J--C--cycle,palered);
+draw(A--B--C--D--cycle);
+draw(A--H);draw(Ep--D);draw(C--F);draw(B--G);draw(Ep--H,gray);draw(F--G,gray);
+dot(Ep);dot(F);dot(G);dot(H);dot(I);dot(J);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$E$",Ep,S);label("$F$",F,S);label("$G$",G,N);label("$H$",H,N);
+label("$I$",I,W);label("$J$",J,E);
+label("$154$",(A+I+D)/3);label("$112$",(Ep+H+I)/3);label("$99$",(F+J+G)/3);label("$?$",(B+J+C)/3);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $I$ lies on segments $AH$ and $ED$,
+\[[AID]=[AED]-[AIE],\qquad [EHI]=[AEH]-[AIE],\]
+so $[AID]-[EHI]=[AED]-[AEH]$. Similarly $J$ lies on $CF$ and $BG$, so $[BJC]=[FBC]-[FJB]$ and $[FJG]=[FBG]-[FJB]$, giving $[BJC]-[FJG]=[FBC]-[FBG]$.
+
+All four triangles $AED$, $AEH$, $FBC$, $FBG$ have a base of length $\dfrac{1}{3}AB$ on line $AB$. Let $h(X)$ denote the distance from a point $X$ of segment $CD$ to line $AB$; it varies linearly along $CD$. Then
+\[[AED]-[AEH]+[FBC]-[FBG]=\dfrac{AB}{6}\Big(h(D)-h(H)+h(C)-h(G)\Big).\]
+Because $G$ and $H$ trisect $CD$, $h(G)=\dfrac{2h(C)+h(D)}{3}$ and $h(H)=\dfrac{h(C)+2h(D)}{3}$, so $h(G)+h(H)=h(C)+h(D)$ and the bracket is $0$. Therefore
+\[[AID]+[BJC]=[EHI]+[FJG],\]
+and $[BJC]=112+99-154=\boxed{57}$.

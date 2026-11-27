@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3460801_those_who_know_phantom_pointsreverse_reconstruction
+% Stable identity: aops-topic-3460801-q01
+We use the phantom point $D'=AO\cap BC$ and show that $KD'\parallel AB$. Angles $\measuredangle(\ell,m)$ are directed, mod $180^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0.500,2.000),B=(0.000,0.000),C=(2.400,0.000),O=(1.200,0.763),K=(2.400,3.075),D=(1.631,0.000);
+draw(circle(O,1.4218),gray);
+draw(A--B--C--cycle);
+draw(A--K,blue); draw(C--K,blue); draw(K--D,red); draw(A--D,red+dashed);
+draw(circle((K+D)/2,abs(K-D)/2),gray+dotted);
+draw(C+(-0.18,0)--C+(-0.18,0.18)--C+(0,0.18));
+draw(A+0.18*unit(K-A)--A+0.18*unit(K-A)+0.18*unit(O-A)--A+0.18*unit(O-A));
+dot(A);dot(B);dot(C);dot(O);dot(K);dot(D);
+label("$A$",A,NW);label("$B$",B,SW);label("$C$",C,SE);label("$O$",O,W);label("$K$",K,NE);label("$D$",D,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since the triangle is acute, line $AO$ meets $BC$ at a point $D'$ between $B$ and $C$, and $D'\ne C$.
+
+\textbf{$A,C,K,D'$ are concyclic.} $KA\perp AO$ (tangent) and $D'$ lies on $AO$, so $\angle KAD'=90^\circ$. Likewise $KC\perp BC$ and $D'\in BC$, so $\angle KCD'=90^\circ$. Hence $A$ and $C$ lie on the circle with diameter $KD'$, and
+\[\measuredangle(D'K,D'A)=\measuredangle(CK,CA).\]
+\textbf{An angle at $A$.} By the tangent--chord angle, $\measuredangle(AB,AK)=\measuredangle(CB,CA)$. Since $AK\perp AO$ and $CK\perp CB$,
+\[\measuredangle(AB,AO)=\measuredangle(AB,AK)+90^\circ=\measuredangle(CB,CA)+\measuredangle(CK,CB)=\measuredangle(CK,CA).\]
+\textbf{Parallelism.} Therefore
+\[\measuredangle(AB,D'K)=\measuredangle(AB,AD')+\measuredangle(D'A,D'K)=\measuredangle(CK,CA)-\measuredangle(CK,CA)=0,\]
+so $D'K\parallel AB$. Since line $BC$ is not parallel to $AB$, there is only one point of $BC$ on the parallel to $AB$ through $K$, so $D=D'$. Thus $D$ lies on $AO$, i.e. line $DO$ passes through $A$. $\blacksquare$

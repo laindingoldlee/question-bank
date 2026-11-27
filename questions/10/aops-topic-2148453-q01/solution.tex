@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h2148453_square_side_1_cover_any_rectangle_with_diagonal_12013_argentina_oma_l2_p6
+% Stable identity: aops-topic-2148453-q01
+\textbf{Yes.} We show that the square of side $\ell=\cos22.5^\circ=\dfrac{\sqrt{2+\sqrt2}}{2}\approx0.924$ works.
+
+A rectangle with diagonal $1$ has sides $\cos\varphi$ and $\sin\varphi$, where $\varphi\in[0^\circ,45^\circ]$ is the angle between the diagonal and a longer side.
+\begin{itemize}
+\item If $\varphi\ge22.5^\circ$: both sides are at most $\cos\varphi\le\cos22.5^\circ=\ell$, so the rectangle fits in the square with sides parallel.
+\item If $\varphi<22.5^\circ$: place the rectangle with its centre at the centre of the square and its sides at $45^\circ$ to the square's sides. Its projection onto either side of the square has length
+\[\dfrac{\cos\varphi+\sin\varphi}{\sqrt2}=\cos(45^\circ-\varphi)<\cos22.5^\circ=\ell,\]
+because $45^\circ-\varphi>22.5^\circ$. So its bounding box (a square of side $\cos(45^\circ-\varphi)$) lies inside the given square, and so does the rectangle.
+\end{itemize}
+Hence one square of side $\cos22.5^\circ<1$ covers every rectangle of diagonal $1$. (One can show that $\cos22.5^\circ$ is the smallest such side, attained by the rectangle with $\varphi=22.5^\circ$, but the question only asks for existence.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real l=Cos(22.5); real ph=10; real a=Cos(ph), bb=Sin(ph);
+pair c=(l/2,l/2);
+draw((0,0)--(l,0)--(l,l)--(0,l)--cycle,black+1);
+pair u=dir(45), v=dir(135);
+pair p1=c+a/2*u+bb/2*v, p2=c-a/2*u+bb/2*v, p3=c-a/2*u-bb/2*v, p4=c+a/2*u-bb/2*v;
+filldraw(p1--p2--p3--p4--cycle,lightblue+opacity(0.5),blue);
+draw(p1--p3,dashed+blue);
+label("$\ell=\cos 22.5^\circ$",(l/2,0),S);
+label("diagonal $1$",(0.72*l,0.15*l),blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

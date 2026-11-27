@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3585139_original_problem__a_bad_one
+% Stable identity: aops-topic-3585139-q01
+\textbf{The configuration.} Since $\angle ABC=120^\circ$, the arc $AC$ not containing $B$ measures $240^\circ$ and the arc $ABC$ measures $120^\circ$, so the four arcs $AY,YB,BZ,ZC$ are $30^\circ$ each and $AY=YB=BZ=ZC$. The bisector $BI$ of the apex angle is the axis of symmetry, so $X$ is the midpoint of the arc $AC$ not containing $B$ and $BX$ is a diameter. Let $R$ be the circumradius.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0);
+pair A=dir(150), Y=dir(120), B=dir(90), Z=dir(60), C=dir(30), X=dir(270);
+real a=abs(B-C), bb=abs(C-A), c=abs(A-B);
+pair I=(a*A+bb*B+c*C)/(a+bb+c);
+draw(unitcircle,gray);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(B--X,blue); draw(A--X--C,gray); draw(A--Y,red); draw(X--Z,red); draw(Y--X,gray+dashed);
+dot(I); dot(Y); dot(Z);
+label("$A$",A,W); label("$Y$",Y,NW); label("$B$",B,N); label("$Z$",Z,NE); label("$C$",C,E); label("$X$",X,S); label("$I$",I,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Lengths.} The base angles are $30^\circ$, so $\angle AXB=\angle ACB=30^\circ$ and $\angle BAX=90^\circ$ ($BX$ is a diameter). Thus $ABX$ is a $30$-$60$-$90$ triangle: $BX=2AB$ and $AX=\sqrt3\,AB$. By symmetry in the axis $BX$ (which swaps $Y$ and $Z$), $XY=XZ$.
+
+\textbf{Ptolemy.} The points $A,Y,B,X$ lie on the circle in this order, so in the cyclic quadrilateral $AYBX$,
+\[AY\cdot BX+YB\cdot AX=AB\cdot XY .\]
+With $YB=AY$, $BX=2AB$, $AX=\sqrt3AB$ and $XY=XZ$ this gives $AY\cdot AB\left(2+\sqrt3\right)=AB\cdot XZ$, so
+\[\dfrac{AY}{XZ}=\dfrac{1}{2+\sqrt3}=2-\sqrt3=\sqrt4-\sqrt3 .\]
+This representation is unique: if $\sqrt x-\sqrt y=2-\sqrt3$, squaring gives $x+y-2\sqrt{xy}=7-4\sqrt3$, so $x+y=7$ and $xy=12$, i.e. $\{x,y\}=\{4,3\}$ with $x>y$. Hence $x-y=\boxed{1}$.

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3799132_overlaped_squares
+% Stable identity: aops-topic-3799132-q01
+Let $O$ be the centre of the big square and let the two sides of the small square at its vertex $O$ meet the boundary of the big square at $X$ and $Y$. The small square's sides from $O$ have length $15$, while every point of the big square is within $\dfrac{17}{\sqrt2}\approx12.02<15$ of $O$, so these sides really leave the big square, and the overlap is the region of the big square inside the right angle $XOY$.
+
+Rotate the picture by $90^\circ$ about $O$: the big square maps to itself, and the right angle $XOY$ maps to the adjacent right angle. The four rotated copies of the overlap tile the big square without gaps or overlaps, because the four right angles at $O$ cover the plane. Hence the overlap is a quarter of the big square:
+\[\dfrac{17^2}{4}=\boxed{\dfrac{289}{4}}=72.25 .\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real a=8.5; real t=25;
+pair O=(0,0);
+draw((-a,-a)--(a,-a)--(a,a)--(-a,a)--cycle);
+pair u=dir(t), w=dir(t+90);
+path sq=O--15*u--15*u+15*w--15*w--cycle;
+pair X=intersectionpoint(O--15*u,(a,-a)--(a,a));
+pair Y=intersectionpoint(O--15*w,(-a,a)--(a,a));
+fill(O--X--(a,a)--Y--cycle,lightblue);
+draw(sq,blue);
+draw(O--X--(a,a)--Y--cycle,blue+linewidth(1));
+dot(O); dot(X); dot(Y);
+label("$O$",O,SW); label("$X$",X,SE); label("$Y$",Y,NW);
+label("$17$",(0,-a),S); label("$15$",7.5*u+15*w,dir(t+90));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3693977_l_lies_on_ext_angle_bisector_of_acb_if_kc___cl_2021_estonia_open_junior_25
+% Stable identity: aops-topic-3693977-q01
+Place $B=(-1,0)$, $C=(1,0)$, $A=(0,h)$ and $K=(0,k)$ with $0<k<h$. Line $BK$ is $y=k(x+1)$, and $AL$ is the line $y=h$, so $L=\left(\dfrac {h}{k}-1,\ h\right)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real k=0.5,h=4/3; pair B=(-1,0),C=(1,0),A=(0,h),K=(0,k),L=(h/k-1,h);
+draw(A--B--C--cycle); draw(A--(0,0),dashed); draw(B--L); draw(A--L); draw(C--K,blue); draw(C--L,red); draw(C--(2.2,0),gray);
+dot(K);dot(L); label("$A$",A,N);label("$B$",B,SW);label("$C$",C,S);label("$K$",K,W);label("$L$",L,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The condition $\vec{CK}\cdot\vec{CL}=0$ reads $(-1)\left(\dfrac {h}{k}-2\right)+k\cdot h=0$, i.e.
+\[\dfrac {h}{k}-kh=2\iff h=\dfrac{2k}{1-k^2}.\]
+(Since $h>0$ and $k>0$ we have $0<k<1$.) Let $\varphi=\angle KCB$ and $\gamma=\angle ACB$; then $\tan\varphi=k$ and $\tan\gamma=h$, so
+\[\tan\gamma=\dfrac{2\tan\varphi}{1-\tan^2\varphi}=\tan2\varphi .\]
+Both $\gamma$ and $2\varphi$ lie in $(0^\circ,90^\circ)$ (as $0<k<1$), so $\gamma=2\varphi$: the line $CK$ is the interior bisector of angle $C$. The exterior bisector at $C$ is perpendicular to the interior bisector, and $CL\perp CK$, so $L$ lies on the exterior bisector at $C$.

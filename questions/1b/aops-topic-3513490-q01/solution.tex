@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3513490_pmo25_areas_i11_a_square_and_everything_else
+% Stable identity: aops-topic-3513490-q01
+Let the side be $s$. Triangles $PDC$ and $CBQ$ are similar (corresponding sides are parallel), so $\dfrac{DP}{DC}=\dfrac{BC}{BQ}$, i.e. $\dfrac{16}{3s}=\dfrac{s}{27}$, so $s^2=144$ and $s=12$.
+
+Coordinates: $A=(0,0)$, $B=(12,0)$, $C=(12,12)$, $D=(0,12)$, $P=\left(0,\dfrac{52}{3}\right)$, $Q=(39,0)$.
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(12,0),C=(12,12),D=(0,12),P=(0,52/3),Q=(39,0);
+pair X=(2652/185,1404/185), Y=(156/17,0), O=(78/17,26/3);
+draw(A--B--C--D--cycle); draw(D--P,gray); draw(P--Q,gray); draw(B--Q,gray);
+draw(D--Q,blue); draw(B--X,blue+dashed);
+draw(circle(O,abs(O-A)),red);
+dot(A);dot(B);dot(C);dot(D);dot(P);dot(Q);dot(X);dot(Y);
+label("$A$",A,SW); label("$B$",B,S); label("$C$",C,NE); label("$D$",D,W); label("$P$",P,NW); label("$Q$",Q,SE);
+label("$X$",X,N); label("$Y$",Y,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Line $DQ$ has direction $(39,-12)\parallel(13,-4)$. Projecting $B$: $X=D+t(13,-4)$ with $t=\dfrac{(12,-12)\cdot(13,-4)}{185}=\dfrac{204}{185}$, so
+\[X=\left(\dfrac{2652}{185},\dfrac{1404}{185}\right)=\dfrac{12\cdot13}{185}(17,9).\]
+A circle through $A=(0,0)$ and $P$ has equation $x^2+y^2-kx-\dfrac{52}{3}y=0$, and it meets line $AB$ again at $Y=(k,0)$. Substituting $X$: $x^2+y^2=\dfrac{144\cdot169\cdot370}{185^2}=\dfrac{48672}{185}$ and $\dfrac{52}{3}y=\dfrac{24336}{185}$, so
+\[k=\dfrac{48672-24336}{2652}=\dfrac{24336}{2652}=\dfrac{156}{17}.\]
+Hence $BY=12-\dfrac{156}{17}=\dfrac{48}{17}$ and $p+q=\boxed{65}$.

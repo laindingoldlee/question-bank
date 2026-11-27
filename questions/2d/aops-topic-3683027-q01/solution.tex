@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3683027_intersection_of_congruent_equilaterals_2020_zhautykov_city_vii_p5
+% Stable identity: aops-topic-3683027-q01
+Let the triangles $T_1$ and $T_2$ have sides $a=\dfrac{17}{3}$ and $b=\dfrac{19}{3}$. Each vertex of $T_1$ is cut off by a side of $T_2$ that is parallel to the opposite side of $T_1$, so the part of $T_1$ outside the hexagon consists of three small equilateral triangles at its vertices, with sides $x_1,x_2,x_3$; similarly $T_2$ has corner triangles with sides $y_1,y_2,y_3$. Let $X=x_1+x_2+x_3$ and $Y=y_1+y_2+y_3$.
+
+The hexagon's sides alternate between the lines of $T_1$ and the lines of $T_2$. A hexagon side on a line of $T_2$ is the third side of a corner triangle of $T_1$, so these three sides add up to $X$; likewise the three hexagon sides on lines of $T_1$ add up to $Y$.
+
+Each side of $T_1$ consists of two corner-triangle sides and one hexagon side, so adding over the three sides of $T_1$ and of $T_2$,
+\[3a=2X+Y,\qquad 3b=2Y+X .\]
+Adding, $3(X+Y)=3(a+b)$, so the perimeter of the hexagon is
+\[X+Y=a+b=\dfrac{17+19}{3}=\boxed{12}.\]
+It does not depend on how the triangles are positioned.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=17/3,b=19/3;
+pair c1=(0,0),c2=(0.25,-0.15);
+pair A1=c1+a/sqrt(3)*dir(90),B1=c1+a/sqrt(3)*dir(210),C1=c1+a/sqrt(3)*dir(330);
+pair A2=c2+b/sqrt(3)*dir(270),B2=c2+b/sqrt(3)*dir(30),C2=c2+b/sqrt(3)*dir(150);
+pair[] H;
+H.push(extension(A1,B1,C2,A2)); H.push(extension(A1,B1,B2,C2)); H.push(extension(A1,C1,B2,C2));
+H.push(extension(A1,C1,A2,B2)); H.push(extension(B1,C1,A2,B2)); H.push(extension(B1,C1,A2,C2));
+path hx=H[0]--H[1]--H[2]--H[3]--H[4]--H[5]--cycle;
+fill(hx,lightgray);
+draw(A1--B1--C1--cycle,blue+linewidth(0.9)); draw(A2--B2--C2--cycle,red+linewidth(0.9));
+draw(hx,linewidth(1.2));
+label("$T_1$",A1,N,blue); label("$T_2$",A2,S,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3257234_1999__2000_dmm_individual_round__duke_math_meet
+% Stable identity: aops-topic-3257234-q04
+Let $\omega$ be the circle with centre $Q$ and radius $10$; it passes through $P$ and is tangent to $\ell$ there. Person $A$ walks along a chord $PA'$ of $\omega$ and stops at $A'\in\omega$. After a $90^\circ$ turn he walks along the line through $A'$ perpendicular to $PA'$. The point $P'$ diametrically opposite $P$ satisfies $\angle PA'P'=90^\circ$, so this line passes through $P'$. Check of direction: $A'$ is to the left, $A$ was heading at $155^\circ$ (measured from $\ell$), and after turning right he heads at $65^\circ$, towards $P'=(0,20)$ when $P=(0,0)$, $Q=(0,10)$. In the same way $B$ turns at $B'\in\omega$ onto the line $B'P'$, heading towards $P'$. The two paths are different lines through $P'$, so $R=P'$ and $PR=2\cdot10=\boxed{20}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair P=(0,0),Q=(0,10),R=(0,20); pair A1=20*Sin(25)*dir(155), B1=20*Sin(55)*dir(55);
+draw((-13,0)--(13,0)); label("$\ell$",(13,0),E);
+draw(circle(Q,10),gray);
+draw(P--A1,blue+linewidth(0.9)); draw(A1--R,blue+linewidth(0.9)); draw(P--B1,red+linewidth(0.9)); draw(B1--R,red+linewidth(0.9));
+draw(P--R,dashed);
+dot(P);dot(Q);dot(R);dot(A1);dot(B1);
+label("$P$",P,S);label("$Q$",Q,E);label("$R$",R,N);label("$A'$",A1,W);label("$B'$",B1,E);
+draw(arc(P,2.2,155,180)); label("$25^\circ$",P+3.4*dir(167));
+draw(arc(P,2.2,0,55)); label("$55^\circ$",P+3.2*dir(27));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

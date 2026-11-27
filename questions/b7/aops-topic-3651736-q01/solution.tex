@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3651736_2024_gmc__gunn_math_competition_guts_rounds_58_a_adv_b_starters
+% Stable identity: aops-topic-3651736-q01
+$AC=\sqrt{20}=2\sqrt5$, and the axis makes an angle $\alpha$ with the ground where $\sin\alpha=\dfrac{2}{2\sqrt5}=\dfrac{1}{\sqrt5}$, $\cos\alpha=\dfrac{2}{\sqrt5}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(2,0),C=(2,4),D=(0,4);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,blue+dashed);
+pair Fb=(4/20)*(2,4), Fd=(16/20)*(2,4);
+draw(B--Fb,gray); draw(D--Fd,gray);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$2$",(1,0),S); label("$4$",(2,2),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Vertex $B$.} Its foot on $AC$ is at distance $\dfrac{AB^2}{AC}=\dfrac{4}{2\sqrt5}$ from $A$, at height $\dfrac{4}{2\sqrt5}\cdot\dfrac{1}{\sqrt5}=\dfrac{2}{5}$, and $B$ is at distance $\dfrac{AB\cdot BC}{AC}=\dfrac{4}{\sqrt5}$ from the axis. As the rectangle turns, $B$ moves on a circle in the plane perpendicular to $AC$; in that plane the steepest direction has vertical component $\cos\alpha$. If $\varphi$ is the angle of $B$ above the horizontal line through its foot, its height is
+\[h_B=\dfrac{2}{5}+\dfrac{4}{\sqrt5}\cdot\dfrac{2}{\sqrt5}\sin\varphi=\dfrac{2}{5}+\dfrac{8}{5}\sin\varphi .\]
+\textbf{Vertex $D$} is on the other side of the axis, with foot at distance $\dfrac{16}{2\sqrt5}$ from $A$ (height $\dfrac{8}{5}$) and the same distance $\dfrac{4}{\sqrt5}$ from the axis, so $h_D=\dfrac{8}{5}-\dfrac{8}{5}\sin\varphi\ge0$ always; it only touches the ground for an instant when $\sin\varphi=1$ (the rectangle is vertical, with $C$ directly above $D$) and does not stop the motion.
+
+So the motion is limited only by $h_B\ge0$, i.e. $\sin\varphi\ge-\dfrac{1}{4}$. With $\beta=\arcsin\dfrac{1}{4}$, the allowed range is $-\beta\le\varphi\le180^\circ+\beta$, the two end positions being those with $B$ on the ground. Hence $\theta=180^\circ+2\beta$ and
+\[\tan\theta=\tan2\beta=\dfrac{2\tan\beta}{1-\tan^2\beta}=\dfrac{\dfrac{2}{\sqrt{15}}}{1-\dfrac{1}{15}}=\dfrac{2}{\sqrt{15}}\cdot\dfrac{15}{14}=\boxed{\dfrac{\sqrt{15}}{7}}.\]

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3640641_5th_cabri_clubs_1997_round_1_level_1_5_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640641-q05
+Let $AB=AC=x$. The base is $BC=2x\sin\dfrac{\alpha}{2}$, so $p=2x+2x\sin\dfrac{\alpha}{2}$ and
+\[\boxed{AB=AC=\dfrac{p}{2\left(1+\sin\dfrac{\alpha}{2}\right)},\qquad BC=\dfrac{p\sin\dfrac{\alpha}{2}}{1+\sin\dfrac{\alpha}{2}}}.\]
+Construction (by similarity). Draw any isosceles triangle $A_0B_0C_0$ with apex angle $\alpha$ (copy the angle and mark equal lengths on its arms). Lay its three sides end to end on a ray from a point $X$, getting a segment $XY$ of length equal to its perimeter, with division points $U$ ($XU=A_0B_0$) and $V$ ($UV=B_0C_0$). On another ray from $X$ mark $XY'=p$, and draw the parallels to $YY'$ through $U$ and $V$, meeting $XY'$ at $U'$ and $V'$. By the intercept theorem $XU'$, $U'V'$, $V'Y'$ are the sides of a triangle similar to $A_0B_0C_0$ with perimeter $p$; build triangle $ABC$ from them (equivalently, scale $A_0B_0C_0$ by the factor $\dfrac{p}{XY}$). It has apex angle $\alpha$ and perimeter $p$, and by the formulas above it is unique.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real al=50; real x=2;
+pair A=(0,2*Cos(al/2)), B=(-x*Sin(al/2),0)+(0,2*Cos(al/2)-x*Cos(al/2)), C=(x*Sin(al/2),2*Cos(al/2)-x*Cos(al/2));
+draw(A--B--C--cycle);
+draw(arc(A,0.4,270-al/2,270+al/2));
+label("$\alpha$",A+0.4*dir(270),S);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);
+label("$x$",(A+B)/2,W);label("$x$",(A+C)/2,E);label("$2x\sin\dfrac{\alpha}{2}$",(B+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3147956_angle_bisector_wanted_in_1204020__2022_novosibirsk_oral_geo_oly_76
+% Stable identity: aops-topic-3147956-q01
+Let $\angle A=40^\circ$, $\angle B=20^\circ$, so $\angle C=120^\circ$, and let $a=BC$, $b=CA$, $c=AB$. The largest side is $c$ (opposite $120^\circ$) and the next is $a$ (opposite $40^\circ$). Let $CL$ be the bisector of angle $C$, with $L$ on $AB$, and mark $K$ on $AB$ with $BK=BC=a$, so $AK=c-a$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real a=sin(radians(40)),bb=sin(radians(20)),c=sin(radians(120));
+pair A=(0,0),B=(c,0),C=bb*dir(40);
+pair L=(c*bb/(a+bb),0), K=(c-a,0);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(C--L,blue+linewidth(1)); draw(C--K,red);
+dot(L);dot(K);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$L$",L,S); label("$K$",K,S);
+label("$40^\circ$",A,6*dir(10)); label("$20^\circ$",B,7*dir(172));
+label("$a$",(K+B)/2,(0,-1.6));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Triangle $BCK$} is isosceles with apex angle $20^\circ$, so $\angle BKC=\angle BCK=80^\circ$. Hence in triangle $ACK$, $\angle AKC=100^\circ$ and $\angle ACK=180^\circ-40^\circ-100^\circ=40^\circ=\angle A$, so $CK=AK=c-a$.
+
+\emph{Triangle $ACL$}: $\angle ACL=60^\circ$, so $\angle ALC=80^\circ$. Since $\angle ACK=40^\circ<60^\circ=\angle ACL$, the point $K$ lies between $A$ and $L$. In triangle $CKL$, $\angle CKL=\angle CKB=80^\circ$ and $\angle CLK=\angle CLA=80^\circ$, so it is isosceles with $CL=CK$.
+
+Therefore the bisector has length $CL=CK=AK=c-a$, the difference of the two larger sides. Here $AB-BC=c-a=4$, so the bisector has length $\boxed{4\text{ cm}}$.

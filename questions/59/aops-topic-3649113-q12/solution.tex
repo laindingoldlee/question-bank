@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3649113_2023_gmc__gunn_math_competition_team_divisions_a_adv_b_starters
+% Stable identity: aops-topic-3649113-q12
+Unrolling the recursion,
+\[X_n=(-1)^nX_0+2\sum_{k=0}^{n-1}(-1)^{n-1-k}P_k .\]
+For even $n$ this is $X_0-2\sum_{k<n}(-1)^kP_k$, which tends to $X_0-2L$ with
+\[L=\sum_{k\ge0}(-1)^kP_k=\left(\dfrac{1}{1+\dfrac{1}{2}},\dfrac{1}{1+\dfrac{1}{3}}\right)=\left(\dfrac{2}{3},\dfrac{3}{4}\right),\]
+and for odd $n$ the limit is $-(X_0-2L)$. So the two limit points are $\pm\left(X_0-\left(\dfrac{4}{3},\dfrac{3}{2}\right)\right)$, and they are $(1,1)$ and $(-1,-1)$ exactly when $X_0-\left(\dfrac{4}{3},\dfrac{3}{2}\right)=\pm(1,1)$, i.e. $X_0=\left(\dfrac{7}{3},\dfrac{5}{2}\right)$ or $X_0=\left(\dfrac{1}{3},\dfrac{1}{2}\right)$. The coordinate sums are $\dfrac{29}{6}$ and $\dfrac{5}{6}$, so the maximum is $\boxed{\dfrac{29}{6}}$. The figure shows the first points for $X_0=\left(\dfrac{7}{3},\dfrac{5}{2}\right)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair X=(7/3,5/2); pair[] L;
+for(int n=0;n<9;++n){pair P=(1/2^n,1/3^n); pair Y=2P-X; draw(X--Y,gray,Arrow(4)); dot(P,red); X=Y; L.push(Y);}
+dot((7/3,5/2),blue); label("$X_0$",(7/3,5/2),E,blue);
+dot((1,1),blue); dot((-1,-1),blue); label("$(1,1)$",(1,1),NE,blue); label("$(-1,-1)$",(-1,-1),SW,blue);
+label("$P_0$",(1,1),NW,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3600438_problem_21_from_amc12b_2024
+% Stable identity: aops-topic-3600438-q01
+The smallest angles $\alpha,\beta$ of the two given triangles satisfy $\tan\alpha=\dfrac{3}{4}$, $\tan\beta=\dfrac{5}{12}$. The third angle is $\gamma=90^\circ-\alpha-\beta$, so $\tan\gamma=\dfrac{1}{\tan(\alpha+\beta)}$ and
+\[\tan(\alpha+\beta)=\dfrac{\dfrac{3}{4}+\dfrac{5}{12}}{1-\dfrac{3}{4}\cdot\dfrac{5}{12}}=\dfrac{\dfrac{14}{12}}{\dfrac{33}{48}}=\dfrac{56}{33},\qquad\tan\gamma=\dfrac{33}{56}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real k2=5/12, k3=65/(12*56);
+pair O=(0,0);
+pair X1=(4,0), Y1=(4,3);
+pair u=unit(Y1), v=rotate(90)*u;
+pair Y2=O+12*k2*u+5*k2*v;
+pair w=unit(Y2), w2=rotate(90)*w;
+pair Y3=O+56*k3*w+33*k3*w2;
+fill(O--X1--Y1--cycle,paleblue); fill(O--Y1--Y2--cycle,palegreen); fill(O--Y2--Y3--cycle,palered);
+draw(O--X1--Y1--cycle); draw(O--Y1--Y2--cycle); draw(O--Y2--Y3--cycle);
+label("$3$-$4$-$5$",(O+X1+Y1)/3,blue); label("$5$-$12$-$13$",(O+Y1+Y2)/3+(0.2,0),heavygreen); label("$33$-$56$-$65$",(O+Y2+Y3)/3+(0.35,0.3),red);
+label("$O$",O,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The figure stacks the three triangles at $O$: the three smallest angles fill a right angle.) Since $\gcd(33,56)=1$ and $33^2+56^2=1089+3136=4225=65^2$, the third triangle is $33$-$56$-$65$, with $33<56$ so $\gamma$ is indeed its smallest angle. Its perimeter is $33+56+65=154$, answer $\boxed{\textbf{(C)}}$.

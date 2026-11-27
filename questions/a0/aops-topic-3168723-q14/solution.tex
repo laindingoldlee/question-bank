@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3168723_2022_smmt_guts_rounds_p10p18__summer_mission_math_tournament
+% Stable identity: aops-topic-3168723-q14
+Coordinates: $B=(0,0)$, $A=(p,0)$, $C=(0,h)$, $D=(q,h)$ with $0<p<q$ and $h=p+q$. Let $P=(x,h)$ on line $CD$. Since $PD$ is horizontal and $\angle APD=45^\circ$, the segment $PA$ makes a $45^\circ$ angle with the horizontal, so $|x-p|=h$ and $AP=\sqrt2\,h$; then $DP=|x-q|=\sqrt2\,h$.
+\begin{itemize}
+\item $x=p+h=2p+q$: then $DP=2p=\sqrt2(p+q)$ gives $p=(\sqrt2+1)q>q$, contradicting $AB<CD$.
+\item $x=p-h=-q$: then $DP=2q=\sqrt2(p+q)$ gives $p=(\sqrt2-1)q$, and $h=\sqrt2\,q$. ($P$ lies on line $CD$ beyond $C$, and indeed $\angle APD=45^\circ$.)
+\end{itemize}
+Now $AD^2=(q-p)^2+h^2=\left(2-\sqrt2\right)^2q^2+2q^2=\left(8-4\sqrt2\right)q^2=25$. Hence
+\[AB^2=p^2=\left(3-2\sqrt2\right)q^2=\dfrac{25\left(3-2\sqrt2\right)}{4\left(2-\sqrt2\right)}=\dfrac{25\left(3-2\sqrt2\right)\left(2+\sqrt2\right)}{8}=\dfrac{25\left(2-\sqrt2\right)}{8}=\dfrac{50-25\sqrt2}{8}.\]
+So $(a,b,c,d)=(50,25,2,8)$ and $a+b+c+d=\boxed{85}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real q=5/sqrt(8-4*sqrt(2)), p=(sqrt(2)-1)*q, h=sqrt(2)*q;
+pair B=(0,0), A=(p,0), C=(0,h), D=(q,h), P=(-q,h);
+draw(A--B--C--D--cycle);
+draw(P--C,dashed); draw(P--A,red); draw(A--D,red);
+draw((0,0.25)--(0.25,0.25)--(0.25,0));
+dot(A);dot(B);dot(C);dot(D);dot(P);
+label("$A$",A,S); label("$B$",B,SW); label("$C$",C,N); label("$D$",D,NE); label("$P$",P,NW); label("$5$",(A+D)/2,E);
+label("$45^\circ$",P,(3.5,-1.2));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

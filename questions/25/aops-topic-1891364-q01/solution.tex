@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h1891364_2018_prermo_p26_choose_60_unit_squares_from_a_11_x_11_chessboard
+% Stable identity: aops-topic-1891364-q01
+Colour the board like a chessboard with the corners black: there are $61$ black and $60$ white squares, and squares of the same colour never share a side. Hence the $61$ sets ``all black squares but one'' and the set of all $60$ white squares work: $62$ choices. We show there are no others.
+
+Number the rows $1$ to $11$ and let $r_i$ be the number of chosen squares in row $i$. Call $O$ the row pattern ``columns $1,3,\dots,11$'' and $V$ the pattern ``columns $2,4,\dots,10$''.
+
+\emph{Facts.} (1) $r_i\le6$, with equality only for pattern $O$. (2) For adjacent rows, each column contains at most one chosen square of the two rows, so $r_i+r_{i+1}\le11$; equality means every column has exactly one, and then in each row the chosen columns are never adjacent while their complement in the other row is also never adjacent, which forces the two rows to be $O$ and $V$ in some order. (3) Two adjacent rows cannot both contain a chosen square in the same column; in particular a row next to an $O$ row uses only even columns.
+
+Put $d_k=6-r_k\ge0$ and $e_i=11-r_i-r_{i+1}\ge0$. Grouping the rows as $(1,2),(3,4),\dots,(9,10),11$ gives $60=\sum r_i\le5\cdot11+6$, so
+\[e_1+e_3+e_5+e_7+e_9+d_{11}=1.\]
+\emph{Case 1: $d_{11}=1$.} All pairs $(1,2),\dots,(9,10)$ are $\{O,V\}$. Two adjacent $V$ rows or $O$ rows clash, so the rows alternate. If row $1$ is $O$, rows $1,\dots,10$ are $O,V,\dots,O,V$, and row $11$ (next to $V$) uses $5$ odd columns: the black squares minus one square of row $11$. If row $1$ is $V$, row $10$ is $O$ and row $11$ is $5$ even columns, i.e. $V$: the white squares.
+
+\emph{Case 2: $d_{11}=0$}, so row $11$ is $O$ and exactly one $e_{2j-1}=1$, all other odd-indexed $e$ being $0$. Going up from row $11$ through the tight pairs, rows $10,9,\dots,2j+1$ are $V,O,\dots,O$ (a row next to $O$ cannot be $O$), so row $2j+1$ is $O$ and row $2j$ uses only even columns. Grouping instead as $(1,2),\dots,(2j-3,2j-2),\ 2j-1,\ (2j,2j+1),\dots,(10,11)$ shows $d_{2j-1}+e_{2j}+e_{2j+2}+\dots+e_{10}=1$, and $r_{2j-1}+r_{2j}=10$ gives $d_{2j-1}+e_{2j}=1$.
+\begin{itemize}
+\item If $d_{2j-1}=0$, row $2j-1$ is $O$, so row $2j$ has $4$ even columns, and rows above alternate $V,O$ up to row $1=O$: black squares minus one square of row $2j$.
+\item If $e_{2j}=0$, row $2j$ is $V$ (tight with $O$ below), row $2j-1$ has $5$ odd columns, and the row above it cannot be $O$, so rows $2j-2,\dots,1$ are $V,O,\dots,O$: black squares minus one square of row $2j-1$.
+\end{itemize}
+In every case the set is one of the $62$ listed, so the answer is $\boxed{62}$.

@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3640376_plane_cuts_cylinder_2025_adygea_teachers_geometry_olympiad_p4
+% Stable identity: aops-topic-3640376-q01
+Use coordinates with the axis as the $z$-axis, bases $z=0$ and $z=h$. A chord subtending $120^\circ$ is at distance $R\cos60^\circ=\dfrac {R}{2}$ from the centre, one subtending $60^\circ$ at distance $R\cos30^\circ=\dfrac{\sqrt3}{2}R$. Since the plane passes through the axis between the bases, the chords are on opposite sides: take $AB$ on the line $x=\dfrac {R}{2}$, $z=h$, and $CD$ on $x=-\dfrac{\sqrt3}{2}R$, $z=0$. The plane rises $h$ over the horizontal run $\delta=\dfrac{(1+\sqrt3)R}{2}$.
+
+(a) The cross-section is bounded by the two chords and two arcs of an ellipse; its projection onto the base is the strip of the disc between the two chords. That strip is the disc minus two circular segments:
+\[\pi R^2-\dfrac{R^2}{2}\left(\dfrac{2\pi}{3}-\dfrac{\sqrt3}{2}\right)-\dfrac{R^2}{2}\left(\dfrac{\pi}{3}-\dfrac{\sqrt3}{2}\right)=\dfrac{R^2\left(\pi+\sqrt3\right)}{2}.\]
+Projection multiplies areas by $\cos\varphi=\dfrac{\delta}{\sqrt{\delta^2+h^2}}$, where $\varphi$ is the angle between the plane and the base. Hence the area is
+\[\dfrac{R^2\left(\pi+\sqrt3\right)}{2}\cdot\dfrac{\sqrt{\delta^2+h^2}}{\delta}=\boxed{\dfrac{\left(\pi+\sqrt3\right)\left(\sqrt3-1\right)R}{4}\sqrt{4h^2+\left(4+2\sqrt3\right)R^2}}.\]
+
+(b) Take $A=\left(\dfrac {R}{2},\dfrac{\sqrt3}{2}R,h\right)$. Along the plane, height is proportional to the horizontal distance from line $CD$, so $P=(0,0,z_P)$ with $z_P=h\cdot\dfrac{\dfrac{\sqrt3}{2}R}{\delta}=\dfrac{\sqrt3\,h}{1+\sqrt3}$, and $h-z_P=\dfrac{h}{1+\sqrt3}$. Points of line $AP$ are $X(\lambda)=A+\lambda(P-A)$: the height is $h-\dfrac{\lambda h}{1+\sqrt3}$ and the horizontal position is $(1-\lambda)$ times that of $A$. So $E$ (height $0$) is at $\lambda=1+\sqrt3$, where the horizontal distance from the axis is $\sqrt3R>R$: $E$ is outside the cylinder. The line leaves the cylinder where the horizontal distance is again $R$, i.e. $|1-\lambda|=1$, at $\lambda=2$ (height $h\cdot\dfrac{\sqrt3-1}{\sqrt3+1}>0$, so on the lateral surface). Call this point $K$. Then
+\[AK:KE=2:\left(1+\sqrt3-2\right)=2:\left(\sqrt3-1\right)=\boxed{\left(\sqrt3+1\right):1}.\]
+The top view below shows the strip and the projection of $A,K,E$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=2; real r3=sqrt(3);
+pair O=(0,0);
+path c=circle(O,R);
+pair a1=(R/2,R*r3/2), a2=(R/2,-R*r3/2), c1=(-R*r3/2,R/2), c2=(-R*r3/2,-R/2);
+fill(a1--arc(O,R,60,150)--c1--c2--arc(O,R,210,300)--a2--cycle,paleblue);
+draw(c);
+draw(a1--a2,blue); draw(c1--c2,red);
+pair A=a1, K=-a1, Ep=-r3*a1;
+draw(A--Ep,dashed);
+dot(A);dot(K);dot(Ep);dot(O);
+label("$A$",A,NE);label("$B$",a2,SE);label("$C$",c1,W);label("$D$",c2,W);label("$K$",K,SE);label("$E$",Ep,SW);label("$O$",O,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

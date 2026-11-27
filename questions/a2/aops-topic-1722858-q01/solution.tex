@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h1722858_collatz_conjecture
+% Stable identity: aops-topic-1722858-q01
+\emph{The conclusion is false:} starting at $1$ gives $1\to4\to2\to1$, a cycle. (For negative integers there are even more, e.g. $-1\to-2\to-1$.) So something must be wrong. The errors:
+\begin{enumerate}
+\item \emph{Wrong model of a cycle.} The first equation applies all $a$ steps $v\mapsto3v+1$ first and all $b$ halvings at the end. In a real cycle the steps alternate in some pattern, and going once round gives
+\[2^bs_1=3^as_1+\sum_{j=0}^{a-1}3^{a-1-j}2^{k_j}\]
+for some $0=k_0<k_1<\dots<k_{a-1}<b$, not $3^as_1+3^{a-1}+\cdots+1$. (Indeed $3v+1$ applied twice to an odd number is useless: $3v+1$ is even and must be halved next.)
+\item \emph{Invalid congruence.} Replacing $2$ by $-1$ is correct modulo $3$ but not modulo $3^a$ for $a\ge2$ (e.g. $2\not\equiv-1\pmod9$). So $2^{b+1}\equiv(-1)^{b+1}\pmod{3^a}$ is unjustified.
+\item \emph{Congruence treated as equality.} Even if $s_1\equiv1\pmod{3^a}$ held, it gives $s_1=1+3^at$ for some $t\ge0$, not $s_1=1$; likewise for $3^a-1$.
+\item \emph{The final contradiction does not follow.} Substituting $s_1=1$ into $3^a-1=2s_1(2^b-3^a)$ gives $3^{a}-1=2(2^b-3^a)$, not $2(2^b-3^a)=1$; and the true cycle through $1$ (one tripling, two halvings: $3\cdot1+1=2^2\cdot1$) shows that cycles are not ruled out by such equations.
+\end{enumerate}
+The Collatz conjecture, including the claim that the only positive cycle is $1\to4\to2\to1$, remains unproved.

@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3696515_pmo28_qualis_i7_angle_inside_a_polygon
+% Stable identity: aops-topic-3696515-q01
+The vertices lie on the circumcircle, and consecutive vertices cut off arcs of $\dfrac{360^\circ}{n}$. Going around the circle the order is $A_1,A_2,A_7,A_9$, so the chords $A_1A_7$ and $A_2A_9$ cross. An angle formed by two chords crossing inside a circle equals half the sum of the arcs cut off by it and its vertical angle. The angle facing arcs $A_1A_2$ (one step) and $A_7A_9$ (two steps) is
+\[\dfrac{1}{2}\left(1+2\right)\cdot\dfrac{360^\circ}{n}=\dfrac{540^\circ}{n},\]
+and the other angle at the crossing is $180^\circ-\dfrac{540^\circ}{n}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+int n=36; draw(unitcircle,gray);
+for(int k=0;k<n;++k) dot(dir(90-10*k),gray+1.5bp);
+pair A1=dir(90),A2=dir(80),A7=dir(30),A9=dir(10);
+draw(A1--A7,blue+linewidth(1)); draw(A2--A9,red+linewidth(1));
+pair X=extension(A1,A7,A2,A9); dot(X);
+label("$A_1$",A1,N); label("$A_2$",A2,NE); label("$A_7$",A7,NE); label("$A_9$",A9,E); label("$15^\circ$",X,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+If $\dfrac{540}{n}=15$ then $n=36$. If $180-\dfrac{540}{n}=15$ then $n=\dfrac{540}{165}$, which is not an integer. Hence $n=\boxed{36}$, answer (a).

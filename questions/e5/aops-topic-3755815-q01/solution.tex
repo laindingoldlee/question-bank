@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3755815_parabola_otis_mock_aime_20265
+% Stable identity: aops-topic-3755815-q01
+A point is on $\mathcal P$ when its distance to $A$ equals its distance to line $BC$.
+
+The semi-perimeter is $105$, so by Heron's formula $[ABC]=\sqrt{105\cdot40\cdot35\cdot30}=2100$. The altitude from $A$ is $\dfrac{2\cdot2100}{70}=60$, so $\sin B=\dfrac{60}{65}=\dfrac{12}{13}$, $\sin C=\dfrac{60}{75}=\dfrac{4}{5}$, and $\sin A=\dfrac{2\cdot2100}{65\cdot75}=\dfrac{56}{65}$.
+
+For $D$ on $AB$, the distance from $D$ to $BC$ is $BD\sin B$, so $AD=(65-AD)\cdot\dfrac{12}{13}$, giving $AD=\dfrac{65\cdot12}{25}=\dfrac{156}{5}$. Similarly $AE=(75-AE)\cdot\dfrac{4}{5}$, so $AE=\dfrac{75\cdot4}{9}=\dfrac{100}{3}$. Therefore
+\[[ADE]=\dfrac{1}{2}\cdot AD\cdot AE\cdot\sin A=\dfrac{1}{2}\cdot\dfrac{156}{5}\cdot\dfrac{100}{3}\cdot\dfrac{56}{65}=\boxed{448}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+pair B=(0,0), C=(70,0), A=(25,60);
+real f(real x){return ((x-25)^2+3600)/120;}
+draw(graph(f,-12,62),blue);
+pair D=A+(156/5)/65*(B-A), Ep=A+(100/3)/75*(C-A);
+fill(A--D--Ep--cycle,lightred+opacity(0.4));
+draw(A--B--C--cycle); draw(D--Ep,red);
+draw((-15,0)--(80,0),gray);
+dot(A); dot(D); dot(Ep);
+draw(D--(D.x,0),dashed);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,SW); label("$E$",Ep,E);
+label("$\mathcal P$",(62,f(62)),E,blue); label("$70$",(35,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

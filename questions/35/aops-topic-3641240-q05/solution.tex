@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3641240_2024_pvmt_geometry_round__poolesville_math_tournament
+% Stable identity: aops-topic-3641240-q05
+Let the sides be $x-d<x<x+d$ ($d>0$), with smallest angle $\alpha$ opposite $x-d$ and largest angle $2\alpha$ opposite $x+d$.
+
+\textbf{Lemma.} In a triangle with angles $\alpha$ (opposite side $p$), $2\alpha$ (opposite $r$) and the third side $q$, we have $r^2=p(p+q)$. Proof: by the law of sines $r=2p\cos\alpha$, and $q=\dfrac{p\sin3\alpha}{\sin\alpha}=p\left(4\cos^2\alpha-1\right)=\dfrac{r^2}{p}-p$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0); real ang=acos(3/4)*180/pi; pair C=A+5*dir(ang);
+draw(A--B--C--cycle);
+label("$4d$",(B+C)/2,NE);label("$5d$",(A+C)/2,NW);label("$6d$",(A+B)/2,S);
+label("$\alpha$",A,(4,1.2));label("$2\alpha$",C,(0.6,-3.2));label("$C$",C,N);label("$A$",A,SW);label("$B$",B,SE);
+dot(A);dot(B);dot(C);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+With $p=x-d$, $q=x$, $r=x+d$:
+\[(x+d)^2=(x-d)(2x-d)\iff x^2+2xd+d^2=2x^2-3xd+d^2\iff x=5d .\]
+So the sides are $4d,5d,6d$ (indeed $\cos\alpha=\dfrac{6d}{8d}=\dfrac{3}{4}$ and $\cos2\alpha=\dfrac{1}{8}=\dfrac{16+25-36}{40}$). The side $2024$ must be one of these; $2024$ is divisible by $4$ but not by $5$ or $6$, so $4d=2024$, $d=506$, and the perimeter is $15d=\boxed{7590}$.

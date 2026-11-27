@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3704044_triangle_inscribed_in_circle_2019_czech_and_slovak_juniors_p4_iii_z9
+% Stable identity: aops-topic-3704044-q01
+The distance from $S$ to the chord $AC$ is $\sqrt{39^2-36^2}=\sqrt{225}=15$ mm. The points of the circle on the side of $S$ are at distance from $0$ to $15+39=54$ mm from the line $AC$, the maximum $54$ being reached only at the point of the circle farthest from $AC$ (on the perpendicular bisector of $AC$).
+
+If $B$ has altitude $v$, it lies on the line parallel to $AC$ at distance $v$ on the side of $S$. For $0<v<54$ this line meets the arc in exactly two points, symmetric about the perpendicular bisector of $AC$; for $v=54$ it touches the circle at one point; for $v>54$ there is no point.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair S0=(0,0),A=(-36,-15),C=(36,-15);
+real v=40; real yb=-15+v; real xb=sqrt(39^2-yb^2);
+pair B1=(-xb,yb),B2=(xb,yb);
+draw(circle(S0,39)); draw(A--C,linewidth(1));
+draw(A--B1--C,blue); draw(A--B2--C,red);
+draw((-45,yb)--(45,yb),dotted);
+draw((0,-15)--(0,39),dashed);
+dot(S0); dot((0,39));
+label("$S$",S0,E); label("$A$",A,SW); label("$C$",C,SE); label("$B_1$",B1,NW); label("$B_2$",B2,NE);
+label("$54$",(0,33),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the problem has exactly two solutions for $\boxed{0<v<54\text{ mm}}$ (the two triangles are mirror images), and exactly one solution, the isosceles triangle, for $v=54$ mm.

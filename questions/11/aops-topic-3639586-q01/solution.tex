@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3639586_find_all_polynomials_f_such_that_fx__z__x__q
+% Stable identity: aops-topic-3639586-q01
+\textbf{Answer.} The constant polynomials $f\equiv c$ with $c\notin\mathbb Z$, and the linear polynomials $f(x)=ax+b$ with $a,b\in\mathbb Q$, $a\ne0$.
+
+\textbf{These work.} A non-integer constant is never an integer, so the condition holds vacuously. If $f(x)=ax+b=n\in\mathbb Z$ with $a,b$ rational, $a\ne0$, then $x=\dfrac{n-b}{a}\in\mathbb Q$. An integer constant fails (every irrational $x$ gives an integer value).
+
+\textbf{Nothing else works.} Let $f$ be non-constant of degree $d$ with the property. Since $f$ is continuous and unbounded, by the intermediate value theorem it takes every integer value in some unbounded interval, so there are infinitely many reals $x$ with $f(x)\in\mathbb Z$, and all of them are rational.
+
+\emph{Step 1: $f$ has rational coefficients.} Pick $d+1$ distinct such rationals $x_0,\dots,x_d$. By Lagrange interpolation,
+\[f(x)=\sum_{i=0}^{d}f(x_i)\prod_{j\ne i}\dfrac{x-x_j}{x_i-x_j},\]
+and all the numbers here are rational, so $f\in\mathbb Q[x]$.
+
+\emph{Step 2: degree $1$.} If $d=1$ we are done: $f(x)=ax+b$ with $a,b\in\mathbb Q$, $a\ne0$. Suppose $d\ge2$. Multiply by a common denominator: $Mf(x)=g(x)$ with $g\in\mathbb Z[x]$ of leading coefficient $c\neq0$ and $M$ a positive integer. Replacing $f$ by $-f$ if necessary (which keeps the property), assume $c>0$. For every integer $n$, a real solution of $f(x)=n$ is rational, i.e.\ a rational root of $g(x)-Mn\in\mathbb Z[x]$, so by the rational root theorem it has the form $\dfrac{k}{q}$ with $q\mid c$; hence every such solution lies in the lattice $\dfrac{1}{c}\mathbb Z$.
+
+Now $f(x)\to+\infty$ as $x\to+\infty$; let $X$ be such that $f$ is increasing on $[X,\infty)$. For every integer $n\ge f(X)$ there is a solution $x_n\ge X$ of $f(x)=n$, and $x_n\in\dfrac{1}{c}\mathbb Z$. Consecutive integers $n,n+1$ give consecutive values of $f$ on $\dfrac{1}{c}\mathbb Z\cap[X,\infty)$ only if $f\left(t+\dfrac{1}{c}\right)-f(t)\le1$ for the corresponding lattice point $t$. But $f\left(t+\dfrac{1}{c}\right)-f(t)$ is a polynomial in $t$ of degree $d-1\ge1$ with positive leading coefficient, so it exceeds $1$ for all large $t$; then for large $t\in\dfrac{1}{c}\mathbb Z$ the interval $\left(f(t),f\left(t+\dfrac{1}{c}\right)\right)$ contains an integer $n$ whose solution $x_n$ lies strictly between two consecutive lattice points, a contradiction. Hence $d\ge2$ is impossible.
+
+Therefore the polynomials are exactly the non-integer constants and $\boxed{f(x)=ax+b\text{ with }a,b\in\mathbb Q,\ a\ne0}$.

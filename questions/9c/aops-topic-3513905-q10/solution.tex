@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3513905_pmo25_qualifying_ii10_another_acute_triangle
+% Stable identity: aops-topic-3513905-q10
+Use coordinates $B=(-1,0)$, $C=(1,0)$, $A=(d,h)$ with $h>0$; then $D=(d,0)$, the perpendicular bisector is $x=0$, and $AB<AC$ means $-1<d<0$.
+
+\textbf{Points.} On line $AC$ the point with $x=0$ is $E=\left(0,\dfrac{h}{1-d}\right)$, and on line $AB$ it is $P=\left(0,\dfrac{h}{1+d}\right)$. Line $DP$ is $x=d(1-s)$, $y=\dfrac{sh}{1+d}$; it reaches the height of $E$ when $s=\dfrac{1+d}{1-d}$, so
+\[X=\left(-\dfrac{2d^2}{1-d},\ \dfrac{h}{1-d}\right),\qquad X-A=\dfrac{d}{1-d}\bigl(-(1+d),\,h\bigr).\]
+Note that $A-B=(1+d,h)$, so $AX$ is the mirror image of $AB$ in the altitude $AD$, and
+\[AX=\dfrac{|d|}{1-d}\,AB,\qquad AP=\dfrac{|d|}{1+d}\,AB\quad\text{(since }P-A=-\dfrac{d}{1+d}(1+d,h)\text{)} .\]
+\textbf{The point $Q$.} The point $A+(1-d)(X-A)=\left(-d^2,\ h(1+d)\right)$ equals $B+(1-d^2)(E-B)$, so it lies on $BE$: it is $Q$. Thus $AQ=(1-d)AX$ and $XQ=|d|\,AX$ ($Q$ lies beyond $X$ because $d<0$).
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real d=-3/7,h=1.6;
+pair B=(-1,0),C=(1,0),A=(d,h),D=(d,0);
+pair Ep=(0,h/(1-d)),P=(0,h/(1+d)),X=(-2*d^2/(1-d),h/(1-d)),Q=(-d^2,h*(1+d));
+draw(A--B--C--cycle); draw(A--D,gray+dashed); draw((0,-0.15)--(0,h/(1-d)+0.15),gray);
+draw(Ep--X,blue); draw(D--P,red); draw(A--P,gray+dashed); draw((0,h/(1-d))--P,gray); draw(A--Q,deepgreen); draw(B--Ep,orange); draw(A--Ep);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(P);dot(X);dot(Q);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,NE); label("$P$",P,E); label("$X$",X,NW); label("$Q$",Q,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Answer.} $|d|=\dfrac{XQ}{AX}=\dfrac{6}{14}=\dfrac{3}{7}$, so $d=-\dfrac{3}{7}$ and
+\[AP=AX\cdot\dfrac{1-d}{1+d}=14\cdot\dfrac{\dfrac{10}{7}}{\dfrac{4}{7}}=\boxed{35}.\]
+(Without the condition $AB<AC$ one could also have $d=\dfrac{3}{7}$; then $Q$ lies between $A$ and $X$ and $AP=14\cdot\dfrac{\dfrac{4}{7}}{\dfrac{10}{7}}=\dfrac{28}{5}$.)

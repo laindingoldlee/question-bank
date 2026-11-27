@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3681261_hard_but_easy_geo
+% Stable identity: aops-topic-3681261-q01
+Let $H$ be the orthocentre and $K$ the foot of the altitude from $B$, so $B,H,K,H'$ lie on one line perpendicular to $AC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=2; pair O=(0,0);
+pair A=R*dir(110),B=R*dir(200),C=R*dir(340);
+pair Ap=-A; pair H=A+B+C;
+pair Fb=A+dot(B-A,unit(C-A))*unit(C-A);
+pair Hp=2*Fb-H;
+fill(A--Ap--C--Hp--cycle,palegray);
+draw(circle(O,R)); draw(A--B--C--cycle,linewidth(0.9)); draw(A--Ap,dashed); draw(B--Hp,blue); draw(Ap--C,red);
+dot(H);dot(Fb);dot(O);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$A'$",Ap,S);label("$H'$",Hp,NE);label("$H$",H,W);label("$K$",Fb,NE);label("$O$",O,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item Since $AA'$ is a diameter, $\angle ACA'=90^\circ$, so $A'C\perp AC$ and the distance from $A'$ to line $AC$ is $A'C$. Also $A'B\perp AB$, so $A'B\parallel CH$ and $A'C\parallel BH$; thus $BHCA'$ is a parallelogram and $A'C=BH$. In an acute triangle $A'$ lies on the same side of $AC$ as $B$.
+\item It is well known that $H'$ is the reflection of $H$ in $AC$ (both $\angle AH'B=\angle ACB$ and $\angle AHK=\angle ACB$, so triangle $AHH'$ is isosceles with altitude $AK$). So $H'$ is on the other side of $AC$ at distance $HK$.
+\end{itemize}
+The diagonal $AC$ therefore separates $A'$ and $H'$, and
+\[[AA'CH']=[AA'C]+[ACH']=\dfrac{1}{2}\,AC\,(BH+HK)=\dfrac{1}{2}\,AC\cdot BK=[ABC]=\boxed{4}.\]

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h2293565_parallelogram_rhonbus_incenter_circumcenter_2011_estonia_open_junior_13
+% Stable identity: aops-topic-2293565-q01
+The diagonals of a parallelogram bisect each other, so line $BD$ passes through the midpoint $M$ of $AC$: it is the line of the median from $B$ in triangle $ABC$.
+
+The incentre $I$ lies on the bisector of $\angle ABC$, and $I\ne B$. If $I$ is on line $BD$, then line $BI$ is both the angle bisector and the median from $B$. The bisector meets $AC$ at the point dividing it in the ratio $AB:BC$, and this is the midpoint $M$, so $AB=BC$. A parallelogram with two equal adjacent sides is a rhombus.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(3,0), C=(3+1.5,sqrt(9-2.25)), D=C-B;
+draw(A--B--C--D--cycle);draw(B--D,red);draw(A--C,gray+dashed);
+real a=abs(B-C), bb=abs(A-C), c=abs(A-B);
+pair I=(a*A+bb*B+c*C)/(a+bb+c);
+draw(circle(I,I.y),blue);
+dot(I);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$I$",I,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

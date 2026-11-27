@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3394628_convex_quads_are_trapezoids_bdba_bc22ab2_1992_romanian_nmo_grade_vi_p3
+% Stable identity: aops-topic-3394628-q01
+Write $a=BC$, $b=CA$, $c=AB$ and $\angle A=\angle BAC$.
+
+\textbf{(a)} Let $E$ be the reflection of $D$ in $M$. The diagonals of $BDCE$ bisect each other at $M$, so $BDCE$ is a parallelogram: $BE\parallel DC$, i.e. $BE\parallel AC$, and $\angle BEC=\angle BDC$. Since $BD=BA$, $\angle BDA=\angle BAD=\angle A$, and as $D$ lies between $A$ and $C$, $\angle BDC=180^\circ-\angle A$. So $\angle BEC+\angle BAC=180^\circ$. The point $D$ is on the same side of $BC$ as $A$, so $E$ is on the opposite side; hence $ABEC$ is cyclic, i.e. $E$ is on the circumcircle. As $E$ lies on line $DM$ on the far side of $BC$, $E=E_1$. Thus $ABE_1C$ is an inscribed (convex) quadrilateral with $BE_1\parallel AC$, and $BE_1=DC<AC$, so it is a trapezoid.
+
+(The point $D$ exists inside $AC$ because $AD=2c\cos A$ and $b-2c\cos A=\dfrac{a^2-c^2}{b}>0$, using $b=a\cos C+c\cos A$ and the law of cosines; this is where $AB<BC$ is needed.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(4.2,0), A=(1.3,3.0);
+pair u=unit(C-A); pair D=A+2*dot(B-A,u)*u;
+pair M=(B+C)/2;
+pair Ep=B+C-D;
+real a=abs(B-C), c=abs(A-B);
+// circumcentre
+pair O; { real d=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y));
+ O=((dot(A,A)*(B.y-C.y)+dot(B,B)*(C.y-A.y)+dot(C,C)*(A.y-B.y))/d,(dot(A,A)*(C.x-B.x)+dot(B,B)*(A.x-C.x)+dot(C,C)*(B.x-A.x))/d);}
+draw(circle(O,abs(A-O)),gray);
+draw(A--B--C--cycle);
+draw(B--D,blue); draw(D--Ep,red); draw(B--Ep,dashed); draw(Ep--C,dashed);
+dot(D);dot(M);dot(Ep);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$D$",D,NE);label("$M$",M,S);label("$E_1$",Ep,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{(b)} Now $c^2=\dfrac{a^2}{2}=BM\cdot BC$. Hence $\dfrac{BA}{BM}=\dfrac{BC}{BA}$, and triangles $BAM$ and $BCA$ share the angle at $B$, so they are similar: $\angle BMA=\angle BAC=\angle A$.
+
+Likewise $BD^2=BA^2=BM\cdot BC$, so triangles $BDM$ and $BCD$ (common angle at $B$) are similar: $\angle BMD=\angle BDC=180^\circ-\angle A$, i.e. $\angle DMC=\angle A$.
+
+Let $A'$ be the reflection of $A$ in the perpendicular bisector of $BC$ (which passes through $M$). Then $A'$ lies on the circumcircle, $AA'\parallel BC$, and $A'\ne A$ because $AB\ne AC$. By the symmetry, $\angle A'MC=\angle AMB=\angle A=\angle DMC$, and $A'$, $D$ are on the same side of $BC$. Hence $M,D,A'$ are collinear, so $A'$ is the second intersection $E_2$ of line $DM$ with the circle. Thus $AE_2\parallel BC$ and $A,B,C,E_2$ form an (isosceles) trapezoid. $\blacksquare$

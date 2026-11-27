@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c3h3833937_2026_abmc_individual_speed_round
+% Stable identity: aops-topic-3833937-q19
+Two segments $X_1Y_1$ and $X_2Y_2$ (with $X_1<X_2$) cross inside the quadrant exactly when $Y_1>Y_2$. So each choice of $2$ points on the $x$-axis and $2$ on the $y$-axis gives exactly one crossing:
+
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+pair[] X={(1,0),(2,0)}; pair[] Y={(0,1),(0,2),(0,3)}; draw((0,0)--(2.5,0),gray); draw((0,0)--(0,3.5),gray);
+for(int i=0;i<2;++i) for(int j=0;j<3;++j) draw(X[i]--Y[j],blue); for(int i=0;i<2;++i) dot(X[i],red+4); for(int j=0;j<3;++j) dot(Y[j],red+4);
+dot(extension(X[0],Y[1],X[1],Y[0]),black+4); dot(extension(X[0],Y[2],X[1],Y[0]),black+4); dot(extension(X[0],Y[2],X[1],Y[1]),black+4);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$\dbinom{10}2\dbinom{20}2=45\cdot190=\boxed{8550}$ (the figure shows $\dbinom22\dbinom32=3$).

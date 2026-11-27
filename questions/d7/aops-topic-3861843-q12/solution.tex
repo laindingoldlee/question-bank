@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c3h3861843_fall_2025_lmt_guts_round
+% Stable identity: aops-topic-3861843-q12
+Reflect in line $AD$ (the bisector of angle $A$, which passes through $I$). The incircle is mapped to itself, line $AB$ to line $AC$, and line $BC$ (a tangent through $D$) to the other tangent through $D$, i.e.\ line $DE$. So $B=AB\cap BC$ is mapped to $AC\cap DE=E$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real a=sin(72*pi/180),bb=sin(68*pi/180),c=sin(40*pi/180); pair A=(0,0),B=(c,0),C=bb*dir(72); pair I=(a*A+bb*B+c*C)/(a+bb+c);
+real r=abs(I.y); pair D=B+(C-B)*c/(bb+c); pair E=A+c*unit(C-A);
+draw(A--B--C--cycle,linewidth(0.9)); draw(circle(I,r),gray); draw(A--D,blue); draw(D--E,red); draw(I--E,dashed); draw(I--B,dashed);
+dot(I);dot(D);dot(E); label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$I$",I,W);label("$D$",D,E);label("$E$",E,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $\angle AEI=\angle ABI=\dfrac{68^\circ}{2}=34^\circ$. Since $AE=AB<AC$, $E$ lies between $A$ and $C$, and $\angle IEC=180^\circ-34^\circ=\boxed{146^\circ}$.

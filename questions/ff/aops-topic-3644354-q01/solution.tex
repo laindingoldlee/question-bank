@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3644354_farml_2022__team_event_10_problems
+% Stable identity: aops-topic-3644354-q01
+A rotation by $90^\circ$ about $A$ moves each point $P$ to $P'$ with $AP=AP'$ and $\angle PAP'=90^\circ$, so $PP'=\sqrt2\,AP$. Hence $AB=\dfrac{20}{\sqrt2}=10\sqrt2$ and $AC=\dfrac{22}{\sqrt2}=11\sqrt2$.
+
+Then $BC^2=AC^2-AB^2=242-200=42$, and
+\[[ABCD]=AB\cdot BC=10\sqrt2\cdot\sqrt{42}=\boxed{20\sqrt{21}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real w=10*sqrt(2)/4, h=sqrt(42)/4;
+pair A=(0,0), B=(w,0), C=(w,h), D=(0,h);
+pair X=rotate(90)*B, Y=rotate(90)*C, Z=rotate(90)*D;
+draw(A--B--C--D--cycle); draw(A--X--Y--Z--cycle,blue);
+draw(B--X,dashed); draw(C--Y,dashed);
+label("$A$",A,S); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NE);
+label("$X$",X,N); label("$Y$",Y,NW); label("$Z$",Z,SW);
+label("$20$",B+0.25*(X-B),SW); label("$22$",(C+Y)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3644215_2021_ramc_hs_individual_round__rochester_area_math_competition
+% Stable identity: aops-topic-3644215-q06
+In the regular pentagon, $AD=BD=4\varphi=2+2\sqrt5$ and $\angle ADB=36^\circ$. The tangent lengths from $D$ are $DP=DQ=s-AB$, where $s=\dfrac{2(2+2\sqrt5)+4}{2}=4+2\sqrt5$ is the semiperimeter of $\triangle ABD$; so $DP=DQ=2\sqrt5$. Then
+\[[PQD]=\dfrac{1}{2}\cdot\left(2\sqrt5\right)^2\sin36^\circ=10\sin36^\circ=10\sqrt{\dfrac{5-\sqrt5}{8}}=5\sqrt{\dfrac{1}{2}\left(5-\sqrt5\right)},\]
+using $\sin^236^\circ=\dfrac{1-\cos72^\circ}{2}=\dfrac{5-\sqrt5}{8}$. So $a+b+c=5+5+5=\boxed{15}$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<5;++k) V.push(2*dir(234+72*k));
+pair A=V[0],B=V[1],C=V[2],D=V[3],Ep=V[4];
+draw(A--B--C--D--Ep--cycle); draw(A--D); draw(B--D);
+real a=abs(B-D), b=abs(A-D), c=abs(A-B); pair I=(a*A+b*B+c*D)/(a+b+c);
+pair ft(pair P,pair U,pair W){ return U+dot(P-U,W-U)/dot(W-U,W-U)*(W-U); }
+pair P=ft(I,A,D), Q=ft(I,B,D); real r=abs(I-P);
+draw(circle(I,r),gray); fill(P--Q--D--cycle,lightblue); draw(P--Q--D--cycle,blue);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,E); label("$D$",D,N); label("$E$",Ep,W); label("$P$",P,W); label("$Q$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

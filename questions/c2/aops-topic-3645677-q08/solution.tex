@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3645677_2024_scmc_spring_team_round_b_southern_california_math_competition
+% Stable identity: aops-topic-3645677-q08
+Let the circle have radius $r$. The inscribed octagon has circumradius $r$; the circumscribed octagon has inradius $r$, hence circumradius $\dfrac{r}{\cos22.5^\circ}$. The octagons are similar, so the ratio of areas is
+\[\dfrac{1}{\cos^2 22.5^\circ}=\dfrac{2}{1+\cos45^\circ}=\dfrac{2}{1+\dfrac{\sqrt2}{2}}=\dfrac{4}{2+\sqrt2}=\boxed{4-2\sqrt2}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real r=1; draw(circle((0,0),r),gray);
+pair[] Pin,Pout;
+for(int k=0;k<8;++k){Pin.push(r*dir(22.5+45k)); Pout.push(r/Cos(22.5)*dir(22.5+45k));}
+draw(Pout[0]--Pout[1]--Pout[2]--Pout[3]--Pout[4]--Pout[5]--Pout[6]--Pout[7]--cycle,linewidth(1));
+draw(Pin[0]--Pin[1]--Pin[2]--Pin[3]--Pin[4]--Pin[5]--Pin[6]--Pin[7]--cycle,blue);
+draw((0,0)--Pin[0],blue+dashed); draw((0,0)--dir(0)*r,red+dashed); label("$r$",0.5*dir(0),S,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

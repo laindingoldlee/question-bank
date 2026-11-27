@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3703685_folding_a_rectangle_to_get_a_pentagon_2003_czech_and_slovak_juniors_p3_iii_z9
+% Stable identity: aops-topic-3703685-q01
+The diagonal of the rectangle is a diameter of the circumcircle, so it is $16$ cm. With sides $3k$ and $4k$, $(3k)^2+(4k)^2=16^2$ gives $k=3.2$, so the rectangle $ABCD$ has $AB=12.8$ cm and $BC=9.6$ cm.
+
+Fold along $AC$: triangle $ACD$ goes to triangle $ACD'$, where $D'$ is the reflection of $D$ in $AC$. Then $AD'=9.6$, $CD'=12.8$, and segment $CD'$ crosses $AB$ at a point $Y$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(12.8,0),C=(12.8,9.6),D=(0,9.6),Dp=(9.216,-2.688),Y=(10,0);
+fill(A--Dp--Y--B--C--cycle,rgb(0.85,0.9,1));
+draw(A--D--C,dashed+gray);
+draw(A--Dp--Y--B--C--cycle,linewidth(1)); draw(A--Y,gray); draw(Y--C,gray);
+label("$A$",A,W); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$D'$",Dp,S); label("$Y$",Y,NW);
+label("$12.8$",(6.4,9.6),N); label("$9.6$",(12.8,4.8),E); label("$16$",(6.4,4.8),2*NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\angle YAC=\angle ACD=\angle ACY$ (alternate angles, and the fold), triangle $AYC$ is isosceles with $YA=YC$. Put $YA=YC=u$; then $YB=12.8-u$ and in the right triangle $YBC$,
+\[u^2=(12.8-u)^2+9.6^2\quad\Longrightarrow\quad 25.6u=256\quad\Longrightarrow\quad u=10 .\]
+So $YB=2.8$ and $D'Y=CD'-CY=12.8-10=2.8$.
+
+The outline of the folded paper is the pentagon $AD'YBC$ (the fold line $AC$ is one of its sides), with perimeter
+\[AD'+D'Y+YB+BC+CA=9.6+2.8+2.8+9.6+16=\boxed{40.8\text{ cm}} .\]

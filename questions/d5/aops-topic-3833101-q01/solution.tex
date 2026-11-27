@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3833101_1000th_post_zmb038
+% Stable identity: aops-topic-3833101-q01
+Put $A=(0,0)$, $B=(1,0)$, $C=(1,1)$. Then $AE$ makes $60^\circ$ and $AF$ makes $30^\circ$ with $AB$; $F=\left(1,\dfrac{1}{\sqrt3}\right)$, $AF=\dfrac{2}{\sqrt3}$. The circle tangent to $AB$ and $BC$ has centre $(1-r,r)$, and its distance to the line $\sqrt3x-y=0$ is $\dfrac{\sqrt3(1-r)-r}{2}=r$, giving $r=\dfrac{\sqrt3}{3+\sqrt3}=\dfrac{\sqrt3-1}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1),Ep=(1/sqrt(3),1),F=(1,1/sqrt(3)); real r=(sqrt(3)-1)/2; pair O=(1-r,r); pair u=(1/2,sqrt(3)/2); pair G=dot(O,u)*u;
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--Ep,blue); draw(A--F,blue); draw(circle(O,r),red); fill(A--G--F--cycle,paleblue); draw(A--G--F--cycle);
+dot(O); dot(G); label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,N);label("$F$",F,E);label("$G$",G,NW);label("$O$",O,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$G$ is the projection of $O$ onto $AE$ (direction $\left(\dfrac{1}{2},\dfrac{\sqrt3}{2}\right)$), so $AG=\dfrac{1-r}{2}+\dfrac{\sqrt3r}{2}=\dfrac{1+(\sqrt3-1)r}{2}=\dfrac{3-\sqrt3}{2}$. The angle $GAF$ is $30^\circ$, so
+\[[AGF]=\dfrac{1}{2}\cdot AG\cdot AF\cdot\sin30^\circ=\dfrac{1}{2}\cdot\dfrac{3-\sqrt3}{2}\cdot\dfrac{2}{\sqrt3}\cdot\dfrac{1}{2}=\dfrac{\sqrt3-1}{4}.\]
+So $(a,b,c)=(3,1,4)$ and $a+b+c=\boxed{8}$.

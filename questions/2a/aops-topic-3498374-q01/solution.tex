@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3498374_beads_on_a_necklace_2025_discus_aime_p3
+% Stable identity: aops-topic-3498374-q01
+Since there are always two adjacent blue beads, a turn can be wasted, so an arrangement qualifies exactly when the minimum number of swaps needed to bring the reds together is at most $6$.
+
+Going around the necklace, let $g_1,\dots,g_{11}$ be the numbers of blue beads in the gaps between consecutive red beads $R_1,\dots,R_{12}$, the remaining gap being the long one. Up to rotation an arrangement is determined by $(g_1,\dots,g_{11})$ (reflections are distinct, so the order matters). Each swap of a red and a blue bead moves one red bead one place; in an optimal procedure no red bead crosses the long gap (that would cost more than $2000$ swaps). To close the gap $g_j$, either all of $R_1,\dots,R_j$ cross it or all of $R_{j+1},\dots,R_{12}$ do, and gathering the beads towards the middle bead achieves the minimum for every gap at once. So the minimum number of swaps is
+\[\sum_{j=1}^{11}\min(j,12-j)\,g_j=g_1+2g_2+3g_3+4g_4+5g_5+6g_6+5g_7+4g_8+3g_9+2g_{10}+g_{11}.\]
+We count the nonnegative solutions of $\sum w_jg_j\le6$, where the weights are $1,1,2,2,3,3,4,4,5,5,6$. The number $a_t$ of solutions with weighted sum exactly $t$ is the coefficient of $x^t$ in
+\[\dfrac{1}{(1-x)^2(1-x^2)^2(1-x^3)^2(1-x^4)^2(1-x^5)^2(1-x^6)} .\]
+Computing step by step (multiplying in one factor at a time and keeping terms up to $x^6$):
+\[\begin{array}{c|ccccccc} t&0&1&2&3&4&5&6\\ \hline (1-x)^{-2}&1&2&3&4&5&6&7\\ \times(1-x^2)^{-2}&1&2&5&8&14&20&30\\ \times(1-x^3)^{-2}&1&2&5&10&18&30&49\\ \times(1-x^4)^{-2}&1&2&5&10&20&34&59\\ \times(1-x^5)^{-2}&1&2&5&10&20&36&63\\ \times(1-x^6)^{-1}&1&2&5&10&20&36&64\end{array}\]
+So the number of arrangements is $1+2+5+10+20+36+64=\boxed{138}$.

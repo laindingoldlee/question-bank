@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3466229_mmaths_2024_individual_problem_12_classic_mmaths_geometry_p12
+% Stable identity: aops-topic-3466229-q01
+\textbf{Coordinates.} Let $AB=c$, $AC=b$ and put $A=(0,0)$, $B=(c,0)$, $C=\left(\dfrac {b}{2},\dfrac{\sqrt3}{2}b\right)$. Reflecting, $C'=\left(\dfrac {b}{2},-\dfrac{\sqrt3}{2}b\right)$ and $B'=\left(-\dfrac {c}{2},\dfrac{\sqrt3}{2}c\right)$ (the direction of $AB'$ makes $120^\circ$ with $AB$). Let $q=b^2-bc+c^2=BC^2=25$. Solving the two line equations,
+\[A'=\left(\dfrac{3bc^2}{2q},\ \dfrac{\sqrt3\,bc(2b-c)}{2q}\right).\]
+The altitude from $C$ is the vertical line $x=\dfrac {b}{2}$, and the altitude from $B$ is perpendicular to $AC$; they meet at
+\[H=\left(\dfrac {b}{2},\ \dfrac{\sqrt3(2c-b)}{6}\right).\]
+Intersecting line $A'H$ with $BC$ gives (a direct check: this point satisfies both line equations)
+\[D=\left(\dfrac{3bc}{2(b+c)},\ \dfrac{\sqrt3\,bc}{2(b+c)}\right),\]
+which lies on the line $y=\dfrac{x}{\sqrt3}$, i.e. $D$ is the foot of the bisector of angle $A$. Moreover
+\[A'D^2=\dfrac{3b^2c^2}{(b+c)^2},\qquad\text{so}\qquad A'D=\dfrac{\sqrt3\,bc}{b+c}.\]
+\textbf{Solve.} Let $p=bc$, $s=b+c$. Then $\sqrt3p=4s$ and $s^2-3p=b^2-bc+c^2=25$. Hence $\dfrac{3p^2}{16}-3p-25=0$, i.e. $3p^2-48p-400=0$, so
+\[p=\dfrac{48+\sqrt{48^2+4800}}{6}=\dfrac{48+8\sqrt{111}}{6}=8+\dfrac{4\sqrt{111}}{3}.\]
+(Such $b,c$ exist: $s^2-4p=25-p>0$ since $p\approx22.05$.) The area is
+\[\dfrac{1}{2}bc\sin60^\circ=\dfrac{\sqrt3}{4}p=2\sqrt3+\dfrac{\sqrt{333}}{3}=2\sqrt3+\sqrt{37}.\]
+So $a=2$, $b=3$, $c=37$ and $a+b+c=\boxed{42}$.
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+real bb=3.91449, cc=5.63257;
+pair A=(0,0), B=(cc,0), C=(bb/2,bb*sqrt(3)/2), Cp=(bb/2,-bb*sqrt(3)/2), Bp=(-cc/2,cc*sqrt(3)/2);
+real den=bb^2-bb*cc+cc^2;
+pair Ap=(3*bb*cc^2/(2*den), sqrt(3)*bb*cc*(2*bb-cc)/(2*den));
+pair H=(bb/2, sqrt(3)*(2*cc-bb)/6);
+pair D=(3*bb*cc/(2*(bb+cc)), sqrt(3)*bb*cc/(2*(bb+cc)));
+draw(A--B--C--cycle,black+1);
+draw(A--Cp,gray); draw(A--Bp,gray);
+draw(B--Cp,blue); draw(Bp--C,blue); draw(B--Ap,blue+dashed); draw(C--Ap,blue+dashed);
+draw(Ap--H,red); draw(A--D,dotted);
+dot(A);dot(B);dot(C);dot(Cp);dot(Bp);dot(Ap);dot(H);dot(D);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,N); label("$C'$",Cp,S); label("$B'$",Bp,W);
+label("$A'$",Ap,E); label("$H$",H,SW); label("$D$",D,NE);
+label("$60^\circ$",A+0.75*dir(12),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

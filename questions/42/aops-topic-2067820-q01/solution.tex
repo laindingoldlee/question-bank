@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h2067820_fb__bk__circumcircle_and_altitude_related_in_the_world_of_mathematics_516
+% Stable identity: aops-topic-2067820-q01
+Let $D$ be the foot of the altitude from $A$. Take coordinates with $D=(0,0)$, $BC$ the $x$-axis, $A=(0,a)$, $B=(b,0)$, $C=(c,0)$, where $a>0$ and $b<0<c$. The orthocentre lies on $AD$: $H=\left(0,-\dfrac{bc}{a}\right)$ (indeed $\overrightarrow{BH}\cdot\overrightarrow{AC}=(-b)c+\left(-\dfrac{bc}{a}\right)(-a)=0$), so $N=\left(0,\dfrac{bc}{a}\right)$.
+
+Put $k=\dfrac{a^2+bc}{2a}$ and consider the circle
+\[\Omega:\ x^2+y^2-2bx-2ky+bc=0 .\]
+\begin{itemize}
+\item $A$: $a^2-2ka+bc=a^2-(a^2+bc)+bc=0$.
+\item $N$: $\dfrac{b^2c^2}{a^2}-2k\dfrac{bc}{a}+bc=\dfrac{bc}{a^2}\left(bc-(a^2+bc)+a^2\right)=0$.
+\item $T$: $T$ lies on the circle with diameter $AB$ (as $\angle ATB=90^\circ$), $x^2+y^2-bx-ay=0$, and on line $AC$, $ax+cy-ac=0$. The equation of $\Omega$ equals
+\[\left(x^2+y^2-bx-ay\right)-\dfrac {b}{a}\left(ax+cy-ac\right),\]
+as one checks coefficient by coefficient ($x$: $-b-b$; $y$: $-a-\dfrac{bc}{a}=-2k$; constant: $bc$). So $T$ lies on $\Omega$.
+\end{itemize}
+$A,T,N$ are not collinear, so $\Omega$ is the circumcircle of $ATN$. Setting $y=0$, its intersections with $BC$ satisfy $x^2-2bx+bc=0$, whose roots (the abscissas of $F$ and $K$) have sum $2b$. Hence $B=(b,0)$ is the midpoint of $FK$, i.e.\ $FB=BK$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=3.5, bb=-2, c=4;
+pair A=(0,a), B=(bb,0), C=(c,0), D=(0,0), H=(0,-bb*c/a), N=(0,bb*c/a);
+pair u=unit(C-A); pair T=A+dot(B-A,u)*u;
+real k=(a^2+bb*c)/(2*a); pair Z=(bb,k); real rad=abs(Z-A);
+real s=sqrt(bb^2-bb*c); pair F=(bb-s,0), K=(bb+s,0);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--N,dashed); draw(B--T,dashed);
+draw(circle(Z,rad),blue); draw((bb-s-0.6,0)--(c+0.3,0));
+dot(A);dot(B);dot(C);dot(H);dot(N);dot(T);dot(F);dot(K);dot(D);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$H$",H,E); label("$N$",N,SE); label("$T$",T,E); label("$F$",F,SW); label("$K$",K,SE); label("$D$",D,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

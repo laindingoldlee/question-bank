@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3618117_volume_of_a_pyramid_outside_a_cylinder_condition
+% Stable identity: aops-topic-3618117-q01
+The pyramid consists of the points with $0\le z\le3$ and $\max(|x|,|y|)\le1-\dfrac {z}{3}$. So above a base point $(x,y)$ of the square, the pyramid has height $3\left(1-\max(|x|,|y|)\right)$. The wanted volume is therefore the integral of this height over the part of the square outside the unit circle (the four corners).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.5*y,0.8*z+0.6*y);}
+path base=pr(1,1,0)--pr(-1,1,0)--pr(-1,-1,0)--pr(1,-1,0)--cycle;
+path circ=pr(1,0,0);
+for(int k=1;k<72;++k){real t=2pi*k/72; circ=circ--pr(cos(t),sin(t),0);}
+circ=circ--cycle;
+fill(base^^circ,evenodd+lightgray);
+draw(base);
+draw(circ,blue);
+real t0=atan2(0.5,1); pair s1=pr(cos(t0),sin(t0),0), s2=pr(-cos(t0),-sin(t0),0);
+draw(s1--(s1+(0,2.6)),blue+dashed); draw(s2--(s2+(0,2.6)),blue+dashed);
+pair T=pr(0,0,3);
+draw(T--pr(1,1,0)); draw(T--pr(-1,1,0),dashed); draw(T--pr(-1,-1,0)); draw(T--pr(1,-1,0));
+dot(T);
+label("$P$",T,N);label("$A$",pr(1,1,0),NE);label("$B$",pr(-1,1,0),NW);label("$C$",pr(-1,-1,0),SW);label("$D$",pr(1,-1,0),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By symmetry it is $8$ times the integral over the region $0\le y\le x\le1$ outside the circle, where the height is $3(1-x)$ and $\sqrt{1-x^2}\le y\le x$, $\dfrac{1}{\sqrt2}\le x\le1$:
+\[V=24\int_{\dfrac{1}{\sqrt2}}^{1}(1-x)\left(x-\sqrt{1-x^2}\right)dx .\]
+Write $a=\dfrac{1}{\sqrt2}$ and compute the pieces:
+\[\int_a^1\left(x-x^2\right)dx=\dfrac{1}{6}-\dfrac{1}{4}+\dfrac{\sqrt2}{12}=\dfrac{\sqrt2-1}{12},\]
+\[\int_a^1\sqrt{1-x^2}\,dx=\dfrac{\pi}{8}-\dfrac{1}{4}\quad\text{(a circular segment: sector } \dfrac{\pi}{8} \text{ minus triangle } \dfrac{1}{4}\text{)},\]
+\[\int_a^1x\sqrt{1-x^2}\,dx=\left[-\dfrac{\left(1-x^2\right)^{\dfrac{3}{2}}}{3}\right]_a^1=\dfrac{\sqrt2}{12}.\]
+Hence
+\[V=24\left(\dfrac{\sqrt2-1}{12}-\dfrac{\pi}{8}+\dfrac{1}{4}+\dfrac{\sqrt2}{12}\right)=\boxed{4+4\sqrt2-3\pi}\approx0.232 .\]

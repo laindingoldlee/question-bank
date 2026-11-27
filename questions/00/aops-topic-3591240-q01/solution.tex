@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3591240_find_the_sum_of_the_6_dihedral_angles_of_a_given_tetrahedron
+% Stable identity: aops-topic-3591240-q01
+Take $PA=PB=PC=1$, so $\angle BPC=144^\circ$, $\angle CPA=72^\circ$, $\angle APB=120^\circ$, and put $P$ at the origin with unit vectors $u=\vec{PA}$, $v=\vec{PB}$, $w=\vec{PC}$. We use $\cos36^\circ-\cos72^\circ=\dfrac{1}{2}$ and $\cos36^\circ\cos72^\circ=\dfrac{1}{4}$.
+
+\emph{Dihedral angles at $PA$, $PB$, $PC$.} These are the angles of the spherical triangle $uvw$ on the unit sphere. Now
+\[|u+v+w|^2=3+2(\cos120^\circ+\cos72^\circ+\cos144^\circ)=3+2\left(-\dfrac{1}{2}-\dfrac{1}{2}\right)=1,\]
+so $t=-(u+v+w)$ is a unit vector and $u+v+w+t=0$. From $|u+v|=|w+t|$ we get $u\cdot v=w\cdot t$, and likewise for the other pairs, so the tetrahedron $uvwt$ inscribed in the sphere has opposite edges equal; its four faces have the same three side lengths. Its centroid is the centre of the sphere, so projecting the faces from the centre tiles the sphere by four spherical triangles, all congruent (their sides are the central angles over equal chords). Each has area $\dfrac{4\pi}{4}=\pi$, and by Girard's theorem the angle sum of triangle $uvw$ is $\pi+\pi=2\pi$. So the dihedral angles at $PA$, $PB$, $PC$ add up to $360^\circ$.
+
+\emph{Dihedral angles at the base edges.} The squared sides of $ABC$ are $AB^2=3$, $BC^2=2-2\cos144^\circ=\dfrac{5+\sqrt5}{2}$, $CA^2=2-2\cos72^\circ=\dfrac{5-\sqrt5}{2}$. Since $BC^2<AB^2+CA^2$, triangle $ABC$ is acute. With $x,y,z$ the squared sides, $16[ABC]^2=4(xy+yz+zx)-(x+y+z)^2=4\cdot20-64=16$, so $[ABC]=1$. The Gram determinant gives
+\[36\,V^2=1+2\cos120^\circ\cos72^\circ\cos144^\circ-\cos^2120^\circ-\cos^272^\circ-\cos^2144^\circ=1+\dfrac{1}{4}-\dfrac{1}{4}-\dfrac{3}{4}=\dfrac{1}{4},\]
+so $V=\dfrac{1}{12}$ and the height from $P$ is $h=\dfrac{3V}{[ABC]}=\dfrac{1}{4}$. As $PA=PB=PC$, the foot of this height is the circumcentre of the acute triangle $ABC$, which lies inside it, so all three base dihedral angles are acute. For a base edge with midpoint $M$, $PM$ is perpendicular to the edge and the dihedral angle $\delta$ satisfies $\sin\delta=\dfrac{h}{PM}$:
+\begin{itemize}
+\item $AB$: $PM=\cos60^\circ=\dfrac{1}{2}$, $\sin\delta=\dfrac{1}{2}$, $\delta=30^\circ$;
+\item $CA$: $PM=\cos36^\circ$, $\sin\delta=\dfrac{1}{4\cos36^\circ}=\cos72^\circ=\sin18^\circ$, $\delta=18^\circ$;
+\item $BC$: $PM=\cos72^\circ$, $\sin\delta=\dfrac{1}{4\cos72^\circ}=\cos36^\circ=\sin54^\circ$, $\delta=54^\circ$.
+\end{itemize}
+
+The sum of the six dihedral angles is $360^\circ+30^\circ+18^\circ+54^\circ=\boxed{462^\circ}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real c=sqrt(3), a=2*Sin(72), bb=2*Sin(36);
+real x=(c^2+bb^2-a^2)/(2c);
+pair A=(0,0), B=(c,0), C=(x,sqrt(bb^2-x^2));
+pair D=(B+C)/2+Cos(72)*(rotate(-90)*unit(C-B));
+pair Ep=(C+A)/2+Cos(36)*(rotate(-90)*unit(A-C));
+pair F=(A+B)/2+Cos(60)*(rotate(-90)*unit(B-A));
+filldraw(A--B--C--cycle,lightgray,black);
+draw(B--D--C); draw(C--Ep--A); draw(A--F--B);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,N);
+label("$D\;(144^\circ)$",D,NE); label("$E\;(72^\circ)$",Ep,NW); label("$F\;(120^\circ)$",F,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

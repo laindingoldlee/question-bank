@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3641941_3d_anayltic_geometry
+% Stable identity: aops-topic-3641941-q01
+On the plane $x+y+z=a$ the second equation is equivalent to
+\[x^2+y^2+z^2=(x+y+z)^2-2(xy+yz+zx)=a^2-2b .\]
+So the intersection is the intersection of the plane with the sphere centred at the origin $O$ of radius $\rho=\sqrt{a^2-2b}$ (note $a^2-2b\ge\dfrac{a^2}{3}\ge0$). The distance from $O$ to the plane is $\dfrac{|a|}{\sqrt3}$, and
+\[\rho^2-\dfrac{a^2}{3}=\dfrac{2a^2}{3}-2b=\dfrac{2\left(a^2-3b\right)}{3}\ge0,\]
+so the intersection is a circle of radius $r$ with $r^2=\dfrac{2\left(a^2-3b\right)}{3}$ (a single point when $a^2=3b$). The enclosed area is
+\[f(a,b)=\pi r^2=\boxed{\dfrac{2\pi\left(a^2-3b\right)}{3}}.\]
+The figure shows the cross-section through $O$ perpendicular to the plane.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=1.6; pair O=(0,0);
+draw(circle(O,R));
+real d=0.8; real h=sqrt(R^2-d^2);
+pair F=(0,d), P2=(h,d);
+draw((-2.0,d)--(2.0,d),blue);
+draw(O--F,dashed); draw(O--P2);
+draw(F--P2,red+linewidth(1.1));
+dot(O); dot(F);
+label("$O$",O,S); label("$\dfrac{|a|}{\sqrt3}$",(0,d/2),W);
+label("$\rho$",(h/2,d/2),SE); label("$r$",(h/2,d),N,red);
+label("plane",(2.0,d),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

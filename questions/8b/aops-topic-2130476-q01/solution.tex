@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h2130476_isosceles_and_perpendicular_right_isosceles_2016_romanian_nmo_grade_vii_p4
+% Stable identity: aops-topic-2130476-q01
+In triangle $ABM$, $\angle B=45^\circ$ and $\angle AMB=75^\circ$, so $\angle BAM=60^\circ$ and $\angle MAC=30^\circ$. The bisector $AF$ makes $\angle MAF=\angle FAC=15^\circ$, so $\angle BAF=75^\circ$. Take $AB=AC=1$.
+
+\textbf{1.} Triangle $ABF$ is isosceles with $BA=BF$, so $\angle BFA=\angle BAF=75^\circ$ and $\angle ABF=30^\circ$. Let $AM$ meet $BF$ at $X$. In triangle $ABX$, $\angle BAX=60^\circ$ and $\angle ABX=30^\circ$, so $\angle AXB=90^\circ$: $AM\perp BF$.
+
+\textbf{2.} We show $CF=CM$. In the isosceles triangle $ABF$ with apex angle $30^\circ$, $AF=2\sin15^\circ$. In triangle $AFC$, by the law of cosines,
+\[CF^2=1+4\sin^215^\circ-4\sin15^\circ\cos15^\circ=1+4\sin^215^\circ-2\sin30^\circ=4\sin^215^\circ,\]
+so $CF=2\sin15^\circ$.
+
+In triangle $AMC$, $\angle MAC=30^\circ$ and $\angle AMC=105^\circ$. By the law of sines,
+\[CM=\dfrac{\sin30^\circ}{\sin105^\circ}=\dfrac{1}{2\cos15^\circ}=\dfrac{2\sin15^\circ}{4\sin15^\circ\cos15^\circ}=\dfrac{2\sin15^\circ}{2\sin30^\circ}=2\sin15^\circ .\]
+Hence $CF=CM$, and triangle $CFM$ is isosceles with apex $C$. (Also $FA=FC$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), C=(0,4);
+real t=4/(cos(pi/3)+sin(pi/3));
+pair M=t*dir(60);
+pair d=dir(75); pair F=2*dot(d,B)*d;
+pair X=extension(A,M,B,F);
+draw(A--B--C--cycle); draw(A--M); draw(A--F,gray); draw(B--F); draw(C--F,blue); draw(F--M,blue);
+draw(X+0.25*unit(A-X)--X+0.25*unit(A-X)+0.25*unit(B-X)--X+0.25*unit(B-X));
+dot(M); dot(F);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$M$",M,NE); label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

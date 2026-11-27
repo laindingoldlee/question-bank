@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3707289_combinatorics_sets
+% Stable identity: aops-topic-3707289-q01
+The answer is $\boxed{41}$.
+
+$n=40$ does not work. Let the elements be the $56$ pairs $(i,j)$ with $1\le i\le7$, $1\le j\le8$, and let $A_i=\{(i,j):1\le j\le8\}$ ($i=1,\dots,7$) and $B_j=\{(i,j):1\le i\le7\}$ ($j=1,\dots,8$). Each element lies in exactly two of these $15$ sets, so no three sets meet. Choose $7$ sets, $p$ of the $A$'s and $7-p$ of the $B$'s. The elements missed are those in one of the $7-p$ unchosen $A$'s and one of the $p+1$ unchosen $B$'s, namely $(7-p)(p+1)\le16$ of them (maximum at $p=3$). So every union of $7$ sets has at least $56-16=40$ elements.
+
+$n=41$ works. Suppose $15$ subsets have no three with a common element, so each element lies in at most two subsets. If an element lies in fewer than two subsets, add it to one or two more subsets; this keeps the property and can only enlarge unions. So we may assume each element lies in exactly two subsets. Form a graph whose vertices are the $15$ subsets and in which each element is an edge joining the two subsets containing it ($56$ edges, multiple edges allowed). The union of $7$ subsets consists of the edges touching those $7$ vertices, i.e.\ $56$ minus the number of edges inside the other $8$ vertices. It suffices to find $8$ vertices spanning at least $16$ edges.
+
+Repeatedly delete a vertex of minimum degree. A graph with $v$ vertices and $e$ edges has a vertex of degree at most $\left\lfloor\dfrac{2e}{v}\right\rfloor$, so deleting it leaves at least $e-\left\lfloor\dfrac{2e}{v}\right\rfloor$ edges:
+\[(15,56)\to(14,\ge49)\to(13,\ge42)\to(12,\ge36)\to(11,\ge30)\to(10,\ge25)\to(9,\ge20)\to(8,\ge16),\]
+using $\left\lfloor\dfrac{112}{15}\right\rfloor=7$, $\left\lfloor\dfrac{98}{14}\right\rfloor=7$, $\left\lfloor\dfrac{84}{13}\right\rfloor=6$, $\left\lfloor\dfrac{72}{12}\right\rfloor=6$, $\left\lfloor\dfrac{60}{11}\right\rfloor=5$, $\left\lfloor\dfrac{50}{10}\right\rfloor=5$, $\left\lfloor\dfrac{40}{9}\right\rfloor=4$ (fewer edges only make the next bound smaller, and the deletion bound $e-\left\lfloor\dfrac{2e}{v}\right\rfloor$ is increasing in $e$). So some $8$ vertices span at least $16$ edges and the union of the other $7$ subsets has at most $40<41$ elements, contradicting the hypothesis. Hence some three subsets have a common element.

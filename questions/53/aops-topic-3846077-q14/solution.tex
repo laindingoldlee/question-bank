@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3846077_ktom_monthly_june_2016
+% Stable identity: aops-topic-3846077-q14
+Place $B=(-3,0)$, $C=(3,0)$, $A=(0,\sqrt{15})$ (since $24-9=15$), so $M=(-1,0)$. The circumcentre $O=(0,k)$ satisfies $9+k^2=(\sqrt{15}-k)^2$, so $k=\dfrac{6}{2\sqrt{15}}=\dfrac{\sqrt{15}}{5}$, and $R^2=9+k^2=\dfrac{48}{5}$, $R=\dfrac{4\sqrt{15}}{5}$.
+
+The circle $\omega$ lies in the segment below $BC$ (it touches the arc not containing $A$), so its centre is $(-1,-r)$, and it is internally tangent to the circumcircle: the distance between centres is $R-r$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real h=sqrt(15),k=3/sqrt(15),R=sqrt(9+k^2),r=4/sqrt(15);
+pair A=(0,h),B=(-3,0),C=(3,0),O=(0,k),M=(-1,0),Q=(-1,-r);
+draw(circle(O,R),blue); draw(A--B--C--cycle,linewidth(0.9)); draw(circle(Q,r),red);
+pair T=O+R*unit(Q-O); draw(O--T,dashed); draw(Q--M,dashed+red);
+dot(A);dot(B);dot(C);dot(O);dot(M);dot(Q);dot(T);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$O$",O,E); label("$M$",M,NE); label("$\omega$",Q+(r,0),E,red); label("$T$",T,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[1+(k+r)^2=(R-r)^2\ \Longrightarrow\ 2r(k+R)=R^2-k^2-1=9-1=8 .\]
+Since $k+R=\dfrac{\sqrt{15}}{5}+\dfrac{4\sqrt{15}}{5}=\sqrt{15}$, we get $r=\dfrac{4}{\sqrt{15}}=\boxed{\dfrac{4\sqrt{15}}{15}}$.

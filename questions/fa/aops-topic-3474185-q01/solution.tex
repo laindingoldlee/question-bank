@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3474185_sum_of_shaded_regions_related_with_incircles
+% Stable identity: aops-topic-3474185-q01
+A $3:4:5$ right triangle with legs $3k$, $4k$ and hypotenuse $5k$ has inradius $\dfrac{3k+4k-5k}{2}=k$ and circumradius $\dfrac{5k}{2}$ (half the hypotenuse), and area $6k^2$.
+
+So $\zeta_1$ has radius $r_1=1$. If $\zeta_n$ has radius $r_n$, the inscribed triangle $T_{n+1}$ has $\dfrac{5k}{2}=r_n$, i.e. $k=\dfrac{2r_n}{5}$; its area is $6k^2=\dfrac{24}{25}r_n^2$ and its incircle has radius $r_{n+1}=k=\dfrac{2}{5}r_n$. Thus $r_n^2=\left(\dfrac{4}{25}\right)^{n-1}$.
+
+The region inside $\zeta_n$ and outside $T_{n+1}$ has area $\left(\pi-\dfrac{24}{25}\right)r_n^2$, and
+\[\sum_{n\ge1}\left(\pi-\dfrac{24}{25}\right)r_n^2=\left(\pi-\dfrac{24}{25}\right)\cdot\dfrac{1}{1-\dfrac{4}{25}}=\left(\pi-\dfrac{24}{25}\right)\cdot\dfrac{25}{21}=\boxed{\dfrac{25\pi-24}{21}}.\]
+The figure shows $T_1$, its incircle $\zeta_1$ and the next triangle $T_2$ inscribed in $\zeta_1$ (its hypotenuse is a diameter).
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(0,3);
+draw(A--B--C--cycle);
+pair I=(1,1); draw(circle(I,1),blue);
+real t=40; pair D=I+dir(t+180),Ep=I+dir(t);
+pair F=I+dir(t+2*aTan(4/3));
+filldraw(D--Ep--F--cycle,lightgray,red);
+label("$T_1$",(2.6,1.6),NE); label("$\zeta_1$",I+dir(110),NW,blue);
+label("$T_2$",I+(0.05,-0.3),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

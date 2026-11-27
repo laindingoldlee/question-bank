@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2506569_greenturtle3141s_favorite_problems
+% Stable identity: aops-topic-2506569-q06
+Put the centre at the origin, with vertices $(\pm a,\pm b)$, $a=\dfrac{9001}{2}>b=210$. By symmetry it suffices to work in the quarter $[0,a]\times[0,b]$, where the nearest vertex is $V=(a,b)$; a point $(x,y)$ there is closer to the origin than to $V$ iff it is on the origin's side of the perpendicular bisector:
+\[ax+by<\dfrac{a^2+b^2}{2}.\]
+(Points of this quarter are at least as close to $V$ as to the other vertices, so only $V$ matters.) This line meets $y=b$ at $x_1=\dfrac{a^2-b^2}{2a}\in(0,a)$ and $y=0$ at $x_0=\dfrac{a^2+b^2}{2a}\in(0,a)$ (since $a>b$). So the good region in the quarter is a trapezoid of height $b$ with parallel sides $x_1$ and $x_0$, of area
+\[b\cdot\dfrac{x_0+x_1}{2}=b\cdot\dfrac {a}{2},\]
+exactly half the quarter $ab$. The probability is $\boxed{\dfrac{1}{2}}$ (for every rectangle, in fact).
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=4.5,b=2.1;
+draw((-a,-b)--(a,-b)--(a,b)--(-a,b)--cycle);
+real x0=(a^2+b^2)/(2a), x1=(a^2-b^2)/(2a);
+fill((x1,b)--(-x1,b)--(-x0,0)--(-x1,-b)--(x1,-b)--(x0,0)--cycle,lightblue+opacity(0.6));
+draw((x1,b)--(x0,0)--(x1,-b),blue);draw((-x1,b)--(-x0,0)--(-x1,-b),blue);
+dot((0,0));label("centre",(0,0),S,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

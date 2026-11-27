@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3608146_trigonometry_equation_practice
+% Stable identity: aops-topic-3608146-q19
+\textbf{Lemma: $\cos36^\circ-\cos72^\circ=\dfrac{1}{2}$.} Take triangle $ABC$ with $AB=AC=1$ and $\angle A=36^\circ$, so $\angle B=\angle C=72^\circ$, and let the bisector of $\angle B$ meet $AC$ at $D$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+real x=(sqrt(5)-1)/2;
+pair B=(0,0),C=(x,0),A=(x/2,sqrt(1-x^2/4));
+pair D=A+(C-A)*x;
+draw(A--B--C--cycle); draw(B--D,blue);
+dot(D);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,E);
+label("$36^\circ$",A,6*S,fontsize(7pt));
+label("$1$",(A+B)/2,W);label("$x$",(B+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $\angle ABD=36^\circ=\angle A$ and $\angle BDC=72^\circ=\angle C$, so $AD=BD=BC=x$, and triangles $BCD$ and $ABC$ are similar: $\dfrac{1-x}{x}=\dfrac{x}{1}$, i.e. $x^2=1-x$. The foot of the altitude from $A$ is the midpoint of $BC$, so $\cos72^\circ=\dfrac {x}{2}$. In the isosceles triangle $ABD$ the foot from $D$ is the midpoint of $AB$, so $\cos36^\circ=\dfrac{\dfrac{1}{2}}{x}$. Hence
+\[\cos36^\circ-\cos72^\circ=\dfrac{1-x^2}{2x}=\dfrac{x}{2x}=\dfrac{1}{2} .\]
+Equivalently $\cos36^\circ-\sin18^\circ=\dfrac{1}{2}$.
+
+\textbf{Proof.} As in the lemma's consequence, $\sin12^\circ\sin48^\circ=\dfrac{\cos36^\circ-\cos60^\circ}{2}=\dfrac{\cos72^\circ}{2}$. Next,
+\[\cos36^\circ\cos72^\circ=\dfrac{2\sin36^\circ\cos36^\circ\cos72^\circ}{2\sin36^\circ}=\dfrac{\sin72^\circ\cos72^\circ}{2\sin36^\circ}=\dfrac{\sin144^\circ}{4\sin36^\circ}=\dfrac{1}{4} .\]
+Since $\sin54^\circ=\cos36^\circ$,
+\[\sin12^\circ\sin48^\circ\sin54^\circ=\dfrac{\cos72^\circ\cos36^\circ}{2}=\dfrac{1}{8}=\sin^330^\circ .\]

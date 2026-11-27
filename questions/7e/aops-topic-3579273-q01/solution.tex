@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3579273_17th_pmo_area_stage_18
+% Stable identity: aops-topic-3579273-q01
+Extend $CA$ beyond $A$ to meet the circle again at $X$. By the power of the point $C$,
+\[CB\cdot CX=CD^2\implies 3\cdot CX=36\implies CX=12 .\]
+So $BX=9$ and, since $CA=7$, $A$ lies on the chord $BX$ with $AB=4$, $AX=5$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real r=sqrt(24), k=sqrt(3.75);
+pair O=(0,0),B=(-4.5,-k),A=(-0.5,-k),X=(4.5,-k),C=(-7.5,-k);
+real dd=length(C); pair Dp=r*dir(degrees(C)-aCos(r/dd));
+draw(circle(O,r),gray); draw(C--X,blue); draw(C--Dp,red); draw(O--Dp,gray); draw(O--A,dashed); draw(O--C,dashed);
+dot(O);dot(A);dot(B);dot(C);dot(X);dot(Dp);
+label("$O$",O,NE); label("$A$",A,S); label("$B$",B,SW); label("$C$",C,W); label("$X$",X,SE); label("$D$",Dp,dir(Dp));
+label("$3$",(C+B)/2,S); label("$4$",(B+A)/2,S); label("$6$",(C+Dp)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The power of the interior point $A$ gives $AB\cdot AX=r^2-OA^2$, so $r^2=20+4=24$. Finally $OD\perp CD$, so
+\[OC=\sqrt{r^2+CD^2}=\sqrt{24+36}=\boxed{2\sqrt{15}} .\]

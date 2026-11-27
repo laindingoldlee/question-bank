@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3741705_2015_omk_sulong_part_a_malaysia_seniors
+% Stable identity: aops-topic-3741705-q01
+Applying Pythagoras in the right triangles $OP_1P_2$, $OP_2P_3$, $OP_3P_4$:
+\[OP_4^2=OP_3^2+33^2=OP_2^2+29^2+33^2=OP_1^2+9^2+29^2+33^2 .\]
+So $2015=OP_1^2+81+841+1089=OP_1^2+2011$, and $OP_1=\boxed{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),P1=(2,0);
+pair P2=P1+9*unit(rotate(90)*(P1-O)); pair P3=P2+29*unit(rotate(90)*(P2-O)); pair P4=P3+33*unit(rotate(90)*(P3-O));
+draw(O--P1--P2--P3--P4); draw(O--P2,dashed); draw(O--P3,dashed); draw(O--P4,blue);
+dot(O);dot(P1);dot(P2);dot(P3);dot(P4);
+label("$O$",O,SW);label("$P_1$",P1,SE);label("$P_2$",P2,NE);label("$P_3$",P3,NW);label("$P_4$",P4,SW);
+label("$9$",(P1+P2)/2,E);label("$29$",(P2+P3)/2,N);label("$33$",(P3+P4)/2,W);label("$\sqrt{2015}$",(O+P4)/2,SE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

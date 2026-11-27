@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3778169_2024_kazakhstan_district_olympiad_for_rural_schools_9_grade
+% Stable identity: aops-topic-3778169-q02
+The altitude $EP$ of triangle $AED$ from $E$ is the distance from $E$ to line $AD$, and $EQ$ is the distance from $E$ to line $BC$. Let $H$ be the foot of the perpendicular from $E$ to $AB$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0);
+pair D=extension(A,A+dir(80),B,B+dir(130));
+pair C=extension(A,A+dir(40),B,B+dir(80));
+pair X=extension(A,C,B,D);
+pair P=A+dot(X-A,D-A)/dot(D-A,D-A)*(D-A);
+pair Q=B+dot(X-B,C-B)/dot(C-B,C-B)*(C-B);
+pair H=(X.x,0);
+draw(A--B--C--D--cycle,linewidth(0.8)); draw(A--C,gray); draw(B--D,gray);
+draw(X--P,red); draw(X--Q,red); draw(X--H,blue+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(X);dot(P);dot(Q);dot(H);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,N); label("$E$",X,dir(-115)); label("$P$",P,W); label("$Q$",Q,E); label("$H$",H,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $E$ lies on $AC$, the bisector of angle $DAB$, it is equidistant from the sides $AD$ and $AB$ of that angle: $EP=EH$. Since $E$ lies on $BD$, the bisector of angle $ABC$, it is equidistant from $BA$ and $BC$: $EH=EQ$. Hence $EP=EQ$. $\blacksquare$
+
+(In other words, $E$ is the intersection of two angle bisectors, so it is equidistant from the three lines $DA$, $AB$, $BC$.)

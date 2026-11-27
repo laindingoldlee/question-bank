@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3643054_2025_georgia_tech_hsmc_proof_test__high_school_math_competition
+% Stable identity: aops-topic-3643054-q02
+By the angle bisector theorem $BD:DC=AB:AC=3:5$. Use vectors with origin $A$: $D=\dfrac{5B+3C}{8}$ and $E=\dfrac {D}{2}=\dfrac{5B+3C}{16}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(3,0),C=5*dir(70);
+pair D=(5*B+3*C)/8, Ep=(A+D)/2, F=extension(B,Ep,A,C);
+draw(A--B--C--cycle,linewidth(1)); draw(A--D,blue); draw(B--F,red);
+dot(D);dot(Ep);dot(F);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,E); label("$E$",Ep,SE); label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+A point of line $BE$ is $B+\lambda(E-B)=\left(1-\dfrac{11\lambda}{16}\right)B+\dfrac{3\lambda}{16}C$; it lies on line $AC$ when the coefficient of $B$ vanishes, i.e. $\lambda=\dfrac{16}{11}$. So $F=B+\dfrac{16}{11}(E-B)$, which means $BF=\dfrac{16}{11}BE$ and $EF=\dfrac{5}{11}BE$. Hence $BE:EF=\boxed{11:5}$.

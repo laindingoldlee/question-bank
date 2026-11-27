@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3798870_arml_geometry
+% Stable identity: aops-topic-3798870-q01
+Let $W=(0,0)$, $A=(a,0)$, $S=(a,h)$, $H=(0,h)$, and $\alpha=\angle AWS$, so $\tan\alpha=\dfrac {h}{a}$ and $ah=100$. Since $\angle HWE=\alpha$, $E=(h\tan\alpha,h)=\left(\dfrac{h^2}{a},h\right)$, and $\angle SWE=90^\circ-2\alpha$, so the answer is $\cos2\alpha$.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+path ra(pair Q, pair u, pair v, real s){ return Q+s*unit(u)--Q+s*unit(u)+s*unit(v)--Q+s*unit(v); }
+
+real c=(4+6*sqrt(6))/25; real r=sqrt((1-c)/(1+c));
+real a=sqrt(100/r), h=a*r;
+pair Wp=(0,0), A=(a,0), Sp=(a,h), H=(0,h), Ep=(h^2/a,h);
+pair D=dot(Ep,unit(Sp))*unit(Sp);
+fill(Sp--Ep--D--cycle,palegreen);
+draw(Wp--A--Sp--H--cycle,linewidth(0.8));
+draw(Wp--Sp); draw(Wp--Ep,blue); draw(Ep--D,red);
+draw(ra(D,Ep-D,Sp-D,0.5));
+dot(Wp);dot(A);dot(Sp);dot(H);dot(Ep);dot(D);
+label("$W$",Wp,SW); label("$A$",A,SE); label("$S$",Sp,NE); label("$H$",H,NW); label("$E$",Ep,N); label("$D$",D,SE);
+label("$\alpha$",Wp+1.8*dir(degrees(atan(r))/2),fontsize(8pt));
+label("$\alpha$",Wp+1.8*dir(90-degrees(atan(r))/2),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $SED$ is right-angled at $D$ with hypotenuse $SE=a-\dfrac{h^2}{a}$ and $\angle DSE=\angle WSH=\alpha$ (alternate angles, as $HS\parallel WA$). Hence
+\[[SED]=\dfrac{1}{2}SE^2\sin\alpha\cos\alpha=\dfrac{1}{4}SE^2\sin2\alpha .\]
+Put $r=\tan\alpha$, so $h=ar$, $a^2r=100$, $SE=a(1-r^2)$ and $\sin2\alpha=\dfrac{2r}{1+r^2}$:
+\[[SED]=\dfrac{a^2r(1-r^2)^2}{2(1+r^2)}=\dfrac{50(1-r^2)^2}{1+r^2}=32 .\]
+With $c=\cos2\alpha=\dfrac{1-r^2}{1+r^2}$ and $1+r^2=\dfrac{1}{\cos^2\alpha}=\dfrac{2}{1+c}$, we get $\dfrac{(1-r^2)^2}{1+r^2}=c^2(1+r^2)=\dfrac{2c^2}{1+c}$, so
+\[\dfrac{100c^2}{1+c}=32\iff25c^2-8c-8=0\iff c=\dfrac{8\pm\sqrt{864}}{50}=\dfrac{4\pm6\sqrt6}{25}.\]
+Since $E$ lies on segment $SH$, $h\le a$, so $\alpha\le45^\circ$ and $c\ge0$. Therefore
+\[\sin\angle SWE=\cos2\alpha=\boxed{\dfrac{4+6\sqrt6}{25}}.\]

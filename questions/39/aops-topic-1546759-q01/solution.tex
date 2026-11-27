@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h1546759_chmmc_question
+% Stable identity: aops-topic-1546759-q01
+Let $\ell_1(x)=-11x-37$, $\ell_2(x)=x-1$, $\ell_3(x)=9x+3$. The graph of $f$ is convex and made of pieces of the three lines, so a parabola tangent to it at three distinct points must be tangent to each line once, from above; it opens upward. If $p$ touches $\ell_j$ at $t_j$, then
+\[p(x)-\ell_j(x)=a(x-t_j)^2\qquad(j=1,2,3)\]
+for the same leading coefficient $a>0$. Subtracting two of these,
+\[\ell_2(x)-\ell_1(x)=a\left[(x-t_1)^2-(x-t_2)^2\right]=a(t_2-t_1)\left(2x-t_1-t_2\right).\]
+The left side is $12x+36=12(x+3)$, which vanishes at $x=-3$, and the right side vanishes at $x=\dfrac{t_1+t_2}{2}$. Hence $t_1+t_2=-6$. In the same way $\ell_3-\ell_2=8x+4$ vanishes at $x=-\dfrac{1}{2}$, so $t_2+t_3=-1$, and $\ell_3-\ell_1=20x+40$ vanishes at $x=-2$, so $t_1+t_3=-4$. Adding,
+\[t_1+t_2+t_3=\dfrac{-6-1-4}{2}=\boxed{-\dfrac{11}{2}},\]
+for every such $p$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm,5cm,IgnoreAspect);
+defaultpen(fontsize(10pt));
+import graph;
+real l1(real x){return -11x-37;} real l2(real x){return x-1;} real l3(real x){return 9x+3;}
+real fm(real x){return max(l1(x),max(l2(x),l3(x)));}
+real pp(real x){return 2x^2+7x+3.5;}
+draw(graph(pp,-6.3,1.8),red+linewidth(0.8));
+draw(graph(fm,-5.9,1.5),blue+linewidth(1));
+draw((-6.5,0)--(2.2,0),gray,Arrow); draw((0,-8)--(0,22),gray,Arrow);
+real[] ts={-4.5,-1.5,0.5};
+for(real t: ts){dot((t,pp(t))); draw((t,0)--(t,pp(t)),dashed+gray);}
+label("$t_1$",(-4.5,0),S); label("$t_2$",(-1.5,0),N); label("$t_3$",(0.5,0),SE);
+label("$y=f(x)$",(-2.3,24),blue); label("$y=p(x)$",(1.8,pp(1.8)),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In fact $p$ is unique: solving the three equations gives $t_1=-\dfrac{9}{2}$, $t_2=-\dfrac{3}{2}$, $t_3=\dfrac{1}{2}$, and comparing $x$-coefficients in $\ell_2-\ell_1=2a(t_2-t_1)x+\cdots$ gives $12=6a$, so $a=2$ (the other two differences give the same $a$). Thus $p(x)=-11x-37+2\left(x+\dfrac{9}{2}\right)^2$, which lies above all three lines and touches the graph of $f$ at $x=-\dfrac{9}{2},-\dfrac{3}{2},\dfrac{1}{2}$, where $\ell_1,\ell_2,\ell_3$ respectively are the largest of the three.

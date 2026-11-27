@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3743930_the_greatest_difference
+% Stable identity: aops-topic-3743930-q01
+Let $N=2n$ and let $D$ be the largest difference within a row or column for a given filling. The answer is $k=\boxed{2n^2+n-1}$.
+
+Lower bound. Let $t=n^2-n+1$, and suppose the cells holding $1,\ldots,t$ lie in $r$ rows and $c$ columns. Then $rc\ge t>n(n-1)$, which forces $r+c\ge2n$ (if $r+c\le2n-1$ then $rc\le n(n-1)$). The union of these rows and columns has
+\[N^2-(N-r)(N-c)\ge N^2-\left(\dfrac{2N-r-c}{2}\right)^2\ge4n^2-n^2=3n^2\]
+cells. Each of them shares a line with a cell whose value is at most $t$, so its value is at most $t+D$. These are distinct numbers, so $t+D\ge3n^2$ and $D\ge3n^2-n^2+n-1=2n^2+n-1$.
+
+Construction. Split the grid into four $n\times n$ blocks: top-left, top-right, bottom-left, bottom-right, and fill them with $1..n^2$, $n^2+1..2n^2$, $2n^2+1..3n^2$, $3n^2+1..4n^2$ respectively, each block column by column: the entry in row $i$, column $j$ of a block with offset $s$ is $s+(j-1)n+i$. A top row $i$ contains $i,n+i,\ldots$ up to $n^2+(n-1)n+i$, range $2n^2-n$; bottom rows likewise. A left column $j$ holds $(j-1)n+1,\ldots,jn$ and $2n^2+(j-1)n+1,\ldots,2n^2+jn$, range $2n^2+n-1$; right columns likewise. So $D=2n^2+n-1$ is attained, and $k=2n^2+n-1$. (For $n=1$: the grid $\begin{smallmatrix}1&2\\3&4\end{smallmatrix}$ gives $2$.)

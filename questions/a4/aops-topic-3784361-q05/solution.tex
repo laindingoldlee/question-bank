@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3784361_2025_elmocounts_team_round
+% Stable identity: aops-topic-3784361-q05
+$O$ is the midpoint of $AB$, the centre. Since $AB$ is a diameter, $\angle ADB=90^\circ$, so $\cos\angle DAB=\dfrac{AD}{AB}=\dfrac{14}{50}=\dfrac{7}{25}$. In triangle $ACB$, $\cos\angle CAB=\dfrac{30}{50}=\dfrac{3}{5}$; triangle $AOC$ is isosceles ($OA=OC$), so $\angle AOC=180^\circ-2\angle CAB$ and
+\[\cos\angle AOC=-\cos2\angle CAB=1-2\cdot\dfrac{9}{25}=\dfrac{7}{25}.\]
+So $\angle FAO=\angle FOA$, triangle $AFO$ is isosceles with $FA=FO$, and its median from $F$ is the perpendicular bisector of $AO$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real Rr=25;
+pair O=(0,0), A=(-25,0), B=(25,0), C=(-7,24);
+real xd=-21.08; pair D=(xd,sqrt(625-xd^2));
+pair Fp=extension(A,D,O,C), Mm=(A+O)/2;
+pair Z=(-12.5,sqrt(625-12.5^2));
+draw(circle(O,Rr),gray); draw(A--B);
+draw(A--C--B,gray); draw(A--Fp,blue); draw(O--Fp,blue); draw(Fp--Mm,red); draw(B--Z,deepgreen+linewidth(0.9)); draw(A--Z--O,dashed);
+dot(O);dot(A);dot(B);dot(C);dot(D);dot(Fp);dot(Mm);dot(Z);
+label("$O$",O,S); label("$A$",A,W); label("$B$",B,E); label("$C$",C,NE); label("$D$",D,W); label("$F$",Fp,N); label("$Z$",Z,NE); label("$M$",Mm,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $Z$ lies on the perpendicular bisector of $AO$: $ZA=ZO=25=AO$, so triangle $AZO$ is equilateral and $\angle ZAB=60^\circ$. In the right triangle $AZB$ ($\angle AZB=90^\circ$),
+\[BZ=AB\sin60^\circ=50\cdot\dfrac{\sqrt3}{2}=\boxed{25\sqrt3}.\]

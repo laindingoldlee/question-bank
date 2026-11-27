@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c3h3723665_parallel_lines
+% Stable identity: aops-topic-3723665-q01
+Let $h>0$ be the distance between the parallel lines, and let $P$ and $Q$ be the feet of the perpendiculars from $C$ and $D$ to line $AB$, so $CP=DQ=h$.
+
+Put $\theta=\angle BAC=\angle ABD$. In the right triangle $APC$ the angle at $A$ is $\theta$ (if $\theta\le90^\circ$) or $180^\circ-\theta$ (if $\theta>90^\circ$; then $P$ lies on the extension of $BA$ beyond $A$). Either way $\sin\angle CAP=\sin\theta$, so
+\[AC=\dfrac{CP}{\sin\theta}=\dfrac{h}{\sin\theta}.\]
+In the same way, in right triangle $BQD$, $BD=\dfrac{DQ}{\sin\theta}=\dfrac{h}{\sin\theta}$. Hence $\boxed{AC=BD}$. (If $\theta=90^\circ$, both equal $h$ and $ABDC$ is a rectangle.)
+
+Equivalently, triangles $APC$ and $BQD$ are congruent (AAS: right angles, equal angles at $A$ and $B$, and $CP=DQ$). When $C$ and $D$ are distinct, $ABDC$ is an isosceles trapezoid (or a rectangle).
+
+So the answer to the poster's question is yes.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real h=2, th=58;
+pair A=(0,0), B=(5,0), C=(h/tan(th*pi/180),h), D=(5-h/tan(th*pi/180),h);
+pair P=(C.x,0), Q=(D.x,0);
+draw((-0.8,0)--(5.8,0)); draw((-0.8,h)--(5.8,h));
+draw(A--C,blue+linewidth(1)); draw(B--D,blue+linewidth(1));
+draw(C--P,dashed); draw(D--Q,dashed);
+draw(P+(0,0.25)--P+(0.25,0.25)--P+(0.25,0)); draw(Q+(0,0.25)--Q+(-0.25,0.25)--Q+(-0.25,0));
+draw(arc(A,0.55,0,th)); draw(arc(B,0.55,180-th,180));
+label("$\theta$",A+0.8*dir(th/2)); label("$\theta$",B+0.8*dir(180-th/2));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,N); label("$P$",P,S); label("$Q$",Q,S);
+label("$h$",(C.x,h/2),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3686848_kl_ac__1_ab__bc_klc___lck__12_bca_lithuania_mo_2012_ixx_p2
+% Stable identity: aops-topic-3686848-q01
+Let $\gamma=\angle BAC=\angle BCA$ (the triangle is isosceles with base $AC$). In triangle $KLC$ the angles at $L$ and $C$ both equal $\dfrac{\gamma}{2}$, so $KL=KC$, and the angle at $K$ is $180^\circ-\gamma$.
+
+The order of the points on $AB$ is $A,K,L,B$: the angle $\angle CKL=180^\circ-\gamma$ is obtuse, so $L$ is on the far side of $K$ from $A$. Hence
+\[\angle AKC=180^\circ-\angle CKL=\gamma=\angle KAC .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+real g=78*pi/180; pair A=(0,0),C=(1,0),B=(0.5,0.5*tan(g));
+pair K=A+dir(78)*2*cos(g), L=K+dir(78)*1;
+draw(A--B--C--cycle); draw(C--K,blue); draw(C--L,blue);
+dot(A);dot(B);dot(C);dot(K);dot(L);
+label("$A$",A,SW);label("$C$",C,SE);label("$B$",B,N);label("$K$",K,W);label("$L$",L,W);
+label("$1$",(0.5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So triangle $AKC$ has equal angles at $A$ and $K$, and $CK=CA=1$. Therefore
+\[KL=KC=\boxed{1}.\]
+(The configuration exists exactly when $\angle BCA\ge72^\circ$: we need $\angle ACK=180^\circ-2\gamma$ and $\angle ACL=180^\circ-\dfrac{3\gamma}{2}\le\gamma$.)

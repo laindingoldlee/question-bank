@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h66337_median_altitude_and_the_angle_chasing
+% Stable identity: aops-topic-66337-q01
+Since $\angle B$ and $\angle C$ are acute, the foot $H$ of the altitude lies between $B$ and $C$, and $\triangle AHC$ has a right angle at $H$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(Sin(100),0), A=0.5*dir(50);
+pair H=(A.x,0), M=(A+C)/2;
+draw(A--B--C--cycle,linewidth(0.8));
+draw(A--H,dashed); draw(B--M,blue); draw(H--M,red);
+draw(H+(0,0.035)--H+(0.035,0.035)--H+(0.035,0));
+dot(A);dot(B);dot(C);dot(H);dot(M);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$H$",H,S); label("$M$",M,NE);
+label("$50^\circ$",B,(5,1.6)); label("$30^\circ$",C,(-5,1.4));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The median $BM$ goes to the midpoint $M$ of $AC$, which is the hypotenuse of the right triangle $AHC$. The midpoint of the hypotenuse is equidistant from all three vertices, so $MH=MC$. Hence $\triangle MHC$ is isosceles and
+\[\angle MHC=\angle MCH=\angle C=\boxed{\textbf{(C)}\ 30^\circ}.\]
+(The figure in the post is not needed.)

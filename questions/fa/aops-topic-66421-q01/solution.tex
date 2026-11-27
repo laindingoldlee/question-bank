@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h66421_supporting_triples
+% Stable identity: aops-topic-66421-q01
+$\mathcal T$ is an equilateral triangle. For constants $p,q\ge0$ with $p+q<1$, the part of $\mathcal T$ where $x\ge p$ and $y\ge q$ is the set $\{x=p+x_1,\ y=q+y_1,\ z\}$ with $x_1+y_1+z=1-p-q$, a triangle similar to $\mathcal T$ with ratio $1-p-q$; its area is $(1-p-q)^2$ times the area of $\mathcal T$. The same holds for any two of the three coordinates.
+
+Exactly two conditions hold in three disjoint (up to boundaries) regions:
+\begin{itemize}
+\item $x\ge\dfrac{1}{2}$, $y\ge\dfrac{1}{3}$ (then automatically $z\le\dfrac{1}{6}$): ratio $1-\dfrac{1}{2}-\dfrac{1}{3}=\dfrac{1}{6}$, area fraction $\dfrac{1}{36}$;
+\item $x\ge\dfrac{1}{2}$, $z\ge\dfrac{1}{6}$ (then $y\le\dfrac{1}{3}$): ratio $\dfrac{1}{3}$, fraction $\dfrac{1}{9}$;
+\item $y\ge\dfrac{1}{3}$, $z\ge\dfrac{1}{6}$ (then $x\le\dfrac{1}{2}$): ratio $\dfrac{1}{2}$, fraction $\dfrac{1}{4}$.
+\end{itemize}
+In each region the third condition fails except on a boundary segment of zero area.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair X=(0,0),Y=(6,0),Z=(3,3*sqrt(3));
+pair p(real x,real y,real z){return x*X+y*Y+z*Z;}
+pair c0=p(1/2,1/3,1/6);
+fill(c0--p(2/3,1/3,0)--p(1/2,1/2,0)--cycle,rgb(1,0.8,0.8));
+fill(c0--p(1/2,0,1/2)--p(5/6,0,1/6)--cycle,rgb(0.8,1,0.8));
+fill(c0--p(0,1/3,2/3)--p(0,5/6,1/6)--cycle,rgb(0.8,0.85,1));
+draw(X--Y--Z--cycle,linewidth(1));
+draw(p(1/2,0,1/2)--p(1/2,1/2,0),dashed); draw(p(2/3,1/3,0)--p(0,1/3,2/3),dashed); draw(p(5/6,0,1/6)--p(0,5/6,1/6),dashed);
+dot(c0);
+label("$x=1$",X,SW); label("$y=1$",Y,SE); label("$z=1$",Z,N);
+label("$x=\dfrac{1}{2}$",p(1/2,0,1/2),W,fontsize(8pt)); label("$y=\dfrac{1}{3}$",p(0,1/3,2/3),E,fontsize(8pt)); label("$z=\dfrac{1}{6}$",p(5/6,0,1/6),W,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence
+\[\dfrac{[\mathcal S]}{[\mathcal T]}=\dfrac{1}{36}+\dfrac{4}{36}+\dfrac{9}{36}=\dfrac{14}{36}=\dfrac{7}{18},\]
+and $m+n=7+18=\boxed{25}$.

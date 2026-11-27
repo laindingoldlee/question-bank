@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3642403_2025_mmm_individual__michigan_math_meet
+% Stable identity: aops-topic-3642403-q06
+Coordinates: $C=(0,0)$, $D=(6,0)$, $B=(0,1)$, $E=(6,1)$. Then $A$ is on the line $x=3$ with $AB=3\sqrt2$: $9+(y-1)^2=18$, so $A=(3,4)$ (the convex pentagon).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),D=(6,0),Ep=(6,1),A=(3,4),B=(0,1);
+real k=4*(sqrt(2)-1); pair I=(3,k); pair O=(3,7/8);
+draw(A--B--C--D--Ep--cycle,linewidth(1)); draw(circle(I,k),blue); draw(circle(O,25/8),red+dashed);
+dot(I,blue); dot(O,red);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,SW); label("$D$",D,SE); label("$E$",Ep,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Enclosing circle.} Triangle $ACD$ is acute ($\overrightarrow{AC}\cdot\overrightarrow{AD}=-9+16>0$, and the base angles are acute), so its smallest enclosing circle is its circumcircle: centre $(3,k)$ with $9+k^2=(4-k)^2$, $k=\dfrac{7}{8}$, radius $\dfrac{25}{8}$. It also contains $B$ and $E$ (distance $\sqrt{9+\dfrac{1}{64}}<\dfrac{25}{8}$), so $R=\dfrac{25}{8}$.
+
+\textbf{Inscribed circle.} By symmetry and convexity, if a circle of radius $\rho$ fits, so does its mirror image and hence the circle of radius $\rho$ centred at the midpoint of the two centres, which lies on $x=3$. With centre $(3,k)$: distance to the floor is $k$, distance to the roof lines $y=x+1$ and $y=7-x$ is $\dfrac{4-k}{\sqrt2}$, and the walls are farther away. The best is $k=\dfrac{4-k}{\sqrt2}$, i.e. $k=\dfrac{4}{1+\sqrt2}=4(\sqrt2-1)\approx1.66$, and the tangency points lie on the actual edges. So $r=4(\sqrt2-1)$.
+
+Hence $\dfrac {r}{R}=\dfrac{4(\sqrt2-1)\cdot8}{25}=\boxed{\dfrac{32(\sqrt2-1)}{25}}$.

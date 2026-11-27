@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3696490_pmo28_qualis_i4_concentric_circles_and_a_tangent_circle
+% Stable identity: aops-topic-3696490-q01
+Circle $A$ has radius $45$ and circle $B$ has radius $14$, with common centre $O$; $B$ lies strictly inside $A$.
+
+A circle tangent to $A$ from outside lies outside $A$ and cannot touch $B$; a circle containing $A$ (internally tangent to it) cannot touch $B$, which is strictly inside $A$; and a circle inside $B$ cannot touch $A$. So circle $C$ is internally tangent to $A$ and either externally tangent to $B$ or internally tangent to $B$ with $B$ inside $C$. Let $C$ have centre $P$ and radius $r$, with $OP=d$.
+\begin{itemize}
+\item $C$ in the ring, touching $B$ from outside: $d=45-r$ and $d=14+r$, so $r=\dfrac{45-14}{2}=15.5$.
+\item $C$ around $B$: $d=45-r$ and $d=r-14$, so $r=\dfrac{45+14}{2}=29.5$.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw(circle((0,0),45),linewidth(1)); draw(circle((0,0),14),linewidth(1)); dot((0,0));
+draw(circle((29.5,0),15.5),blue+linewidth(1)); draw(circle((-15.5,0),29.5),red+linewidth(1));
+dot((29.5,0),blue); dot((-15.5,0),red);
+label("$A$",45*dir(60),NE); label("$B$",14*dir(100),N);
+label("$r=15.5$",(29.5,0),S,blue); label("$r=29.5$",(-15.5,-20),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(Each radius is realised by a whole ring of circles, but there are only two radii.) The sum is $15.5+29.5=\boxed{45}$, answer (c).

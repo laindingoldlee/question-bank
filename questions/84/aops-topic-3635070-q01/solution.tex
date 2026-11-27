@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3635070_atsbsd_wanted_abcd_cyclic_2024_germany_r4_96
+% Stable identity: aops-topic-3635070-q01
+Since $ABCD$ is convex and cyclic, $C$ lies on the arc $BD$ not containing $A$, so $\angle BCD=180^\circ-60^\circ=120^\circ$, $\angle ACB=\angle ADB=60^\circ$ and $\angle ACD=\angle ABD=60^\circ$. The lines $AD$ and $BC$ meet at $S$ beyond $D$ and $C$, so $D$ lies on segment $AS$, $C$ on segment $BS$, and $T$ inside triangle $ABS$.
+
+\textbf{Reduction.} From $[ABS]=[ABT]+[BTS]+[ATS]$ and $[ABS]=[ABD]+[BDS]$, and $[ABD]=[ABT]+[ATD]$, we get
+\[[ATS]=[BDS]\iff[BTS]=[ATD].\]
+Triangles $ATD$ and $ABD$ share the vertex $A$ and have bases $TD$, $BD$ on one line, so $[ATD]=[ABD]\cdot\dfrac{TD}{BD}$; similarly $[BTS]=[BDS]\cdot\dfrac{BT}{BD}$. Also $[BDS]=[ABD]\cdot\dfrac{DS}{DA}$ (common vertex $B$, bases on line $AS$). So it suffices to show
+\[\dfrac{TD}{TB}=\dfrac{DS}{DA}. \tag{$*$}\]
+
+\textbf{Left side.} Triangles $ADC$ and $ABC$ share the base $AC$, so $\dfrac{TD}{TB}=\dfrac{[ADC]}{[ABC]}=\dfrac{AD\cdot DC\sin\angle ADC}{AB\cdot BC\sin\angle ABC}=\dfrac{DC}{BC}$, using $AD=AB$ and $\sin\angle ADC=\sin\angle ABC$ (supplementary angles).
+
+\textbf{Right side.} In triangle $ABS$, $\angle ASB=180^\circ-60^\circ-\angle ABC=120^\circ-\angle ABC$; in triangle $ABC$, $\angle BAC=180^\circ-60^\circ-\angle ABC$ is the same angle. Moreover $\angle SCD=180^\circ-\angle BCD=60^\circ=\angle ACB$. So triangles $SCD$ and $ACB$ are similar (angles at $S,C$ correspond to angles at $A,C$), giving $\dfrac{SD}{AB}=\dfrac{CD}{CB}$, i.e. $\dfrac{DS}{DA}=\dfrac{CD}{CB}$ (as $DA=AB$).
+
+Both sides of $(*)$ equal $\dfrac{CD}{CB}$, so $[ATS]=[BSD]$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(90),B=dir(210),C=dir(290),D=dir(330);
+pair Sx=extension(A,D,B,C), T=extension(A,C,B,D);
+draw(unitcircle,gray); draw(A--B--C--D--cycle,linewidth(1)); draw(A--C); draw(B--D);
+draw(D--Sx--C,dashed);
+filldraw(A--T--Sx--cycle,lightblue+opacity(0.4),blue); filldraw(B--Sx--D--cycle,pink+opacity(0.4),red);
+dot(Sx); dot(T);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,S); label("$D$",D,E); label("$S$",Sx,SE); label("$T$",T,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

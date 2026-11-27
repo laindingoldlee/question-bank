@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c3h3794642_cutting_an_8times18_rectangle_into_a_square
+% Stable identity: aops-topic-3794642-q01
+The square has area $8\cdot18=144$, so its side is $12$: the width must shrink by $6$ and the height grow by $4$. Use a staircase cut with steps $6$ wide and $4$ high. With the rectangle $[0,18]\times[0,8]$, cut from $(6,0)$ up to $(6,4)$, right to $(12,4)$ and up to $(12,8)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+fill((6,0)--(18,0)--(18,8)--(12,8)--(12,4)--(6,4)--cycle,paleblue);
+fill((0,0)--(6,0)--(6,4)--(12,4)--(12,8)--(0,8)--cycle,palered);
+draw((0,0)--(18,0)--(18,8)--(0,8)--cycle,linewidth(0.9)); draw((6,0)--(6,4)--(12,4)--(12,8),linewidth(1.2));
+label("$18$",(9,8),N); label("$8$",(0,4),W); label("$6$",(3,0),S); label("$4$",(6,2),E);
+pair s=(24,-2);
+fill(shift(s)*((0,0)--(12,0)--(12,8)--(6,8)--(6,4)--(0,4)--cycle),paleblue);
+fill(shift(s)*((0,4)--(6,4)--(6,8)--(12,8)--(12,12)--(0,12)--cycle),palered);
+draw(shift(s)*((0,0)--(12,0)--(12,12)--(0,12)--cycle),linewidth(0.9)); draw(shift(s)*((0,4)--(6,4)--(6,8)--(12,8)),linewidth(1.2));
+label("$12$",s+(6,0),S); label("$12$",s+(0,6),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The two pieces are
+\begin{itemize}
+\item red: $[0,6]\times[0,4]$ together with $[0,12]\times[4,8]$;
+\item blue: $[6,18]\times[0,4]$ together with $[12,18]\times[4,8]$.
+\end{itemize}
+They are congruent: the half-turn about the centre $(9,4)$ of the rectangle maps one onto the other. Each has area $72$.
+
+Now slide the blue piece $6$ to the left (it becomes $[0,12]\times[0,4]$ plus $[6,12]\times[4,8]$) and the red piece $4$ up (it becomes $[0,6]\times[4,8]$ plus $[0,12]\times[8,12]$). Together they fill $[0,12]\times[0,12]$ exactly: rows $0$ to $4$ come from blue, rows $8$ to $12$ from red, and in rows $4$ to $8$ red covers $[0,6]$ and blue covers $[6,12]$. This is the required $12\times12$ square.

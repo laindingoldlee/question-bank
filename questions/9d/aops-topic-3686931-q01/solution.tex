@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3686931_comp_geo_with_equilateral_and_it_circumcurcle_lithuania_mo_2017_ixx_p2
+% Stable identity: aops-topic-3686931-q01
+Inscribed angles on the circle give $\angle BMA=\angle BCA=60^\circ$ and $\angle AMC=\angle ABC=60^\circ$. So $MD$ bisects $\angle BMC=120^\circ$.
+
+Compute the area of triangle $BMC$ in two ways, splitting it along $MD$:
+\[\dfrac{1}{2}\cdot MB\cdot MC\sin120^\circ=\dfrac{1}{2}\cdot MB\cdot MD\sin60^\circ+\dfrac{1}{2}\cdot MD\cdot MC\sin60^\circ .\]
+Since $\sin120^\circ=\sin60^\circ$, this gives $MB\cdot MC=MD(MB+MC)$, so
+\[MD=\dfrac{21\cdot28}{21+28}=\dfrac{588}{49}=\boxed{12}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(90), B=dir(210), C=dir(330);
+pair M=dir(210+2*aTan(0.75*Sin(60)/1.375));
+pair D=extension(A,M,B,C);
+draw(unitcircle,gray); draw(A--B--C--cycle,linewidth(0.9));
+draw(A--M,blue); draw(B--M--C);
+dot(M);dot(D);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$M$",M,S);label("$D$",D,NE);
+label("$21$",(B+M)/2,SW); label("$28$",(C+M)/2,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3412944_area_of_right_trapezoid_is_mc_x_md_if_bcabcd_2014_germany_r2_104
+% Stable identity: aops-topic-3412944-q01
+Let $AB=a$, $CD=c$, $AD=h$. Dropping the perpendicular from $C$ to $AB$ gives a right triangle with legs $h$ and $|a-c|$ and hypotenuse $BC=a+c$, so
+\[h^2=(a+c)^2-(a-c)^2=4ac .\]
+\textbf{(a)} $AD=\sqrt{4\cdot9\cdot4}=12$ cm.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real a=9, c=4, h=12;
+pair A=(0,0), B=(a,0), D=(0,h), C=(c,h), M=(0,h/2);
+draw(A--B--C--D--cycle);
+draw(B--M--C,blue);
+dot(M);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$M$",M,W);
+label("$9$",(A+B)/2,S);label("$4$",(C+D)/2,N);label("$13$",(B+C)/2,NE);
+draw((0,0.6)--(0.6,0.6)--(0.6,0)); draw((0,h-0.6)--(0.6,h-0.6)--(0.6,h));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{(b)} With $MA=MD=\dfrac {h}{2}$ and $\dfrac{h^2}{4}=ac$,
+\[MB^2=a^2+ac=a(a+c),\qquad MC^2=c^2+ac=c(a+c),\]
+so $MB\cdot MC=(a+c)\sqrt{ac}=(a+c)\cdot\dfrac {h}{2}$, which is the area $\dfrac{(a+c)h}{2}$ of the trapezoid. $\blacksquare$ (For (a): $MB\cdot MC=\sqrt{117}\cdot\sqrt{52}=78=\dfrac{13\cdot12}{2}$.)

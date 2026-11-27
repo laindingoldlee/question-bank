@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3741576_2014_omk_bongsu_part_a_malaysia_juniors
+% Stable identity: aops-topic-3741576-q04
+Triangle $ABC$ has area $\dfrac{1}{2}\cdot10\cdot3=15$ and hypotenuse $AC=\sqrt{109}$. In triangle $BDA$ the side $BA$ corresponds to $AC$, so the similarity ratio is $\dfrac{10}{\sqrt{109}}$ and its area is $15\cdot\dfrac{100}{109}$. In triangle $CEB$ the side $CB$ corresponds to $AC$, so the ratio is $\dfrac{3}{\sqrt{109}}$ and the area is $15\cdot\dfrac{9}{109}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,10),C=(3,0); real al=aTan(3/10);
+pair D=(100/sqrt(109))*dir(90+al); pair Ep=C+(30/sqrt(109))*dir(180+al);
+draw(A--B--C--cycle,linewidth(1)); draw(B--D--A,blue); draw(C--Ep--B,red);
+draw((0,0.6)--(0.6,0.6)--(0.6,0));
+pair u=unit(B-D),v=unit(A-D); draw(D+0.6u--D+0.6u+0.6v--D+0.6v,blue);
+pair p=unit(C-Ep),q=unit(B-Ep); draw(Ep+0.4p--Ep+0.4p+0.4q--Ep+0.4q,red);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$D$",D,W);label("$E$",Ep,S);
+label("$10$",(0,6),W);label("$3$",(1.5,0),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The sum is $15\cdot\dfrac{100+9}{109}=\boxed{15}$, the area of $ABC$ itself (because $AB^2+BC^2=AC^2$).

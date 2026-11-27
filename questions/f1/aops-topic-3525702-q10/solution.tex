@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3525702_circles_constructed_on_sides_of_rectangles_auckland_mo_2024_p10
+% Stable identity: aops-topic-3525702-q10
+Let the quadrilateral be $ABCD$ and let $P$ be any point of it (interior or boundary).
+
+If $P$ lies on a side, say $AB$, then $P$ lies on the diameter $AB$ of the circle on $AB$, hence in that disc.
+
+If $P$ is an interior point, the segments $PA$, $PB$, $PC$, $PD$ divide the full angle around $P$ into the four angles $\angle APB$, $\angle BPC$, $\angle CPD$, $\angle DPA$ (the quadrilateral is convex), so
+\[\angle APB+\angle BPC+\angle CPD+\angle DPA=360^\circ .\]
+Hence one of them, say $\angle APB$, is at least $90^\circ$. A point $P$ with $\angle APB\ge90^\circ$ lies in the closed disc with diameter $AB$: if $M$ is the midpoint of $AB$, then by the median formula $PM^2=\dfrac{PA^2+PB^2}{2}-\dfrac{AB^2}{4}$, and the law of cosines gives $AB^2=PA^2+PB^2-2PA\cdot PB\cos\angle APB\ge PA^2+PB^2$, so $PM^2\le\dfrac{AB^2}{2}-\dfrac{AB^2}{4}=\dfrac{AB^2}{4}$, i.e. $PM\le\dfrac{AB}{2}$.
+
+So every point of the quadrilateral lies in one of the four discs. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), C=(4.6,3), D=(0.8,3.4), P=(2.1,1.0);
+filldraw(A--B--C--D--cycle,lightgray,black);
+draw(circle((A+B)/2,abs(B-A)/2),blue); draw(circle((B+C)/2,abs(C-B)/2),gray);
+draw(circle((C+D)/2,abs(D-C)/2),gray); draw(circle((D+A)/2,abs(A-D)/2),gray);
+draw(P--A,dashed); draw(P--B,dashed); draw(P--C,dashed); draw(P--D,dashed); dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

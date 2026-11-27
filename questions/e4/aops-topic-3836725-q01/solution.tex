@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3836725_angle_chasing
+% Stable identity: aops-topic-3836725-q01
+Write $\alpha=\angle CAD$, $\beta=\angle CBE$, $\angle ACB=2\gamma$ and $\angle BED=2\varepsilon$. Line $AC$ separates $B$ from $D$, and $E$ lies on segment $AD$, so segment $BE$ meets diagonal $AC$ at a point $O$. Line $BE$ separates $A$ from $C$ and $D$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(5,0), C=(4,5.5), D=(2.5,5); pair Ep=A+0.3*(D-A);
+pair Fp=extension(C,C+unit(A-C)+unit(B-C),Ep,Ep+unit(B-Ep)+unit(D-Ep));
+pair O=extension(A,C,B,Ep), G=extension(C,Fp,B,Ep);
+draw(A--B--C--D--cycle,linewidth(0.8));
+draw(A--C,gray); draw(B--Ep,gray);
+draw(C--G,blue); draw(Ep--Fp,blue);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(Fp);dot(O);dot(G);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,N); label("$E$",Ep,dir(160)); label("$F$",Fp,E); label("$O$",O,S); label("$G$",G,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{A relation from the vertical angles at $O$.} In triangle $AOE$: $\angle OAE=\alpha$ and $\angle AEO=180^\circ-2\varepsilon$, so $\angle AOE=2\varepsilon-\alpha$. In triangle $BOC$: $\angle BOC=180^\circ-\beta-2\gamma$. These are vertical angles, so
+\[2\varepsilon-\alpha=180^\circ-\beta-2\gamma,\qquad\text{i.e.}\qquad \gamma+\varepsilon=90^\circ+\dfrac{\alpha-\beta}{2}.\]
+
+\textbf{The angle at $F$.} The bisector of $\angle OCB$ meets segment $OB$ at a point $G$. The bisector of $\angle BED$ lies in the half-plane of line $BE$ that contains $D$, which is also the side containing $C$. So $F$ lies between $C$ and $G$. In triangle $EFG$:
+\begin{itemize}
+\item $\angle FEG=\angle FEB=\varepsilon$;
+\item $\angle FGE=\angle CGO=180^\circ-\angle CGB=\beta+\gamma$, because ray $GE$ is ray $GO$, opposite to ray $GB$.
+\end{itemize}
+Since $F$ is between $C$ and $G$,
+\[\angle CFE=180^\circ-\angle EFG=\angle FEG+\angle FGE=\beta+\gamma+\varepsilon=90^\circ+\dfrac{\alpha+\beta}{2}.\]

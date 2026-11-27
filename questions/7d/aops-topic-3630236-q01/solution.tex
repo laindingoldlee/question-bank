@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3630236_rock_paper_and_scissor_with_chess
+% Stable identity: aops-topic-3630236-q01
+Clearly at most $64$ pieces fit. We show that $64$ is possible. Number the rows and columns $1$ to $8$ and place
+\begin{itemize}
+\item a knight on each square with row and column both odd,
+\item a bishop on each square with row and column both even,
+\item a rook on every other square (row and column of different parity).
+\end{itemize}
+The rows alternate KRKRKRKR and RBRBRBRB. Only attacks on adjacent squares or knight moves are used, so blocking does not matter.
+\begin{itemize}
+\item A bishop at (even, even): its diagonal neighbours are (odd, odd) knights, and its orthogonal neighbours are rooks, which attack it.
+\item A knight at (odd, odd): a knight move changes one coordinate by $1$ and the other by $2$, landing on a square of mixed parity, i.e. a rook, so it attacks a rook; its diagonal neighbours are bishops, which attack it.
+\item A rook at (odd row, even column): its horizontal neighbours are (odd, odd) knights and its vertical neighbours are (even, even) bishops, so it attacks a bishop; a knight move changing the row by $2$ and the column by $1$ lands on (odd, odd), a knight, which attacks it. A rook at (even row, odd column) is handled the same way with rows and columns swapped.
+\end{itemize}
+Every square has at least one neighbour in each direction needed (every square has a vertical neighbour, a horizontal neighbour, a diagonal neighbour and a knight move changing the row by $2$ and the column by $1$ or vice versa), so all conditions hold. The maximum is $\boxed{64}$.

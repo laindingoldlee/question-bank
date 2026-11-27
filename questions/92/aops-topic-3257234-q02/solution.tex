@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3257234_1999__2000_dmm_individual_round__duke_math_meet
+% Stable identity: aops-topic-3257234-q02
+The centre is $O=(0,0)$, the radius is $25$ and $OP=\sqrt{39^2+52^2}=65$. The tangent length is $PQ=\sqrt{65^2-25^2}=60$. The chord $QR$ is perpendicular to $OP$, and half of it is the altitude from $Q$ in the right triangle $OQP$:
+\[\dfrac{QR}{2}=\dfrac{OQ\cdot PQ}{OP}=\dfrac{25\cdot60}{65}=\dfrac{300}{13}.\]
+So $QR=\boxed{\dfrac{600}{13}}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),P=(39,52); real dd=625/65, hh=300/13; pair u=unit(P);
+pair Q=dd*u+hh*(rotate(90)*u), R=dd*u-hh*(rotate(90)*u);
+draw(circle(O,25)); draw(P--Q,blue); draw(P--R,blue); draw(Q--R,red+linewidth(0.9)); draw(O--P,dashed); draw(O--Q); draw(O--R);
+dot(O);dot(P);dot(Q);dot(R);
+label("$O$",O,SW);label("$P(39,52)$",P,NE);label("$Q$",Q,NW);label("$R$",R,SE);label("$25$",(O+Q)/2,SW);label("$60$",(P+Q)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

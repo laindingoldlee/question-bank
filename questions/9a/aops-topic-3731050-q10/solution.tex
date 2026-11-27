@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3731050_6th_cabri_clubs_1997_round_1_level_2_5_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731050-q10
+Suppose the six points lie on a circle $\omega$. The two points on side $AB$ are at distances $\dfrac {c}{3}$ and $\dfrac{2c}{3}$ from $A$, on the same side of $A$, so the power of $A$ with respect to $\omega$ is $\dfrac {c}{3}\cdot\dfrac{2c}{3}=\dfrac{2c^2}{9}$. Computing it on side $AC$ gives $\dfrac{2b^2}{9}$. Hence $b=c$; similarly $a=b$, and the triangle is equilateral.
+
+Conversely, in an equilateral triangle the rotation by $120^\circ$ about the centre $G$ permutes the six points, so all six points are at the same distance from $G$ (each is the image of the first trisection point of $AB$ under a rotation by a multiple of $120^\circ$ about $G$, possibly followed by the reflection in the perpendicular bisector of $AB$; all these maps fix $G$).
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(3,3*sqrt(3)); pair G=(A+B+C)/3; draw(A--B--C--cycle,linewidth(1));
+pair[] T={A+(B-A)/3,A+2*(B-A)/3,B+(C-B)/3,B+2*(C-B)/3,C+(A-C)/3,C+2*(A-C)/3}; for(pair t:T) dot(t);
+draw(circle(G,abs(T[0]-G)),blue); label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the triangles are exactly the $\boxed{\text{equilateral triangles}}$.

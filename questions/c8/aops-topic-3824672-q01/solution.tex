@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3824672_analytic_geometry
+% Stable identity: aops-topic-3824672-q01
+The two lines are mirror images of each other in the bisector. They meet on the bisector: solving $3x+4y=11$ and $7x-4y=-1$ gives $10x=10$, so the common point is $(1,2)$.
+
+Reflect another point of $3x+4y=11$, for example $Q=(-3,5)$, in the line $7x-4y+1=0$. With $7(-3)-4(5)+1=-40$ and $7^2+4^2=65$,
+\[Q'=(-3,5)-\dfrac{2(-40)}{65}(7,-4)=\left(-3+\dfrac{112}{13},\ 5-\dfrac{64}{13}\right)=\left(\dfrac{73}{13},\dfrac{1}{13}\right).\]
+The other line passes through $(1,2)$ and $Q'$; its slope is $\dfrac{\dfrac{1}{13}-2}{\dfrac{73}{13}-1}=\dfrac{-25}{60}=-\dfrac{5}{12}$, so it is
+\[y-2=-\dfrac{5}{12}(x-1)\iff\boxed{5x+12y-29=0}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f1(real x){return (11-3x)/4;}
+real fb(real x){return (7x+1)/4;}
+real f2(real x){return (29-5x)/12;}
+draw((-3.5,0)--(7,0),gray,Arrow(4)); draw((0,-1.5)--(0,6),gray,Arrow(4));
+draw(graph(f1,-3.3,6),blue+linewidth(0.9));
+draw(graph(fb,-0.8,2.4),black+dashed);
+draw(graph(f2,-3.3,6.5),red+linewidth(0.9));
+pair Pp=(1,2); dot(Pp); label("$(1,2)$",Pp,W);
+pair Q=(-3,5), Qr=(73/13,1/13);
+dot(Q,blue); dot(Qr,red); draw(Q--Qr,dotted); label("$Q$",Q,N,blue); label("$Q'$",Qr,NE,red);
+label("$3x+4y=11$",(5.6,f1(5.6)),SE,blue); label("$5x+12y=29$",(6,f2(6)),NE,red); label("$7x-4y+1=0$",(2.2,fb(2.2)),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Check with the angle-bisector property: points of $7x-4y+1=0$ are equidistant from both lines, e.g. $\left(0,\dfrac{1}{4}\right)$ is at distance $\dfrac{|0+1-11|}{5}=2$ from the first and $\dfrac{|0+3-29|}{13}=2$ from the second.

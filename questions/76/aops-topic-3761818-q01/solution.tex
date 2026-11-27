@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3761818_2025_knmt_linear_algebra__calculus_r2_upper_p4lower_p6
+% Stable identity: aops-topic-3761818-q01
+Let $x_0=0.001$ and $x_{k+1}=e^{x_k}-1$, and put $u_k=\dfrac{1}{x_k}$. The sequence $x_k$ increases. For $0<x\le1$ the Bernoulli expansion $\dfrac{1}{e^x-1}=\dfrac{1}{x}-\dfrac{1}{2}+\dfrac{x}{12}-\dfrac{x^3}{720}+\cdots$ (an alternating series with decreasing terms for such $x$) gives
+\[u_{k+1}=u_k-\dfrac{1}{2}+\varepsilon_k,\qquad \dfrac{1}{12u_k}-\dfrac{1}{720u_k^3}<\varepsilon_k<\dfrac{1}{12u_k}.\]
+Without the small terms $\varepsilon_k$ we would have $u_k=1000-\dfrac {k}{2}$, reaching $1$ at $k=1998$. The $\varepsilon_k$ slow the decrease: while $u_j$ runs from $1000$ down to about $1$ in steps of about $\dfrac{1}{2}$,
+\[\sum_j\varepsilon_j\approx\dfrac{1}{12}\sum_j\dfrac{1}{u_j}\approx\dfrac{1}{12}\cdot2\int_{u_k}^{1000}\dfrac{du}{u}=\dfrac{1}{6}\ln\dfrac{1000}{u_k},\]
+which is about $1.15$ when $u_k\approx1$. So
+\[u_k\approx1000-\dfrac {k}{2}+\dfrac{1}{6}\ln\dfrac{1000}{u_k},\]
+and the crossing $u_k\le1$ happens just after $k=2000$: this estimate gives $u_{2000}\approx1.13$ and $u_{2001}\approx0.65$. Carrying out the iteration with the bounds on $\varepsilon_k$ (or directly with high-precision arithmetic) gives
+\[x_{2000}=f_{2000}(0.001)\approx0.892<1,\qquad x_{2001}=f_{2001}(0.001)\approx1.441\ge1 .\]
+Hence the minimum is $n=\boxed{2001}$.

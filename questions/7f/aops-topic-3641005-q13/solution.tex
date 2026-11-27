@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3641005_2018_ramc_hs_individual_round__rochester_area_math_competition
+% Stable identity: aops-topic-3641005-q13
+By the power of the point $P$, $PQ\cdot PR=PT\cdot PS=PU^2=36$, so $PR=12$ and $PS=9$.
+
+Let $\mathbf u$ and $\mathbf w$ be unit vectors along rays $PR$ and $PS$, with angle $\theta$ between them, and put $P$ at the origin: $Q=3\mathbf u$, $R=12\mathbf u$, $T=4\mathbf w$, $S=9\mathbf w$. For points $x\mathbf u+y\mathbf w$ and $x'\mathbf u+y'\mathbf w$, the triangle with $P$ has area $\dfrac{1}{2}|xy'-x'y|\sin\theta$.
+
+Intersect $QS$ and $RT$: $3(1-\alpha)\mathbf u+9\alpha\mathbf w=12(1-\beta)\mathbf u+4\beta\mathbf w$ gives $9\alpha=4\beta$ and $3-3\alpha=12-12\beta$, so $\alpha=\dfrac{3}{8}$, $\beta=\dfrac{27}{32}$ and
+\[V=\dfrac{15}{8}\mathbf u+\dfrac{27}{8}\mathbf w .\]
+Writing $K=\dfrac{1}{2}\sin\theta$:
+\[[PQV]=K\cdot3\cdot\dfrac{27}{8}=\dfrac{81}{8}K,\qquad [PVT]=K\cdot\dfrac{15}{8}\cdot4=\dfrac{60}{8}K,\qquad [PQVT]=\dfrac{141}{8}K,\]
+\[[QRV]=K\cdot(12-3)\cdot\dfrac{27}{8}=\dfrac{243}{8}K .\]
+The ratio is $\dfrac{141}{243}=\boxed{\dfrac{47}{81}}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real th=50;
+pair P=(0,0), u=dir(-th/2), w=dir(th/2);
+pair Q=3u, R=12u, T=4w, Sp=9w;
+// circle through Q,R,T (S lies on it by power of a point)
+pair m1=(Q+R)/2, m2=(Q+T)/2;
+pair O=extension(m1,m1+rotate(90)*(R-Q),m2,m2+rotate(90)*(T-Q));
+real rad=abs(O-Q);
+draw(circle(O,rad));
+pair U=O+rad*dir(degrees(P-O)+degrees(acos(rad/abs(P-O))));
+draw(P--U);
+pair V=extension(Q,Sp,R,T);
+fill(P--Q--V--T--cycle,paleyellow); fill(Q--R--V--cycle,palecyan);
+draw(P--R); draw(P--Sp); draw(Q--Sp); draw(R--T);
+dot(V);
+label("$P$",P,W);label("$Q$",Q,S);label("$R$",R,SE);label("$T$",T,N);label("$S$",Sp,NE);label("$U$",U,dir(degrees(U-O)));label("$V$",V,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

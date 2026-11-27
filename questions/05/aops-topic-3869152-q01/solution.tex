@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3869152_solvefire_bronze_round_23_problem_10
+% Stable identity: aops-topic-3869152-q01
+Let the original side be $s$ and $\varphi=\dfrac{1+\sqrt5}{2}$. Each diagonal has length $\varphi s$ and is cut by the two diagonals crossing it into pieces $\dfrac {s}{\varphi},\ \dfrac{s}{\varphi^2},\ \dfrac {s}{\varphi}$ (the outer pieces are sides of the golden triangles at the tips of the star, and $\dfrac{2}{\varphi}+\dfrac{1}{\varphi^2}=\varphi$). The middle piece is a side of the central pentagon.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] P; for(int k=0;k<5;++k) P.push(dir(90+72*k));
+draw(P[0]--P[1]--P[2]--P[3]--P[4]--cycle,linewidth(0.9));
+for(int k=0;k<5;++k) draw(P[k]--P[(k+2)%5],gray);
+pair[] Q; for(int k=0;k<5;++k) Q.push(extension(P[k],P[(k+2)%5],P[(k+1)%5],P[(k+4)%5]));
+fill(Q[0]--Q[1]--Q[2]--Q[3]--Q[4]--cycle,paleblue); draw(Q[0]--Q[1]--Q[2]--Q[3]--Q[4]--cycle,blue);
+string[] nm={"A","B","C","D","E"}; for(int k=0;k<5;++k){dot(P[k]); label("$"+nm[k]+"$",P[k],P[k]);}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the central pentagon has side $\dfrac{s}{\varphi^2}$, and the area ratio is
+\[\dfrac{1}{\varphi^4}=\dfrac{1}{\left(\dfrac{7+3\sqrt5}{2}\right)}=\dfrac{2}{7+3\sqrt5},\]
+using $\varphi^2=\dfrac{3+\sqrt5}{2}$ and $\varphi^4=\dfrac{7+3\sqrt5}{2}$. Hence $a+b+c+d=2+7+3+5=\boxed{17}$.

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3752881_comp_geo_in_cyclic_quad_rioplatense_2024_la_p2
+% Stable identity: aops-topic-3752881-q01
+The angle at $D$ is $360^\circ-90^\circ-45^\circ-90^\circ=135^\circ$. Extend $BC$ beyond $C$ and $AD$ beyond $D$ to meet at $P$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real d=31-11*sqrt(2); pair B=(0,0),A=(31,0),D=(31,d),C=((31+d)/2,(31+d)/2),P=(31,31);
+draw(A--B--C--D--cycle,linewidth(1)); draw(C--P--D,dashed);
+draw((30,0)--(30,1)--(31,1)); pair u=unit(B-C),v=unit(D-C); draw(C+u--C+u+v--C+v);
+label("$A$",A,SE); label("$B$",B,SW); label("$C$",C,NW); label("$D$",D,E); label("$P$",P,NE);
+label("$31$",(15.5,0),S); label("$45^\circ$",B,(4,1.5),fontsize(9pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $ABP$ has a right angle at $A$ and $\angle B=45^\circ$, so it is a right isosceles triangle with $AP=AB=31$ and area $\dfrac{31^2}{2}$. Triangle $DCP$ has a right angle at $C$ (since $\angle BCD=90^\circ$) and $\angle P=45^\circ$, so it is right isosceles with $CP=CD$ and area $\dfrac{CD^2}{2}$. Therefore
+\[420=[ABCD]=[ABP]-[DCP]=\dfrac{961-CD^2}{2},\]
+so $CD^2=121$ and $CD=\boxed{11}$.

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3645893_2023_ramc_hs_tiebreaker_round__rochester_area_math_competition
+% Stable identity: aops-topic-3645893-q03
+Let circle $Q$ have radius $\rho$, so circle $P$ has radius $4\rho$, and let $AD=t$. The radii to the tangency points are perpendicular to $AD$, so by Pythagoras
+\[PD^2=(4\rho)^2+t^2,\qquad QA^2=\rho^2+t^2 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=4,r=1,t=4; pair A=(0,0),D=(t,0); pair P=(0,R),Q=(t,r);
+draw(circle(P,R),blue); draw(circle(Q,r),red); draw((-1,0)--(t+1.5,0));
+draw(circle(P,abs(D-P)),blue+dashed); draw(circle(Q,abs(A-Q)),red+dashed);
+draw(A--(0,2R),blue); draw(D--(t,2r),red); draw(P--D,blue+dotted); draw(Q--A,red+dotted);
+dot(A); dot(D); dot(P); dot(Q);
+label("$A$",A,SW); label("$D$",D,SE); label("$B$",(0,2R),N); label("$C$",(t,2r),N); label("$P$",P,W); label("$Q$",Q,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The difference of the areas of $M$ and $N$ is $\pi(PD^2-QA^2)=15\pi\rho^2$, which is $15$ times the area of circle $Q$, whatever $t$ is. So $k=\boxed{15}$.

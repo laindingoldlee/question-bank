@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c3h3772174_an_interesting_problem
+% Stable identity: aops-topic-3772174-q01
+Let the original triangle have legs $a,b$ and hypotenuse $c$. The altitude cuts a triangle similar to the original with ratio $k$ into two triangles similar to it with ratios $k\dfrac {a}{c}$ and $k\dfrac {b}{c}$:
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(4*0.36,4*0.48); pair H=C+ (0,0); pair F=A+dot(C-A,B-A)/dot(B-A,B-A)*(B-A);
+draw(A--B--C--cycle,linewidth(1)); draw(C--F,blue); draw(F+(0,0.15)--F+(0.15,0.15)--F+(0.15,0),blue);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So every triangle ever present has ratio $\left(\dfrac {a}{c}\right)^i\left(\dfrac {b}{c}\right)^j$ for some integers $i,j\ge0$; call $(i,j)$ its type. Two triangles of the same type are congruent. Give a triangle of type $(i,j)$ the weight $2^{-(i+j)}$. Initially the total weight is $4$, and a cut replaces a weight $w$ by two weights $\dfrac {w}{2}$, so the total stays $4$ forever. If at some moment all triangles had different types, their total weight would be at most a finite part of $\sum_{i,j\ge0}2^{-(i+j)}=\left(\sum_i2^{-i}\right)^2=4$, hence strictly less than $4$, a contradiction. So two triangles have the same type and are congruent. $\blacksquare$

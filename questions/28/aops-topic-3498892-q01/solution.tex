@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3498892_pop_in_the_circumcircle
+% Stable identity: aops-topic-3498892-q01
+In the cyclic quadrilateral $ABDE$, $\angle EBD=\angle EAD$, i.e. $\angle EBC=\angle DAC$. In the cyclic quadrilateral $AFDC$, $\angle FCD=\angle FAD$, i.e. $\angle BCF=\angle BAD$. So the condition $\angle EBC=\angle BCF$ says $\angle DAC=\angle BAD$: $AD$ bisects angle $A$.
+
+Then in the circle $ABDE$ the chords $BD$ and $DE$ subtend the equal angles $\angle BAD$ and $\angle DAE$, so $BD=DE=8$; similarly in the circle $AFDC$, $DC=DF=7$. Hence $BC=15$, and by the angle bisector theorem $\dfrac{AB}{AC}=\dfrac{BD}{DC}=\dfrac{8}{7}$ with $AB+AC=60-15=45$: $AB=24$, $AC=21$. (The triangle is acute: $24^2=576<21^2+15^2=666$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair cc(pair a,pair b,pair c){ real d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y));
+ return ((a.x^2+a.y^2)*(b.y-c.y)+(b.x^2+b.y^2)*(c.y-a.y)+(c.x^2+c.y^2)*(a.y-b.y))/d*(1,0)+((a.x^2+a.y^2)*(c.x-b.x)+(b.x^2+b.y^2)*(a.x-c.x)+(c.x^2+c.y^2)*(b.x-a.x))/d*(0,1);}
+pair B=(0,0),C=(15,0),A=(12,12*sqrt(3)),D=(8,0);
+pair Ep=A+(16/21)*(C-A), F=A+(19/24)*(B-A);
+pair O1=cc(A,B,D),O2=cc(A,D,C);
+draw(circle(O1,abs(A-O1)),blue+0.5); draw(circle(O2,abs(A-O2)),red+0.5);
+draw(A--B--C--cycle); draw(A--D); draw(D--Ep,blue); draw(D--F,red); draw(B--Ep,gray+dashed); draw(C--F,gray+dashed);
+dot(D);dot(Ep);dot(F);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,E); label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the power of the point $C$ with respect to the circle $ABDE$:
+\[CE\cdot CA=CD\cdot CB\ \Longrightarrow\ CE=\dfrac{7\cdot15}{21}=5,\qquad AE=16.\]
+By the power of the point $B$ with respect to the circle $AFDC$:
+\[BF\cdot BA=BD\cdot BC\ \Longrightarrow\ BF=\dfrac{8\cdot15}{24}=5,\qquad AF=19.\]
+So $\dfrac{AE}{AF}=\dfrac{16}{19}$ and $m+n=\boxed{35}$.

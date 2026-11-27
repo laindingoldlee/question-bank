@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h56055_very_simple
+% Stable identity: aops-topic-56055-q01
+Let $O=G$ be the common point, and let $M_a$ be the midpoint of $BC$. The centroid lies on the median $AM_a$, strictly between $A$ and $M_a$, so $G\ne M_a$. The circumcentre lies on the perpendicular bisector of $BC$, which also passes through $M_a$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.6,3),B=(0,0),C=(4,0),M=(B+C)/2,G=(A+B+C)/3;
+pair X=(A+B)/2,Y=(A+C)/2; real d=dot(A-X,A-X);
+draw(A--B--C--cycle,linewidth(1)); draw(A--M,blue); draw(M--(M+(0,3.3)),red+dashed);
+dot(G^^M); label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$M_a$",M,S); label("$G$",G,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(In the figure the triangle is not equilateral, and the median and the perpendicular bisector through $M_a$ are different lines, so $G\ne O$.) If $O=G$, then the median $AM_a$ and the perpendicular bisector of $BC$ are both the line through the two distinct points $M_a$ and $G$, so they coincide. Hence $A$ lies on the perpendicular bisector of $BC$, and $AB=AC$. In the same way, using the midpoint of $CA$, we get $BC=BA$. So $AB=BC=CA$ and the triangle is equilateral.

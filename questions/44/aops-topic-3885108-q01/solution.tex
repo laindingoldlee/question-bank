@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3885108_2026_discus_mock_aime_1__divisibility_condition
+% Stable identity: aops-topic-3885108-q01
+Since $m+N=(n+N)+(m-n)$, the condition is $(n+N)\mid(m-n)$.
+\begin{itemize}
+\item If $m=n$, every $N$ works: infinitely many.
+\item If $m<n$, a divisor of $n-m$ is at most $n-m<n<n+N$: no $N$ works.
+\item If $m>n$, put $k=m-n$. The valid $N$ correspond to the divisors $d=n+N$ of $k$ with $d>n$.
+\end{itemize}
+So we need $k\ge1$ with exactly $20$ divisors greater than $n$, and we minimise $m+n=k+2n$. Since $1\le n$ and the divisor $1$ is never counted, $k$ needs at least $21$ divisors.
+
+\textbf{No $k<360$, and no $k$ with $361\le k\le367$, has $21$ or more divisors.} Let $k=\prod p_i^{e_i}$, so $\tau(k)=\prod(e_i+1)\ge21$.
+\begin{itemize}
+\item One prime: $k\ge2^{20}$.
+\item Two primes: $(e_1+1)(e_2+1)\ge21$ needs exponents at least $\{6,2\}$, $\{5,3\}$, $\{4,4\}$ or one exponent $\ge10$; the smallest such $k$ is $2^6\cdot3^2=576$.
+\item Three primes: a product of three factors $\ge2$ that is $\ge21$ is at least $24=2\cdot3\cdot4$ or $2\cdot2\cdot6$ or $3\cdot3\cdot3$, i.e. exponents $\{3,2,1\}$, $\{5,1,1\}$ or $\{2,2,2\}$, giving $k\ge2^3\cdot3^2\cdot5=360$, $2^5\cdot3\cdot5=480$, $900$; the only one below $368$ is $360$.
+\item Four primes: $\tau\ge21$ needs some exponent $\ge2$, so $k\ge2^2\cdot3\cdot5\cdot7=420$. Five or more primes: $k\ge2310$.
+\end{itemize}
+For $k=360$, the divisors are $1,2,3,4,5,6,\dots$ and we need exactly $24-20=4$ of them to be at most $n$: $4\le n<5$, so $n=4$, $m=364$, and $m+n=368$. Any other $k$ with at least $21$ divisors is $\ge368$, and then $m+n=k+2n>368$. The minimum is $\boxed{368}$ (e.g. $m=364$, $n=4$: the $20$ divisors of $360$ that exceed $4$ give $N=d-4$).

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3685582_interesting_area_problem
+% Stable identity: aops-topic-3685582-q01
+Take the diameter along the $x$-axis and write $R=(r\cos\theta,r\sin\theta)$ with $\theta$ uniform on $[0,2\pi)$. Then $P=(r\cos\theta,0)$, and triangle $ORP$ is right-angled at $P$ with legs $r|\cos\theta|$ and $r|\sin\theta|$, so
+\[[ORP]=\dfrac{1}{2}r^2|\sin\theta\cos\theta|=\dfrac{r^2}{4}\,|\sin2\theta| .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real r=2; pair O=(0,0); real t=55; pair R=r*dir(t), P=(R.x,0);
+draw(circle(O,r)); draw((-r,0)--(r,0));
+fill(O--P--R--cycle,lightgray); draw(O--P--R--cycle);
+draw(P+(-0.15,0)--P+(-0.15,0.15)--P+(0,0.15));
+dot(O);dot(R);dot(P);
+label("$O$",O,S);label("$R$",R,NE);label("$P$",P,S);label("$\theta$",O,(2.2,1.1));label("$r$",(O+R)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The expected value is the average of $|\sin2\theta|$ over a period times $\dfrac{r^2}{4}$. Since $|\sin2\theta|$ has period $\dfrac{\pi}{2}$,
+\[\dfrac{2}{\pi}\int_0^{\dfrac{\pi}{2}}\sin2\theta\,d\theta=\dfrac{2}{\pi}\left[-\dfrac{\cos2\theta}{2}\right]_0^{\dfrac{\pi}{2}}=\dfrac{2}{\pi} .\]
+Hence the expected area is
+\[\dfrac{r^2}{4}\cdot\dfrac{2}{\pi}=\boxed{\dfrac{r^2}{2\pi}}.\]
+
+\emph{Remarks.} (1) Some calculus (or an equivalent limiting argument) is needed for the mean value $\dfrac{2}{\pi}$ of $|\sin|$: it is the average distance from a fixed diameter of a random point on the unit circle, and $\pi$ enters only through it. (2) "Random" matters: if instead $P$ is chosen uniformly on the diameter, the expected area is $\dfrac{1}{r}\displaystyle\int_0^r\dfrac{1}{2}x\sqrt{r^2-x^2}\,dx=\dfrac{r^2}{6}$.

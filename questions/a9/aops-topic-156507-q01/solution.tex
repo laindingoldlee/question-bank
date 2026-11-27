@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h156507_hard_locus_qn
+% Stable identity: aops-topic-156507-q01
+Let the eccentricity be $e$, so $S=(ae,0)$ with $a^2e^2=a^2-b^2$ (the other focus is symmetric). Let $M=(X,Y)$ be the midpoint of $PS$, where $P=(x,y)$. Then
+\[X=\dfrac{x+ae}{2},\quad Y=\dfrac {y}{2},\qquad\text{so}\qquad x=2X-ae,\quad y=2Y .\]
+Substituting into the equation of the ellipse,
+\[\dfrac{(2X-ae)^2}{a^2}+\dfrac{4Y^2}{b^2}=1,\qquad\text{i.e.}\qquad \boxed{\dfrac{\left(X-\dfrac{ae}{2}\right)^2}{\left(\dfrac {a}{2}\right)^2}+\dfrac{Y^2}{\left(\dfrac {b}{2}\right)^2}=1}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=3, bb=2, c=sqrt(a^2-bb^2);
+draw(ellipse((0,0),a,bb),linewidth(0.8));
+draw(ellipse((c/2,0),a/2,bb/2),red+linewidth(0.8));
+draw((-3.5,0)--(3.6,0),gray,Arrow); draw((0,-2.4)--(0,2.6),gray,Arrow);
+pair Sf=(c,0); pair P=(a*Cos(110),bb*Sin(110)); pair M=(P+Sf)/2;
+draw(P--Sf,blue); dot(Sf); dot(P); dot(M); dot((c/2,0));
+label("$S$",Sf,SE); label("$P$",P,N); label("$M$",M,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The locus is the whole ellipse with centre $\left(\dfrac{ae}{2},0\right)$ (the midpoint of the centre and the focus) and semi-axes $\dfrac {a}{2}$ and $\dfrac {b}{2}$: it is the image of the original ellipse under the dilation with centre $S$ and ratio $\dfrac{1}{2}$.

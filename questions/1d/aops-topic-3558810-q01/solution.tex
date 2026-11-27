@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3558810_transformation_of_a_cross_product_when_multiplied_by_matrix_a
+% Stable identity: aops-topic-3558810-q01
+Note that $\vec v\times\vec w=\det[\vec v\ \vec w]$, the determinant of the matrix with columns $\vec v,\vec w$. The matrix with columns $\underline A\vec v$ and $\underline A\vec w$ is the product $\underline A\,[\vec v\ \vec w]$, so by multiplicativity of determinants
+\[(\underline A\vec v)\times(\underline A\vec w)=\det\big(\underline A[\vec v\ \vec w]\big)=\det\underline A\cdot\det[\vec v\ \vec w]=\det(\underline A)\,(\vec v\times\vec w).\]
+\textbf{Direct check.} With $\underline A=\begin{pmatrix}p&q\\r&s\end{pmatrix}$, $\underline A\vec v=(pv_1+qv_2,\,rv_1+sv_2)$ and similarly for $\vec w$, so
+\[(pv_1+qv_2)(rw_1+sw_2)-(rv_1+sv_2)(pw_1+qw_2)=(ps-qr)(v_1w_2-v_2w_1),\]
+because the $v_1w_1$ and $v_2w_2$ terms cancel ($pr-rp=0$, $qs-sq=0$) and the mixed terms give $ps\,v_1w_2+qr\,v_2w_1-rq\,v_1w_2-sp\,v_2w_1$.
+
+\textbf{Consequence.} If $\vec v,\vec w$ are not parallel then $\vec v\times\vec w\ne0$, and when $\det\underline A<0$ the product $\det(\underline A)(\vec v\times\vec w)$ has the opposite sign: a counterclockwise pair becomes a clockwise pair. So the "quick comparison" with $\vec i,\vec j$ (where $(\underline A\vec i)\times(\underline A\vec j)=\det\underline A$) extends to all vectors by the identity above. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair v=(2,0.6),w=(0.7,1.6),Av=(0.6,2),Aw=(1.6,0.7);
+pair o2=(3.6,0);
+draw((0,0)--v,blue,Arrow);draw((0,0)--w,red,Arrow);
+draw(arc((0,0),0.6,degrees(v),degrees(w)),Arrow);
+label("$\vec v$",v,E,blue);label("$\vec w$",w,N,red);
+draw(o2--o2+Av,blue,Arrow);draw(o2--o2+Aw,red,Arrow);
+draw(arc(o2,0.6,degrees(Av),degrees(Aw),CW),Arrow);
+label("$\underline{A}\vec v$",o2+Av,N,blue);label("$\underline{A}\vec w$",o2+Aw,E,red);
+label("$\det\underline{A}=-1$",o2+(1,-0.35));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The figure uses the reflection $\underline A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, with determinant $-1$: the turn from $\vec v$ to $\vec w$ is counterclockwise, while the turn from $\underline A\vec v$ to $\underline A\vec w$ is clockwise.)

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3777983_2025_stanford_math_tournament_team_round
+% Stable identity: aops-topic-3777983-q15
+Let $O_2,O_3$ be the centres, $I$ the incentre and $r$ the inradius, and let $\varphi=\angle ADB$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(14.0384,36.7520),B=(0,0),C=(15.5625,0),D=(5.0317,0),O2=(1.1090,5),O3=(13.9543,7);
+real a=abs(B-C),bb=abs(A-C),c=abs(A-B); pair I=(a*A+bb*B+c*C)/(a+bb+c);
+real D0=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y));
+pair Oc=((dot(A,A)*(B.y-C.y)+dot(B,B)*(C.y-A.y)+dot(C,C)*(A.y-B.y))/D0,(dot(A,A)*(C.x-B.x)+dot(B,B)*(A.x-C.x)+dot(C,C)*(B.x-A.x))/D0);
+draw(circle(Oc,abs(A-Oc)),gray); draw(A--B--C--cycle,linewidth(0.9)); draw(A--D);
+draw(circle(O2,5),blue); draw(circle(O3,7),blue); draw(O2--O3,red); dot(O2);dot(O3);dot(I);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,S);label("$O_2$",O2,W);label("$O_3$",O3,E);label("$I$",I,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{The angle at $D$.} $\omega_2$ touches the lines $DA$ and $DB$, so $O_2$ lies on the bisector of $\angle ADB$ and $DO_2=\dfrac{5}{\sin\dfrac{\varphi}{2}}$. Similarly $O_3$ lies on the bisector of $\angle ADC=180^\circ-\varphi$ and $DO_3=\dfrac{7}{\cos\dfrac{\varphi}{2}}$. The two bisectors are perpendicular, so with $s=\sin^2\dfrac{\varphi}{2}$,
+\[\dfrac{25}{s}+\dfrac{49}{1-s}=O_2O_3^2=169\iff169s^2-145s+25=0 .\]
+The discriminant is $145^2-4\cdot169\cdot25=4125>0$, so there are two roots $s_1,s_2\in(0,1)$ with $s_1+s_2=\dfrac{145}{169}$.
+
+\emph{The inradius.} By the Sawayama-Thebault theorem, $I$ lies on the segment $O_2O_3$ and divides it so that $\dfrac{O_2I}{O_2O_3}=\sin^2\dfrac{\varphi}{2}$. Both centres are above $BC$ at heights $5$ and $7$, so the height of $I$ is the weighted average
+\[r=5\cos^2\dfrac{\varphi}{2}+7\sin^2\dfrac{\varphi}{2}=5+2s .\]
+Both roots occur for acute triangles (for example the triangle in the figure, with $s\approx0.619$, and similar ones with $s\approx0.239$), so the possible inradii are $5+2s_1$ and $5+2s_2$, with sum
+\[10+2\cdot\dfrac{145}{169}=\boxed{\dfrac{1980}{169}}\approx11.72 .\]

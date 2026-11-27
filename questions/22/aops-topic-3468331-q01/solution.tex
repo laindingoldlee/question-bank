@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3468331_geometry
+% Stable identity: aops-topic-3468331-q01
+Scale so that the inradius is $1$, and let $x=BD=BF$ and $y=AE=AF$ be tangent lengths; then $CD=CE=1$, $BC=1+x$, $CA=1+y$, $AB=x+y$.
+
+\textbf{The right angle.} $(1+x)^2+(1+y)^2=(x+y)^2$ simplifies to $xy=1+x+y$, so $y>1$ and $x=\dfrac{y+1}{y-1}$, $BC=\dfrac{2y}{y-1}$.
+
+\textbf{Coordinates.} Put $C=(0,0)$, $B=(1+x,0)$, $A=(0,b)$ with $b=1+y$, $D=(1,0)$. Let $L=AD=\sqrt{b^2+1}=\sqrt{y^2+2y+2}$. By the power of the point $A$, $AP\cdot AD=AE^2$, so
+\[AP=\dfrac{y^2}{L},\qquad PD=L-\dfrac{y^2}{L}=\dfrac{b^2+1-y^2}{L}=\dfrac{2b}{L}.\]
+Hence $P=D+\dfrac{PD}{L}(A-D)=(1,0)+\dfrac{2b}{L^2}(-1,b)=\left(\dfrac{y^2}{L^2},\dfrac{2b^2}{L^2}\right)$, using $L^2-2b=(b-1)^2=y^2$.
+
+\textbf{The condition $\angle BPC=90^\circ$} means $\overrightarrow{PC}\cdot\overrightarrow{PB}=0$, i.e. $P_x(P_x-BC)+P_y^2=0$. Multiplying by $L^4$:
+\[y^2\left(y^2-\dfrac{2y}{y-1}L^2\right)+4b^4=0\iff(y-1)\left(y^4+4(y+1)^4\right)=2y^3\left(y^2+2y+2\right).\]
+Expanding, the difference of the two sides factors as
+\[(y-1)\left(y^4+4(y+1)^4\right)-2y^3\left(y^2+2y+2\right)=(y+1)\left(y^2+2y+2\right)\left(3y^2-2y-2\right),\]
+so (as $y>1$) the condition is equivalent to $3y^2=2y+2$.
+
+\textbf{The claim.} $AE+AP=PD$ reads $y+\dfrac{y^2}{L}=\dfrac{2y+2}{L}$, i.e. $yL=2y+2-y^2$. Using $2y+2=3y^2$ the right side is $2y^2$, so the claim is $L=2y$, i.e. $L^2=y^2+2y+2=4y^2$, i.e. $3y^2-2y-2=0$, which is exactly the condition. Hence $AE+AP=PD$. $\blacksquare$
+
+(Here $y=\dfrac{1+\sqrt7}{3}$, $AE=y$, $AP=\dfrac {y}{2}$, $PD=\dfrac{3y}{2}$; the triangle is quite flat, with $\dfrac{CA}{BC}\approx0.196$. Conversely, $AE+AP=PD$ forces $\angle BPC=90^\circ$.)
+\begin{asy}
+usepackage("amsmath");
+size(10cm);
+defaultpen(fontsize(10pt));
+real y=(1+sqrt(7))/3, x=(y+1)/(y-1);
+pair C=(0,0), B=(1+x,0), A=(0,1+y), I=(1,1), D=(1,0), Ep=(0,1);
+pair F=B+x*unit(A-B);
+real L=abs(A-D); pair P=A+(y*y/L)*unit(D-A);
+draw(A--B--C--cycle); draw(circle(I,1)); draw(A--D); draw(B--P--C,blue);
+draw(P+0.35*unit(B-P)--P+0.35*unit(B-P)+0.35*unit(C-P)--P+0.35*unit(C-P),blue);
+draw((0.3,0)--(0.3,0.3)--(0,0.3));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(P);
+label("$A$",A,NW); label("$B$",B,SE); label("$C$",C,SW); label("$D$",D,S); label("$E$",Ep,W); label("$F$",F,NE); label("$P$",P,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

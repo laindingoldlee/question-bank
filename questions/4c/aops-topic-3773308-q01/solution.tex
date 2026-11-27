@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3773308_pmo28_areas_i13_five_six_seven
+% Stable identity: aops-topic-3773308-q01
+Write $a=BC$, $b=CA$, $c=AB$, and let $M$ be the midpoint of $BC$. The right angle of $BCD$ is at $D$, $B$ or $C$.
+
+\emph{Right angle at $D$.} Then $D$ lies on the circle with diameter $BC$ (centre $M$, radius $\dfrac {a}{2}$). All angles of a $5$-$6$-$7$ triangle are acute ($7^2<5^2+6^2$), so $A$ is outside this circle and the closest point is on segment $AM$:
+\[AD_{\min}=AM-\dfrac {a}{2}=\dfrac{\sqrt{2b^2+2c^2-a^2}-a}{2}.\]
+For $a=7,6,5$ this is $\dfrac{\sqrt{73}-7}{2}\approx0.772$, $\dfrac{\sqrt{112}-6}{2}\approx2.29$, $\dfrac{\sqrt{145}-5}{2}\approx3.52$.
+
+\emph{Right angle at $B$.} Then $D\ne B$ lies on the line through $B$ perpendicular to $BC$, and the least distance from $A$ to it is the projection of $BA$ on $BC$, $\dfrac{|a^2+c^2-b^2|}{2a}$ (the foot is not $B$, since $\angle B\ne90^\circ$). The same holds at $C$ with $b,c$ swapped. Over all orders of the sides these values are
+\[\dfrac{19}{7},\ \dfrac{30}{7}\ (a=7),\qquad 1,\ 5\ (a=6),\qquad \dfrac{6}{5},\ \dfrac{19}{5}\ (a=5),\]
+all at least $1$.
+
+The minimum is therefore $\dfrac{\sqrt{73}-7}{2}$ (with $BC=7$, $D$ on segment $AM$ as in the figure), so $m+n+p=73+7+2=\boxed{82}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(7,0); real x=38/14; pair A=(x,sqrt(25-x^2)); pair M=(3.5,0);
+pair D=M+3.5*unit(A-M);
+draw(circle(M,3.5),gray+dashed); draw(A--B--C--cycle,linewidth(0.9));
+draw(B--D--C,blue); draw(A--D,red+linewidth(1)); draw(D--M,dashed);
+dot(M); dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$M$",M,S); label("$D$",D,SE);
+label("$5$",(A+B)/2,NW); label("$6$",(A+C)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

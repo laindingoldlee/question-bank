@@ -1,0 +1,119 @@
+% Source: https://artofproblemsolving.com/community/c3h3769226_cutting_an_equilateral_triangle_into_13_equilateral_triangles_in_seven_different
+% Stable identity: aops-topic-3769226-q01
+Cutting an equilateral triangle along its three midlines gives $4$ equilateral triangles, so cutting one piece of a dissection this way increases the number of pieces by $3$. Starting from the whole cake and making $4$ such cuts gives $1+4\cdot3=13$ pieces. Different choices of which piece to cut give different dissections. Label the pieces of the first cut as the top, left and right corners and the centre (the inverted triangle).
+\begin{enumerate}
+\item Cut the three corners again (the centre stays whole).
+\item Cut the top, the left corner and the centre (the right corner stays whole).
+\item Take the grid of $16$ triangles of side $\dfrac{1}{4}$ and merge the four small triangles of an upright triangle of side $\dfrac{1}{2}$ standing on the middle of the base: $16-4+1=13$.
+\item Cut the top corner, then its top corner, then its top corner again (a chain into one vertex).
+\item Cut the top corner, its top corner, and the left corner.
+\item Cut the centre, the centre of the centre, and the centre of that.
+\item Cut the top corner, its centre, and the right corner.
+\end{enumerate}
+
+\begin{asy}
+usepackage("amsmath");
+size(12cm);
+defaultpen(fontsize(10pt));
+filldraw((2.0000,3.4641)--(6.0000,3.4641)--(4.0000,0.0000)--cycle,paleblue,black+0.6);
+filldraw((2.0000,3.4641)--(4.0000,3.4641)--(3.0000,5.1962)--cycle,palegreen,black+0.6);
+filldraw((4.0000,3.4641)--(6.0000,3.4641)--(5.0000,5.1962)--cycle,palegreen,black+0.6);
+filldraw((3.0000,5.1962)--(5.0000,5.1962)--(4.0000,6.9282)--cycle,palegreen,black+0.6);
+filldraw((3.0000,5.1962)--(5.0000,5.1962)--(4.0000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((0.0000,0.0000)--(2.0000,0.0000)--(1.0000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((2.0000,0.0000)--(4.0000,0.0000)--(3.0000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((1.0000,1.7321)--(3.0000,1.7321)--(2.0000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((1.0000,1.7321)--(3.0000,1.7321)--(2.0000,0.0000)--cycle,palegreen,black+0.6);
+filldraw((4.0000,0.0000)--(6.0000,0.0000)--(5.0000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((6.0000,0.0000)--(8.0000,0.0000)--(7.0000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((5.0000,1.7321)--(7.0000,1.7321)--(6.0000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((5.0000,1.7321)--(7.0000,1.7321)--(6.0000,0.0000)--cycle,palegreen,black+0.6);
+label("1",(4.000,-0.200),S);
+filldraw((14.5000,0.0000)--(18.5000,0.0000)--(16.5000,3.4641)--cycle,paleblue,black+0.6);
+filldraw((12.5000,3.4641)--(14.5000,3.4641)--(13.5000,5.1962)--cycle,palegreen,black+0.6);
+filldraw((14.5000,3.4641)--(16.5000,3.4641)--(15.5000,5.1962)--cycle,palegreen,black+0.6);
+filldraw((13.5000,5.1962)--(15.5000,5.1962)--(14.5000,6.9282)--cycle,palegreen,black+0.6);
+filldraw((13.5000,5.1962)--(15.5000,5.1962)--(14.5000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((10.5000,0.0000)--(12.5000,0.0000)--(11.5000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((12.5000,0.0000)--(14.5000,0.0000)--(13.5000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((11.5000,1.7321)--(13.5000,1.7321)--(12.5000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((11.5000,1.7321)--(13.5000,1.7321)--(12.5000,0.0000)--cycle,palegreen,black+0.6);
+filldraw((12.5000,3.4641)--(14.5000,3.4641)--(13.5000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((14.5000,3.4641)--(16.5000,3.4641)--(15.5000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((13.5000,1.7321)--(15.5000,1.7321)--(14.5000,0.0000)--cycle,palegreen,black+0.6);
+filldraw((13.5000,1.7321)--(15.5000,1.7321)--(14.5000,3.4641)--cycle,palegreen,black+0.6);
+label("2",(14.500,-0.200),S);
+filldraw((21.0000,0.0000)--(23.0000,0.0000)--(22.0000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((22.0000,1.7321)--(24.0000,1.7321)--(23.0000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((22.0000,1.7321)--(24.0000,1.7321)--(23.0000,0.0000)--cycle,palegreen,black+0.6);
+filldraw((27.0000,0.0000)--(29.0000,0.0000)--(28.0000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((26.0000,1.7321)--(28.0000,1.7321)--(27.0000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((26.0000,1.7321)--(28.0000,1.7321)--(27.0000,0.0000)--cycle,palegreen,black+0.6);
+filldraw((23.0000,3.4641)--(25.0000,3.4641)--(24.0000,5.1962)--cycle,palegreen,black+0.6);
+filldraw((25.0000,3.4641)--(27.0000,3.4641)--(26.0000,5.1962)--cycle,palegreen,black+0.6);
+filldraw((24.0000,5.1962)--(26.0000,5.1962)--(25.0000,6.9282)--cycle,palegreen,black+0.6);
+filldraw((24.0000,5.1962)--(26.0000,5.1962)--(25.0000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((23.0000,3.4641)--(25.0000,3.4641)--(24.0000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((25.0000,3.4641)--(27.0000,3.4641)--(26.0000,1.7321)--cycle,palegreen,black+0.6);
+filldraw((23.0000,0.0000)--(27.0000,0.0000)--(25.0000,3.4641)--cycle,paleblue,black+0.6);
+label("3",(25.000,-0.200),S);
+filldraw((31.5000,0.0000)--(35.5000,0.0000)--(33.5000,3.4641)--cycle,paleblue,black+0.6);
+filldraw((35.5000,0.0000)--(39.5000,0.0000)--(37.5000,3.4641)--cycle,paleblue,black+0.6);
+filldraw((33.5000,3.4641)--(37.5000,3.4641)--(35.5000,0.0000)--cycle,paleblue,black+0.6);
+filldraw((33.5000,3.4641)--(35.5000,3.4641)--(34.5000,5.1962)--cycle,palegreen,black+0.6);
+filldraw((35.5000,3.4641)--(37.5000,3.4641)--(36.5000,5.1962)--cycle,palegreen,black+0.6);
+filldraw((34.5000,5.1962)--(36.5000,5.1962)--(35.5000,3.4641)--cycle,palegreen,black+0.6);
+filldraw((34.5000,5.1962)--(35.5000,5.1962)--(35.0000,6.0622)--cycle,paleyellow,black+0.6);
+filldraw((35.5000,5.1962)--(36.5000,5.1962)--(36.0000,6.0622)--cycle,paleyellow,black+0.6);
+filldraw((35.0000,6.0622)--(36.0000,6.0622)--(35.5000,5.1962)--cycle,paleyellow,black+0.6);
+filldraw((35.0000,6.0622)--(35.5000,6.0622)--(35.2500,6.4952)--cycle,paleyellow,black+0.6);
+filldraw((35.5000,6.0622)--(36.0000,6.0622)--(35.7500,6.4952)--cycle,paleyellow,black+0.6);
+filldraw((35.2500,6.4952)--(35.7500,6.4952)--(35.5000,6.9282)--cycle,paleyellow,black+0.6);
+filldraw((35.2500,6.4952)--(35.7500,6.4952)--(35.5000,6.0622)--cycle,paleyellow,black+0.6);
+label("4",(35.500,-0.200),S);
+filldraw((9.2500,-9.5000)--(13.2500,-9.5000)--(11.2500,-6.0359)--cycle,paleblue,black+0.6);
+filldraw((7.2500,-6.0359)--(11.2500,-6.0359)--(9.2500,-9.5000)--cycle,paleblue,black+0.6);
+filldraw((7.2500,-6.0359)--(9.2500,-6.0359)--(8.2500,-4.3038)--cycle,palegreen,black+0.6);
+filldraw((9.2500,-6.0359)--(11.2500,-6.0359)--(10.2500,-4.3038)--cycle,palegreen,black+0.6);
+filldraw((8.2500,-4.3038)--(10.2500,-4.3038)--(9.2500,-6.0359)--cycle,palegreen,black+0.6);
+filldraw((8.2500,-4.3038)--(9.2500,-4.3038)--(8.7500,-3.4378)--cycle,paleyellow,black+0.6);
+filldraw((9.2500,-4.3038)--(10.2500,-4.3038)--(9.7500,-3.4378)--cycle,paleyellow,black+0.6);
+filldraw((8.7500,-3.4378)--(9.7500,-3.4378)--(9.2500,-2.5718)--cycle,paleyellow,black+0.6);
+filldraw((8.7500,-3.4378)--(9.7500,-3.4378)--(9.2500,-4.3038)--cycle,paleyellow,black+0.6);
+filldraw((5.2500,-9.5000)--(7.2500,-9.5000)--(6.2500,-7.7679)--cycle,palegreen,black+0.6);
+filldraw((7.2500,-9.5000)--(9.2500,-9.5000)--(8.2500,-7.7679)--cycle,palegreen,black+0.6);
+filldraw((6.2500,-7.7679)--(8.2500,-7.7679)--(7.2500,-6.0359)--cycle,palegreen,black+0.6);
+filldraw((6.2500,-7.7679)--(8.2500,-7.7679)--(7.2500,-9.5000)--cycle,palegreen,black+0.6);
+label("5",(9.250,-9.700),S);
+filldraw((15.7500,-9.5000)--(19.7500,-9.5000)--(17.7500,-6.0359)--cycle,paleblue,black+0.6);
+filldraw((19.7500,-9.5000)--(23.7500,-9.5000)--(21.7500,-6.0359)--cycle,paleblue,black+0.6);
+filldraw((17.7500,-6.0359)--(21.7500,-6.0359)--(19.7500,-2.5718)--cycle,paleblue,black+0.6);
+filldraw((17.7500,-6.0359)--(19.7500,-6.0359)--(18.7500,-7.7679)--cycle,palegreen,black+0.6);
+filldraw((19.7500,-6.0359)--(21.7500,-6.0359)--(20.7500,-7.7679)--cycle,palegreen,black+0.6);
+filldraw((18.7500,-7.7679)--(20.7500,-7.7679)--(19.7500,-9.5000)--cycle,palegreen,black+0.6);
+filldraw((18.7500,-7.7679)--(19.7500,-7.7679)--(19.2500,-6.9019)--cycle,paleyellow,black+0.6);
+filldraw((19.7500,-7.7679)--(20.7500,-7.7679)--(20.2500,-6.9019)--cycle,paleyellow,black+0.6);
+filldraw((19.2500,-6.9019)--(20.2500,-6.9019)--(19.7500,-6.0359)--cycle,paleyellow,black+0.6);
+filldraw((19.2500,-6.9019)--(19.7500,-6.9019)--(19.5000,-7.3349)--cycle,paleyellow,black+0.6);
+filldraw((19.7500,-6.9019)--(20.2500,-6.9019)--(20.0000,-7.3349)--cycle,paleyellow,black+0.6);
+filldraw((19.5000,-7.3349)--(20.0000,-7.3349)--(19.7500,-7.7679)--cycle,paleyellow,black+0.6);
+filldraw((19.5000,-7.3349)--(20.0000,-7.3349)--(19.7500,-6.9019)--cycle,paleyellow,black+0.6);
+label("6",(19.750,-9.700),S);
+filldraw((26.2500,-9.5000)--(30.2500,-9.5000)--(28.2500,-6.0359)--cycle,paleblue,black+0.6);
+filldraw((28.2500,-6.0359)--(32.2500,-6.0359)--(30.2500,-9.5000)--cycle,paleblue,black+0.6);
+filldraw((28.2500,-6.0359)--(30.2500,-6.0359)--(29.2500,-4.3038)--cycle,palegreen,black+0.6);
+filldraw((30.2500,-6.0359)--(32.2500,-6.0359)--(31.2500,-4.3038)--cycle,palegreen,black+0.6);
+filldraw((29.2500,-4.3038)--(31.2500,-4.3038)--(30.2500,-2.5718)--cycle,palegreen,black+0.6);
+filldraw((29.2500,-4.3038)--(30.2500,-4.3038)--(29.7500,-5.1699)--cycle,paleyellow,black+0.6);
+filldraw((30.2500,-4.3038)--(31.2500,-4.3038)--(30.7500,-5.1699)--cycle,paleyellow,black+0.6);
+filldraw((29.7500,-5.1699)--(30.7500,-5.1699)--(30.2500,-6.0359)--cycle,paleyellow,black+0.6);
+filldraw((29.7500,-5.1699)--(30.7500,-5.1699)--(30.2500,-4.3038)--cycle,paleyellow,black+0.6);
+filldraw((30.2500,-9.5000)--(32.2500,-9.5000)--(31.2500,-7.7679)--cycle,palegreen,black+0.6);
+filldraw((32.2500,-9.5000)--(34.2500,-9.5000)--(33.2500,-7.7679)--cycle,palegreen,black+0.6);
+filldraw((31.2500,-7.7679)--(33.2500,-7.7679)--(32.2500,-6.0359)--cycle,palegreen,black+0.6);
+filldraw((31.2500,-7.7679)--(33.2500,-7.7679)--(32.2500,-9.5000)--cycle,palegreen,black+0.6);
+label("7",(30.250,-9.700),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+All seven dissections consist of $13$ equilateral triangles. They are pairwise different: dissections 1, 2, 3 all have one triangle of side $\dfrac{1}{2}$ and twelve of side $\dfrac{1}{4}$, but the big piece is in the centre, at a vertex, or on the middle of a side; dissections 4 and 6 have pieces of sides $\dfrac{1}{2},\dfrac{1}{4},\dfrac{1}{8},\dfrac{1}{16}$ in numbers $3,3,3,4$, but the smallest pieces are at a vertex in one and in the middle in the other; dissections 5 and 7 have $2$ pieces of side $\dfrac{1}{2}$, $7$ of side $\dfrac{1}{4}$ and $4$ of side $\dfrac{1}{8}$, with the four smallest ones forming a corner of the cake in 5 and lying away from all vertices in 7. So the Baron's claim is possible.

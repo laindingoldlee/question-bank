@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3882522_sfmo_2026_individual_round
+% Stable identity: aops-topic-3882522-q12
+The six angles add up to $\angle BAC=90^\circ$. The cevians split triangle $ABC$ into six triangles with apex $A$ and angle $15^\circ$ there; the one with sides $AX$, $AY$ has area $\dfrac{1}{2}AX\cdot AY\sin15^\circ$. Adding the six areas:
+\[\dfrac{1}{2}K\sin15^\circ=[ABC]=\dfrac{1}{2}\cdot12\cdot18=108 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), Bp=(0,12), C=(18,0);
+draw(A--Bp--C--cycle);
+string[] nm={"D","E","F","G","H"};
+for(int k=1;k<=5;++k){
+  real t=(90-15k)*pi/180; // ray from A at angle 90-15k
+  // intersect with BC: x/18+y/12=1
+  real r=1/(cos(t)/18+sin(t)/12);
+  pair Pk=r*(cos(t),sin(t)); draw(A--Pk,blue); dot(Pk); label("$"+nm[k-1]+"$",Pk,NE);
+}
+label("$A$",A,SW); label("$B$",Bp,N); label("$C$",C,E); label("$12$",(0,6),W); label("$18$",(9,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\sin15^\circ=\dfrac{\sqrt6-\sqrt2}{4}$,
+\[K=\dfrac{216}{\sin15^\circ}=\dfrac{864}{\sqrt6-\sqrt2}=\dfrac{864(\sqrt6+\sqrt2)}{4}=216\left(\sqrt6+\sqrt2\right).\]
+So $a+b+c=216+6+2=\boxed{224}$.

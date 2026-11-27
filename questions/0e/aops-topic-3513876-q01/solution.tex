@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3513876_pmo25_qualifying_i11_just_get_the_area
+% Stable identity: aops-topic-3513876-q01
+Let $BD=t$, so $DC=2t$ and $BC=3t$. Stewart's theorem for the cevian $AD$ gives
+\[AB^2\cdot DC+AC^2\cdot BD=BC\left(AD^2+BD\cdot DC\right):\qquad 16\cdot2t+25t=3t\left(9+2t^2\right).\]
+Dividing by $t$: $57=27+6t^2$, so $t^2=5$ and $BD=\sqrt5$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(3*sqrt(5),0);
+real ax=36/(2*3*sqrt(5)); pair A=(ax,sqrt(16-ax^2)); pair D=(sqrt(5),0);
+fill(A--B--D--cycle,lightgray);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D,linewidth(0.9));
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S);
+label("$4$",(A+B)/2,NW); label("$5$",(A+C)/2,NE); label("$3$",(A+D)/2,E);
+label("$\sqrt5$",(B+D)/2,S); label("$2\sqrt5$",(D+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Now $\triangle ABD$ has sides $AB=4$, $AD=3$, $BD=\sqrt5$. By the law of cosines, $\cos\angle BAD=\dfrac{16+9-5}{2\cdot4\cdot3}=\dfrac{5}{6}$, so $\sin\angle BAD=\dfrac{\sqrt{11}}{6}$ and
+\[[ABD]=\dfrac{1}{2}\cdot4\cdot3\cdot\dfrac{\sqrt{11}}{6}=\sqrt{11}.\]
+The answer is $\boxed{\text{(b) }\sqrt{11}}$.

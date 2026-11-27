@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3643054_2025_georgia_tech_hsmc_proof_test__high_school_math_competition
+% Stable identity: aops-topic-3643054-q05
+No. Let the sides at distances $1,2,3$ from the point $P$ have lengths $x,y,z$ respectively. Splitting the triangle into three triangles with apex $P$, the area is
+\[\dfrac{1\cdot x+2\cdot y+3\cdot z}{2}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(8,0),C=(2.5,5); pair P=(3.2,1.9);
+draw(A--B--C--cycle,linewidth(1)); dot(P); label("$P$",P,W);
+pair f1=P+dot(A-P,unit(B-A))*0+(P.x,0)-P; draw(P--(P.x,0),blue);
+pair u=unit(C-B); pair q=B+dot(P-B,u)*u; draw(P--q,blue);
+pair w=unit(C-A); pair q2=A+dot(P-A,w)*w; draw(P--q2,blue);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("$c$",(A+B)/2,S); label("$a$",(B+C)/2,NE); label("$b$",(A+C)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area is also $r\cdot\dfrac{x+y+z}{2}$. If $r=\dfrac{3}{2}$, then
+\[x+2y+3z=\dfrac{3}{2}(x+y+z)\iff x=y+3z.\]
+But then $x>y+z$, contradicting the triangle inequality. So the inradius cannot be $\dfrac{3}{2}$.

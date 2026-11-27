@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3619676_coloring_in_an_array
+% Stable identity: aops-topic-3619676-q01
+\textbf{Smallest $n$.} Any $2\times2$ block of dots consists of four mutually adjacent dots, so it needs four different colours. Hence $n=3$ is impossible. For $n=4$, the pattern with rows $ABAB$, $CDCD$, $ABAB$, $CDCD$ works. So the smallest $n$ is $4$.
+
+\textbf{Structure for $n=4$.} Every $2\times2$ block uses all four colours. Call a line (row or column) periodic if its colours repeat with period $2$, like $XYXY$.
+
+\emph{Lemma.} If some row is not periodic, every column is periodic.
+
+Suppose a row has three consecutive dots coloured $a,b,c$ with $a\ne c$, and let $d$ be the fourth colour. In a neighbouring row, the dot next to $b$ touches $a,b,c$, so it is $d$. The dot next to $a$ touches $a,b,d$, so it is $c$; the dot next to $c$ is $a$. So the neighbouring row reads $c,d,a$ in these columns, again with distinct ends. Repeating row by row, these three columns alternate vertically: $a,c,a,c$; $b,d,b,d$; $c,a,c,a$, so they are periodic. A column next to a periodic column is also periodic. In each $2\times2$ block the two cells of the new column are the two colours missing from the old column; the old column alternates the same two colours, so the missing pair is always the same and the new column alternates them too. This proves the lemma.
+
+\textbf{Counting.} Every valid colouring has all rows periodic or all columns periodic.
+\begin{itemize}
+\item All rows periodic: the first row is $XYXY$ ($4\cdot3=12$ choices). Each later row alternates the two colours not used in the row above, in either order ($2$ choices each). This gives $12\cdot2^3=96$.
+\item All columns periodic: also $96$ by symmetry.
+\item Both: the array is determined by its top-left $2\times2$ block, which is any arrangement of the four colours: $4!=24$.
+\end{itemize}
+Every array counted here is valid. By inclusion-exclusion the number of colourings is $96+96-24=\boxed{168}$, with $n=4$.

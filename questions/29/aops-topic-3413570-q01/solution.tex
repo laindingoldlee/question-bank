@@ -1,0 +1,40 @@
+% Source: https://artofproblemsolving.com/community/c4h3413570_isosceles_triangle_cut_into_2_isosceles__2016_germany_r2_10_3
+% Stable identity: aops-topic-3413570-q01
+\textbf{Answer:} $\alpha=36^\circ$ and $\alpha=\dfrac{180^\circ}{7}$.
+
+A line through no vertex cuts a triangle into a triangle and a quadrilateral, so the line passes through a vertex; it is not $A$, so by symmetry it passes through $B$ and meets $AC$ at an interior point $D$. Let $x=\angle ABD$, $0<x<\beta=\dfrac{180^\circ-\alpha}{2}$. The angles are
+\[\triangle ABD:\ \alpha,\ x,\ 180^\circ-\alpha-x;\qquad \triangle DBC:\ \beta-x,\ \beta,\ \alpha+x\]
+(the last because $\angle BDC$ is an exterior angle of $\triangle ABD$).
+
+$\triangle ABD$ isosceles: (a) $x=\alpha$, or (b) $x=180^\circ-2\alpha$, or (c) $x=180^\circ-\alpha-x$, i.e. $x=\beta$, impossible.
+$\triangle DBC$ isosceles: $\beta-x=\beta$ is impossible, so (d) $\beta-x=\alpha+x$, or (e) $\beta=\alpha+x$.
+
+(a)+(d): $\beta=3\alpha$, so $180^\circ-\alpha=6\alpha$, $\alpha=\dfrac{180^\circ}{7}$, and $x=\alpha<\beta$: valid.
+
+(a)+(e): $\beta=2\alpha$, so $\alpha=36^\circ$, $x=36^\circ<72^\circ$: valid.
+
+(b)+(d): $360^\circ-4\alpha=\beta-\alpha=\dfrac{180^\circ-3\alpha}{2}$ gives $\alpha=108^\circ$, but then $x=180^\circ-2\alpha<0$: impossible.
+
+(b)+(e): $180^\circ-2\alpha=\beta-\alpha$ gives $\beta=180^\circ-\alpha$, impossible.
+
+Both values work: for $\alpha=36^\circ$ the bisector of $\angle B$ gives triangles with angles $36^\circ,36^\circ,108^\circ$ and $36^\circ,72^\circ,72^\circ$; for $\alpha=\dfrac{180^\circ}{7}$ the line with $\angle ABD=\alpha$ gives $AD=BD$ and $\angle DBC=\angle BDC=\dfrac{360^\circ}{7}$, so $CB=CD$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(2,0);
+real b1=72; pair A=(1,tan(b1*pi/180));
+pair D=intersectionpoint(A--C, B--(B+5*dir(36)));
+draw(A--B--C--cycle); draw(B--D,blue);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,E);
+label("$36^\circ$",A,8*S,fontsize(8pt));
+label("$\alpha=36^\circ$",(1,-0.45));
+pair sh=(3.2,0);
+real be=540/7; pair B2=sh, C2=sh+(1.4,0), A2=sh+(0.7,0.7*tan(be*pi/180));
+pair D2=intersectionpoint(A2--C2, B2--(B2+8*dir(be-180/7)));
+draw(A2--B2--C2--cycle); draw(B2--D2,blue);
+label("$A$",A2,N);label("$B$",B2,SW);label("$C$",C2,SE);label("$D$",D2,E);
+label("$\alpha=\dfrac{180^\circ}{7}$",sh+(0.7,-0.45));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

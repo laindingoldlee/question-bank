@@ -1,0 +1,40 @@
+% Source: https://artofproblemsolving.com/community/c4h3747209_enumeration_prelims_2025_integer_answer_question_6
+% Stable identity: aops-topic-3747209-q01
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return x^2;}
+real r=0.6433374924; real k=r^2+1/4; real h=k+sqrt(3)*r;
+draw(graph(f,-1.75,1.75),black+1);
+draw(circle((0,k),r),blue); draw(circle((r,h),r),blue); draw(circle((-r,h),r),blue);
+draw((0,k)--(r,h)--(-r,h)--cycle,dashed);
+dot((0,k));dot((r,h));dot((-r,h));
+label("$r$",((0,k)+(r,h))/2,E);
+draw((-1.9,0)--(1.9,0),gray,Arrow); draw((0,-0.2)--(0,3.2),gray,Arrow);
+label("$y=x^2$",(1.7,2.9),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The lower circle.} Let its centre be $(0,k)$. Substituting $y=x^2$ into $x^2+(y-k)^2=r^2$ gives $u+(u-k)^2=r^2$ with $u=x^2$, i.e. $u^2+(1-2k)u+k^2-r^2=0$. Tangency means a double root, so $(1-2k)^2=4(k^2-r^2)$, i.e.
+\[k=r^2+\dfrac{1}{4} .\]
+The centres form an equilateral triangle of side $2r$, so the upper circles have centres $\left(\pm r,\,k+\sqrt3\,r\right)$.
+
+\textbf{The right upper circle.} Let it touch the parabola at $(t,t^2)$. Its centre lies on the inward normal: $(r,h)=(t,t^2)+\delta(-2t,1)$ with $\delta>0$ and $r=\delta\sqrt{1+4t^2}$. Put $D=1-2\delta$, so $t=\dfrac {r}{D}$ and $\delta=\dfrac{1-D}{2}$. The radius condition becomes $4r^2D^2=(1-D)^2(D^2+4r^2)$, i.e.
+\[4r^2(2D-1)=D^2(1-D)^2,\tag{1}\]
+and the height condition $h=t^2+\delta=k+\sqrt3 r$ becomes
+\[\dfrac{r^2}{D^2}-r^2=\sqrt3\,r+\dfrac{2D-1}{4}.\tag{2}\]
+Let $q=\sqrt{2D-1}$, so $D=\dfrac{1+q^2}{2}$, $1-D=\dfrac{1-q^2}{2}$ and $0<q<1$. Then (1) says $2rq=D(1-D)$, i.e. $8rq=1-q^4$. Substituting $r^2=\dfrac{D^2(1-D)^2}{4q^2}$ into (2) and multiplying by $64q^2$ gives
+\[(1-q^2)^3(3+q^2)=8\sqrt3\,q(1-q^4)+16q^4,\]
+which factors as
+\[(q-\sqrt3)^2(q^2+1)\left(q^4+2\sqrt3q^3+8q^2+2\sqrt3q-1\right)=0 .\]
+As $0<q<1$, we get $q^4=1-2\sqrt3q^3-8q^2-2\sqrt3q$ (so $q\approx0.1940$). Then $8rq=1-q^4=2\sqrt3q^3+8q^2+2\sqrt3q$ gives
+\[4r=\sqrt3q^2+4q+\sqrt3 .\tag{3}\]
+Dividing the quartic in $q$ by the quadratic (3) leaves the linear relation $(3r+5\sqrt3)\,q=6r^2+5\sqrt3\,r-6$; substituting this $q$ back into (3) and clearing denominators gives
+\[4r^4+8\sqrt3r^3+8r^2-6\sqrt3r-1=0,\qquad r\approx0.6433 .\]
+(Indeed $r>\dfrac{1}{2}$, so the lower circle touches the parabola at two points, consistent with $k=r^2+\dfrac{1}{4}$.)
+
+\textbf{The value.} Polynomial division gives
+\[12r^6+32\sqrt3r^5+76r^4+6\sqrt3r^3-31r^2-8\sqrt3r+8=(3r^2+2\sqrt3r+1)\left(4r^4+8\sqrt3r^3+8r^2-6\sqrt3r-1\right)+9,\]
+so the value is $\boxed{9}$.

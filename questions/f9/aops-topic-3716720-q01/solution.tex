@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3716720_famous_geo_lemma_of__int_tangent_circles__2008_german_lwm_22
+% Stable identity: aops-topic-3716720-q01
+Let $r<R$ be the radii. The homothety with centre $B$ and ratio $\dfrac {R}{r}$ maps $k_1$ onto $k_2$ (the circles are tangent at $B$). Let it map $D$ to $T$, a point of $k_2$ on ray $BD$ beyond $D$. A homothety maps a tangent line to a parallel tangent line, so the tangent to $k_2$ at $T$ is parallel to the tangent $EF$ to $k_1$ at $D$.
+
+The radius $O_2T$ of $k_2$ is perpendicular to the tangent at $T$, hence perpendicular to $EF$; so line $O_2T$ is the perpendicular bisector of the chord $EF$ and $TE=TF$. Since $D$ lies between $B$ and $T$ and $D$ is on $EF$, the points $B$ and $T$ are on opposite sides of $EF$. Equal chords $TE$ and $TF$ subtend equal inscribed angles at $B$:
+\[\angle EBT=\angle TBF .\]
+As $B,D,T$ are collinear, $BD$ bisects $\angle FBE$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O2=(0,0); real R=3, r=1.4; pair B=(0,-3), O1=(0,-3+r);
+pair D=O1+r*dir(40);
+pair t=rotate(90)*(D-O1);
+pair[] I=intersectionpoints(D-5*t--D+5*t,circle(O2,R));
+pair Ep=I[0], F=I[1];
+pair T=B+(R/r)*(D-B);
+draw(circle(O2,R)); draw(circle(O1,r));
+draw(Ep--F,linewidth(0.9)); draw(B--Ep,blue); draw(B--F,blue); draw(B--T,red);
+draw(T-0.8*t--T+0.8*t,dashed+gray);
+dot(B);dot(D);dot(Ep);dot(F);dot(T);dot(O2);
+label("$B$",B,S); label("$D$",D,NE); label("$E$",Ep,dir(Ep)); label("$F$",F,dir(F)); label("$T$",T,dir(T)); label("$O_2$",O2,W);
+label("$k_1$",O1+r*dir(200),W); label("$k_2$",R*dir(200),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

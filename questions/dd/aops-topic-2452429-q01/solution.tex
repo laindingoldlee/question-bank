@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2452429_ok_ab_wanted_in_isosceles_trapezoid_2021_kyiv_city_mo_round2_1041
+% Stable identity: aops-topic-2452429-q01
+Let $AB=2p$, $CD=2q$, $p\ne q$. The legs $AD$ and $BC$ meet at a point $X$, and by symmetry $XA=XB=:L$ and $XD=XC=:l$ with $\dfrac {l}{L}=\dfrac {q}{p}$.
+
+Let $K_0$ be the point of segment $AD$ with $OK_0\parallel AB$. Since triangles $OCD$ and $OAB$ are similar with ratio $\dfrac {q}{p}$, $\dfrac{DO}{DB}=\dfrac{q}{p+q}$, so $\dfrac{DK_0}{DA}=\dfrac{q}{p+q}$ and $\dfrac{AK_0}{AD}=\dfrac{p}{p+q}$.
+
+Assume $p>q$ (so $X$ is beyond $D$; the other case is the same with the roles of the bases exchanged). Along the line, $AD=L-l$, so
+\[XK_0=L-\dfrac{p}{p+q}(L-l)=L-\dfrac{p}{p+q}\cdot L\cdot\dfrac{p-q}{p}=\dfrac{2qL}{p+q},\qquad XM=\dfrac{L+l}{2}=\dfrac{L(p+q)}{2p}.\]
+Hence
+\[XM\cdot XK_0=\dfrac{qL^2}{p}=L\cdot l=XB\cdot XC .\]
+By the converse of the power of a point (with $M,K_0$ on one ray from $X$ and $B,C$ on another), $B,C,M,K_0$ are concyclic. Since $K_0\ne M$ (as $\dfrac{p}{p+q}\ne\dfrac{1}{2}$), $K_0$ is the second intersection $K$ of the circle with $AD$. Thus $OK\parallel AB$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(-3,0), B=(3,0), C=(1.5,2), D=(-1.5,2);
+pair O=extension(A,C,B,D), M=(A+D)/2;
+pair K=A+(3/4.5)*(D-A);
+pair X=extension(A,D,B,C);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--C); draw(B--D);
+draw(D--X--C,dotted);
+draw(O--K,blue);
+dot(O);dot(M);dot(K);dot(X);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$O$",O,S); label("$M$",M,W); label("$K$",K,W); label("$X$",X,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

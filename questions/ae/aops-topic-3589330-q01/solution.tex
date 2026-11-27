@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3589330_geometry
+% Stable identity: aops-topic-3589330-q01
+Let the incircle touch $AB$ at $F$ and $AC$ at $E$, so $AF=AE$. Write $\sigma_\ell$ for the reflection in a line $\ell$.
+
+\textbf{Step 1: a common point $X$.} The composition $\sigma_{AQ}\circ\sigma_{AP}$ is the rotation about $A$ through $2\angle PAQ=\angle BAC$ (in the sense from $AB$ towards $AC$, since ray $AP$ lies inside angle $BAI$ and ray $AQ$ inside angle $IAC$). This rotation maps $F$ on ray $AB$ to the point of ray $AC$ at distance $AF=AE$ from $A$, namely $E$. Hence $\sigma_{AP}(F)=\sigma_{AQ}(E)$; call this point $X$.
+
+\textbf{Step 2: equal lengths.} The line $BI$ bisects angle $B$, and $BD=BF$, so $D$ and $F$ are symmetric in $BI$; as $P$ lies on $BI$, $PD=PF$. Since $X=\sigma_{AP}(F)$, also $PX=PF$. So $PX=PD$, and in the same way (using $CI$ and $AQ$) $QX=QE=QD$.
+
+\textbf{Step 3: angles.} Use directed angles between lines, taken modulo $180^\circ$. A reflection reverses directed angles. Reflecting in $AP$ (which fixes $A$ and $P$) and then in $BI$ (which fixes $B$ and $P$ and maps $F$ to $D$),
+\[\measuredangle AXP=-\measuredangle AFP=-\measuredangle BFP=\measuredangle BDP,\]
+because the lines $FA$ and $FB$ coincide. Similarly $\measuredangle AXQ=\measuredangle CDQ$. Since the lines $DB$ and $DC$ coincide,
+\[\measuredangle PXQ=\measuredangle AXQ-\measuredangle AXP=\measuredangle CDQ-\measuredangle BDP=\measuredangle PDQ .\]
+
+\textbf{Step 4: conclusion.} By Step 2, $X$ and $D$ both lie on the circle with centre $P$ through $D$ and on the circle with centre $Q$ through $D$. Two distinct circles meet in at most two points, symmetric in the line of centres $PQ$. Moreover $X\ne D$: $AX=AF$, but the only points of the incircle at distance $AF$ from $A$ are $F$ and $E$ (the circle with centre $A$ and radius $AF$ is orthogonal to the incircle), and $D\ne E,F$. So $X$ is the reflection of $D$ in $PQ$, and then $\measuredangle PXQ=-\measuredangle PDQ$. Combined with Step 3, $2\measuredangle PDQ=0$, so $\measuredangle PDQ$ is $0^\circ$ or $90^\circ$. It is not $0^\circ$: then $D$ would lie on line $PQ$ and would be its own reflection, i.e. $X=D$. Therefore $PD\perp QD$, that is, $\angle PDQ=90^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(2,5),B=(0,0),C=(7,0),I=(2.6570,1.7989),D=(2.6570,0),P=(1.4614,0.9894),Q=(3.7656,1.3397),F=(0.9868,2.4670),Ep=(3.9291,3.0709),X=(2.3090,2.2894);
+draw(A--B--C--cycle); draw(B--I--C,gray);
+draw(A--P,blue); draw(A--Q,blue);
+draw(P--D--Q,red); draw(P--F,dashed+gray); draw(Q--Ep,dashed+gray); draw(P--X--Q,dashed+heavygreen);
+pair u=unit(P-D), v=unit(Q-D); draw(D+0.25*u--D+0.25*u+0.25*v--D+0.25*v,red);
+dot(I);dot(D);dot(P);dot(Q);dot(F);dot(Ep);dot(X,heavygreen);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$I$",I,NE);label("$D$",D,S);
+label("$P$",P,W);label("$Q$",Q,E);label("$F$",F,W);label("$E$",Ep,NE);label("$X$",X,N,heavygreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The figure shows the configuration: $PD=PF=PX$ and $QD=QE=QX$, and $X$ is the mirror image of $D$ in $PQ$.)

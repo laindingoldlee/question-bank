@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3490274_2024_mock_aime_1__p12_cheaters_trap__stealing_fair_coins
+% Stable identity: aops-topic-3490274-q01
+Let $c_i$ be the number of coins person $i$ holds when he flips. Person $i$ has lost $h_{i-1}$ coins to person $i-1$ and has not yet gained any, so $c_1=1$ and $c_{i+1}=(i+1)-h_i$. (The theft is always possible: $h_i\le c_i\le i$, while person $i+1$ still holds all $i+1$ of his coins.) Given $c_i$, $h_i$ is binomial with mean $\dfrac{c_i}{2}$, so with $e_i=E[c_i]$:
+\[e_1=1,\qquad e_{i+1}=i+1-\dfrac{e_i}{2} .\]
+A particular solution is $\dfrac{2i}{3}+\dfrac{2}{9}$, so $e_i=\dfrac{2i}{3}+\dfrac{2}{9}+C\left(-\dfrac{1}{2}\right)^{i-1}$ with $e_1=1$ giving $C=\dfrac{1}{9}$:
+\[e_{100}=\dfrac{602}{9}+\dfrac{1}{9}\left(-\dfrac{1}{2}\right)^{99}=\dfrac{602}{9}-\dfrac{1}{9\cdot2^{99}} .\]
+The expected number of heads of the last person is
+\[\dfrac{e_{100}}{2}=\dfrac{301}{9}-\dfrac{1}{9\cdot2^{100}}=\dfrac{301\cdot2^{100}-1}{9\cdot2^{100}} .\]
+Since $2^{100}\equiv2^4\equiv7\pmod9$ (as $2^6\equiv1$) and $301\equiv4$, the numerator is $\equiv28-1\equiv0\pmod9$; it is odd, so
+\[n=2^{100},\qquad m=\dfrac{301\cdot2^{100}-1}{9}.\]
+Modulo $1000$: $2^{100}\equiv376$, so $9m=301\cdot2^{100}-1\equiv301\cdot376-1=113175\equiv175\pmod{1000}$. Since $9\cdot889=8001\equiv1$, $m\equiv175\cdot889=155575\equiv\boxed{575}\pmod{1000}$.

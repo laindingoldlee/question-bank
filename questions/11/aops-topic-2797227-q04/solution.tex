@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2797227_2008_maryland_university_hs_mathematics_competition_part_ii
+% Stable identity: aops-topic-2797227-q04
+Use position vectors and define, for $0\le s,t\le1$,
+\[F(s,t)=(1-s)(1-t)A+s(1-t)B+stC+(1-s)tD .\]
+
+\textbf{1.} For fixed $s=\dfrac {i}{8}$, $F(s,t)=(1-t)P_i+tQ_i$ (since $P_i=(1-s)A+sB$ and $Q_i=(1-s)D+sC$). So $F\left(\dfrac {i}{8},t\right)$ runs along $P_iQ_i$ at constant speed. For fixed $t=\dfrac {j}{8}$, $F(s,t)$ runs along the line joining the $j$-th division points of $AD$ and $BC$. So the intersection of the $i$-th line of one family with the $j$-th line of the other is $F\left(\dfrac {i}{8},\dfrac {j}{8}\right)$. Along $P_iQ_i$ these points are at $t=0,\dfrac{1}{8},\ldots,1$, equally spaced. So $P_iQ_i$ is divided into $8$ equal parts.
+
+\textbf{2.} Write $F(s,t)=A+s\mathbf u+t\mathbf v+st\mathbf w$ with $\mathbf u=B-A$, $\mathbf v=D-A$, $\mathbf w=A-B+C-D$. Each cell is the image of a small square $\left[\dfrac {i}{8},\dfrac{i+1}{8}\right]\times\left[\dfrac {j}{8},\dfrac{j+1}{8}\right]$, and its sides are straight (the restrictions of $F$ to lines $s=$ const or $t=$ const are linear). The area of the cell is the integral of the Jacobian
+\[J(s,t)=(\mathbf u+t\mathbf w)\times(\mathbf v+s\mathbf w)=\mathbf u\times\mathbf v+s\,\mathbf u\times\mathbf w+t\,\mathbf w\times\mathbf v,\]
+where $\times$ is the scalar cross product; the $st$ term vanishes since $\mathbf w\times\mathbf w=0$. $J$ is linear in $s,t$ and positive at the four corners (the convex quadrilateral has positive orientation at each vertex), hence positive throughout. Since $J$ is linear, the area of cell $(i,j)$ is $\dfrac{1}{64}J\left(\dfrac{2i+1}{16},\dfrac{2j+1}{16}\right)=\dfrac{1}{64}\left(\alpha+\beta i+\gamma j\right)$ for constants $\alpha,\beta,\gamma$.
+
+The black cells are those with $i+j$ even, say. Each row and each column of the board contains $4$ black and $4$ white cells. So the black and white totals of $\alpha$ agree, and so do those of $\beta i$ (each $i$ occurs $4$ times in each colour). The same holds for $\gamma j$. Hence the black and white areas are equal.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(8,0.6), C=(6.6,6), D=(0.8,4.6);
+pair F(real s, real t){ return (1-s)*(1-t)*A+s*(1-t)*B+s*t*C+(1-s)*t*D; }
+for(int i=0;i<8;++i) for(int j=0;j<8;++j){
+  real s0=i/8, s1=(i+1)/8, t0=j/8, t1=(j+1)/8;
+  if((i+j)%2==0) fill(F(s0,t0)--F(s1,t0)--F(s1,t1)--F(s0,t1)--cycle,gray(0.6));
+}
+for(int i=0;i<=8;++i){ draw(F(i/8,0)--F(i/8,1)); draw(F(0,i/8)--F(1,i/8)); }
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

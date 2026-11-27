@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3583944_approximating_nonlinear_recurrence
+% Stable identity: aops-topic-3583944-q02
+\emph{Lemma.} Let $x_n=\alpha_nx_{n-1}+\beta_n$ where $\alpha_n\to\alpha$ with $|\alpha|<1$ and $\beta_n\to\beta$. Then $x_n\to L=\dfrac{\beta}{1-\alpha}$.
+
+\emph{Proof.} Put $y_n=x_n-L$. Then $y_n=\alpha_ny_{n-1}+\gamma_n$ with $\gamma_n=\beta_n+\alpha_nL-L\to\beta+\alpha L-L=0$. Fix $q$ with $|\alpha|<q<1$; for $n\ge n_0$ we have $|\alpha_n|\le q$, so $|y_n|\le q|y_{n-1}|+|\gamma_n|$. This shows $(y_n)$ is bounded, and taking $\limsup$ gives $\ell\le q\ell+0$ for $\ell=\limsup|y_n|$, so $\ell=0$. $\square$
+
+\emph{First limit.} Let $D_n=E_n-2$. Then
+\[D_n=1+\dfrac{n}{2n-1}(D_{n-1}+2)-2=\dfrac{n}{2n-1}D_{n-1}+\dfrac{1}{2n-1},\]
+since $\dfrac{2n}{2n-1}-1=\dfrac{1}{2n-1}$. Here $\alpha_n=\dfrac{n}{2n-1}\to\dfrac{1}{2}$ and $\beta_n=\dfrac{1}{2n-1}\to0$, so $D_n\to0$, i.e. $E_n\to2$.
+
+\emph{Second limit.} Let $F_n=nD_n$. Multiplying the recurrence by $n$ and writing $D_{n-1}=\dfrac{F_{n-1}}{n-1}$,
+\[F_n=\dfrac{n^2}{(2n-1)(n-1)}F_{n-1}+\dfrac{n}{2n-1}\qquad(n\ge3).\]
+Now $\alpha_n=\dfrac{n^2}{(2n-1)(n-1)}\to\dfrac{1}{2}$ and $\beta_n=\dfrac{n}{2n-1}\to\dfrac{1}{2}$, so by the lemma $F_n\to\dfrac{\dfrac{1}{2}}{1-\dfrac{1}{2}}=1$. Hence $n(E_n-2)\to1$, i.e. $E_n=2+\dfrac{1}{n}+o\!\left(\dfrac{1}{n}\right)$, which explains the observation $E_n-2\approx\dfrac{1}{n}$.

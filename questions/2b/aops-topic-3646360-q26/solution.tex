@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3646360_2025_gim_guts_round_9_9_girls_in_math_at_yale
+% Stable identity: aops-topic-3646360-q26
+Write $A,B,C$ also for the angles; $AB>AC$ means $C>B$, and $D$ lies on ray $BC$ beyond $C$. By the tangent-chord angle, $\angle DAC=B$, so in triangle $ACD$: $\angle ACD=180^\circ-C$ and $\angle ADC=C-B$.
+
+\textbf{Shape of $OXY$.} $O$ and $X$ lie on the perpendicular bisector of $AB$, $O$ and $Y$ on that of $AC$, and $X$ and $Y$ on that of $AD$. So the sides of $OXY$ are perpendicular to $AB$, $AC$, $AD$, and its angles equal the angles between these lines: $\angle(AB,AC)=A$, $\angle(AC,AD)=B$, $\angle(AB,AD)=180^\circ-(A+B)=C$. Hence $OXY\sim ABC$, with $XY$ (perpendicular to $AD$) corresponding to $BC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real Bd=25,Cd=115; real Ad=180-Bd-Cd;
+pair O=(0,0),A=dir(90),B=dir(90+2*Cd),C=dir(90-2*Bd);
+pair D=extension(A,A+(1,0),B,C);
+pair cc(pair a,pair b,pair c){ pair m1=(a+b)/2,m2=(a+c)/2; return extension(m1,m1+rotate(90)*(b-a),m2,m2+rotate(90)*(c-a)); }
+pair X=cc(A,B,D),Y=cc(A,C,D);
+fill(O--X--Y--cycle,rgb(0.85,0.9,1)); draw(circle(O,1),gray); draw(A--B--C--cycle,linewidth(1)); draw(C--D,dashed); draw(A--D,dashed);
+draw(O--X--Y--cycle,blue);
+dot(O); dot(X); dot(Y); dot(D);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,SE); label("$D$",D,E); label("$O$",O,SW); label("$X$",X,S); label("$Y$",Y,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Ratio.} Let $K$ be the midpoint of $AD$. The circumcentre $X$ of $ABD$ is at signed distance $\dfrac{AD}{2}\cot\angle ABD=\dfrac{AD}{2}\cot B$ from $K$ towards $B$'s side of $AD$, and $Y$ at signed distance $\dfrac{AD}{2}\cot\angle ACD=-\dfrac{AD}{2}\cot C$ on the same side. Hence
+\[XY=\dfrac{AD}{2}(\cot B+\cot C)=\dfrac{AD}{2}\cdot\dfrac{\sin A}{\sin B\sin C}.\]
+By the law of sines in $ACD$, $AD=\dfrac{AC\sin C}{\sin(C-B)}$, and $AC=2R\sin B$. So
+\[XY=\dfrac{2R\sin A}{2\sin(C-B)}=\dfrac{BC}{2\sin(C-B)} .\]
+Therefore $\dfrac{[OXY]}{[ABC]}=\dfrac{1}{4\sin^2(C-B)}$, i.e. $[ABC]=4\sin^2(C-B)\cdot[OXY]=4\sin^2(C-B)\le4$.
+
+Equality holds when $C-B=90^\circ$, e.g. $B=A=30^\circ$, $C=120^\circ$, which satisfies $AB>AC$. The maximum area is $\boxed{4}$.

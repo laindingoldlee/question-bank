@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3848894_fun_problem
+% Stable identity: aops-topic-3848894-q01
+$BE$ is the median from $B$. By the median-length formula (Apollonius),
+\[BE^2=\dfrac{2AB^2+2BC^2-AC^2}{4}\implies 196=\dfrac{2\cdot196+2BC^2-196}{4}\implies 2BC^2=588 .\]
+So $BC^2=294$ and $BC=\boxed{7\sqrt6}$.
+
+(Alternatively, triangle $ABE$ is isosceles with $AB=BE=14$ and $AE=7$, so $\cos A=\dfrac{7}{2\cdot14}=\dfrac{1}{4}$, and the law of cosines in $ABC$ gives $BC^2=196+196-2\cdot196\cdot\dfrac{1}{4}=294$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real c=1/4, s=sqrt(15)/4;
+pair A=(0,0), B=(14,0), C=14*(c,s), Ep=(A+C)/2;
+draw(A--B--C--cycle); draw(B--Ep,blue);
+dot(Ep);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$E$",Ep,W);
+label("$14$",(A+B)/2,S); label("$14$",(B+C)/2,NE); label("$14$",(B+Ep)/2,NE,blue);
+label("$7$",(A+Ep)/2,W); label("$7$",(Ep+C)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

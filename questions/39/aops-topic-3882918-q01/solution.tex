@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3882918_sum_of_square_of_chords_from_one_point
+% Stable identity: aops-topic-3882918-q01
+Let the centre be $O$ and the points $P_k$ with $\angle P_0OP_k=\dfrac{2\pi k}{22}$. By the law of cosines,
+\[P_0P_k^2=R^2+R^2-2R^2\cos\dfrac{2\pi k}{22}=18-18\cos\dfrac{2\pi k}{22}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real R=3; pair O=(0,0);
+draw(circle(O,R));
+pair P0=R*dir(0);
+for(int k=1;k<22;++k){ pair Q=R*dir(360k/22); draw(P0--Q,blue+0.4); dot(Q,linewidth(2.5)); }
+dot(P0); label("$P_0$",P0,E); dot(O); label("$O$",O,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The cosines of the $22$ equally spaced angles sum to $0$ (the real part of the sum of the $22$nd roots of unity), so $\sum_{k=1}^{21}\cos\dfrac{2\pi k}{22}=-1$. Hence
+\[\sum_{k=1}^{21}P_0P_k^2=21\cdot18-18\cdot(-1)=\boxed{396}.\]

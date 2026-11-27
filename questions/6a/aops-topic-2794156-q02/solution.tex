@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h2794156_2012_math_hour_olympiad__university_of_washington__grades_810
+% Stable identity: aops-topic-2794156-q02
+Order the $64$ cells along the closed path shown below: the whole top row from left to right, then columns $8,7,\dots,2$ snaking down and up through rows $2$ to $8$, then column $1$ upwards back to the start. Consecutive cells (including the last and the first) share a side.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair c(int col,int row){return (col-0.5,8.5-row);}
+for(int i=0;i<=8;++i){draw((i,0)--(i,8),gray); draw((0,i)--(8,i),gray);}
+path g=c(1,1);
+for(int k=2;k<=8;++k) g=g--c(k,1);
+for(int col=8;col>=2;--col){ if((8-col)%2==0) for(int r=2;r<=8;++r) g=g--c(col,r); else for(int r=8;r>=2;--r) g=g--c(col,r);}
+for(int r=8;r>=2;--r) g=g--c(1,r);
+draw(g--cycle,red+linewidth(1));
+dot(c(1,1),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Call $c_1,\dots,c_{64}$ the numbers in this cyclic order (indices mod $64$), and for $i=1,\dots,64$ let $f(i)$ be the sum of the $32$ consecutive cells $c_i,\dots,c_{i+31}$. Then:
+\begin{itemize}
+\item $f(i)$ is even (a sum of $32$ odd numbers), and $f(i+32)=-f(i)$ because the two arcs together form the whole board, whose sum is $0$;
+\item $f(i+1)-f(i)=c_{i+32}-c_i\in\{-2,0,2\}$.
+\end{itemize}
+Since $f(1)$ and $f(33)=-f(1)$ have opposite signs (or are $0$), and $f$ moves in steps of $0$ or $\pm2$ through even values, some $f(i)$ with $1\le i\le33$ equals $0$. Cut the board into the arc $P=\{c_i,\dots,c_{i+31}\}$ and the complementary arc $Q$; both have sum $0$.
+
+Both pieces are connected, since consecutive cells of the path share a side. Each contains a cell on the border of the board: the non-border cells (rows and columns $2$ to $7$) occur along the path in runs of at most $12$ cells, so any $32$ consecutive cells include a border cell. Finally $P$ has no hole: a hole would be a region enclosed by $P$, consisting of cells of $Q$; as $Q$ is connected, all of $Q$ would be enclosed, but $Q$ has a cell on the border of the board, which touches the outside and cannot be enclosed. The same argument applies to $Q$. So this is a magical cut.

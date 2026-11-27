@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3394974_ioqm_p22_2024
+% Stable identity: aops-topic-3394974-q01
+Write $AB=c$, $AC=b$, $BC=a$. The condition says $AB+BD$ is half the perimeter $s$, so $BD=s-c$ and $DC=s-b$. Then $BD=2DC$ gives
+\[a+b-c=2(a+c-b)\iff a=3(b-c).\]
+With $a^2=b^2+c^2$ and $r=\dfrac {b}{c}$: $r^2+1=9(r-1)^2$, i.e.\ $4r^2-9r+4=0$, so $r=\dfrac{9\pm\sqrt{17}}{8}$. As $a>0$ requires $b>c$, $r=\dfrac{9+\sqrt{17}}{8}$. Hence $m+n+p=9+8+17=\boxed{34}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+real r=(9+sqrt(17))/8;
+pair A=(0,0), B=(1,0), C=(0,r), D=B+2/3*(C-B);
+draw(A--B--C--cycle); draw(A--D,dashed);
+draw((0.08,0)--(0.08,0.08)--(0,0.08));
+dot(D);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$D$",D,NE);
+label("$2$",(B+D)/2,NE);label("$1$",(D+C)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

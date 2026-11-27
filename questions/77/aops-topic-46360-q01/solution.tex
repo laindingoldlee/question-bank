@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h46360_aime_2004_10__randomly_placed_circle_in_rectangle
+% Stable identity: aops-topic-46360-q01
+Let $A=(0,0)$, $B=(36,0)$, $C=(36,15)$, $D=(0,15)$. The centre is uniform in the $34\times13$ rectangle $1\le x\le35$, $1\le y\le14$, of area $442$. Line $AC$ is $15x-36y=0$, and $\sqrt{15^2+36^2}=39$, so the circle misses $AC$ iff $|15x-36y|>39$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),C=(36,15);
+draw((0,0)--(36,0)--(36,15)--(0,15)--cycle,linewidth(1)); draw(A--C);
+draw((1,1)--(35,1)--(35,14)--(1,14)--cycle,dashed);
+filldraw((5,1)--(35,1)--(35,13.5)--cycle,lightblue,blue); filldraw((1,1.5)--(1,14)--(31,14)--cycle,lightblue,blue);
+draw(circle((22,4),1),red); dot((22,4),red);
+label("$A$",A,SW); label("$B$",(36,0),SE); label("$C$",C,NE); label("$D$",(0,15),NW);
+label("$(5,1)$",(5,1),NW,fontsize(7pt)); label("$(35,13.5)$",(35,13.5),SW,fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The region $15x-36y>39$ inside the box is the triangle with vertices $(5,1)$, $(35,1)$, $(35,13.5)$ (the line $15x-36y=39$ meets $y=1$ at $x=5$ and $x=35$ at $y=13.5$), of area $\dfrac{1}{2}\cdot30\cdot12.5=187.5$. By the central symmetry of the configuration about $(18,7.5)$ the region $15x-36y<-39$ has the same area. The probability is
+\[\dfrac{375}{442},\]
+already in lowest terms, so $m+n=\boxed{817}$.

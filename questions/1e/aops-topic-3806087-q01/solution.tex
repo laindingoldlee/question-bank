@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3806087_composition_of_linear_functions
+% Stable identity: aops-topic-3806087-q01
+Change variable by $x=20+6y$, so that $20\le x\le26$ means $0\le y\le1$, and the starting value $20.5$ is $y=\dfrac{1}{12}$. In the new variable the four maps become
+\[g_1(y)=2y,\qquad g_2(y)=2y-1,\qquad g_3(y)=3y,\qquad g_4(y)=3y-2\]
+(for example $f_2(20+6y)=40+12y-26=20+6(2y-1)$).
+
+\emph{The orbit must stay in $[0,1]$.} If $y<0$ then all four images are negative, and if $y>1$ then all four images are greater than $1$ ($2y-1>1$, $3y-2>1$). So once a value leaves $[0,1]$ it never returns, and the condition is that all eight successive values lie in $[0,1]$. From a value $y\in[0,1]$, the map $g_1$ keeps it in $[0,1]$ iff $y\le\dfrac{1}{2}$, $g_2$ iff $y\ge\dfrac{1}{2}$, $g_3$ iff $y\le\dfrac{1}{3}$, and $g_4$ iff $y\ge\dfrac{2}{3}$.
+
+\emph{The values that can occur.} Starting from $\dfrac{1}{12}$, the allowed moves are:
+\[\begin{array}{lll}
+\dfrac{1}{12}\to\dfrac{1}{6}\ (g_1),\ \dfrac{1}{4}\ (g_3) & \dfrac{1}{6}\to\dfrac{1}{3}\ (g_1),\ \dfrac{1}{2}\ (g_3) & \dfrac{1}{4}\to\dfrac{1}{2}\ (g_1),\ \dfrac{3}{4}\ (g_3)\\[2mm]
+\dfrac{1}{3}\to\dfrac{2}{3}\ (g_1),\ 1\ (g_3) & \dfrac{1}{2}\to1\ (g_1),\ 0\ (g_2) & \dfrac{3}{4}\to\dfrac{1}{2}\ (g_2),\ \dfrac{1}{4}\ (g_4)\\[2mm]
+\dfrac{2}{3}\to\dfrac{1}{3}\ (g_2),\ 0\ (g_4) & 0\to0\ (g_1),\ 0\ (g_3) & 1\to1\ (g_2),\ 1\ (g_4)
+\end{array}\]
+This set of nine values is closed under the allowed moves, and from each of them exactly two of the four maps are allowed (for instance at $y=\dfrac{1}{2}$ only $g_1$ and $g_2$, since $\dfrac{1}{2}>\dfrac{1}{3}$ and $\dfrac{1}{2}<\dfrac{2}{3}$).
+
+Hence at each of the $8$ steps, applied in the order $w,v,u,\dots,p$, there are exactly $2$ admissible choices whatever happened before, and the number of $8$-tuples is $2^8=\boxed{256}$.

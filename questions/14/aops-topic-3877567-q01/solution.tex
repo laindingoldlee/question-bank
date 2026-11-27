@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3877567_orang_mock_amc_12_25
+% Stable identity: aops-topic-3877567-q01
+Let the circle have radius $R$ and let the arcs $AB,BC,CD,DA$ (not containing the other vertices) have central angles $2a,2a,2c,2d$; the arcs $AB$ and $BC$ are equal because $AB=BC=5$. Then $2a+2a+2c+2d=360^\circ$, so $2a+c=180^\circ-d$, and every chord is $2R$ times the sine of half its arc:
+\[AB=2R\sin a=5,\quad AD=2R\sin d=2,\quad CD=2R\sin c,\quad AC=2R\sin2a,\quad BD=2R\sin(a+c).\]
+The condition is $\sin^2(a+c)-\sin^2a=\sin^2c-\sin^22a$. Using $\sin^2X-\sin^2Y=\sin(X+Y)\sin(X-Y)$ on both sides,
+\[\sin(2a+c)\sin c=\sin(c+2a)\sin(c-2a).\]
+Since $\sin(2a+c)=\sin d\ne0$, we get $\sin c=\sin(c-2a)$, and as $0<2a<180^\circ$ this forces $c-2a=180^\circ-c$, i.e.\ $c=90^\circ+a$. Then $d=180^\circ-2a-c=90^\circ-3a$ (so $a<30^\circ$), and $AD=2R\cos3a$.
+
+Dividing the two given lengths, $\dfrac{\cos3a}{\sin a}=\dfrac{2}{5}$. With $s=\sin a$ and $\cos3a=\cos a\,(4\cos^2a-3)=\cos a\,(1-4s^2)$, squaring gives, for $t=s^2$,
+\[(1-t)(1-4t)^2=\dfrac{4}{25}t\iff400t^3-600t^2+229t-25=0\iff(5t-1)(80t^2-104t+25)=0.\]
+Since $a<30^\circ$ we need $t<\dfrac{1}{4}$; the roots of $80t^2-104t+25$ are about $0.32$ and $0.98$, so $t=\dfrac{1}{5}$ (and then $\cos a>0$, $1-4t>0$, so the unsquared equation holds). Hence $\sin a=\dfrac{1}{\sqrt5}$ and $2R=\dfrac{5}{\sin a}=5\sqrt5$.
+
+Finally $\angle ACD$ is inscribed in the arc $AD$, so $AD=2R\sin\angle ACD$ and
+\[\sin^2\angle ACD=\left(\dfrac{2}{5\sqrt5}\right)^2=\dfrac{4}{125},\qquad m+n=\boxed{129}\ \textbf{(E)}.\]
+(For the record, $CD=2R\cos a=10$, and one checks $BD^2-AB^2=CD^2-AC^2$ numerically.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real R=5*sqrt(5)/2;
+real a=aSin(1/sqrt(5));
+real tA=120, tB=tA-2a, tC=tB-2a, tD=tC-2*(90+a);
+pair A=R*dir(tA), B=R*dir(tB), C=R*dir(tC), D=R*dir(tD);
+draw(circle((0,0),R),gray);
+draw(A--B--C--D--cycle,linewidth(0.9));
+draw(A--C,blue); draw(B--D,red);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,dir(tA));label("$B$",B,dir(tB));label("$C$",C,dir(tC));label("$D$",D,dir(tD));
+label("$5$",(A+B)/2,dir((tA+tB)/2)*0.8);
+label("$5$",(B+C)/2,dir((tB+tC)/2)*0.8);
+label("$2$",(A+D)/2,dir((tA+tD+360)/2)*0.8);
+label("$10$",(C+D)/2,dir(tC-90-a)*(-1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

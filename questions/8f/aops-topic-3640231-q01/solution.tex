@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3640231_n486n_is_pos_integer_ommc_sample_comp_20232
+% Stable identity: aops-topic-3640231-q01
+Note $486=2\cdot3^5$. Write $\dfrac{486}{n}=\dfrac {a}{b}$ in lowest terms. Then $n^{\dfrac {a}{b}}$ is an integer if and only if $n$ is a perfect $b$-th power (if $n^{\dfrac {a}{b}}=k$ then $n^a=k^b$ with $\gcd(a,b)=1$, which forces $n$ to be a $b$-th power).
+
+\textbf{$b=1$:} $n\mid486$; there are $2\cdot6=12$ such $n$.
+
+\textbf{$b\ge2$:} with $g=\gcd(n,486)$ we have $b=\dfrac {n}{g}$, so $n=bg$ with $g\mid486$ and $\gcd\left(\dfrac{486}{g},b\right)=1$. Also $n=m^b$, and every prime factor of $b$ divides $n$, hence divides $m$.
+\begin{itemize}
+\item $b=2$: $n=2g$ must be a square: $g=2,18,162$ give $n=4,36,324$, and $\dfrac{486}{g}=243,27,3$ are odd, as required. ($4^{\dfrac{243}{2}}=2^{243}$, $36^{\dfrac{27}{2}}=6^{27}$, $324^{\dfrac{3}{2}}=18^3$.)
+\item $b=3$: $n=3g$ must be a cube: $3g\in\{27,729\}$; $g=9$ fails ($\dfrac{486}{9}=54$ is divisible by $3$; indeed $27\mid486$), $g=243$ works: $n=729$, $729^{\dfrac{2}{3}}=81$.
+\item $b=4$: $n=4g$ is a fourth power of an even number at most $4\cdot486=1944$: only $16$ and $1296=4\cdot324$, and neither $4$ nor $324$ divides $486$.
+\item $b\ge5$: $m$ is divisible by the smallest prime factor $q$ of $b$, so $n\ge q^b$, while $n=bg\le486b$. For $b=5,6,7$ we get $5^5$, $6^6$, $7^7$, all too large; for $b=8$, $m$ even and $8g=m^8$ forces $m=2$, $g=32\nmid486$; for $b\ge9$, $2^b>486b$ already when $b\ge13$, and $b=9,\ldots,12$ need $n\ge3^9,10^{10},11^{11},6^{12}$, all too large ($b=10$: $m$ divisible by $10$).
+\end{itemize}
+So there are $12+3+1=\boxed{16}$ values: $1,2,3,6,9,18,27,54,81,162,243,486$ and $4,36,324,729$.

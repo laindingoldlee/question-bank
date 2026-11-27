@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3799341_mtrp_2026_junior_subjective_6
+% Stable identity: aops-topic-3799341-q01
+Call the trees $A$, $B$, $C$. There are $8$ subsets.
+\begin{itemize}
+\item None: a tiny circle far away from all trees.
+\item One tree, say $A$: a circle centred at $A$ with radius smaller than $AB$ and $AC$.
+\item All three: a circle centred at $A$ with radius larger than $AB$ and $AC$.
+\item Two trees, say $A$ and $B$ but not $C$. Since $C$ is not on line $AB$, let $H$ be the open half-plane bounded by line $AB$ that does not contain $C$. Take the circle through $A$ and $B$ whose centre $O$ lies on the perpendicular bisector of $AB$ inside $H$, at distance $h$ from $AB$. Its disc meets the other side of line $AB$ only in a cap of height $\sqrt{h^2+\dfrac{AB^2}{4}}-h$, which tends to $0$ as $h\to\infty$. Choose $h$ so large that this cap height is less than half the distance from $C$ to line $AB$; then enlarge the radius very slightly (keeping the cap smaller than that distance). The new circle contains $A$ and $B$ strictly inside and leaves $C$ outside.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(2,0), C=(0.8,1.4);
+pair O=(1,-6); real R=abs(O-A)+0.05;
+draw(arc(O,R,70,110),blue+linewidth(0.9));
+draw(A--B,dashed+gray);
+dot(A);dot(B);dot(C);
+label("$A$",A,S+0.5*W); label("$B$",B,S+0.5*E); label("$C$",C,N);
+label("part of a huge circle through $A$ and $B$",(1,-0.75),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So every subset of three non-collinear trees can be protected exactly. $\blacksquare$

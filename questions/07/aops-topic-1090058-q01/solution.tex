@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h1090058_perpendicular
+% Stable identity: aops-topic-1090058-q01
+We use a standard fact: if two perpendicular lines $m_1,m_2$ through a point $V$ bisect the angles between two lines $\ell_1,\ell_2$ through $V$, then any line meeting $\ell_1,\ell_2,m_1,m_2$ at $L_1,L_2,M_1,M_2$ gives a harmonic quadruple, $\dfrac{M_1L_1}{M_1L_2}=\dfrac{M_2L_1}{M_2L_2}$ (internal and external angle bisector theorems in triangle $VL_1L_2$). In particular, given $L_1,L_2$ and $M_1$, the point $M_2$ on the line is unique.
+
+Let $X=AC\cap BD$. Since $\angle BAD=\angle BCD=90^\circ$, the points $A,B,C,D$ lie on the circle with diameter $BD$, and so does $A'$, with $BA'=BA$.
+
+\emph{The point $P$.} The equal chords $BA$ and $BA'$ subtend equal inscribed angles at $C$, so the lines $CA$ and $CA'$ are symmetric in the line $CB$. Since $CD\perp CB$, the lines $CB$ and $CD$ are the two bisectors of the angles between the lines $CX$ ($=CA$) and $CP$ ($=CA'$). On the line $BD$ this gives
+\[\dfrac{BX}{BP}=\dfrac{DX}{DP}.\qquad(1)\]
+
+\emph{The point $Q$.} Reflection in $AC$ fixes $Q$ and maps the line $QB$ to the line $QB'$, which is the line $QD$. Hence the line $AC$ and the line $m$ through $Q$ perpendicular to $AC$ are the two bisectors of the angles between the lines $QB$ and $QD$. Let $m$ meet $BD$ at $P^*$. Applying the fact at $Q$ to the transversal $BD$, which meets $QB$, $QD$, $AC$, $m$ at $B$, $D$, $X$, $P^*$:
+\[\dfrac{XB}{XD}=\dfrac{P^*B}{P^*D}.\qquad(2)\]
+
+Both (1) and (2) say that the point is the harmonic conjugate of $X$ with respect to $B$ and $D$ (from (1), $\dfrac{PB}{PD}=\dfrac{XB}{XD}$, with $P$ on the other side of the division than $X$, as $CB$ and $CD$ are internal and external bisectors). The harmonic conjugate is unique, so $P^*=P$. Therefore $P$ lies on the perpendicular to $AC$ through $Q$, that is, $PQ\perp AC$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); pair B=(-1,0), D=(1,0), A=dir(100), C=dir(215);
+pair A2=reflect(B,D)*A, B2=reflect(A,C)*B;
+pair P=extension(A2,C,B,D), Q=extension(B2,D,A,C);
+draw(unitcircle,gray);
+draw(A--B--C--D--cycle); draw(B--D); draw(A--C);
+draw(A--A2,dotted); draw(B--B2,dotted);
+draw(P--A2,blue); draw(B2--D,blue); draw(P--B);
+draw(P--Q,red+linewidth(0.9));
+dot(A);dot(B);dot(C);dot(D);dot(A2);dot(B2);dot(P);dot(Q);
+label("$A$",A,N); label("$B$",B,NW); label("$C$",C,SW); label("$D$",D,E);
+label("$A'$",A2,S); label("$B'$",B2,SE); label("$P$",P,W); label("$Q$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

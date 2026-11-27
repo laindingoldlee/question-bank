@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3598963_cyclic_quadrilateral_practice
+% Stable identity: aops-topic-3598963-q01
+Let the diagonals $AC=p$ and $BD=q$ meet at $X$ at angle $\theta$, and let $K$ be the area.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=4.609772;
+pair A=(0,4.609772), B=(1.952374,4.175911), C=(4.425381,-1.290736), D=(-1.952374,-4.175911);
+pair X=extension(A,C,B,D);
+draw(circle((0,0),R),gray);
+draw(A--B--C--D--cycle);
+draw(A--C,blue); draw(B--D,blue);
+dot(X,red);
+label("$A$",A,N); label("$B$",B,NE); label("$C$",C,E); label("$D$",D,SW);
+label("$2$",(A+B)/2,N); label("$6$",(B+C)/2,E); label("$7$",(C+D)/2,SE); label("$9$",(D+A)/2,W);
+label("$X$",X,W,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Area.} By Brahmagupta's formula with $s=\dfrac{2+6+7+9}{2}=12$,
+\[K=\sqrt{(12-2)(12-6)(12-7)(12-9)}=\sqrt{10\cdot6\cdot5\cdot3}=30 .\]
+Also $K=\dfrac{1}{2}pq\sin\theta$ (sum of the four triangles at $X$).
+
+\textbf{A second relation.} Let $XA=w$, $XB=x$, $XC=y$, $XD=z$, with $\angle AXB=\angle CXD=\theta$ and $\angle BXC=\angle DXA=180^\circ-\theta$. By the law of cosines in the four triangles at $X$,
+\[AB^2=w^2+x^2-2wx\cos\theta,\quad CD^2=y^2+z^2-2yz\cos\theta,\quad BC^2=x^2+y^2+2xy\cos\theta,\quad DA^2=z^2+w^2+2zw\cos\theta .\]
+Hence
+\[BC^2+DA^2-AB^2-CD^2=2\cos\theta\,(wx+xy+yz+zw)=2\cos\theta\,(w+y)(x+z)=2pq\cos\theta .\]
+Here $36+81-4-49=64$, so $pq\cos\theta=32$, while $pq\sin\theta=2K=60$. Therefore
+\[|\tan\theta|=\dfrac{60}{32}=\boxed{\textbf{(C)}\ \dfrac{15}{8}}.\]

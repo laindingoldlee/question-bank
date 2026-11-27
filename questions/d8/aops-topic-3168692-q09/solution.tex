@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3168692_2021_hmi_continuous_round__harvest_math_invitational
+% Stable identity: aops-topic-3168692-q09
+The numbers $w=3+r(1-i)$ run over a line $L$ not through $0$. The map $w\mapsto\dfrac{4}{w}$ (an inversion in the circle $|w|=2$ followed by a reflection in the real axis) sends a line not through $0$ to a circle through $0$, with the point $0$ itself missing. The point of $L$ nearest $0$ is the foot of the perpendicular: $(3+r)\cdot1+(-r)(-1)=0$ gives $r=-\dfrac{3}{2}$, $w_0=\dfrac{3}{2}+\dfrac{3}{2}i$, at distance $\dfrac{3}{\sqrt2}$. Its image $\dfrac{4}{w_0}=\dfrac{4}{3}-\dfrac{4}{3}i$ is the point of the image circle farthest from $0$, so the segment from $0$ to it is a diameter, of length $\dfrac{4\sqrt2}{3}$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw((-0.4,0)--(2,0),gray); draw((0,-1.7)--(0,0.6),gray);
+pair Oc=(2/3,-2/3); real r=2*sqrt(2)/3;
+fill(circle(Oc,r),palegreen); draw(circle(Oc,r),deepgreen+linewidth(0.9));
+dot((0,0)); label("$0$",(0,0),NW);
+pair Fp=(4/3,-4/3); dot(Fp); label("$\dfrac{4}{3}-\dfrac{4}{3}i$",Fp,SE);
+draw((0,0)--Fp,dashed); dot(Oc); label("$\dfrac{2}{3}-\dfrac{2}{3}i$",Oc,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The region is the disc of radius $\dfrac{2\sqrt2}{3}$, so
+\[A=\pi\cdot\dfrac{8}{9}=\dfrac{8\pi}{9}\approx2.7925,\qquad\lfloor100A\rfloor=\boxed{279}.\]

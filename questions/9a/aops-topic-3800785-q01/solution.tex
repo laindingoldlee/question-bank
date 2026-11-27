@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3800785_onmaps_2016_p10
+% Stable identity: aops-topic-3800785-q01
+Let $\angle BAC=\angle BCA=\alpha$, and let $M$ be the midpoint of $CE$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real al=55; pair A=(0,0),C=(4,0),B=(2,2*Tan(al));
+pair D=A+(B-A)*4/(4+length(B-C)); pair v=C-D; pair Ep=(dot(D,v)/v.x,0); pair M=(Ep+C)/2;
+draw(A--B--C--cycle,linewidth(1)); draw(C--D,blue); draw(D--Ep,blue); draw(D--M,red+dashed);
+pair u1=unit(C-D),u2=unit(Ep-D); draw(D+0.18*u1--D+0.18*u1+0.18*u2--D+0.18*u2);
+dot(M);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$D$",D,NW); label("$E$",Ep,S); label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In the right triangle $CDE$ the midpoint of the hypotenuse is equidistant from the vertices: $MD=MC=ME=\dfrac{CE}{2}$. So triangle $MDC$ is isosceles and $\angle MDC=\angle MCD=\dfrac{\alpha}{2}$, and the exterior angle at $M$ is $\angle DME=\dfrac{\alpha}{2}+\dfrac{\alpha}{2}=\alpha$.
+
+The points lie on $AC$ in the order $A,E,M,C$, so $\angle DMA=\angle DME=\alpha=\angle DAM$. Triangle $DAM$ is isosceles with $DA=DM=\dfrac{CE}{2}$, hence
+\[\dfrac{AD}{CE}=\boxed{\dfrac{1}{2}}.\]

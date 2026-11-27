@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h150052_ellipse
+% Stable identity: aops-topic-150052-q01
+From the parametrisation $x=a\cos\theta$, $y=b\sin\theta$, the slope of the ellipse at $P$ is
+\[\dfrac{dy}{dx}=\dfrac{b\cos\delta}{-a\sin\delta}.\]
+Since the line is a non-vertical tangent at $P$, $\sin\delta\ne0$ (at $\sin\delta=0$ the tangent is vertical and is not of the form $y=mx+k$), and
+\[m=-\dfrac{b\cos\delta}{a\sin\delta},\qquad\text{i.e.}\qquad ma\sin\delta+b\cos\delta=0 .\]
+The line passes through $P$, so $b\sin\delta=ma\cos\delta+k$, i.e.\ $k=b\sin\delta-ma\cos\delta$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real a=3, bb=2, d=55;
+draw(ellipse((0,0),a,bb),linewidth(0.8));
+draw((-3.6,0)--(3.8,0),gray,Arrow); draw((0,-2.4)--(0,3.6),gray,Arrow);
+pair P=(a*Cos(d),bb*Sin(d));
+real m=-bb*Cos(d)/(a*Sin(d)), k=bb/Sin(d);
+draw((-0.6,m*(-0.6)+k)--(3.7,m*3.7+k),blue);
+dot(P); label("$P(a\cos\delta,\,b\sin\delta)$",P,NE);
+dot((0,k)); label("$(0,k)$",(0,k),W);
+label("$y=mx+k$",(3.4,m*3.4+k),S,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Now square and add the two relations
+\[ma\sin\delta+b\cos\delta=0,\qquad b\sin\delta-ma\cos\delta=k .\]
+The cross terms cancel: $(ma\sin\delta+b\cos\delta)^2+(b\sin\delta-ma\cos\delta)^2=m^2a^2(\sin^2\delta+\cos^2\delta)+b^2(\cos^2\delta+\sin^2\delta)$. Hence
+\[0+k^2=m^2a^2+b^2,\]
+which is the required condition $\boxed{m^2a^2+b^2=k^2}$. (This is the step the poster asked about: square the two linear relations and add them to eliminate $\delta$.)

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3168692_2021_hmi_continuous_round__harvest_math_invitational
+% Stable identity: aops-topic-3168692-q06
+In polar coordinates $xy=r^2\cos\theta\sin\theta=\dfrac{r^2}{2}\sin2\theta$, so the hyperbola is $r^2=\dfrac{2}{\sin2\theta}$. A point lies on the rotated hyperbola iff rotating it back by $60^\circ$ lands on the original one: $r^2=\dfrac{2}{\sin(2\theta-120^\circ)}$.
+
+At an intersection, $\sin2\theta=\sin(2\theta-120^\circ)$. The angles $2\theta$ and $2\theta-120^\circ$ differ by $120^\circ$, not by a multiple of $360^\circ$, so they must be supplementary modulo $360^\circ$: $4\theta-120^\circ=180^\circ+360^\circ k$, i.e. $\theta=75^\circ+90^\circ k$. In the first quadrant $\theta=75^\circ$, and then $r^2=\dfrac{2}{\sin150^\circ}=4$, $r=2$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real h(real x){return 1/x;}
+path H=graph(h,0.28,3.6);
+draw(H,linewidth(0.9)); draw(rotate(60)*H,blue+linewidth(0.9));
+draw((-3.5,0)--(3.8,0),gray); draw((0,-0.5)--(0,3.8),gray);
+pair P=2*dir(75); dot(P,red); label("$P$",P,E,red); draw((0,0)--P,dashed+red);
+label("$xy=1$",(3.4,1/3.4),N); label("rotated",rotate(60)*(3.4,1/3.4),N,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The point is $P=(2\cos75^\circ,2\sin75^\circ)$, and
+\[2(\cos75^\circ+\sin75^\circ)=2\sqrt2\sin(75^\circ+45^\circ)=2\sqrt2\cdot\dfrac{\sqrt3}{2}=\sqrt6 .\]
+Hence $n=\boxed{6}$.

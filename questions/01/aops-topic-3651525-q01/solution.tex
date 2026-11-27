@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3651525_maximize_the_volume_of_a_box
+% Stable identity: aops-topic-3651525-q01
+The bottom is a square of side $10-2x$ and the walls have height $x$, with $0<x<5$; the corner squares of side $x$ are folded along their diagonals and do not change the shape of the tank.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real x=5/3; draw((0,0)--(10,0)--(10,10)--(0,10)--cycle,linewidth(1));
+draw((x,x)--(10-x,x)--(10-x,10-x)--(x,10-x)--cycle,blue);
+draw((x,0)--(x,x)--(0,x),dashed); draw((10-x,0)--(10-x,x)--(10,x),dashed);
+draw((x,10)--(x,10-x)--(0,10-x),dashed); draw((10-x,10)--(10-x,10-x)--(10,10-x),dashed);
+draw((0,0)--(x,x),red); draw((10,0)--(10-x,x),red); draw((0,10)--(x,10-x),red); draw((10,10)--(10-x,10-x),red);
+label("$10-2x$",(5,x),N); label("$x$",(x/2,0),S); label("$x$",(0,x/2),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The volume is $V(x)=x(10-2x)^2$. By AM-GM applied to $4x$, $10-2x$, $10-2x$ (whose sum is $20$),
+\[4V=4x(10-2x)(10-2x)\le\left(\dfrac{20}{3}\right)^3,\qquad V\le\dfrac{8000}{27\cdot4}=\dfrac{2000}{27},\]
+with equality when $4x=10-2x$, i.e. $x=\dfrac{5}{3}$. The largest volume is $\boxed{\dfrac{2000}{27}\text{ m}^3}\approx74.1\text{ m}^3$ (about $74\,000$ litres).

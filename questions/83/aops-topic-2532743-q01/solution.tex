@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h2532743_mock_amc_12c_25__ap_calculus_is_a_boring_class
+% Stable identity: aops-topic-2532743-q01
+Put $N_0=N_5=N$. Moving the leading digit to the end gives
+\[N_k=10N_{k-1}-99999\,d_k\qquad(k=1,\ldots,5).\]
+\emph{Reformulation.} Suppose $N\mid N_k$ for all $k$. Then $N\mid 10N_{k-1}-N_k=99999d_k$ for every $k$, so $N\mid 99999g$, where $g=\gcd(d_1,\ldots,d_5)$. Conversely, if $N\mid 99999g$ then $N\mid 99999d_k$ for each $k$, and induction on $k$ in the displayed relation gives $N\mid N_k$. So the condition is exactly $N\mid 99999g$.
+
+Every digit is a multiple of $g$, so $N=gM$, where $M$ is read from the digits $\dfrac{d_i}{g}$; these digits have greatest common divisor $1$. The condition becomes $M\mid 99999$. Conversely, a divisor $M$ of $99999$ whose (five-digit, zero-padded) digits have greatest common divisor $1$ and largest digit $t$ gives the valid numbers $N=gM$ for $g=1,\ldots,\left\lfloor\dfrac{9}{t}\right\rfloor$, and different pairs give different $N$ (because $g$ is the gcd of the digits of $N$).
+
+\emph{Counting.} $99999=3^2\cdot41\cdot271$ has $12$ divisors:
+\[1,\ 3,\ 9,\ 41,\ 123,\ 369,\ 271,\ 813,\ 2439,\ 11111,\ 33333,\ 99999 .\]
+The divisors $3,9,369,33333,99999$ have digit gcd $3$ or $9$ and are rejected. The rest give
+\begin{itemize}
+\item $M=1$ ($t=1$): $N=1,\ldots,9$, $9$ numbers;
+\item $M=11111$ ($t=1$): $N=11111,\ldots,99999$, $9$ numbers;
+\item $M=41$ ($t=4$): $41,82$; $M=123$ ($t=3$): $123,246,369$;
+\item $M=271,813,2439$ ($t=7,8,9$): one each.
+\end{itemize}
+The total is $9+9+2+3+3=26$, answer $\boxed{\textbf{(E)}\ 26}$.

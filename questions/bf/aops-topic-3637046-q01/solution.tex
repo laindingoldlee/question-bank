@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3637046_i_made_a_maybe_new_proof_for_the_4d_pythagorean_theorem
+% Stable identity: aops-topic-3637046-q01
+Place the box with one vertex at the origin $O$ and edges along the axes, so the opposite vertex is $P=(a_1,\ldots,a_n)$. Let $Q=(a_1,\ldots,a_{n-1},0)$; it is the vertex of the face $x_n=0$ opposite to $O$.
+
+The student's triangle is $OQP$, and the right angle is at $Q$. Indeed $\overrightarrow{OQ}=(a_1,\ldots,a_{n-1},0)$ and $\overrightarrow{QP}=(0,\ldots,0,a_n)$, whose dot product is $0$. (In three dimensions: the edge $QP$ is perpendicular to the whole bottom face, hence to every line in it, in particular to the face diagonal $OQ$.)
+
+Distances in $\mathbb R^n$ are defined by $|v|^2=v_1^2+\cdots+v_n^2$, and for perpendicular vectors $u,v$ we have $|u+v|^2=|u|^2+2\,u\cdot v+|v|^2=|u|^2+|v|^2$; this is the Pythagorean theorem in $n$ dimensions. Hence
+\[|OP|^2=|OQ|^2+|QP|^2=L_{n-1}^2+a_n^2 .\]
+
+\textbf{Induction.} For $n=1$, $L_1=a_1$. If $L_{n-1}^2=a_1^2+\cdots+a_{n-1}^2$ (the diagonal $OQ$ of the $(n-1)$-dimensional face), then $L_n^2=a_1^2+\cdots+a_{n-1}^2+a_n^2$, which proves the formula for all $n$. The nested roots in the post simply record these steps: each square cancels the root inside it.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair o=(0,0); pair ex=(4,0), ey=(1.6,1.2), ez=(0,2.6);
+pair P000=o,P100=ex,P010=ey,P110=ex+ey,P001=ez,P101=ex+ez,P011=ey+ez,P111=ex+ey+ez;
+draw(P100--P110--P111--P101--cycle); draw(P001--P101); draw(P001--P011--P111);
+draw(P000--P100); draw(P000--P001);
+draw(P000--P010,dashed); draw(P010--P110,dashed); draw(P010--P011,dashed);
+draw(P000--P110,blue+linewidth(1)); draw(P000--P111,red+linewidth(1.2)); draw(P110--P111,blue+linewidth(1));
+dot(P000);dot(P110);dot(P111);
+label("$O$",P000,SW);label("$Q$",P110,SE);label("$P$",P111,NE);
+label("$a_1$",(P000+P100)/2,S);label("$a_2$",(P100+P110)/2,SE);label("$a_3$",(P000+P001)/2,W);
+pair m=P110+0.3*unit(P000-P110), m2=P110+0.3*unit(P111-P110);
+draw(m--(m+m2-P110)--m2);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

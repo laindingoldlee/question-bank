@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3612755_trigonometric_sums
+% Stable identity: aops-topic-3612755-q01
+Let $\theta=\dfrac{\pi}{11}$ and let $T$ be the sum; the cosines of the blue angles are added and those of the red ones subtracted.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.25,0)--(1.25,0),gray); draw((0,-0.3)--(0,1.25),gray);
+string[] nm={"\theta","2\theta","3\theta","4\theta","5\theta"};
+for(int k=1;k<=5;++k){pair P=dir(180*k/11); pen p=(k%2==1)?blue:red; draw((0,0)--P,p); dot(P,p); label("$"+nm[k-1]+"$",P,P,p);}
+label("$\theta=\dfrac{\pi}{11}$",(0,-0.55));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Multiply by $2\cos\dfrac{\theta}{2}$ and use $2\cos k\theta\cos\dfrac{\theta}{2}=\cos\left(k+\dfrac{1}{2}\right)\theta+\cos\left(k-\dfrac{1}{2}\right)\theta$:
+\[2\cos\dfrac{\theta}{2}\,T=\sum_{k=1}^{5}(-1)^{k+1}\left[\cos\left(k+\dfrac{1}{2}\right)\theta+\cos\left(k-\dfrac{1}{2}\right)\theta\right].\]
+Because of the alternating signs, the sum telescopes: every middle term $\cos\left(j+\dfrac{1}{2}\right)\theta$ ($j=1,\ldots,4$) appears once with each sign, leaving
+\[2\cos\dfrac{\theta}{2}\,T=\cos\dfrac{\theta}{2}+\cos\dfrac{11\theta}{2}=\cos\dfrac{\theta}{2}+\cos\dfrac{\pi}{2}=\cos\dfrac{\theta}{2} .\]
+Therefore $T=\boxed{\dfrac{1}{2}}$.
+
+(The factor $2\cos\dfrac{\theta}{2}$ is what makes an \emph{alternating} sum telescope; multiplying by $2\sin\dfrac{\theta}{2}$ works for sums with all plus signs.)

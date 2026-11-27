@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3727486_2021_chile_classification__qualifying_nmo_seniors
+% Stable identity: aops-topic-3727486-q07
+Put $C=(0,0)$, $A=(p,0)$, $B=(0,q)$. The squares outside the triangle are $A(p,0)$, $C$, $X(0,-p)$, $Y(p,-p)$ and $B(0,q)$, $C$, $Z(-q,0)$, $W(-q,q)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real p=3;
+pair C=(0,0),A=(p,0),B=(0,p),X=(0,-p),Y=(p,-p),Z=(-p,0),Wp=(-p,p),O=(A+B)/2;
+filldraw(A--C--X--Y--cycle,rgb(0.85,0.9,1)); filldraw(B--C--Z--Wp--cycle,rgb(1,0.9,0.85));
+draw(A--B--C--cycle,linewidth(1)); draw(circle(O,abs(X-O)),dashed); dot(O);
+label("$C$",C,NW+(0.4,-0.6)); label("$A$",A,E); label("$B$",B,N); label("$X$",X,S); label("$Y$",Y,SE); label("$Z$",Z,W); label("$W$",Wp,NW); label("$O$",O,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The centre $O$ of a circle through $X,Y,Z,W$ lies on the perpendicular bisector of $XY$, the line $x=\dfrac {p}{2}$, and on that of $ZW$, the line $y=\dfrac {q}{2}$. So $O=\left(\dfrac {p}{2},\dfrac {q}{2}\right)$, and $OX=OZ$ gives
+\[\dfrac{p^2}{4}+\left(\dfrac {q}{2}+p\right)^2=\left(\dfrac {p}{2}+q\right)^2+\dfrac{q^2}{4}\iff p^2=q^2 .\]
+So the triangle is isosceles right: $p=q=\dfrac{12}{\sqrt2}=6\sqrt2$, and the perimeter is $12+12\sqrt2=12(1+\sqrt2)$, answer $\boxed{\textbf{(C)}}$. (Conversely, for $p=q$ the four points are at distance $\dfrac{\sqrt{10}}{2}p$ from $O$, so the configuration exists.)

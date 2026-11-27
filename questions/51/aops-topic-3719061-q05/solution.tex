@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3719061_1st_pomo_1_ii5
+% Stable identity: aops-topic-3719061-q05
+Let $h=BE$ and $\alpha=\angle A$. In the right triangles $AEB$ and $BEC$ (right angles at $E$) we have $AE=h\cot\alpha$ and $EC=h\tan\alpha$, because $\angle EBC=\alpha$.
+
+Since $\angle AEB=90^\circ$ and $\angle AEF=45^\circ$, segment $EF$ bisects the right angle $AEB$; similarly $ED$ bisects the right angle $BEC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+real a=8*sqrt(5)/3, c=8*sqrt(5);
+pair B=(0,0),A=(0,a),C=(c,0);
+pair Ep=A+dot(B-A,unit(C-A))*unit(C-A);
+pair F=extension(Ep,Ep+unit(A-Ep)+unit(B-Ep),A,B);
+pair D=extension(Ep,Ep+unit(C-Ep)+unit(B-Ep),B,C);
+draw(A--B--C--cycle,linewidth(1)); draw(B--Ep); draw(F--Ep--D,blue+linewidth(0.9));
+draw(B+(0.8,0)--B+(0.8,0.8)--B+(0,0.8));
+dot(Ep); dot(F); dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$E$",Ep,NE);
+label("$F$",F,W); label("$D$",D,S); label("$2$",(F+Ep)/2,NW,blue); label("$6$",(D+Ep)/2,E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The bisector of the right angle in a right triangle with legs $p,q$ has length $\dfrac{\sqrt2\,pq}{p+q}$ (split the triangle into two pieces of areas $\dfrac{1}{2}\,p\,\ell\sin45^\circ$ and $\dfrac{1}{2}\,q\,\ell\sin45^\circ$). Therefore
+\[EF=\dfrac{\sqrt2\,h\cdot h\cot\alpha}{h+h\cot\alpha}=\dfrac{\sqrt2\,h}{1+\tan\alpha},\qquad ED=\dfrac{\sqrt2\,h\cdot h\tan\alpha}{h+h\tan\alpha}=\dfrac{\sqrt2\,h\tan\alpha}{1+\tan\alpha}.\]
+Dividing, $\tan\alpha=\dfrac{ED}{EF}=3$. Then $2=\dfrac{\sqrt2\,h}{4}$ gives $h=4\sqrt2$, and
+\[AC=AE+EC=h\left(\dfrac{1}{3}+3\right)=\dfrac{40\sqrt2}{3},\qquad [ABC]=\dfrac{1}{2}\cdot AC\cdot BE=\dfrac{1}{2}\cdot\dfrac{40\sqrt2}{3}\cdot4\sqrt2=\dfrac{160}{3}.\]
+So $p+q=160+3=\boxed{163}$.

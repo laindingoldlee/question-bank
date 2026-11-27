@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3533403_help_me_please
+% Stable identity: aops-topic-3533403-q01
+\textbf{Answer:} exactly the $n>1$ not divisible by $3$.
+
+\textbf{If $3\mid n$.} Every multiple $A$ of $n$ is divisible by $3$, and $S(A)\equiv A\equiv0\pmod3$. If $S(A)\equiv1\pmod n$ then also $S(A)\equiv1\pmod 3$ (as $3\mid n$), a contradiction. So $k=1$ fails.
+
+\textbf{If $3\nmid n$.} Write $n=2^\alpha5^\beta m$ with $\gcd(m,10)=1$; then $\gcd(m,9)=1$ too. Let $t=\max(\alpha,\beta)$ and $e=2\varphi(m)$, so $10^{e}\equiv1\pmod m$ by Euler's theorem and $e\ge2$. Fix $k$. Since $\gcd(9,m)=1$, choose a positive integer $y$ with $9y\equiv-k\pmod m$, then a positive integer $x$ with $x\equiv k-y\pmod n$. Let
+\[A=10^t\left(\sum_{i=1}^{x}10^{ei}+\sum_{i=x+1}^{x+y}10^{ei+1}\right).\]
+The exponents $ei$ and $ei+1$ are all distinct (as $e\ge2$), so $A$ has $x+y$ digits equal to $1$ and all other digits $0$: $S(A)=x+y\equiv k\pmod n$. Modulo $m$, each $10^{ei}\equiv1$ and $10^{ei+1}\equiv10$, so $A\equiv10^t(x+10y)\pmod m$, and
+\[x+10y\equiv(k-y)+10y=k+9y\equiv0\pmod m\]
+(using $m\mid n$). So $m\mid A$; also $2^\alpha5^\beta\mid10^t\mid A$. Since $\gcd(m,2^\alpha5^\beta)=1$, $n\mid A$. Hence every $n$ with $3\nmid n$ works.

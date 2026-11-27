@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3741324_area_of_parallelolgram_2009_omk_bongsu_b3_malaysia_juniors
+% Stable identity: aops-topic-3741324-q01
+Place $A=(0,0)$, $B=(40,0)$, $C=(40,30)$, $D=(0,30)$ and $E=(x,0)$. Then $\overrightarrow{DE}=(x,-30)$ and $\overrightarrow{AC}=(40,30)$, and $DE\perp AC$ gives $40x-900=0$, so $x=22.5$ and $EB=17.5$. Parallelogram $DEBF$ has base $EB=17.5$ on line $AB$ and height $30$, so its area is $17.5\cdot30=\boxed{525}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(40,0),C=(40,30),D=(0,30),Ep=(22.5,0),F=(17.5,30);
+fill(D--Ep--B--F--cycle,lightgray);
+draw(A--B--C--D--cycle); draw(A--C,dashed); draw(D--Ep); draw(F--B);
+pair X=extension(A,C,D,Ep); draw(X+1.5*unit(C-A)--X+1.5*unit(C-A)+1.5*unit(D-Ep)--X+1.5*unit(D-Ep));
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,S);label("$F$",F,N);
+label("$AB=40$",(9,0),S);label("$30$",(40,15),E);label("$17.5$",(31.25,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

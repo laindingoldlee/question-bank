@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3615987_sum_parts_of_circle
+% Stable identity: aops-topic-3615987-q01
+First, the data are consistent: $AP\cdot PB=24=CP\cdot PD$ (power of the point $P$). Put $P$ at the origin with $AB$ vertical and $CD$ horizontal: $A=(0,8)$, $B=(0,-3)$, $C=(-6,0)$, $D=(4,0)$. The centre lies on the perpendicular bisectors $y=\dfrac{8-3}{2}=\dfrac{5}{2}$ and $x=\dfrac{-6+4}{2}=-1$, and its distance to $D$ is $\sqrt{25+\dfrac{25}{4}}=\dfrac{5\sqrt5}{2}$, the given radius.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair P=(0,0), A=(0,8), B=(0,-3), C=(-6,0), D=(4,0), O=(-1,2.5);
+fill(C--P--B--cycle,palered); fill(A--P--D--cycle,paleblue);
+draw(circle(O,2.5*sqrt(5)),gray); draw(A--B,linewidth(0.9)); draw(C--D,linewidth(0.9));
+draw(C--B); draw(A--D); draw((0,0.5)--(0.5,0.5)--(0.5,0));
+dot(O);
+label("$A$",A,N); label("$B$",B,S); label("$C$",C,W); label("$D$",D,E); label("$P$",P,SE); label("$O$",O,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Both triangles are right-angled at $P$, so
+\[[CPB]+[APD]=\dfrac{6\cdot3}{2}+\dfrac{8\cdot4}{2}=9+16=\boxed{25}.\]
+(The radius is not needed; it only confirms the configuration.)

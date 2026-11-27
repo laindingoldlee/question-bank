@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c3h3520278_2024_state_sprint
+% Stable identity: aops-topic-3520278-q25
+Reflect the start $(8,5)$ in the line $y=2$ to get $(8,-1)$, and the end $(5,4)$ in the line $y=x$ to get $(4,5)$. If the beetle visits $A$ on $y=2$ and then $B$ on $y=x$, the path has the same length as the broken line $(8,-1)\to A\to B\to(4,5)$, which is at least the straight distance
+\[\sqrt{(8-4)^2+(-1-5)^2}=\sqrt{52}=2\sqrt{13}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair Sp=(8,5), T=(5,4), Sr=(8,-1), Tr=(4,5), A=(6,2), B=(4.4,4.4);
+draw((0,2)--(9,2),gray); draw((0,0)--(6,6),gray);
+label("$y=2$",(9,2),E,gray); label("$y=x$",(6,6),NE,gray);
+draw(Sp--A--B--T,blue+linewidth(1));
+draw(Sr--A,dashed); draw(B--Tr,dashed);
+draw(Sp--Sr,dotted); draw(T--Tr,dotted);
+dot(Sp);dot(T);dot(Sr);dot(Tr);dot(A);dot(B);
+label("$(8,5)$",Sp,NE); label("$(5,4)$",T,SE); label("$(8,-1)$",Sr,SE); label("$(4,5)$",Tr,NW);
+label("$A$",A,SW); label("$B$",B,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Equality is possible: the segment from $(8,-1)$ to $(4,5)$ meets $y=2$ at $A=(6,2)$ first and then $y=x$ at $B=\left(\dfrac{22}{5},\dfrac{22}{5}\right)$, in the required order. The shortest path is $\boxed{2\sqrt{13}}$.

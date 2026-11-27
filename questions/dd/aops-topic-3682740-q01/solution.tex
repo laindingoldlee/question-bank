@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3682740_geo_inequality
+% Stable identity: aops-topic-3682740-q01
+\emph{The angles.} By convexity the diagonal $DB$ lies inside $\angle ADC$, so $\angle ADB=30^\circ$. In triangle $ABD$, $\angle ABD=180^\circ-105^\circ-30^\circ=45^\circ$, so $\angle DBC=66^\circ-45^\circ=21^\circ$, and in triangle $BCD$, $\angle BCD=180^\circ-21^\circ-45^\circ=114^\circ$.
+
+\emph{Reduction.} Let $BD=1$. By the law of sines, $AD=\dfrac{\sin45^\circ}{\sin105^\circ}$ (triangle $ABD$) and $CD=\dfrac{\sin21^\circ}{\sin114^\circ}$ (triangle $BCD$). In triangle $ACD$, with $x=\angle ACD$, we have $\angle CAD=105^\circ-x$ and
+\[\dfrac{AD}{CD}=\dfrac{\sin x}{\sin(105^\circ-x)}=\dfrac{1}{\sin105^\circ\cot x-\cos105^\circ},\]
+which is strictly increasing in $x\in(0^\circ,105^\circ)$. So $x<74^\circ$ is equivalent to $\dfrac{AD}{CD}<\dfrac{\sin74^\circ}{\sin31^\circ}$, i.e. to
+\[\sin45^\circ\sin114^\circ\sin31^\circ<\sin105^\circ\sin21^\circ\sin74^\circ .\]
+\emph{Product to sum.} Using $\sin114^\circ=\cos24^\circ$, $\sin105^\circ=\cos15^\circ$, $\sin74^\circ=\cos16^\circ$:
+\[4\cdot\text{LHS}=\cos10^\circ+\sin10^\circ+\cos38^\circ-\cos52^\circ,\qquad 4\cdot\text{RHS}=\sin52^\circ+\sin22^\circ+\sin20^\circ-\sin10^\circ .\]
+Since $\cos38^\circ=\sin52^\circ$, $\cos52^\circ=\sin38^\circ$ and $\sin22^\circ+\sin38^\circ=2\sin30^\circ\cos8^\circ=\cos8^\circ$, the inequality becomes
+\[\cos10^\circ+2\sin10^\circ<\cos8^\circ+2\sin10^\circ\cos10^\circ\iff 2\sin10^\circ\left(1-\cos10^\circ\right)<\cos8^\circ-\cos10^\circ,\]
+that is (with $1-\cos10^\circ=2\sin^25^\circ$ and $\cos8^\circ-\cos10^\circ=2\sin9^\circ\sin1^\circ$)
+\[2\sin10^\circ\sin^25^\circ<\sin9^\circ\sin1^\circ .\]
+\emph{Estimate.} Let $u=\dfrac{\pi}{180}<0.0175$. Using $t-\dfrac{t^3}{6}<\sin t<t$ for $t>0$,
+\[2\sin10^\circ\sin^25^\circ<2\cdot10u\cdot25u^2=500u^3,\qquad \sin9^\circ\sin1^\circ>\left(9u-121.5u^3\right)\left(u-\dfrac{u^3}{6}\right).\]
+Since $u^2<0.00031$, the second product exceeds $u^2\cdot(9-0.04)(1-0.0001)>8.9u^2$, while $500u^3<8.75u^2$. Hence the inequality holds and $\angle ACD<74^\circ$. (Numerically $\angle ACD\approx73.996^\circ$.) $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real d=pi/180;
+real ad=sin(45d)/sin(105d), cd=sin(21d)/sin(114d);
+pair D=(0,0),C=(cd,0),B=dir(45),A=ad*dir(75);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(D--B,gray); draw(A--C,red);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,N);label("$B$",B,NE);label("$C$",C,SE);label("$D$",D,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

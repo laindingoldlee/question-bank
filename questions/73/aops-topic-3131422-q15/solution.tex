@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3131422_2021_mmaths_mathathon_rounds_45__math_majors_of_america_tournament_for_hs
+% Stable identity: aops-topic-3131422-q15
+The key observation is that $ST$ does not depend on $P$ at all; the tangency condition only fixes which $P$ is meant.
+
+Reflection in $AB$ gives $\angle QAB=\angle BAP$, and reflection in $AC$ gives $\angle CAR=\angle PAC$. Hence the angle between the lines $AQ$ and $AR$ is $\angle QAB+\angle BAC+\angle CAR=2\angle BAC$ (taken modulo $180^\circ$). The chord $ST$ of $\Omega$ is seen from $A\in\Omega$ under the angle between lines $AS=AQ$ and $AT=AR$, so by the extended law of sines
+\[ST=2R\sin\left(2\angle A\right),\]
+where $R$ is the circumradius.
+
+Now $\cos A=\dfrac{25^2+39^2-40^2}{2\cdot25\cdot39}=\dfrac{546}{1950}=\dfrac{7}{25}$, so $\sin A=\dfrac{24}{25}$ and $\sin2A=\dfrac{336}{625}$. By Heron ($s=52$), $[ABC]=\sqrt{52\cdot12\cdot27\cdot13}=468$, so $R=\dfrac{abc}{4K}=\dfrac{40\cdot25\cdot39}{1872}=\dfrac{125}{6}$. Therefore
+\[ST=2\cdot\dfrac{125}{6}\cdot\dfrac{336}{625}=\dfrac{112}{5},\]
+and $a+b=\boxed{117}$.
+
+(A configuration satisfying the tangency condition exists: the line $QR$ passes through the orthocentre $H$ (it is the Steiner line of $P$), so its reflection passes through the reflection of $H$ in $BC$, which lies on $\Omega$; for exactly one $P$ on the arc this reflected line is tangent there. A numerical check with that $P$ gives $ST=22.4$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(40,0), A=(31.2,23.4), O=(20,5.8333); real R=20.8333;
+pair P=(31.2,-11.7333), Q=(-2.528,33.237), Rr=(54.351,-3.027), Sx=(20,26.667), Tx=(38.888,14.624);
+draw(circle(O,R),gray);
+draw(A--B--C--cycle);
+draw(A--Q,blue); draw(A--Rr,blue); draw(P--Q,dashed+gray); draw(P--Rr,dashed+gray);
+draw(Sx--Tx,red+linewidth(1));
+dot(P);dot(Q);dot(Rr);dot(Sx);dot(Tx);
+label("$A$",A,NE); label("$B$",B,W); label("$C$",C,SE); label("$P$",P,S);
+label("$Q$",Q,W); label("$R$",Rr,E); label("$S$",Sx,N); label("$T$",Tx,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

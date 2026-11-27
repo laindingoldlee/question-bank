@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3614991_420th_post_celebration
+% Stable identity: aops-topic-3614991-q13
+The reflections are the images of the feet $P,Q,R,S$ of the perpendiculars from $E$ to $AB,BC,CD,DA$ under the homothety with centre $E$ and ratio $2$, so it suffices to show that $PQRS$ is cyclic.
+
+Quadrilateral $EPBQ$ has right angles at $P$ and $Q$, so it is cyclic and $\angle EPQ=\angle EBQ=\angle DBC$. Similarly $EPAS$ is cyclic and $\angle EPS=\angle EAS=\angle CAD$. Thus $\angle SPQ=\angle DBC+\angle CAD$. In the same way $\angle QRS=\angle ACB+\angle BDA$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(-3,0),C=(2,0),B=(0,-2.5),D=(0,3),Ep=(0,0);
+pair ft(pair P,pair X,pair Y){return X+dot(P-X,unit(Y-X))*unit(Y-X);}
+pair P=ft(Ep,A,B),Q=ft(Ep,B,C),R=ft(Ep,C,D),S2=ft(Ep,D,A);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C); draw(B--D);
+draw(P--Q--R--S2--cycle,blue); draw(2*P--2*Q--2*R--2*S2--cycle,red+dashed);
+dot(2*P); dot(2*Q); dot(2*R); dot(2*S2);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,E); label("$D$",D,N); label("$E$",Ep,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence
+\[\angle SPQ+\angle QRS=(\angle EBC+\angle ECB)+(\angle EAD+\angle EDA)=90^\circ+90^\circ=180^\circ,\]
+using the right triangles $EBC$ and $EAD$. So $PQRS$ is cyclic, and so are the reflections. $\blacksquare$

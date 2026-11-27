@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3195043_2022_girls_in_math_at_yale__mixer_round
+% Stable identity: aops-topic-3195043-q10
+$EC=6=\dfrac{1}{2}AC$, so $[ABC]=2[BEC]=90$. Then $\dfrac{DC}{BC}=\dfrac{[ADC]}{[ABC]}=\dfrac{72}{90}=\dfrac{4}{5}$, so $DC=24$ and $BD=6$. By Ceva's theorem,
+\[\dfrac{AF}{FB}\cdot\dfrac{BD}{DC}\cdot\dfrac{CE}{EA}=1\ \Longrightarrow\ \dfrac{AF}{FB}\cdot\dfrac{1}{4}\cdot1=1\ \Longrightarrow\ \dfrac{AF}{FB}=4,\]
+so $BF=\dfrac{AB}{5}$. From $[ABC]=\dfrac{1}{2}\cdot12\cdot30\sin C=90$, $\sin C=\dfrac{1}{2}$, so $C=30^\circ$ or $150^\circ$. The law of cosines gives $AB^2=144+900\mp720\cos30^\circ=1044\mp360\sqrt3$; only the minus sign ($C=30^\circ$) has the required form $\dfrac{a-b\sqrt c}{d}$. So
+\[BF^2=\dfrac{1044-360\sqrt3}{25},\]
+with $\gcd(1044,360,25)=1$, and $a+b+c+d=1044+360+3+25=\boxed{1432}$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real t=30*pi/180; pair C=(0,0),B=(10,0),A=4*(cos(t),sin(t));
+pair D=C+(4/5)*(B-C),Ep=(A+C)/2; pair H=extension(A,D,B,Ep); pair F=extension(C,H,A,B);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D,blue); draw(B--Ep,blue); draw(C--F,red);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(H);dot(F);
+label("$A$",A,N);label("$B$",B,SE);label("$C$",C,SW);label("$D$",D,S);label("$E$",Ep,NW);label("$H$",H,S);label("$F$",F,NE);
+label("$30^\circ$",C+1.2*dir(15),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

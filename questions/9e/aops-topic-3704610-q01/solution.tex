@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3704610_tetrahedron_faces_of_equal_perimeter_2001_czech_and_slovak_juniors_p3_iii_z9
+% Stable identity: aops-topic-3704610-q01
+Label the tetrahedron $PQRT$. Equal perimeters of faces $PQR$ and $PQT$ give $QR+RP=QT+TP$; of $PQR$ and $PRT$: $PQ+QR=RT+TP$; of $PQR$ and $QRT$: $PQ+RP=QT+RT$. Adding the first two and subtracting the third gives $2QR=2TP$. In the same way $PQ=RT$ and $PR=QT$: \emph{opposite edges are equal}. So the edges come in three equal opposite pairs $a,a,b,b,c,c$, and every face has sides $a,b,c$ (one edge from each pair).
+
+The edges $2$ and $6$ are different, so they belong to different pairs; say $a=2$, $b=6$, and the face triangle $2,6,c$ needs $4<c<8$.
+
+When the three faces around a face $XYZ$ are folded out, the angles of the three faces meeting at each of $X,Y,Z$ are the three angles of the triangle with sides $a,b,c$, which add up to $180^\circ$; so the net is a triangle whose sides are made of two edges each, $2a$, $2b$, $2c$. Its perimeter is $2(a+b+c)=2(8+c)=28$, so $c=6$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+real hh=sqrt(140);
+pair P1=(-2,0),P2=(2,0),P3=(0,hh);
+pair M1=(P1+P2)/2,M2=(P2+P3)/2,M3=(P3+P1)/2;
+fill(M1--M2--M3--cycle,rgb(0.85,0.9,1));
+draw(P1--P2--P3--cycle,linewidth(1)); draw(M1--M2--M3--cycle);
+label("$2$",(P1+M1)/2,S); label("$2$",(M1+P2)/2,S);
+label("$6$",(P2+M2)/2,E); label("$6$",(M2+P3)/2,E);
+label("$6$",(P3+M3)/2,W); label("$6$",(M3+P1)/2,W);
+label("$2$",(M2+M3)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The tetrahedron has edges $2,2,6,6,6,6$: the remaining four edges are $\boxed{2\text{ cm},\ 6\text{ cm},\ 6\text{ cm},\ 6\text{ cm}}$, and every face is a $2,6,6$ triangle. Such a tetrahedron exists, because a tetrahedron with three pairs of equal opposite edges exists whenever the face triangle is acute, and the $2,6,6$ triangle is acute ($6^2<2^2+6^2$).

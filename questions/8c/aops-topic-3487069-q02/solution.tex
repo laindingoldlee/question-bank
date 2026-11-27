@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3487069_puzzles_yes
+% Stable identity: aops-topic-3487069-q02
+Let the side be $s$, let $O$ be the centre of the top square and let the boundary of the top square have length $4s$. Choose three points $P_1,P_2,P_3$ on this boundary that divide it into three arcs of length $\dfrac{4s}{3}$ each, and cut vertically along the segments $OP_1$, $OP_2$, $OP_3$ (straight down through the cake).
+
+\emph{Cake.} The top of each piece is a polygon with vertex $O$ whose other edges lie on the boundary of the square. Split it into triangles with apex $O$ and bases on the sides of the square. Every such triangle has height $\dfrac {s}{2}$ (the distance from $O$ to each side), so a piece with boundary length $L$ has top area $\dfrac{1}{2}\cdot\dfrac {s}{2}\cdot L=\dfrac{sL}{4}$. With $L=\dfrac{4s}{3}$ each piece has top area $\dfrac{s^2}{3}$, hence volume $\dfrac{s^3}{3}$.
+
+\emph{Icing.} Each piece has top icing of area $\dfrac{s^2}{3}$ and side icing of area $s\cdot L=\dfrac{4s^2}{3}$, the same for all three pieces.
+
+For example, with $s=3$ start at the midpoint of one side: the figure shows cuts from $O$ to $(1.5,0)$, $(3,2.5)$ and $(0,2.5)$, each boundary arc having length $4$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(3,0)--(3,3)--(0,3)--cycle,linewidth(0.9));
+pair O=(1.5,1.5),P1=(1.5,0),P2=(3,2.5),P3=(0,2.5);
+draw(O--P1,red+linewidth(1));draw(O--P2,red+linewidth(1));draw(O--P3,red+linewidth(1));
+dot(O);dot(P1);dot(P2);dot(P3);
+label("$O$",O,NE);label("$P_1$",P1,S);label("$P_2$",P2,SE);label("$P_3$",P3,SW);
+label("$1.5$",(2.25,0),S);label("$2.5$",(3,1.25),E);label("$0.5$",(3,2.8),NE);label("$3$",(1.5,3),N);label("$0.5$",(0,2.8),NW);label("$2.5$",(0,1.25),W);label("$1.5$",(0.75,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

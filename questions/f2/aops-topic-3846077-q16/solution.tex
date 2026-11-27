@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3846077_ktom_monthly_june_2016
+% Stable identity: aops-topic-3846077-q16
+Let $\angle BAC=\alpha$; then $\angle ACB=90^\circ-\dfrac{\alpha}{2}$, and $\alpha<90^\circ$ (otherwise the perpendicular at $D$ could not meet segment $AC$).
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real al=40; real bb=10; pair A=(0,0),B=(bb,0),C=bb*dir(al); real t=4;
+pair D=(t,0); pair F=extension(D,D+(0,1),A,C); pair Ep=extension(D,D+(0,1),B,C);
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--Ep,gray); draw(D--Ep,blue);
+fill(A--D--F--cycle,lightblue); fill(C--Ep--F--cycle,pink);
+draw(A--D--F--cycle); draw(C--Ep--F--cycle);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,S); label("$E$",Ep,N); label("$F$",F,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Triangle $ADF$.} It is right-angled at $D$ with $\angle A=\alpha$, so $DF=AD\tan\alpha$ and $[ADF]=\dfrac{1}{2}AD^2\tan\alpha$.
+
+\textbf{Triangle $CEF$.} Since $E$ is on the extension of $BC$ beyond $C$, $\angle FCE=180^\circ-\angle ACB=90^\circ+\dfrac{\alpha}{2}$. The angle at $F$ is vertically opposite to $\angle AFD=90^\circ-\alpha$ ($F$ lies between $D$ and $E$ on the perpendicular). Hence $\angle CEF=180^\circ-\left(90^\circ+\dfrac{\alpha}{2}\right)-(90^\circ-\alpha)=\dfrac{\alpha}{2}$. By the law of sines,
+\[CF=CE\cdot\dfrac{\sin\dfrac{\alpha}{2}}{\sin(90^\circ-\alpha)}=\dfrac{CE\sin\dfrac{\alpha}{2}}{\cos\alpha},\]
+so
+\[[CEF]=\dfrac{1}{2}\,CE\cdot CF\sin\left(90^\circ+\dfrac{\alpha}{2}\right)=\dfrac{CE^2\sin\dfrac{\alpha}{2}\cos\dfrac{\alpha}{2}}{2\cos\alpha}=\dfrac{CE^2}{4}\tan\alpha .\]
+\textbf{Conclusion.} The condition $[CEF]=2[ADF]$ reads $\dfrac{CE^2}{4}\tan\alpha=AD^2\tan\alpha$, so $CE^2=4AD^2$ and $CE=2AD$. $\blacksquare$

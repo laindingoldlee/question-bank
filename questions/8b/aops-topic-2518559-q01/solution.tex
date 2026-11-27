@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h2518559_aefabeadf_areas_in_rectangle_eaf45o_bedf_2020_polish_jmo_r1_p4
+% Stable identity: aops-topic-2518559-q01
+Let $AB=a$, $AD=b$ and $BE=DF=t$, with $0<t<\min(a,b)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(6,4),D=(0,4),Ep=(6,2),F=(2,4);
+fill(A--Ep--F--cycle,rgb(0.8,0.88,1)); fill(A--B--Ep--cycle,rgb(1,0.88,0.8)); fill(A--D--F--cycle,rgb(1,0.88,0.8));
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--Ep--F--cycle);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$E$",Ep,E); label("$F$",F,N);
+label("$a$",(3,0),S); label("$b$",(0,2),W); label("$t$",(6,1),E); label("$t$",(1,4),N); label("$45^\circ$",A,8*dir(42));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The angle condition.} In the right triangles $ABE$ and $ADF$, $\tan\angle BAE=\dfrac {t}{a}$ and $\tan\angle DAF=\dfrac {t}{b}$. Since $\angle BAE+\angle EAF+\angle FAD=90^\circ$ and $\angle EAF=45^\circ$, we get $\angle BAE+\angle DAF=45^\circ$, so
+\[1=\tan45^\circ=\dfrac{\dfrac {t}{a}+\dfrac {t}{b}}{1-\dfrac{t^2}{ab}}\quad\Longrightarrow\quad ab-t^2=t(a+b).\qquad(*)\]
+
+\textbf{The areas.} $[ABE]+[ADF]=\dfrac{at}{2}+\dfrac{bt}{2}=\dfrac{t(a+b)}{2}$. Also $EC=b-t$ and $FC=a-t$, so
+\[[AEF]=ab-\dfrac{at}{2}-\dfrac{bt}{2}-\dfrac{(a-t)(b-t)}{2}=\dfrac{2ab-at-bt-ab+at+bt-t^2}{2}=\dfrac{ab-t^2}{2} .\]
+By $(*)$ this equals $\dfrac{t(a+b)}{2}=[ABE]+[ADF]$. $\blacksquare$
+
+(The rectangle need not be a square; the condition $BE=DF$ together with $\angle EAF=45^\circ$ is exactly $(*)$.)

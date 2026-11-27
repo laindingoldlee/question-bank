@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3735161_pmo28_areas_i7_another_51213_triangle
+% Stable identity: aops-topic-3735161-q01
+Since $5^2+12^2=13^2$, $\angle ABC=90^\circ$. Because $DA$ is a diameter of $\omega_1$, $\angle DXA=90^\circ$, so $X$ is the foot of the perpendicular from $A$ to line $BD$; similarly $Y$ is the foot of the perpendicular from $C$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,5),C=(12,0); pair Dd=(60/17,60/17);
+pair u=unit(Dd); pair X=dot(A,u)*u, Y=dot(C,u)*u;
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--(1.15*Y),gray);
+draw(circle((A+Dd)/2,abs(A-Dd)/2),blue); draw(circle((C+Dd)/2,abs(C-Dd)/2),red);
+draw(A--X,dashed+blue); draw(C--Y,dashed+red); draw(X--Y,heavygreen+linewidth(1.2));
+dot(A);dot(B);dot(C);dot(Dd);dot(X);dot(Y);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",Dd,NE); label("$X$",X,NW); label("$Y$",Y,SE);
+label("$\omega_1$",(A+Dd)/2+abs(A-Dd)/2*dir(130),NW,blue); label("$\omega_2$",(C+Dd)/2+abs(C-Dd)/2*dir(-60),S,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Put $B=(0,0)$, $A=(0,5)$, $C=(12,0)$; the bisector $BD$ has unit direction $\mathbf u=\dfrac{(1,1)}{\sqrt2}$. The feet are at signed distances $A\cdot\mathbf u=\dfrac{5}{\sqrt2}$ and $C\cdot\mathbf u=\dfrac{12}{\sqrt2}$ from $B$ along $BD$, so
+\[p=XY=\dfrac{12-5}{\sqrt2}=\dfrac{7}{\sqrt2},\qquad 2p^2=\boxed{49}.\]

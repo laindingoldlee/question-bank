@@ -1,0 +1,50 @@
+% Source: https://artofproblemsolving.com/community/c4h3523806_an_interesting_sine_and_cosine_function_with_its_root
+% Stable identity: aops-topic-3523806-q01
+Both $|\sin x|+|\cos x|$ and $\sin2x$ have period $\pi$, so $f$ has period $\pi$.
+
+\emph{On $[0,\dfrac{\pi}{2}]$:} $t=\sin x+\cos x=\sqrt2\sin\left(x+\dfrac{\pi}{4}\right)$ rises from $1$ to $\sqrt2$ (at $x=\dfrac{\pi}{4}$) and falls back to $1$, and $\sin2x=t^2-1$, so $f=-3t^2+at-4$. A value $t\in(1,\sqrt2)$ corresponds to two $x\in(0,\dfrac{\pi}{2})$, $t=\sqrt2$ to one, $t=1$ to the endpoints.
+
+\emph{On $[\dfrac{\pi}{2},\pi]$:} $t=\sin x-\cos x$ behaves in the same way, $\sin2x=1-t^2$, so $f=3t^2+at-10$.
+
+So zeros come from $a=g_1(t)=3t+\dfrac{4}{t}$ and $a=g_2(t)=\dfrac{10}{t}-3t$ with $t\in[1,\sqrt2]$. Now $g_1$ decreases from $7$ to $4\sqrt3$ on $[1,\dfrac{2}{\sqrt3}]$ and increases to $5\sqrt2$ on $[\dfrac{2}{\sqrt3},\sqrt2]$ (note $4\sqrt3<7<5\sqrt2$), while $g_2$ decreases from $7$ to $2\sqrt2$. Also $f(0)=f(\dfrac{\pi}{2})=a-7$.
+
+\emph{Zeros in the open interval $(0,\pi)$}, call the number $Z(a)$, for $a\ne7$:
+\[Z=0\ (a<2\sqrt2),\ 1\ (a=2\sqrt2),\ 2\ (2\sqrt2<a<4\sqrt3),\ 4\ (a=4\sqrt3),\ 6\ (4\sqrt3<a<7),\ 2\ (7<a<5\sqrt2),\ 1\ (a=5\sqrt2),\ 0\ (a>5\sqrt2).\]
+(For example, for $4\sqrt3<a<7$, $g_1$ takes the value $a$ at two points of $(1,\sqrt2)$, giving $4$ zeros in $(0,\dfrac{\pi}{2})$, and $g_2$ at one, giving $2$ zeros in $(\dfrac{\pi}{2},\pi)$.)
+
+If $a\ne7$, the points $k\pi$ are not zeros, so the number of zeros in $(0,n\pi)$ is $nZ(a)=2025$. As $2025$ is odd and $Z\in\{0,1,2,4,6\}$, we need $Z=1$, $n=2025$, so $a=2\sqrt2$ or $a=5\sqrt2$.
+
+If $a=7$: in $(0,\pi)$ there are the $2$ zeros from the root $t=\dfrac{4}{3}$ of $g_1(t)=7$, plus $x=\dfrac{\pi}{2}$; so $Z=3$, and the points $\pi,2\pi,\dots,(n-1)\pi$ are zeros too. The count is $3n+(n-1)=4n-1=2025$, which has no integer solution.
+
+\textbf{Answer:} $(a,n)=(2\sqrt2,2025)$ and $(5\sqrt2,2025)$.
+
+The figure shows $a=g_2(t)$ (red, left) and $a=g_1(t)$ (blue, right, vertical scale enlarged) on $[1,\sqrt2]$; a horizontal line at height $a$ meets them at the $t$-values of the zeros.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+import graph;
+real g1(real t){return 3t+4/t;} real g2(real t){return 10/t-3t;}
+real X(real t){return (t-1)*10;}
+// left panel: both curves, a from 2.5 to 7.5
+real Yl(real a){return (a-2.5);}
+path p1=graph(new pair(real t){return (X(t),Yl(g1(t)));},1,sqrt(2));
+path p2=graph(new pair(real t){return (X(t),Yl(g2(t)));},1,sqrt(2));
+draw((0,0)--(X(sqrt(2)),0)); draw((0,0)--(0,5));
+draw(p1,blue+1); draw(p2,red+1);
+draw((0,Yl(2*sqrt(2)))--(X(sqrt(2)),Yl(2*sqrt(2))),dashed);
+label("$2\sqrt2$",(0,Yl(2*sqrt(2))),W); label("$7$",(0,Yl(7)),W);
+label("$t=1$",(0,0),S); label("$\sqrt2$",(X(sqrt(2)),0),S);
+label("$a=\dfrac{10}{t}-3t$",(X(1.2),Yl(g2(1.2))),NE,red);
+// right panel: zoom of a=3t+4/t, a from 6.9 to 7.1
+real x0=6.5; real Yr(real a){return (a-6.9)*22;}
+path q1=graph(new pair(real t){return (x0+X(t),Yr(g1(t)));},1,sqrt(2));
+draw((x0,0)--(x0+X(sqrt(2)),0)); draw((x0,0)--(x0,4.8));
+draw(q1,blue+1);
+draw((x0,Yr(7))--(x0+X(sqrt(2)),Yr(7)),dashed); draw((x0,Yr(5*sqrt(2)))--(x0+X(sqrt(2)),Yr(5*sqrt(2))),dashed); draw((x0,Yr(4*sqrt(3)))--(x0+X(sqrt(2)),Yr(4*sqrt(3))),dashed);
+label("$7$",(x0,Yr(7)),W); label("$5\sqrt2$",(x0,Yr(5*sqrt(2))),W); label("$4\sqrt3$",(x0,Yr(4*sqrt(3))),W);
+label("$t=1$",(x0,0),S); label("$\sqrt2$",(x0+X(sqrt(2)),0),S);
+label("$a=3t+\dfrac{4}{t}$ (zoomed)",(x0+X(1.2),Yr(7.1)),N,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

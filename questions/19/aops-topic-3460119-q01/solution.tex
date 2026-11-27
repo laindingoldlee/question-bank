@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3460119_faker_pentakill_and_saves_worlds_with_irelia_apmo_ballz
+% Stable identity: aops-topic-3460119-q01
+Write $\beta=\angle ABC$, $\gamma=\angle ACB$; then $\beta+\gamma=120^\circ$, and $AB>AC$ gives $\gamma>\beta$. Let $O$ and $R$ be the circumcentre and circumradius, and let $M$ be the midpoint of the arc $BC$ not containing $A$, so $M$ lies on the ray $AI$ beyond $I$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(2.092,2.494),B=(0,0),C=(3,0),O=(1.5,0.866),H=(2.092,0.762),I=(1.801,0.840),M=(1.5,-0.866);
+draw(circle(O,1.7321),gray);
+draw(circle(M,1.7321),gray+dotted);
+draw(A--B--C--cycle);
+draw(A--(A.x,0),gray+dashed);
+draw(A--M,blue); draw(A--O,red); draw(H--I,red); draw(O--I,red+dashed);
+dot(A);dot(B);dot(C);dot(O);dot(H);dot(I);dot(M);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$O$",O,W);label("$H$",H,E);label("$I$",I,SW);label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Step 1: $\triangle AHI\cong\triangle AOI$.} $AH=2R\cos A=R=AO$. The lines $AH$ and $AO$ are isogonal, i.e. symmetric about the bisector $AI$, since $\angle BAH=90^\circ-\beta=\angle CAO$. Hence $\angle HAI=\angle OAI$. Together with the common side $AI$, SAS gives $\triangle AHI\cong\triangle AOI$, so $\angle AHI=\angle AOI$.
+
+\textbf{Step 2: $MI=MO$.} By the incentre lemma $MI=MB$, and $MB=2R\sin\dfrac {A}{2}=2R\sin30^\circ=R=MO$.
+
+\textbf{Step 3: compute $\angle AOI$.} We have $\angle OAI=\angle OAM=\dfrac{\gamma-\beta}{2}$ (the angle between the bisector and $AO$). Triangle $AOM$ is isosceles with $OA=OM$, so $\angle OMI=\angle OMA=\dfrac{\gamma-\beta}{2}$. In the isosceles triangle $MOI$ (by Step 2),
+\[\angle MIO=90^\circ-\dfrac{\gamma-\beta}{4}.\]
+Since $I$ lies between $A$ and $M$, $\angle AIO=180^\circ-\angle MIO=90^\circ+\dfrac{\gamma-\beta}{4}$. Hence
+\[\angle AOI=180^\circ-\dfrac{\gamma-\beta}{2}-90^\circ-\dfrac{\gamma-\beta}{4}=90^\circ-\dfrac{3}{4}(\gamma-\beta).\]
+With $\gamma=120^\circ-\beta$, $\gamma-\beta=120^\circ-2\beta$, so $\angle AOI=90^\circ-90^\circ+\dfrac{3}{2}\beta=\dfrac{3}{2}\beta$.
+
+Therefore $\angle AHI=\dfrac{3}{2}\angle ABC$, i.e. $2\angle AHI=3\angle ABC$. $\blacksquare$

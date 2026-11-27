@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3695846_angles_of_abcd_wanted_2008_germany_r4_82
+% Stable identity: aops-topic-3695846-q01
+Since the diagonals meet inside, $\angle ABC=40^\circ+10^\circ=50^\circ$ and $\angle BAD=50^\circ+20^\circ=70^\circ$.
+
+(a) In triangle $ABC$, $\angle CAB=\angle CBA=50^\circ$, so $CA=CB$ and $C$ is on the perpendicular bisector of $AB$, as is $E$. Since $\angle EAB=60^\circ>50^\circ=\angle CAB$, $C$ lies between the midpoint of $AB$ and $E$. The line $EC$ is the axis of symmetry of the equilateral triangle, which bisects $\angle AEB$, so $\angle AEC=\boxed{30^\circ}$.
+
+(b) In triangle $ABD$, $\angle DAB=70^\circ$ and $\angle DBA=40^\circ$, so $\angle ADB=70^\circ$ and $BD=BA=BE$.
+
+Now $\angle DBE=\angle ABE-\angle ABD=60^\circ-40^\circ=20^\circ$ and $\angle CBE=60^\circ-50^\circ=10^\circ=\angle DBC$. So in the isosceles triangle $DBE$ ($BD=BE$), the line $BC$ bisects the apex angle and is the axis of symmetry: reflection in $BC$ swaps $D$ and $E$ and fixes $C$. Hence
+\[\angle BDC=\angle BEC=\dfrac{1}{2}\angle AEB=30^\circ .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(2,2*Tan(50)),Ep=(2,2*sqrt(3)); pair D=extension(A,A+dir(70),B,B+dir(140)); pair Sx=extension(A,C,B,D);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C); draw(B--D); draw(A--Ep--B,blue); draw(Ep--(2,0),dotted); draw(D--Ep,dashed);
+dot(Ep); dot(Sx);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,E); label("$D$",D,N); label("$E$",Ep,N); label("$S$",Sx,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Therefore
+\[\angle ADC=\angle ADB+\angle BDC=70^\circ+30^\circ=100^\circ,\qquad \angle BCD=180^\circ-\angle CBD-\angle BDC=180^\circ-10^\circ-30^\circ=140^\circ .\]
+The interior angles are $\boxed{\angle A=70^\circ,\ \angle B=50^\circ,\ \angle C=140^\circ,\ \angle D=100^\circ}$ (sum $360^\circ$).

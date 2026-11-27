@@ -1,0 +1,37 @@
+% Source: https://artofproblemsolving.com/community/c4h3748124_so_many_extension_points
+% Stable identity: aops-topic-3748124-q01
+Write $a=BC$, and let $AA_1=p$ and $CC_1=u$.
+
+\textbf{The parallel.} Since $A_1A_2\parallel BC$, with $A_1$ on line $BA$ beyond $A$ and $A_2$ on line $CA$ beyond $A$, triangle $AA_1A_2$ is similar to triangle $ABC$, so $\dfrac{AA_1}{AB}=\dfrac{AA_2}{AC}=1$. Hence $p=x$.
+
+\textbf{Power of a point} (each of $A,B,C$ is inside $\Omega$):
+\begin{itemize}
+\item at $B$ (chords $A_1B_2$ and $B_1C_2$): $BB_2\cdot BA_1=BB_1\cdot BC_2$, i.e. $(4m^2-1)(x+p)=x(a+4m^2-1)$. With $p=x$ this gives $a=4m^2-1$.
+\item at $C$ (chords $B_1C_2$ and $C_1A_2$): $CC_2\cdot CB_1=CC_1\cdot CA_2$, i.e. $(4m^2-1)(a+x)=u\cdot6m$.
+\item at $A$ (chords $A_1B_2$ and $C_1A_2$): $AA_1\cdot AB_2=AA_2\cdot AC_1$, i.e. $x(x+4m^2-1)=3m(3m+u)$.
+\end{itemize}
+Let $k=4m^2-1$. From the second, $3mu=\dfrac{k(k+x)}{2}$; the third becomes $x^2+kx=9m^2+\dfrac{k(k+x)}{2}$, and with $9m^2=\dfrac{9(k+1)}{4}$,
+\[2x^2+kx-k^2-\dfrac{9(k+1)}{2}=0 .\]
+Substituting $x=\dfrac{k+3}{2}$ gives $\dfrac{(k+3)^2+k(k+3)-2k^2-9(k+1)}{2}=0$, so it is a root; the product of the roots is negative, so it is the only positive root. Hence
+\[x=\dfrac{k+3}{2}=2m^2+1,\]
+answer $\boxed{\textbf{(E)}\ 2m^2+1}$.
+
+For $m=1$ the triangle is equilateral with side $3$ and every extension has length $3$; the figure shows this case, where the six points lie on a circle centred at the centroid.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,3*sqrt(3)/2),B=(-1.5,0),C=(1.5,0);
+pair G=(A+B+C)/3;
+pair A1=A+3*unit(A-B),B2=B+3*unit(B-A),B1=B+3*unit(B-C),C2=C+3*unit(C-B),C1=C+3*unit(C-A),A2=A+3*unit(A-C);
+draw(circle(G,length(A1-G)),gray);
+draw(A1--B2,blue); draw(B1--C2,blue); draw(C1--A2,blue);
+draw(A--B--C--cycle,black+1);
+draw(A1--A2,red+dashed);
+dot(A);dot(B);dot(C);dot(A1);dot(A2);dot(B1);dot(B2);dot(C1);dot(C2);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);
+label("$A_1$",A1,N);label("$A_2$",A2,N);label("$B_1$",B1,W);label("$B_2$",B2,S);label("$C_1$",C1,S);label("$C_2$",C2,E);
+label("$\Omega$",G+length(A1-G)*dir(-90),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

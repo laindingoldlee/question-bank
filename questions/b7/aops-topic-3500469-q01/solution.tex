@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3500469_question
+% Stable identity: aops-topic-3500469-q01
+Let $R$ be the circumradius. By the extended law of sines, a chord equals $2R$ times the sine of any inscribed angle on it:
+\[BD=2R\sin\angle BAD=2R\sin(\alpha+\beta),\qquad CD=2R\sin\angle CAD=2R\sin\beta,\qquad BC=2R\sin\angle BAC=2R\sin\alpha .\]
+Ptolemy's theorem for the cyclic quadrilateral $ABCD$ gives $AC\cdot BD=AB\cdot CD+AD\cdot BC$. Substituting and dividing by $2R$:
+\[AC\sin(\alpha+\beta)=AB\sin\beta+AD\sin\alpha. \qquad\blacksquare\]
+So the identity does hold. (It is not true for every quadrilateral: for a non-cyclic one, Ptolemy's equality becomes a strict inequality.)
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(215), B=dir(115), C=dir(15), D=dir(-65);
+draw(unitcircle,gray);
+draw(A--B--C--D--cycle);
+draw(A--C,blue); draw(B--D,dashed);
+draw(arc(A,0.35,degrees(B-A),degrees(C-A)),red);
+draw(arc(A,0.45,degrees(D-A)-360,degrees(C-A)),deepgreen);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,E); label("$D$",D,S);
+label("$\alpha$",A+0.5*dir((degrees(B-A)+degrees(C-A))/2),red+fontsize(8pt));
+label("$\beta$",A+0.6*dir((degrees(C-A)+degrees(D-A)-360)/2),deepgreen+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

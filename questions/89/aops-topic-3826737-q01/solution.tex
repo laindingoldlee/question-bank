@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3826737_analytic_geometry_circles_and_parabola
+% Stable identity: aops-topic-3826737-q01
+(a) Dividing by $1+k\ne0$,
+\[x^2+y^2-\dfrac{4k}{1+k}\,y+\dfrac{2k-2}{1+k}=0,\qquad\text{i.e.}\qquad x^2+(y-t)^2=t^2-\dfrac{2k-2}{1+k},\quad t=\dfrac{2k}{1+k}.\]
+The right side is $\dfrac{4k^2-(2k-2)(k+1)}{(1+k)^2}=\dfrac{2k^2+2}{(1+k)^2}>0$, so this is a circle with centre $(0,t)$. A point lying on both $x^2+y^2=2$ and $x^2+y^2-4y+2=0$ satisfies the equation for every $k$. Subtracting, $4y-4=0$, so $y=1$ and $x=\pm1$: every circle passes through $(1,1)$ and $(-1,1)$. (For $k=-1$ the equation is the line $y=1$ through these points.)
+
+(b) The circle with centre $(0,t)$ through $(\pm1,1)$ is $x^2+(y-t)^2=1+(1-t)^2$. Both fixed points lie on the parabola.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return x^2;}
+draw((-2,0)--(2,0),gray); draw((0,-0.3)--(0,3),gray);
+draw(graph(f,-1.6,1.6),linewidth(0.9));
+draw(circle((0,1),1),blue); draw(circle((0,1.5),sqrt(5)/2),red);
+dot((1,1));dot((-1,1));dot((0,0));dot((0,1),blue);dot((0,1.5),red);
+label("$(1,1)$",(1,1),SE); label("$(-1,1)$",(-1,1),SW); label("$O$",(0,0),SW);
+label("$y=x^2$",(1.6,2.56),E);
+label("$k=1$",(0,1)+dir(-35),SE,blue); label("$k=3$",(0,1.5)+sqrt(5)/2*dir(60),NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Substituting $x^2=y$:
+\[y+(y-t)^2=1+(1-t)^2\iff y^2+(1-2t)y+(2t-2)=0\iff(y-1)\left(y-(2t-2)\right)=0 .\]
+The common points are $(\pm1,1)$ and, if $2t-2\ge0$, the points with $y=2t-2$, $x=\pm\sqrt{2t-2}$. In terms of $x$, the equation $x^4+(1-2t)x^2+2t-2=0$ has a double root exactly when the circle touches the parabola there. This happens in two cases:
+\begin{itemize}
+\item $2t-2=1$, i.e.\ $t=\dfrac{3}{2}$: the root $y=1$ is double and the circle touches the parabola at $(\pm1,1)$. Then $\dfrac{2k}{1+k}=\dfrac{3}{2}$ gives $k=3$ and the circle $x^2+y^2-3y+1=0$.
+\item $2t-2=0$, i.e.\ $t=1$: then $x=0$ is a double root and the circle touches the parabola at the origin. Then $k=1$ and the circle is $x^2+y^2-2y=0$.
+\end{itemize}
+For other $t$ all roots in $x$ are simple, so the curves cross. The circles are
+\[\boxed{x^2+y^2-2y=0\quad\text{and}\quad x^2+y^2-3y+1=0}.\]

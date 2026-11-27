@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h253002_touching_circles
+% Stable identity: aops-topic-253002-q01
+The two small diameters fill $\overline{AC}$, so $AC=4$ and the large circle has radius $2$ and area $4\pi$. The two small circles have total area $2\pi$, so the part of the large circle outside them has area $4\pi-2\pi=2\pi$. This region is symmetric about $\overline{AC}$, and the shaded region is its upper half, with area $\pi$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),A=(-2,0),C=(2,0);
+path sh=arc(O,2,0,180)--arc((-1,0),1,180,0)--arc((1,0),1,180,0)--cycle;
+fill(sh,lightgray);
+draw(circle(O,2)); draw(circle((-1,0),1)); draw(circle((1,0),1));
+draw(A--C);
+dot(A);dot(C);dot(O);
+label("$A$",A,W); label("$C$",C,E); label("$O$",O+(0.28,-0.28));
+label("$1$",(-1.5,0),S); label("$1$",(-0.5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+One small circle has area $\pi\cdot1^2=\pi$, so the ratio is exactly $1$: answer $\boxed{\textbf{(B)}}$.

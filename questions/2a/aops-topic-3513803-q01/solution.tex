@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3513803_pmo25_qualifying_i14_grid_division
+% Stable identity: aops-topic-3513803-q01
+\textbf{Shape of a division.} The square has $4$ corners and there are $3$ rectangles, so some rectangle contains two corners of the square. It is not the whole square, so the two corners are adjacent, and the rectangle is a full-length strip along one side. The rest is a rectangle divided into two rectangles, which is done by a single cut, either parallel to the strip or perpendicular to it. So there are two types:
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(5,0)--(5,5)--(0,5)--cycle,linewidth(1));
+draw((1,0)--(1,5),linewidth(1)); draw((3,0)--(3,5),linewidth(1));
+draw((7,0)--(12,0)--(12,5)--(7,5)--cycle,linewidth(1));
+draw((9,0)--(9,5),linewidth(1)); draw((9,2)--(12,2),linewidth(1));
+for(int i=1;i<5;++i){ draw((i,0)--(i,5),gray+dotted); draw((0,i)--(5,i),gray+dotted); draw((7+i,0)--(7+i,5),gray+dotted); draw((7,i)--(12,i),gray+dotted);}
+label("strips $1,2,2$",(2.5,-0.6)); label("strip $2$, cut at $2$",(9.5,-0.6));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Three parallel strips} of widths $x+y+z=5$ (in order). Up to symmetry we may take them vertical, and the only remaining symmetry reverses the order. The ordered triples are $113,131,311,122,212,221$; up to reversal: $\{113,311\}$, $\{131\}$, $\{122,221\}$, $\{212\}$, giving $4$ ways.
+
+\textbf{A strip plus a perpendicular cut.} Up to rotation and reflection the strip is on the left with width $k\in\{1,2,3,4\}$, and the remaining $(5-k)\times5$ rectangle is cut horizontally at height $h\in\{1,2,3,4\}$. The only symmetry keeping the strip on the left is the top-bottom reflection, $h\leftrightarrow5-h$, so $h$ is $\{1,4\}$ or $\{2,3\}$: $4\cdot2=8$ ways. (These are different from the first type, as one cut does not cross the whole square.)
+
+The total is $4+8=\boxed{\textbf{(B)}\ 12}$.

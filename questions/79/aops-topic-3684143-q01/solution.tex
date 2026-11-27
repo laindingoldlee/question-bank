@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3684143_angle_chasing_in_rhombus__2025_kazakstan_juniors_regionals_8th_p4
+% Stable identity: aops-topic-3684143-q01
+Let the line $DE$ meet the line $AB$ at $G$. Since $E$ is the midpoint of $BC$ and $CD\parallel BG$, triangles $ECD$ and $EBG$ are congruent, so $BG=CD=AB$; hence $B$ is the midpoint of $AG$.
+
+In the right triangle $AFG$ (right angle at $F$) the midpoint $B$ of the hypotenuse satisfies $BF=BA=BG$. Thus $F$ lies on the circle $\Gamma$ with centre $B$ and radius $BA=BC$, which also passes through $A$ and $C$.
+
+The angle $\angle ABC=40^\circ$ is the central angle of $\Gamma$ on the minor arc $AC$. The point $F$ lies on the opposite side of the chord $AC$ from the centre $B$ (see the coordinate check below), i.e. on the minor arc, so the inscribed angle is $\angle AFC=180^\circ-\dfrac{1}{2}\cdot40^\circ=160^\circ$. Around $F$ the three rays $FA$, $FC$, $FD$ make the angles $\angle AFC=160^\circ$ and $\angle AFD=90^\circ$, with $FD$ outside the angle $AFC$, so
+\[\angle DFC=360^\circ-160^\circ-90^\circ=\boxed{110^\circ}.\]
+(A coordinate check: $B=(0,0)$, $A=(1,0)$, $C=(\cos40^\circ,\sin40^\circ)$, $D=A+C$ gives $F\approx(1.10,0.43)$ and $\angle DFC=110.0^\circ$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), A=(1,0), C=dir(40), D=A+C, Ep=(B+C)/2;
+pair u=unit(D-Ep); pair F=Ep+dot(A-Ep,u)*u; pair G=2*B-A;
+draw(A--B--C--D--cycle);
+draw(Ep--D); draw(A--F,red); draw(F--C,blue);
+draw(G--B,dashed); draw(G--Ep,dashed);
+draw(circle(B,1),gray+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(G);
+label("$A$",A,S); label("$B$",B,SE); label("$C$",C,NW); label("$D$",D,NE); label("$E$",Ep,NW); label("$F$",F,E); label("$G$",G,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

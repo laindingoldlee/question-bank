@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h2149842_circumradius_wanted_abbd8_cdda6_bisectors_2017_argentina_oma_l2_p5_
+% Stable identity: aops-topic-2149842-q01
+By the angle bisector theorem in triangles $ADB$ and $CDB$,
+\[\dfrac{BP}{PA}=\dfrac{DB}{DA}=\dfrac{8}{6},\qquad \dfrac{BQ}{QC}=\dfrac{DB}{DC}=\dfrac{8}{6},\]
+so $\dfrac{BP}{BA}=\dfrac{BQ}{BC}=\dfrac{4}{7}$. Hence $PQ\parallel AC$ and $PQ=\dfrac{4}{7}AC$.
+
+Let $\theta=\angle ADC$. Since the bisectors split $\angle ADB$ and $\angle BDC$ in half and $DB$ lies inside $\angle ADC$ (convexity),
+\[\angle PDQ=\dfrac{1}{2}\angle ADB+\dfrac{1}{2}\angle BDC=\dfrac{\theta}{2} .\]
+In the isosceles triangle $ADC$ ($DA=DC=6$), $AC=2\cdot6\sin\dfrac{\theta}{2}=12\sin\dfrac{\theta}{2}$. By the law of sines in triangle $DPQ$, its circumradius is
+\[\dfrac{PQ}{2\sin\angle PDQ}=\dfrac{\dfrac{4}{7}\cdot12\sin\dfrac{\theta}{2}}{2\sin\dfrac{\theta}{2}}=\boxed{\dfrac{24}{7}}.\]
+The answer does not depend on the (unspecified) length $BC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair Dp=(0,0), B=(8,0);
+real xa=2.25; pair A=(xa,-sqrt(36-xa^2));
+real xc=(36-81+64)/16; pair C=(xc,sqrt(36-xc^2));
+pair P=A+(B-A)*6/14, Q=C+(B-C)*6/14;
+draw(A--B--C--Dp--cycle); draw(Dp--B,gray);
+draw(Dp--P,blue); draw(Dp--Q,blue); draw(P--Q,red);
+pair m1=(Dp+P)/2, m2=(Dp+Q)/2; pair K=extension(m1,m1+rotate(90)*(P-Dp),m2,m2+rotate(90)*(Q-Dp));
+draw(circle(K,abs(K-Dp)),dashed+deepgreen);
+draw(A--C,dotted);
+dot(A);dot(B);dot(C);dot(Dp);dot(P);dot(Q);
+label("$A$",A,S); label("$B$",B,E); label("$C$",C,N); label("$D$",Dp,W); label("$P$",P,SE); label("$Q$",Q,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3608305_limit_of_a_sequence_involving_the_largest_odd_divisor
+% Stable identity: aops-topic-3608305-q01
+Write $k=2^jm$ with $m$ odd; then $\dfrac{d(k)}{k}=2^{-j}$, where $j=\nu_2(k)$. The number of $k\le n$ with $\nu_2(k)=j$ is $c_j=\left\lfloor\dfrac{n}{2^j}\right\rfloor-\left\lfloor\dfrac{n}{2^{j+1}}\right\rfloor$, so
+\[\sum_{k=1}^{n}\dfrac{d(k)}{k}=\sum_{j\ge0}2^{-j}c_j .\]
+Since $\left|\lfloor y\rfloor-y\right|<1$, we have $\left|c_j-\dfrac{n}{2^{j+1}}\right|<1$, and $c_j=0$ once $2^j>n$. Hence
+\[\left|\sum_{j\ge0}2^{-j}c_j-\sum_{j\ge0}2^{-j}\dfrac{n}{2^{j+1}}\right|\le\sum_{j=0}^{J}2^{-j}+\sum_{j>J}2^{-j}\dfrac{n}{2^{j+1}}\le2+1,\]
+where $J=\lfloor\log_2n\rfloor$ (for $j>J$ the term $c_j$ is $0$ and $\dfrac{n}{2^{j+1}}<\dfrac{1}{2}$, and $\sum_{j>J}2^{-j}\le1$). Since
+\[\sum_{j\ge0}2^{-j}\cdot\dfrac{n}{2^{j+1}}=\dfrac {n}{2}\sum_{j\ge0}4^{-j}=\dfrac {n}{2}\cdot\dfrac{4}{3}=\dfrac{2n}{3},\]
+we get $\left|x_n-\dfrac{2}{3}\right|\le\dfrac{3}{n}\to0$. So $(x_n)$ converges, with limit $\boxed{\dfrac{2}{3}}$.
+
+(Heuristically: half of the integers are odd and contribute $1$, a quarter have $\nu_2=1$ and contribute $\dfrac{1}{2}$, and so on: $\dfrac{1}{2}+\dfrac{1}{4}\cdot\dfrac{1}{2}+\dfrac{1}{8}\cdot\dfrac{1}{4}+\cdots=\dfrac{2}{3}$.)

@@ -1,0 +1,36 @@
+% Source: https://artofproblemsolving.com/community/c4h3844948_extremely_hard_geometry
+% Stable identity: aops-topic-3844948-q01
+Let $s$ be the side of the square and $t=AE=BF=CG=DH>0$. Since $E,A,F$ are collinear with $A$ between them and $\angle DAB=90^\circ$, we can write
+\[\angle DAE=a,\ \angle BAF=90^\circ-a,\quad \angle ABF=b,\ \angle CBG=90^\circ-b,\quad \angle BCG=c,\ \angle DCH=90^\circ-c,\quad \angle CDH=d,\ \angle ADE=90^\circ-d,\]
+with $a,b,c,d\in(0^\circ,90^\circ)$.
+
+\emph{Lengths.} In triangle $AED$ the angles at $A$ and $D$ are $a$ and $90^\circ-d$, so $\angle E=90^\circ-a+d$ and by the law of sines $EA=\dfrac{s\cos d}{\cos(a-d)}$. In the same way, from triangles $BFA$, $CGB$, $DHC$:
+\[FB=\dfrac{s\cos a}{\cos(a-b)},\qquad GC=\dfrac{s\cos b}{\cos(b-c)},\qquad HD=\dfrac{s\cos c}{\cos(c-d)}.\]
+Put $m=\dfrac {s}{t}$. Expanding $\cos(a-d)=\cos a\cos d+\sin a\sin d$, the condition $EA=t$ reads $\cos a+\sin a\tan d=m$, i.e.\ $\tan d=h(a)$ where
+\[h(x)=\dfrac{m-\cos x}{\sin x}\qquad(0<x<90^\circ).\]
+Likewise $\tan a=h(b)$, $\tan b=h(c)$, $\tan c=h(d)$. With $\varphi(x)=\arctan h(x)$ this says
+\[d=\varphi(a),\qquad c=\varphi(d),\qquad b=\varphi(c),\qquad a=\varphi(b).\]
+
+\emph{Monotonicity.} $h'(x)=\dfrac{\sin^2x-(m-\cos x)\cos x}{\sin^2x}=\dfrac{1-m\cos x}{\sin^2x}$. If $m\le1$, $h$ (hence $\varphi$) is increasing on $(0^\circ,90^\circ)$. If $m>1$, let $x_0=\arccos\dfrac{1}{m}$; then $h$ decreases on $(0,x_0]$ and increases on $[x_0,90^\circ)$, with minimum
+\[h(x_0)=\dfrac{m-\dfrac{1}{m}}{\sin x_0}=\dfrac{m^2-1}{\sqrt{m^2-1}}=\sqrt{m^2-1}=\tan x_0 .\]
+So every value of $\varphi$ is at least $x_0$. Since $a,b,c,d$ are all values of $\varphi$, they lie in $[x_0,90^\circ)$, where $\varphi$ is increasing. In both cases $\varphi$ is strictly increasing on an interval containing $a,b,c,d$.
+
+\emph{Conclusion.} We have $\varphi^4(a)=a$. If $\varphi(a)>a$, applying the increasing map $\varphi$ repeatedly gives $a<\varphi(a)<\varphi^2(a)<\varphi^3(a)<\varphi^4(a)=a$, a contradiction; similarly $\varphi(a)<a$ is impossible. Hence $d=\varphi(a)=a$, then $c=\varphi(d)=a$ and $b=\varphi(c)=a$. So $a=b=c=d$.
+
+Now triangles $AED$, $BFA$, $CGB$, $DHC$ each have a side $s$ between angles $a$ and $90^\circ-a$, so they are congruent (ASA), with $ED=FA=GB=HC$. Each angle of $EFGH$ equals $90^\circ-a+a=90^\circ$, and each side equals $t+ED$ (e.g.\ $EF=EA+AF$). Hence $EFGH$ is a square. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=27;
+pair A=(0,0), B=(1,0), C=(1,1), D=(0,1);
+pair u=(-Sin(a),Cos(a));
+pair O=(0.5,0.5);
+pair uA=u, uB=rotate(90)*u, uC=rotate(180)*u, uD=rotate(270)*u;
+pair Ep=extension(A,A+uA,D,D+uD), Fp=extension(A,A+uA,B,B+uB), G=extension(B,B+uB,C,C+uC), H=extension(C,C+uC,D,D+uD);
+draw(A--B--C--D--cycle,blue); draw(Ep--Fp--G--H--cycle);
+dot(A); dot(B); dot(C); dot(D);
+label("$A$",A,NE); label("$B$",B,NW); label("$C$",C,SW); label("$D$",D,SE);
+label("$E$",Ep,W); label("$F$",Fp,S); label("$G$",G,E); label("$H$",H,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

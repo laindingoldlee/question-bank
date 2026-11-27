@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h1585772_using_law_of_cosine_to_solve_system_of_equations
+% Stable identity: aops-topic-1585772-q01
+Since $x^2+xy+y^2=x^2+y^2-2xy\cos120^\circ$, take a point $P$ and segments $PX=x$, $PY=y$, $PZ=z$ making angles of $120^\circ$ with each other. By the law of cosines $XY=1$, $YZ=\sqrt3$ and $ZX=2$. As $1^2+(\sqrt3)^2=2^2$, triangle $XYZ$ has a right angle at $Y$, and its area is $\dfrac{1}{2}\cdot1\cdot\sqrt3=\dfrac{\sqrt3}{2}$. The three triangles $PXY$, $PYZ$, $PZX$ fill it, and each has area $\dfrac{1}{2}(\text{product of two sides})\sin120^\circ$, so
+\[\dfrac{\sqrt3}{4}(xy+yz+zx)=\dfrac{\sqrt3}{2}\ \Longrightarrow\ xy+yz+zx=\boxed{2}.\]
+Adding the three equations, $2(x^2+y^2+z^2)+(xy+yz+zx)=8$, so $x^2+y^2+z^2=3$ and $(x+y+z)^2=3+4=7$, $x+y+z=\sqrt7$. Subtracting the equations in pairs and factoring,
+\[(z^2+zx+x^2)-(x^2+xy+y^2)=(z-y)(x+y+z)=3,\qquad (y^2+yz+z^2)-(x^2+xy+y^2)=(z-x)(x+y+z)=2.\]
+So $z-y=\dfrac{3}{\sqrt7}$, $z-x=\dfrac{2}{\sqrt7}$, and with $x+y+z=\sqrt7$ we get $3z=\sqrt7+\dfrac{5}{\sqrt7}=\dfrac{12}{\sqrt7}$. Hence
+\[x=\dfrac{2}{\sqrt7},\qquad y=\dfrac{1}{\sqrt7},\qquad z=\dfrac{4}{\sqrt7},\]
+and indeed $xy+yz+zx=\dfrac{2+4+8}{7}=2$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real x=2/sqrt(7),y=1/sqrt(7),z=4/sqrt(7);
+pair P=(0,0),X=x*dir(90),Y=y*dir(210),Z=z*dir(330);
+draw(X--Y--Z--cycle,linewidth(0.9));
+draw(P--X,blue);draw(P--Y,blue);draw(P--Z,blue);
+dot(P);label("$P$",P,S);label("$X$",X,N);label("$Y$",Y,W);label("$Z$",Z,E);
+label("$x$",(P+X)/2,E,blue);label("$y$",(P+Y)/2,N,blue);label("$z$",(P+Z)/2,N,blue);
+label("$1$",(X+Y)/2,NW);label("$\sqrt3$",(Y+Z)/2,S);label("$2$",(X+Z)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

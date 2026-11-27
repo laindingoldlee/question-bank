@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3602202_find_line_ef
+% Stable identity: aops-topic-3602202-q01
+We show that $EF^2=EP^2+FQ^2$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(110), B=dir(20), C=dir(-50), D=dir(-100);
+pair Ep=extension(A,B,D,C), Fp=extension(A,D,B,C);
+draw(unitcircle);
+draw(A--Ep--D); draw(A--Fp--B,gray); draw(A--B--C--D--cycle);
+draw(Ep--Fp,red+linewidth(0.9));
+real te=degrees(Ep)+degrees(acos(1/abs(Ep)));
+real tf=degrees(Fp)-degrees(acos(1/abs(Fp)));
+pair Pp=dir(te), Qp=dir(tf);
+draw(Ep--Pp,blue); draw(Fp--Qp,blue);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(Fp);dot(Pp);dot(Qp);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,SE); label("$D$",D,SW);
+label("$E$",Ep,E); label("$F$",Fp,S); label("$P$",Pp,dir(te)); label("$Q$",Qp,dir(tf));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let the circle through $E$, $B$, $C$ meet segment $EF$ again at $G$. In the cyclic quadrilateral $EBCG$ the exterior angle at $G$ equals the interior angle at the opposite vertex $B$: $\angle FGC=\angle EBC$. Since $ABCD$ is cyclic, $\angle EBC=180^\circ-\angle ABC=\angle ADC=180^\circ-\angle FDC$. Hence $\angle FGC+\angle FDC=180^\circ$, so $F,G,C,D$ are concyclic as well.
+
+Now use power of a point:
+\begin{itemize}
+\item $E$ with respect to circle $CDFG$: $EG\cdot EF=EC\cdot ED=EP^2$ (the last equality is the power of $E$ with respect to the given circle).
+\item $F$ with respect to circle $EBCG$: $FG\cdot FE=FC\cdot FB=FQ^2$.
+\end{itemize}
+Adding, and using $EG+GF=EF$,
+\[EF^2=EG\cdot EF+FG\cdot EF=EP^2+FQ^2=60^2+63^2=3600+3969=7569=87^2.\]
+So $EF=\boxed{87}$.

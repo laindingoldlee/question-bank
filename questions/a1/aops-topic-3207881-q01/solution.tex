@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3207881_2021_pogime_15_externally_tangent_circles
+% Stable identity: aops-topic-3207881-q01
+Let the radii be $R>r$. A classical fact: $\angle AKB=90^\circ$ (the common internal tangent at $K$ meets $AB$ at its midpoint $T$, with $TA=TK=TB$). Hence $\angle AKP=90^\circ$, so $AP$ is a diameter of $\omega_1$; likewise $\angle BKQ=90^\circ$ and $BQ$ is a diameter of $\omega_2$. So $R=\dfrac{230}{2}=115$.
+
+Use coordinates with $AB$ on the $x$-axis: $A=(0,0)$, $P=(0,2R)$, the centre of $\omega_1$ at $(0,R)$; $B=\left(2\sqrt{Rr},0\right)$ (the common external tangent segment has length $2\sqrt{Rr}$) and $Q=\left(2\sqrt{Rr},2r\right)$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real R=5, r=3; real L=2*sqrt(R*r);
+pair A=(0,0),O1=(0,R),P=(0,2*R),B=(L,0),O2=(L,r),Q=(L,2*r);
+pair K=O1+R*unit(O2-O1);
+draw(circle(O1,R)); draw(circle(O2,r)); draw((-2,0)--(L+4,0),gray);
+draw(B--P,blue); draw(A--Q,blue); draw(P--Q,red); draw(A--P,gray+dashed); draw(B--Q,gray+dashed);
+pair M=intersectionpoints(P--Q,circle(O1,R))[0]; if(abs(M-P)<0.01) M=intersectionpoints(P--Q,circle(O1,R))[1];
+dot(A);dot(B);dot(P);dot(Q);dot(K);dot(M);
+label("$A$",A,SW);label("$B$",B,SE);label("$P$",P,N);label("$Q$",Q,NE);label("$K$",K,SW);label("$M$",M,NE);
+label("$\omega_1$",O1+R*dir(200),W);label("$\omega_2$",O2+r*dir(-30),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The point $Q$ is outside $\omega_1$, and the line $QP$ meets $\omega_1$ at $M$ and $P$ with $M$ between $Q$ and $P$. By the power of the point $Q$,
+\[QM\cdot QP=\left(4Rr+(2r-R)^2\right)-R^2=4r^2,\qquad QP^2=4Rr+(2R-2r)^2=4\left(R^2-Rr+r^2\right).\]
+Hence $\dfrac{QM}{QP}=\dfrac{r^2}{R^2-Rr+r^2}$, and $\dfrac{QM}{MP}=\dfrac{9}{10}$ means $\dfrac{QM}{QP}=\dfrac{9}{19}$:
+\[19r^2=9\left(R^2-Rr+r^2\right)\quad\Longrightarrow\quad10r^2+1035r-119025=0\quad\Longrightarrow\quad r=69\]
+(the other root is negative). Finally
+\[BP^2=4Rr+4R^2=4\cdot115\cdot184=84640=92^2\cdot10,\]
+so $BP=92\sqrt{10}$ and $m+n=\boxed{102}$.

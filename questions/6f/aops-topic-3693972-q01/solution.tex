@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3693972_p_lies_on_af__2021_estonia_open_junior_15
+% Stable identity: aops-topic-3693972-q01
+$F$ is the midpoint of the arc $BC$ not containing $A$, so the tangent $t$ to the circumcircle at $F$ is parallel to $BC$, hence parallel to $DE$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair cc(pair A,pair B,pair C){pair b=B-A,c=C-A;real d=2*(b.x*c.y-b.y*c.x);return A+((c.y*dot(b,b)-b.y*dot(c,c))/d,(b.x*dot(c,c)-c.x*dot(b,b))/d);}
+pair sec(pair O,pair P,pair Q){pair u=unit(Q-P);return P-2*dot(P-O,u)*u;}
+pair refl(pair P,pair A,pair B){pair u=unit(B-A);return 2*(A+dot(P-A,u)*u)-P;}
+pair A=dir(110),B=dir(205),C=dir(335),F=dir(270); pair D=A+0.42*(B-A),Ep=A+0.42*(C-A);
+pair G=sec((0,0),F,D),Hh=sec((0,0),F,Ep); pair O1=cc(A,G,D),O2=cc(A,Hh,Ep); pair P=refl(A,O1,O2);
+draw(unitcircle); draw(A--B--C--cycle); draw(D--Ep); draw(F--G); draw(F--Hh); draw(A--F,dashed);
+draw(circle(O1,abs(A-O1)),blue); draw(circle(O2,abs(A-O2)),red); draw((-0.8,-1)--(0.8,-1),gray);
+dot(D);dot(Ep);dot(G);dot(Hh);dot(P);dot(F);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$F$",F,S);label("$D$",D,W);label("$E$",Ep,E);label("$G$",G,W);label("$H$",Hh,E);label("$P$",P,SE);label("$t$",(0.8,-1),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the tangent-chord angle and $t\parallel DE$, $\angle FGH=\angle(t,FH)=\angle FED$. Since $G$ lies on ray $FD$ beyond $D$, this says the exterior angle of quadrilateral $DGHE$ at $E$ equals the interior angle at $G$, so $D,G,H,E$ are concyclic. By the power of the point $F$ with respect to that circle,
+\[FD\cdot FG=FE\cdot FH .\]
+The left side is the power of $F$ with respect to circle $AGD$ (line $FDG$ meets it at $D$ and $G$), and the right side is its power with respect to circle $AHE$. So $F$ lies on the radical axis of these two circles, which is the line $AP$. As $F\ne A$, the line $AF$ is the line $AP$, so $P$ lies on $AF$.

@@ -1,0 +1,36 @@
+% Source: https://artofproblemsolving.com/community/c4h3647033_2024_smt_guts_round_8_9__stanford_math_tournament
+% Stable identity: aops-topic-3647033-q22
+\textbf{Problem 22 in terms of $\mathcal A$.} Scale so that $B=(0,0)$, $A=(0,2)$, $C=(6,0)$ (then $\tan\angle BAC=\dfrac{BC}{AB}=3$ and $[ABC]=6$); area ratios do not change. The circumcircle has centre $(3,1)$ and radius $\sqrt{10}$; $M=(3,0)$, $N=(0,1)$. Parametrise $T=M+s(N-M)=(3-3s,\,s)$. The second intersections of lines $AT$ and $BT$ with the circle are
+\[P=\left(\dfrac{6(s-1)(10s-11)}{10s^2-22s+13},\ \dfrac{18(s-1)}{10s^2-22s+13}\right),\qquad P'=\left(\dfrac{6(s-1)(8s-9)}{10s^2-18s+9},\ \dfrac{2s(9-8s)}{10s^2-18s+9}\right),\]
+and the condition that $P$, $M$, $P'$ are collinear reduces to
+\[(2s-3)(4s-3)(10s^2-2s-9)=0 .\]
+For $s=\dfrac{3}{4}$ and $s=\dfrac{1\pm\sqrt{91}}{10}$ the point $P$ lies on the same side of $AC$ as $B$ (e.g. $s=\dfrac{3}{4}$ gives $P=\left(\dfrac{42}{17},-\dfrac{36}{17}\right)$), which is excluded. So $s=\dfrac{3}{2}$: $T=\left(-\dfrac{3}{2},\dfrac{3}{2}\right)$, $P=\left(\dfrac{24}{5},\dfrac{18}{5}\right)$, and
+\[[ABT]=\dfrac{1}{2}\cdot AB\cdot\dfrac{3}{2}=\dfrac{3}{2}=\dfrac{1}{4}[ABC].\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,2),C=(6,0),O=(3,1); real R=sqrt(10);
+pair M=(3,0),N=(0,1),T=(-1.5,1.5),P=(4.8,3.6);
+pair Pp=(6*0.5*3/(22.5-27+9),2*1.5*(9-12)/(22.5-27+9));
+draw(circle(O,R),gray);
+draw(A--B--C--cycle,linewidth(1));
+draw(T--M,dashed); draw(P--Pp,blue); draw(T--P,red); draw(T--Pp,red);
+fill(A--B--T--cycle,rgb(0.85,0.9,1)); draw(A--B--T--cycle);
+dot(M); dot(N); dot(T); dot(P); dot(Pp);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$M$",M,S); label("$N$",N,E); label("$T$",T,W); label("$P$",P,NE); label("$P'$",Pp,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $R=\dfrac{\mathcal A}{4}$.
+
+\textbf{Problem 23 in terms of $R$.} The domain has $n=N-1$ elements. If the values of $f$ are taken $s_1,s_2,\ldots$ times, the number of pairs with $f(x)=f(y)$ is $\sum s_j^2=n+\sum s_j(s_j-1)$, so $\sum s_j(s_j-1)=16$. The product $\prod\log_if(i)=\dfrac{\prod_i\ln f(i)}{\prod_i\ln i}$ has a fixed denominator, so we maximise $\prod_i\ln f(i)=\prod_v(\ln v)^{s_v}$. If $t=\sum(s_j-1)$, then $f$ takes $n-t$ distinct values, and it is best to use the largest values $N,N-1,\ldots$, giving the largest multiplicities to the largest values. Since $s(s-1)\ge2(s-1)$ with equality only for $s=2$, $t\le8$, with $t=8$ exactly for eight values taken twice. Comparing with the other ways of writing $16=\sum s_j(s_j-1)$ (for example one value taken $3$ times and five values taken twice, $t=7$): each unit of $t$ replaces a factor $\ln v$ with small $v$ (around $\ln 9$) by a factor near $\ln N$, so $t=8$ is optimal; e.g. the ratio for $t=7$ versus $t=8$ is $\dfrac{\ln9\cdot\ln N}{\ln(N-6)\ln(N-7)}<1$. Thus the values of every $f\in F$ form the multiset $\{10,11,\ldots,N\}\cup\{N-7,\ldots,N\}$, and
+\[M=\sum f(i)-\sum i=\sum_{v=N-7}^{N}v-\sum_{v=2}^{9}v=(8N-28)-44=8N-72=728+8R .\]
+
+\textbf{Problem 24 in terms of $M$.} The quotient equals $\dbinom{2196}{M}\dbinom{L}{k}$ with $L=2196-M$. In base $13$, $2196=13^3-1=(12\,12\,12)_{13}$, so by Lucas' theorem $13\nmid\dbinom{2196}{M}$ for every $M$. Hence the count is $L+1$ minus the number of $k$ with $13\nmid\dbinom Lk$, which by Lucas' theorem is $\prod(d_i+1)$ over the base-$13$ digits $d_i$ of $L$:
+\[\mathcal A=(L+1)-\prod(d_i+1),\qquad L=2196-M .\]
+
+\textbf{Closing the cycle.} We need $\mathcal A=4R$, $M=728+8R=728+2\mathcal A$, so $L=1468-2\mathcal A$ and $\mathcal A=1469-2\mathcal A-\prod(d_i+1)$. Also $N=100+R$ must be an integer, so $4\mid\mathcal A$. Try $\mathcal A=156$: $L=1156=(6\,10\,12)_{13}$ (as $6\cdot169+10\cdot13+12=1156$), $\prod(d_i+1)=7\cdot11\cdot13=1001$, and $(L+1)-1001=156$. Consistent. (Checking all $0\le\mathcal A\le734$ the same way, the only other consistent value is $\mathcal A=471$, which gives the non-integer $R=\dfrac{471}{4}$.)
+
+Hence the answers are: Problem 22: $R=\boxed{39}$; Problem 23: $M=8\cdot139-72=\boxed{1040}$; Problem 24: $\mathcal A=\boxed{156}$.

@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3487357_pmo27_areas_i19_geo_sequence_mod_100
+% Stable identity: aops-topic-3487357-q01
+\textbf{The ratio is an integer.} If $r=\dfrac {u}{v}$ in lowest terms with $v>1$, then $v^{n}\mid a_1$ for all $n$, impossible. So $r=\dfrac{a_2}{a_1}$ is a positive integer, and the listed numbers are $x_k\equiv a_k\pmod{100}$ with $x_{k+1}\equiv rx_k$.
+
+\textbf{The cycle.} From $76r\equiv52\pmod{100}$: modulo $25$, $r\equiv2$. The next residue $52r$ is $\equiv0\pmod 4$ and $\equiv4\pmod{25}$, i.e. $04$, so $04$ was already listed. For any $x\equiv0\pmod4$, $rx\bmod100$ depends only on $r\bmod25$, so from $04$ on the list is the cycle $2^2,2^3,\dots,2^{21}\pmod{100}$:
+\[04,08,16,32,64,28,56,12,24,48,96,92,84,68,36,72,44,88,76,52,\]
+which indeed ends with $76,52$. So the list is a (possibly empty) prefix of residues not in this cycle followed by the cycle starting at $04$.
+
+\textbf{The prefix.} A term before $04$ is not $\equiv0\pmod4$ (otherwise, being $\equiv2\pmod{25}$, it would be $52$, written twice). If $x_{j-1}\cdot r\equiv04$ with $x_{j-1}\not\equiv0\pmod4$, then $r$ is even or $x_{j-1}$ is odd with $4\mid r$. A further earlier term $x_{j-2}$ with $x_{j-2}r\equiv x_{j-1}\not\equiv0\pmod 4$ needs $x_{j-1}\equiv2\pmod4$, $r\equiv2\pmod4$ and $x_{j-2}$ odd; a third earlier term would need $x_{j-2}$ even, impossible. So:
+\begin{itemize}
+\item no prefix: $a_1\equiv4$, so $a_2\equiv4r\equiv08\pmod{100}$;
+\item one prefix term: $a_2\equiv04\pmod{100}$;
+\item two prefix terms: $a_2\equiv x_2\equiv2\pmod{4}$ and $\equiv2\cdot1\pmod{25}$ (since $a_1\equiv1\pmod{25}$), i.e. $a_2\equiv02\pmod{100}$.
+\end{itemize}
+Conversely each such $a_2$ works: $a_2=100k+8$ with $a_1=4$, $r=25k+2$; $a_2=100k+4$ with $a_1=2$, $r=50k+2$; $a_2=100k+2$ with $a_1=1$, $r=a_2$. For instance $a_1=1$, $r=2$ gives the list $01,02,04,\dots,76,52$.
+
+So $a_2\le1000$ is $\equiv2$, $4$ or $8\pmod{100}$: $3\cdot10=\boxed{30}$ values.

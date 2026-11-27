@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3593381_trig_problem_from_a_friend
+% Stable identity: aops-topic-3593381-q01
+If $\cos\theta=0$ the right side is $0\ne1$, so $\cos\theta\ne0$ and we may divide by $\cos^2\theta$. With $t=\tan\theta$ and $\dfrac{1}{\cos^2\theta}=1+t^2$, the equation becomes
+\[1+t^2=2025(t-1),\qquad\text{i.e.}\qquad t^2-2025t+2026=0 .\]
+Its discriminant $2025^2-4\cdot2026>0$, so it has two distinct real roots $t_1,t_2$ (both positive, about $2024.0$ and $1.0005$). On $[0,\pi)$ with $\theta\ne\dfrac{\pi}{2}$, the map $\theta\mapsto\tan\theta$ is a bijection onto $\mathbb R$, so each root gives exactly one $\theta$, and every solution $\theta$ arises this way.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.25,0)--(1.25,0),gray); draw((0,-0.25)--(0,1.25),gray);
+real t1=aTan(2024.0); real t2=aTan(1.0005);
+pair P1=dir(t1),P2=dir(t2);
+draw((0,0)--P1,blue); draw((0,0)--P2,red); dot(P1,blue); dot(P2,red);
+label("$\theta_1$, $\tan\theta_1\approx2024$",P1,W,blue);
+label("$\theta_2$, $\tan\theta_2\approx1.0005$",P2,E,red);
+draw(arc((0,0),0.25,0,t2),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By Vieta's formulas the required sum is $t_1+t_2=\boxed{2025}$.

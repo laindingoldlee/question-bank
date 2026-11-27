@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3889693_pmo28_qualis_ii7_distance_of_interior_point_from_triangle
+% Stable identity: aops-topic-3889693-q07
+The hypotenuse is $10$ and the inradius is $r=\dfrac{6+8-10}{2}=2$. The points at distance more than $1$ from all three sides form a triangle whose sides are parallel to those of $ABC$ at distance $1$ inside; it is the image of $ABC$ under the homothety centred at the incentre $I$ with ratio $\dfrac{r-1}{r}=\dfrac{1}{2}$ (white, dashed):
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(8,0),A=(0,6),I=(2,2);
+pair C1=I+(C-I)/2,B1=I+(B-I)/2,A1=I+(A-I)/2;
+fill(A--B--C--cycle,palegray); fill(A1--B1--C1--cycle,white);
+draw(A--B--C--cycle,linewidth(1)); draw(A1--B1--C1--cycle,blue+dashed);
+dot(I,red); label("$I$",I,SE,red); draw(circle(I,2),red+dotted);
+label("$A$",A,N); label("$B$",B,E); label("$C$",C,SW);
+label("$8$",(C+B)/2,S); label("$6$",(C+A)/2,W); label("$10$",(A+B)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Its area is $\left(\dfrac{1}{2}\right)^2=\dfrac{1}{4}$ of the area of $ABC$, so the required probability (the shaded part) is $1-\dfrac{1}{4}=\dfrac{3}{4}$, answer $\text{(d)}$.

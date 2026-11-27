@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3641240_2024_pvmt_geometry_round__poolesville_math_tournament
+% Stable identity: aops-topic-3641240-q07
+Let $M=(2,3)$ be the midpoint of $AB$. By the median-length (parallelogram) identity,
+\[PA^2+PB^2=2PM^2+\dfrac{AB^2}{2},\]
+so we must maximise $PM$ for $P$ on the circle with centre $Q=(37,15)$ and radius $4$. The farthest point from $M$ is on ray $MQ$ beyond $Q$: since $Q-M=(35,12)$ has length $37$,
+\[P=Q+\dfrac{4}{37}(35,12)=\left(37+\dfrac{140}{37},\ 15+\dfrac{48}{37}\right).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(1,5),B=(3,1),M=(2,3),Q=(37,15); pair P=Q+4*unit(Q-M);
+draw(circle(Q,4)); draw(A--B); draw(M--P,dashed); draw(A--P,gray); draw(B--P,gray);
+dot(A);dot(B);dot(M);dot(Q);dot(P);
+label("$A$",A,W);label("$B$",B,S);label("$M$",M,W);label("$(37,15)$",Q,S);label("$P$",P,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The sum of its coordinates is $52+\dfrac{188}{37}=\dfrac{2112}{37}$, in lowest terms since $2112=37\cdot57+3$. Hence $m+n=2149$, which is $\boxed{149}$ modulo $1000$.

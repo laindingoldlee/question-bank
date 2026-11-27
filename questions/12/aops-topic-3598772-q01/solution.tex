@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3598772_poles_and_polars
+% Stable identity: aops-topic-3598772-q01
+Let $C=(x_1,y_1)$ and $D=(x_2,y_2)$ with $y_1,y_2>0$ of the same sign and $x_1,x_2\ne0$. Since $|x_1|,|x_2|<a$, we have $x_1x_2\ne a^2$, and $x_1y_2-x_2y_1\ne0$ because $C$, $D$ and the origin are not collinear.
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+real a=3,b=2;
+path el=xscale(a)*yscale(b)*unitcircle;
+draw(el); draw((-6,0)--(4.6,0),gray);
+real al=40, be=125;
+pair C=(a*Cos(al),b*Sin(al)), D=(a*Cos(be),b*Sin(be));
+pair Bp=(a/Cos(al),0), Ap=(a/Cos(be),0);
+pair P=extension(C,Bp,D,Ap), Ep=extension(Ap,C,Bp,D), F=(Ep.x,0);
+draw(Bp--P,blue); draw(Ap--P,blue);
+draw(Ap--C,red); draw(Bp--D,red);
+draw(P--F,dashed+deepgreen);
+dot(C); dot(D); dot(P); dot(Ep); dot(F); dot(Ap); dot(Bp);
+label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,N); label("$E$",Ep,E); label("$F$",F,S); label("$A$",Ap,S); label("$B$",Bp,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The tangent at $C$ is $\dfrac{xx_1}{a^2}+\dfrac{yy_1}{b^2}=1$, so $B=\left(\dfrac{a^2}{x_1},0\right)$; similarly $A=\left(\dfrac{a^2}{x_2},0\right)$.
+
+\textbf{The point $P$.} Multiply the tangent equations at $C$ and at $D$ by $y_2$ and $y_1$ respectively and subtract: $\dfrac{x(x_1y_2-x_2y_1)}{a^2}=y_2-y_1$, so
+\[x_P=\dfrac{a^2(y_2-y_1)}{x_1y_2-x_2y_1}.\]
+
+\textbf{The point $E$.} The line $AC$ is
+\[(xx_2-a^2)\,y_1=(x_1x_2-a^2)\,y,\]
+because this is a linear equation satisfied by $A$ (both sides $0$) and by $C$. In the same way, $BD$ is $(xx_1-a^2)\,y_2=(x_1x_2-a^2)\,y$. The right-hand sides agree, so at $E$ we get $(xx_2-a^2)y_1=(xx_1-a^2)y_2$, i.e.\ $x(x_2y_1-x_1y_2)=a^2(y_1-y_2)$ and
+\[x_E=\dfrac{a^2(y_2-y_1)}{x_1y_2-x_2y_1}=x_P .\]
+
+Thus $P$ and $E$ lie on the same vertical line $x=x_P$. This line is perpendicular to $AB$ (the $x$-axis), so it is the perpendicular from $E$ to $AB$ and passes through $F$. Hence $P$, $E$, $F$ are collinear.

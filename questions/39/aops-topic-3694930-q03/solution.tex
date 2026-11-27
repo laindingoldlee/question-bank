@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3694930_angle_wanted_rhombus_with_12060_related_2023_argentina_oma_regional_r4_l2_p3
+% Stable identity: aops-topic-3694930-q03
+\emph{$AP=DR$.} In the parallelogram $PQRD$, $PQ\parallel DR$, i.e. $PQ\parallel DC\parallel AB$, and $DR=PQ$. The diagonal $AC$ bisects $\angle BAD$, so $\angle PAQ=30^\circ$; and $\angle APQ=180^\circ-\angle PAB=120^\circ$. Then $\angle AQP=30^\circ$, triangle $APQ$ is isosceles, and $AP=PQ=DR$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real t=0.45; pair A=(0,0),B=(4,0),D=4*dir(60),C=B+D;
+pair Q=t*C, P=t*D, R=D+Q-P;
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,gray(0.6)); draw(B--D,gray(0.6));
+draw(P--Q--R,dashed); draw(B--P--R--cycle,blue+linewidth(1));
+dot(P);dot(Q);dot(R);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,W); label("$Q$",Q,S); label("$R$",R,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Congruent triangles.} Triangle $ABD$ is equilateral ($AB=AD$, $\angle A=60^\circ$), so $BA=BD$, and $\angle BDC=60^\circ=\angle BAD$. Thus triangles $BAP$ and $BDR$ are congruent (SAS: $BA=BD$, $AP=DR$, $\angle BAP=\angle BDR=60^\circ$). So $BP=BR$ and $\angle ABP=\angle DBR$, whence
+\[\angle PBR=\angle PBD+\angle DBR=\angle PBD+\angle ABP=\angle ABD=60^\circ .\]
+Triangle $BPR$ is isosceles with apex angle $60^\circ$, hence equilateral, and
+\[\angle BPR=\boxed{60^\circ}.\]

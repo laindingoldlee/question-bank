@@ -1,0 +1,45 @@
+% Source: https://artofproblemsolving.com/community/c4h2026599_midpoint_is_foot_of_altitude_kharkiv_city_x_2012__ukr
+% Stable identity: aops-topic-2026599-q01
+We use directed angles between lines modulo $180^\circ$. Let $t$ be the tangent at $C$ to the circle $\Gamma$ through $C,D,E$.
+
+\emph{Claim: $t\parallel AB$.} By the tangent-chord property in $\Gamma$, $\angle(t,CD)=\angle(EC,ED)$. Since $E$ lies on $BC$, $EC$ is the line $EB$, and since $A,B,E,D$ are concyclic, $\angle(ED,EB)=\angle(AD,AB)$. Hence
+\[\angle(t,AD)=\angle(t,CD)=\angle(EB,ED)=-\angle(ED,EB)=-\angle(AD,AB)=\angle(AB,AD),\]
+using that $CD$ and $AD$ are both the line $AC$. So $t$ and $AB$ make the same directed angle with the line $AC$, i.e.\ $t\parallel AB$.
+
+Let $O'$ be the centre of $\Gamma$. Then $O'C\perp t$, so $O'C\perp AB$: the centre $O'$ lies on the line through $C$ perpendicular to $AB$, which is the altitude $CH$ ($H$ its foot on $AB$). The perpendicular from the centre $O'$ to the chord $XY$ bisects it, and this perpendicular to $AB$ through $O'$ is the line $CH$ itself. Hence the midpoint of $XY$ is $H$, the foot of the altitude from $C$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0.0000,0.0000);
+pair B=(6.0000,0.0000);
+pair C=(2.6000,3.1000);
+pair D=(0.5082,0.6060);
+pair Ep=(4.7152,1.1715);
+pair Xp=(0.7132,0.0000);
+pair Y=(4.4868,0.0000);
+pair H=(2.6000,0.0000);
+pair O3=(2.6000,0.9758);
+draw(circle((3.0000,-2.0000),3.6056),gray+dashed); draw(circle(O3,2.1242),blue);
+draw(A--B--C--cycle); draw(D--Ep); draw(C--H,red+dashed);
+draw((C+(-2.2,0))--(C+(2.2,0)),gray+dotted); label("$t$",C+(2.2,0),E);
+dot(O3); label("$O'$",O3,NW);
+dot(A);
+label("$A$",A,SW);
+dot(B);
+label("$B$",B,SE);
+dot(C);
+label("$C$",C,N);
+dot(D);
+label("$D$",D,W);
+dot(Ep);
+label("$E$",Ep,E);
+dot(Xp);
+label("$X$",Xp,S);
+dot(Y);
+label("$Y$",Y,S);
+dot(H);
+label("$H$",H,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

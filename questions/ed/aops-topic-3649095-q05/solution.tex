@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3649095_1992_david_essner_mathematics_competition__finals
+% Stable identity: aops-topic-3649095-q05
+\textbf{1.} Put $L_2$ on the $x$-axis, $L_1$ on $y=a$ and $L_3$ on $y=-b$, with the vertex on $L_2$ at the origin $O$. Let the vertex on $L_1$ be $P=(p,a)$. Since $OPQ$ is equilateral, the third vertex $Q$ is $P$ rotated about $O$ by $60^\circ$ (in the direction that takes it to the lower line):
+\[Q=\left(\dfrac {p}{2}+\dfrac{\sqrt3}{2}a,\ -\dfrac{\sqrt3}{2}p+\dfrac {a}{2}\right).\]
+$Q$ on $L_3$ means $-\dfrac{\sqrt3}{2}p+\dfrac {a}{2}=-b$, so $p=\dfrac{a+2b}{\sqrt3}$. Then
+\[x^2=p^2+a^2=\dfrac{(a+2b)^2}{3}+a^2=\dfrac{4\left(a^2+ab+b^2\right)}{3},\qquad x=2\sqrt{\dfrac{a^2+ab+b^2}{3}} .\]
+
+\textbf{2.} With $a=1$, $x=2\sqrt{\dfrac{1+b+b^2}{3}}\to\dfrac{2}{\sqrt3}=\dfrac{2\sqrt3}{3}$ as $b\to0$.
+
+Directly: when $b=0$ two vertices lie on the same line $L_2$ and the third is on $L_1$ at distance $1$. So the height of the triangle is $1$, and its side is $\dfrac{1}{\sin60^\circ}=\dfrac{2\sqrt3}{3}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=1.6, bb=0.7;
+real p=(a+2*bb)/sqrt(3);
+pair O=(0,0), P=(p,a), Q=(p/2+sqrt(3)/2*a,-sqrt(3)/2*p+a/2);
+draw((-1.5,a)--(3.5,a)); draw((-1.5,0)--(3.5,0)); draw((-1.5,-bb)--(3.5,-bb));
+label("$L_1$",(3.5,a),E); label("$L_2$",(3.5,0),E); label("$L_3$",(3.5,-bb),E);
+draw(O--P--Q--cycle,blue);
+draw((-1.2,0)--(-1.2,a),Arrows(4)); label("$a$",(-1.2,a/2),W);
+draw((-1.2,0)--(-1.2,-bb),Arrows(4)); label("$b$",(-1.2,-bb/2),W);
+label("$x$",(O+P)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

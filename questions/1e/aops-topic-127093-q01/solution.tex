@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h127093_point_reflections
+% Stable identity: aops-topic-127093-q01
+We get $B=(v,u)$, $C=(-v,u)$, $D=(-v,-u)$, $E=(v,-u)$. Then $BCDE$ is a rectangle of width $2v$ and height $2u$, and $ABE$ is a triangle with base $BE=2u$ (on the line $x=v$) and height $u-v$. So
+\[[ABCDE]=4uv+u(u-v)=u(u+3v)=451=11\cdot41 .\]
+Since $u+3v>u>0$ and $451$ has the factorisations $1\cdot451$ and $11\cdot41$: $u=1$ is impossible (then $v<1$), so $u=11$, $u+3v=41$, $v=10$, which satisfies $0<v<u$. Hence $u+v=\boxed{21}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(11,10),B=(10,11),C=(-10,11),D=(-10,-11),Ep=(10,-11);
+draw((-14,0)--(15,0),gray,Arrow(5)); draw((0,-14)--(0,14),gray,Arrow(5)); draw((-11,-11)--(13,13),gray+dashed);
+filldraw(A--B--C--D--Ep--cycle,paleblue,linewidth(0.9)); draw(B--Ep,dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);
+label("$A(u,v)$",A,E);label("$B(v,u)$",B,N);label("$C$",C,NW);label("$D$",D,SW);label("$E$",Ep,SE);label("$y=x$",(13,13),NE,gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

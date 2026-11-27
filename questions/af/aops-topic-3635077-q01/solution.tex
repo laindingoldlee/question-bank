@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3635077_equal_perpendiculars_wanted__2006_germany_r4_86
+% Stable identity: aops-topic-3635077-q01
+(a) The quadrilateral $OXPY$ has right angles at $O$, $X$ and $Y$, so it is a rectangle, and its diagonals are equal: $XY=OP=r$ for every $P$.
+
+(b) Since $\angle OXP=\angle OYP=90^\circ$, the points $X$ and $Y$ lie on the circle with diameter $OP$, which has radius $\dfrac {r}{2}$. (Because $\alpha$ is acute and $P$ is on the arc, the feet $X$ and $Y$ lie on the radii themselves.) In this circle the chord $XY$ subtends the inscribed angle $\angle XOY=\alpha$ at $O$, so by the extended law of sines
+\[XY=OP\sin\alpha=r\sin\alpha,\]
+which does not depend on $P$. (For $\alpha=90^\circ$ this gives $r$ again, matching (a).)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r=3, al=60; pair O=(0,0), A=(r,0), B=r*dir(al), P=r*dir(35);
+pair X=(P.x,0); pair Y=dot(P,dir(al))*dir(al);
+draw(O--A); draw(O--B); draw(arc(O,r,0,al));
+draw(P--X,gray); draw(P--Y,gray); draw(X--Y,red+linewidth(1)); draw(O--P,dashed);
+draw(circle((O+P)/2,r/2),dotted);
+dot(P);dot(X);dot(Y);
+label("$O$",O,SW);label("$A$",A,SE);label("$B$",B,N);label("$P$",P,NE);label("$X$",X,S);label("$Y$",Y,NW);
+label("$\alpha$",O,6*dir(al/2),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

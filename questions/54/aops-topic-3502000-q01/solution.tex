@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3502000_pmo24_qualifying_i9_shading_triangles
+% Stable identity: aops-topic-3502000-q01
+The eight triangles all have a vertex at the centre and are arranged in a ring around it; two triangles share an edge exactly when they are neighbours in the ring (they share a half-diagonal or a half-midline). Triangles that are not neighbours meet at most in the centre point.
+
+So we need the number of ways to choose $3$ of $8$ objects in a circle with no two adjacent. Choose the lowest-numbered shaded triangle's status: if triangle $1$ is shaded, its neighbours $2$ and $8$ are not, and we choose $2$ non-adjacent triangles from the path $3,4,5,6,7$ in $\dbinom42=6$ ways. If triangle $1$ is not shaded, we choose $3$ non-adjacent triangles from the path $2,3,\ldots,8$ of length $7$ in $\dbinom53=10$ ways. Total $6+10=\boxed{\textbf{(b) }16}$.
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+pair[] c={(0,0),(2,0),(2,2),(0,2)}; pair O=(1,1);
+draw(c[0]--c[1]--c[2]--c[3]--cycle,linewidth(1));
+draw(c[0]--c[2]); draw(c[1]--c[3]); draw((1,0)--(1,2)); draw((0,1)--(2,1));
+fill(O--(0,0)--(1,0)--cycle,palered); fill(O--(2,1)--(2,2)--cycle,palered); fill(O--(0,2)--(0,1)--cycle,palered);
+draw(c[0]--c[1]--c[2]--c[3]--cycle,linewidth(1));
+draw(c[0]--c[2]); draw(c[1]--c[3]); draw((1,0)--(1,2)); draw((0,1)--(2,1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

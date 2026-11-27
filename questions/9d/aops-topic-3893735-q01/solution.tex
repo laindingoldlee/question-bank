@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3893735_ioqm_2025_28th_september_q30
+% Stable identity: aops-topic-3893735-q01
+Label the vertices $0,1,\dots,11$. The equilateral triangles are $\{i,i+4,i+8\}$ ($i=0,1,2,3$) and the squares are $\{j,j+3,j+6,j+9\}$ ($j=0,1,2$). Vertex $v$ lies in the triangle given by $v\bmod4$ and the square given by $v\bmod3$, and by the Chinese remainder theorem $v\mapsto(v\bmod4,\,v\bmod3)$ is a bijection onto a $4\times3$ array. Triangles become the $4$ rows (of $3$ cells) and squares the $3$ columns (of $4$ cells). We count $2$-colourings of a $4\times3$ array with no monochromatic row and no monochromatic column.
+
+Each row has $2^3-2=6$ non-monochromatic patterns, so $6^4=1296$ colourings have good rows. Subtract those with monochromatic columns by inclusion--exclusion over the set of monochromatic columns:
+\begin{itemize}
+\item one given column monochromatic (colour: $2$ ways), each row then has $3$ admissible patterns: $3\cdot2\cdot3^4=486$;
+\item two given columns monochromatic: if their colours differ each row is automatically good and its third cell is free ($2^4$); if equal, the third cell is forced: $3\cdot(2\cdot16+2\cdot1)=102$;
+\item all three columns monochromatic, not all of the same colour: $6$.
+\end{itemize}
+So $N=1296-486+102-6=906=100\cdot9+6$ and $p+q=\boxed{15}$.

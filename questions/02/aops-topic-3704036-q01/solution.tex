@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3704036_triangles_by_tangents_of_incircle_2016_czech_and_slovak_juniors_p4_iii_z9
+% Stable identity: aops-topic-3704036-q01
+Let the incircle touch the sides at points that cut off tangent segments of lengths $x,y,z$ from the vertices $A,B,C$; the perimeter of $ABC$ is $2(x+y+z)$.
+
+Consider the small triangle at $A$, cut off by a segment $PQ$ ($P$ on $AB$, $Q$ on $AC$) tangent to the incircle at $K$. The incircle is the excircle of triangle $APQ$ opposite $A$. Tangent segments from a point are equal: $PK$ equals $P$'s distance to the touch point on $AB$, and $QK$ equals $Q$'s distance to the touch point on $AC$. Hence
+\[AP+PQ+QA=AP+PK+KQ+QA=x+x=2x .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(7,0),C=(2,5);
+real a=abs(B-C),bb=abs(C-A),c=abs(A-B);
+pair I=(a*A+bb*B+c*C)/(a+bb+c); real r=abs(I.y);
+pair cut(pair V,pair P,pair Q){ pair n=unit(rotate(90)*(Q-P)); if(dot(V-P,n)<0) n=-n;
+ real d(pair X){return dot(X-P,n);}
+ real t1=(2r-d(P))/(d(V)-d(P)), t2=(2r-d(Q))/(d(V)-d(Q));
+ pair X1=P+t1*(V-P), X2=Q+t2*(V-Q); draw(X1--X2,red); return (0,0);}
+draw(A--B--C--cycle,linewidth(1)); draw(circle(I,r),blue);
+cut(A,B,C); cut(B,C,A); cut(C,A,B);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Likewise the other two small triangles have perimeters $2y$ and $2z$. So
+\[\text{perimeter of }ABC=2x+2y+2z=12+14+16=\boxed{42\text{ cm}} .\]

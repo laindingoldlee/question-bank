@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3761816_2025_knmt_linear_algebra__calculus_r2_upper_p3lower_p5
+% Stable identity: aops-topic-3761816-q01
+The parabola $y=kx^2$ is $x^2=4py$ with focus $F=(0,p)$, $p=\dfrac{1}{4k}$. Its reflection property: a ray parallel to the axis reflects through the focus, and a ray through the focus reflects parallel to the axis.
+
+The ball travels straight down the line $x=-6$ and meets the mirror at $P_1=(-6,36k)$ (below Krithik, as we will check). It reflects through $F$ and hits the mirror again at the other end $P_2=(x_2,kx_2^2)$ of the focal chord, then reflects parallel to the axis, i.e.\ vertically upward along $x=x_2$. To reach Inferno we need $x_2=\dfrac{2}{3}$.
+
+For a line $y=mx+p$ through the focus, the intersections with the parabola satisfy $kx^2-mx-p=0$, so $x_1x_2=-\dfrac {p}{k}=-\dfrac{1}{4k^2}$. With $x_1=-6$, $x_2=\dfrac{2}{3}$:
+\[-4=-\dfrac{1}{4k^2}\quad\Longrightarrow\quad k^2=\dfrac{1}{16},\quad k=\boxed{\dfrac{1}{4}}.\]
+Check: the focus is $(0,1)$, $P_1=(-6,9)$ lies below Krithik, $P_2=\left(\dfrac{2}{3},\dfrac{1}{9}\right)$ lies below Inferno, and $P_1$, $F$, $P_2$ are collinear (slope $-\dfrac{4}{3}$ both ways).
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real k=0.25;
+real f(real x){return k*x^2;}
+draw(graph(f,-7,2.6),black+linewidth(0.9));
+draw((-7.2,0)--(3,0),gray,Arrow); draw((0,-0.5)--(0,13),gray,Arrow);
+pair K=(-6,12.5), P1=(-6,9), F=(0,1), P2=(2/3,1/9), T=(2/3,1.5);
+draw(K--P1,red,MidArrow); draw(P1--F,red,MidArrow); draw(F--P2,red,MidArrow); draw(P2--T,red,Arrow);
+dot(P1); dot(F); dot(P2); dot(T);
+label("$P_1(-6,9)$",P1,W); label("$F$",F,W); label("$P_2$",P2,SE); label("$I$",T,NE);
+label("to $K(-6,70)$",K,N,red);
+label("$y=kx^2$",(-4.5,f(-4.5)),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

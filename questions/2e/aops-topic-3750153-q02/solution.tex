@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3750153_2024_ismo__interschool_mathematical_olympiad_new_zealand
+% Stable identity: aops-topic-3750153-q02
+Let $\theta=\dfrac{180^\circ}{7}$. Each side of the heptagon subtends an inscribed angle $\theta$, the interior angles are $5\theta$, and the exterior angles are $2\theta$. Line $AB$ extended beyond $B$ and line $EC$ extended beyond $C$ meet at $P$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.0000,1.0000),B=(-0.7818,0.6235),C=(-0.9749,-0.2225),D=(-0.4339,-0.9010),Ep=(0.4339,-0.9010),F=(0.9749,-0.2225),G=(0.7818,0.6235),P=(-1.7568,0.1540);
+draw(A--B--C--D--Ep--F--G--cycle,linewidth(1)); draw(A--P,gray); draw(Ep--P,gray); draw(P--D--G,red);
+pair u=unit(P-D),v=unit(G-D); draw(D+0.12u--D+0.12u+0.12v--D+0.12v,red);
+dot(P); label("$A$",A,N); label("$B$",B,NW); label("$C$",C,W); label("$D$",D,SW); label("$E$",Ep,S); label("$F$",F,E); label("$G$",G,NE); label("$P$",P,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In triangle $PBC$: $\angle PBC=2\theta$ (exterior angle at $B$). The inscribed angle $\angle BCE$ stands on the arc $BAGFE$ of four sides, so $\angle BCE=4\theta$ and $\angle BCP=180^\circ-4\theta=3\theta$. Hence $\angle BPC=7\theta-2\theta-3\theta=2\theta=\angle PBC$, so $CP=CB=CD$.
+
+In the isosceles triangle $PCD$, $\angle PCD=180^\circ-\angle DCE=180^\circ-\theta$, since $\angle DCE$ stands on the single side $DE$. So $\angle PDC=\dfrac{\theta}{2}$. Finally $\angle CDG$ stands on the arc $CBAG$ of three sides, so $\angle CDG=3\theta$, and
+\[\angle PDG=\angle PDC+\angle CDG=\dfrac{\theta}{2}+3\theta=\dfrac{7\theta}{2}=\boxed{90^\circ}.\]

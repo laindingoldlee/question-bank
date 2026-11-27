@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h2921005_argentina_nmo_round_3_zonal_geo__level_2_1995__2005
+% Stable identity: aops-topic-2921005-q03
+Let the angles be $\alpha<\gamma<\beta$, so $\beta>90^\circ$ and the sides satisfy $a<c<b$.
+
+\textbf{Point $X$.} The exterior bisector at $A$ divides $BC$ externally in the ratio $AB:AC=c:b<1$, so $X$ lies beyond $B$. It makes the angle $90^\circ-\dfrac{\alpha}{2}$ with $AB$, and $\angle ABX=180^\circ-\beta$. So in triangle $ABX$,
+\[\angle AXB=180^\circ-\left(90^\circ-\dfrac{\alpha}{2}\right)-(180^\circ-\beta)=\beta-90^\circ+\dfrac{\alpha}{2} .\]
+$AX=AB$ gives $\angle ABX=\angle AXB$: $180^\circ-\beta=\beta-90^\circ+\dfrac{\alpha}{2}$, i.e. $2\beta=270^\circ-\dfrac{\alpha}{2}$.
+
+\textbf{Point $Y$.} The exterior bisector at $B$ divides $AC$ externally in the ratio $BA:BC=c:a>1$, so $Y$ lies beyond $C$, and $\angle ABY=\beta+\dfrac{180^\circ-\beta}{2}=90^\circ+\dfrac{\beta}{2}$. In triangle $ABY$, $\angle AYB=180^\circ-\alpha-90^\circ-\dfrac{\beta}{2}$. $BY=BA$ gives $\angle BAY=\angle BYA$: $\alpha=90^\circ-\alpha-\dfrac{\beta}{2}$, i.e. $\beta=180^\circ-4\alpha$.
+
+Substituting, $360^\circ-8\alpha=270^\circ-\dfrac{\alpha}{2}$, so $\dfrac{15}{2}\alpha=90^\circ$ and $\angle A=\boxed{12^\circ}$. Then $\beta=132^\circ$, $\gamma=36^\circ$, which satisfy $\alpha<\gamma<\beta$; a numerical check confirms $AX=AB=BY$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(1,0);
+real bb=Sin(132)/Sin(36);
+pair C=bb*dir(12);
+pair X=extension(A,A+dir(96),C,B);
+pair ub=unit(A-B)+unit(C-B);
+pair Y=extension(B,B+rotate(90)*ub,A,C);
+draw(A--B--C--cycle,linewidth(1));
+draw(B--X,dashed); draw(C--Y,dashed); draw(A--X,blue); draw(B--Y,red);
+dot(X); dot(Y);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$X$",X,W); label("$Y$",Y,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

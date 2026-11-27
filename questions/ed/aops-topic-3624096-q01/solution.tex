@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3624096_bimc_2023_ks3_t3
+% Stable identity: aops-topic-3624096-q01
+In triangle $BCD$, $\angle BCD=180^\circ-20^\circ-25^\circ=135^\circ$, and $\angle BAD=50^\circ+40^\circ=90^\circ$.
+
+\textbf{A model point.} Let $A'$ be the point on the opposite side of $BD$ from $C$ with $A'B=A'D$ and $\angle BA'D=90^\circ$. On the circle with centre $A'$ through $B$ and $D$, the chord $BD$ subtends $90^\circ$ at the centre, so from points of the arc on the other side of $BD$ (away from $A'$) it subtends $180^\circ-45^\circ=135^\circ$. Since $C$ is on that side and $\angle BCD=135^\circ$, $C$ lies on this circle: $A'C=A'B=A'D$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),Dp=(1,0); real bc=Sin(25)/Sin(135); pair C=bc*dir(20); pair A=(0.5,-0.5);
+pair O=extension(A,C,B,Dp);
+draw(circle(A,sqrt(0.5)),dashed+gray);
+draw(A--B--C--Dp--cycle,linewidth(0.9)); draw(A--C,blue); draw(B--Dp,blue);
+dot(A);dot(B);dot(C);dot(Dp);dot(O,red);
+label("$A$",A,S); label("$B$",B,W); label("$C$",C,N); label("$D$",Dp,E); label("$O$",O,NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $A'BD$ is right isosceles, so $\angle A'BD=\angle A'DB=45^\circ$. Then $\angle A'BC=45^\circ+20^\circ=65^\circ$, and the isosceles triangle $A'BC$ gives $\angle BA'C=180^\circ-2\cdot65^\circ=50^\circ$. Similarly $\angle A'DC=45^\circ+25^\circ=70^\circ$ and $\angle CA'D=40^\circ$.
+
+\textbf{Uniqueness.} The point $A$ lies on the arc of points seeing $BC$ under $50^\circ$ and on the arc of points seeing $CD$ under $40^\circ$ (on the side of $BD$ away from $C$). These two circles both pass through $C$, so they meet in at most one other point. Since $A'$ has both properties, $A=A'$.
+
+Hence $\angle ABO=\angle ABD=45^\circ$, $\angle BAO=50^\circ$, and
+\[\angle AOB=180^\circ-50^\circ-45^\circ=\boxed{85^\circ}.\]

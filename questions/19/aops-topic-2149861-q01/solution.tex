@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h2149861_locus_of_circumcenter_circle_related_2019_argentina_oma_l2_p3
+% Stable identity: aops-topic-2149861-q01
+Let $d=SA>r$ and let $A'$ be the point on ray $SA$ extended beyond $S$ (on the opposite side of $S$ from $A$) with $SA'=\dfrac{r^2}{d}$.
+
+\textbf{The circle $ABC$ always passes through $A'$.} $S$ is the midpoint of chord $BC$ of the circumcircle, hence inside it, and line $AS$ meets the circumcircle again at a point $X$ on the other side of $S$. By the power of the point $S$, $SA\cdot SX=SB\cdot SC=r^2$, so $SX=\dfrac{r^2}{d}$ and $X=A'$.
+
+Therefore $O$ is equidistant from the fixed points $A$ and $A'$: $O$ lies on the perpendicular bisector $\ell$ of $AA'$. This is the line perpendicular to $AS$ through the point $K$ of segment $SA$ with
+\[SK=\dfrac{SA-SA'}{2}=\dfrac{d^2-r^2}{2d}.\]
+
+\textbf{Every point of $\ell$ occurs.} $O$ also lies on the perpendicular bisector of $BC$, the line $m$ through $S$ perpendicular to $BC$; so $O=\ell\cap m$. As $B$ moves, $m$ takes every direction through $S$ except the one parallel to $\ell$ (that would need $BC\parallel AS$, i.e. $B$ on line $AS$, which is excluded). Since $S\notin\ell$ ($SK>0$), each point $P\in\ell$ is $\ell\cap SP$ for exactly one line $SP$, which is not parallel to $\ell$, and taking $BC$ perpendicular to $SP$ gives $O=P$.
+
+\textbf{Answer.} The locus is the whole line perpendicular to $AS$ at the point $K$ of segment $SA$ with $SK=\dfrac{SA^2-r^2}{2\,SA}$. (This is the radical axis of $\Gamma$ and the point $A$: $OA^2=OS^2-r^2$ for its points.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair Sp=(0,0), A=(2.5,0), Ap=(-0.4,0); real r=1;
+pair B=dir(110), C=-B;
+pair perp=rotate(90)*B; real t=1.05/perp.x; pair O=t*perp;
+draw(circle(Sp,r)); draw(B--C,gray);
+draw(circle(O,abs(O-A)),blue);
+draw((1.05,-2.6)--(1.05,2.2),red+0.9);
+draw(Ap--A,dotted); draw(Sp--O,dashed+gray);
+dot(Sp);dot(A);dot(Ap);dot(B);dot(C);dot(O);
+label("$S$",Sp,SW); label("$A$",A,E); label("$A'$",Ap,SW); label("$B$",B,NW); label("$C$",C,SE); label("$O$",O,NE);
+label("$\ell$",(1.05,2.2),E,red); label("$\Gamma$",dir(225),SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

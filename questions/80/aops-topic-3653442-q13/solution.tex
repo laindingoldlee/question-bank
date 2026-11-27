@@ -1,0 +1,60 @@
+% Source: https://artofproblemsolving.com/community/c3h3653442_2024_lmt_spring_guts_round_p115__lexington_mathematical_tournament
+% Stable identity: aops-topic-3653442-q13
+With $a=x^2$, $b=y^2$ the equation is $a^2b^2-a^3-b^3+ab=(a^2-b)(b^2-a)=0$. So $S$ is the union of the four parabolas $y=\pm x^2$ and $x=\pm y^2$, which all pass through the origin and meet the axes only there.
+
+Use polar coordinates. For a direction $\theta$ in the open first quadrant, write $h(\theta)=\dfrac{\sin\theta}{\cos^2\theta}$, an increasing bijection from $\left(0,\dfrac{\pi}{2}\right)$ onto $(0,\infty)$. On the ray at angle $\theta$, $y=x^2$ is met at distance $h(\theta)$ and $x=y^2$ at distance $h\left(\dfrac{\pi}{2}-\theta\right)$; the other two parabolas do not meet this ray. By the symmetry of $S$ in both axes, on a ray in another quadrant the two points of $S$ are at the distances obtained by reflecting the angle into the first quadrant. $S$ has no point other than $O$ on the axes.
+
+A point at angle $\theta$ is on $T$ exactly when the point at angle $\theta+45^\circ$ at the same distance is on $S$. By the $90^\circ$-rotational symmetry of $S$ and $T$ it suffices to count nonzero intersections with $0^\circ<\theta\le90^\circ$ and multiply by $4$ (in degrees below).
+\begin{itemize}
+\item $\theta=90^\circ$ (an axis): $S$ has no nonzero point there.
+\item $0^\circ<\theta<45^\circ$: $S$ gives $h(\theta)$, $h(90^\circ-\theta)$; $T$ gives the $S$-distances at $\theta+45^\circ$, namely $h(\theta+45^\circ)$, $h(45^\circ-\theta)$. Since $h$ is injective, a match needs $\theta=45^\circ-\theta$ or $90^\circ-\theta=\theta+45^\circ$; both give $\theta=22.5^\circ$, where the two distinct distances $h(22.5^\circ)$ and $h(67.5^\circ)$ both match: $2$ points.
+\item $\theta=45^\circ$: $T$ corresponds to $S$ on the axis direction $90^\circ$, which has no nonzero point.
+\item $45^\circ<\theta<90^\circ$: $T$ gives the $S$-distances at $\theta+45^\circ$ (second quadrant), reflected: $h(135^\circ-\theta)$ and $h(\theta-45^\circ)$. A match needs $\theta=135^\circ-\theta$ or $90^\circ-\theta=\theta-45^\circ$, i.e. $\theta=67.5^\circ$: again $2$ points.
+\end{itemize}
+That gives $4$ nonzero points per quarter turn, $16$ in all, plus the origin:
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real a=0.7071067811865476;
+real lim=6.9;
+path P1=graph(new real(real t){return t^2;},-2.62,2.62);
+transform rot=rotate(-45);
+path[] Sc={P1, reflect((0,0),(1,0))*P1, rotate(-90)*P1, rotate(90)*P1};
+for(int k=0;k<4;++k){ draw(Sc[k],blue+linewidth(0.7)); draw(rot*Sc[k],red+linewidth(0.7)); }
+pair[] pts={(0,0)};
+real r1=0.41421356, r2=0.17157288, r3=5.82842712, r4=2.41421356;
+pair[] base={(r1,r2),(r2,r1),(r3,r4),(r4,r3)};
+for(pair p: base){ pts.push(p); pts.push((-p.x,p.y)); pts.push((p.x,-p.y)); pts.push((-p.x,-p.y)); }
+for(pair p: pts) dot(p,black+2.5pt);
+draw((-lim,0)--(lim,0),gray+0.3); draw((0,-lim)--(0,lim),gray+0.3);
+clip(box((-lim,-lim),(lim,lim)));
+label("$S$",(2.4,5.76),E,blue); label("$T$",rotate(-45)*(2.4,5.76),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Near the origin (zoomed in):
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real lim=0.62;
+path P1=graph(new real(real t){return t^2;},-0.8,0.8);
+transform rot=rotate(-45);
+path[] Sc={P1, reflect((0,0),(1,0))*P1, rotate(-90)*P1, rotate(90)*P1};
+for(int k=0;k<4;++k){ draw(Sc[k],blue+linewidth(0.7)); draw(rot*Sc[k],red+linewidth(0.7)); }
+pair[] pts={(0,0)};
+real r1=0.41421356, r2=0.17157288;
+pair[] base={(r1,r2),(r2,r1)};
+for(pair p: base){ pts.push(p); pts.push((-p.x,p.y)); pts.push((p.x,-p.y)); pts.push((-p.x,-p.y)); }
+draw((-lim,0)--(lim,0),gray+0.3); draw((0,-lim)--(0,lim),gray+0.3);
+for(pair p: pts) dot(p,black+3pt);
+clip(box((-lim,-lim),(lim,lim)));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[16+1=\boxed{17}.\]

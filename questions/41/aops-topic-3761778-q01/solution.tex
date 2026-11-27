@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3761778_2025_knmt_geometry_r2_upper_p4lower_p6
+% Stable identity: aops-topic-3761778-q01
+Let $G$ be the centroid. For every point $X$,
+\[AX^2+BX^2+CX^2=3GX^2+(GA^2+GB^2+GC^2),\]
+so the length of the interval is $3\left(\max GX^2-\min GX^2\right)$ over the perimeter.
+
+\emph{Maximum.} $GX^2$ is a convex function of $X$ along each side, so its maximum is at a vertex. $GV=\dfrac{2}{3}m_V$, where $m_V$ is the median from $V$, and the longest median goes to the shortest side. With $a=31$ the shortest side and $\{b,c\}=\{50,\sqrt x\}$,
+\[\max GX^2=\dfrac{4}{9}m_a^2=\dfrac{2b^2+2c^2-a^2}{9}=\dfrac{4039+2x}{9}.\]
+\emph{Minimum.} The distance from $G$ to a side is a third of the corresponding altitude, $\dfrac{2K}{3s}$ for a side $s$ (with $K$ the area), which is smallest for the longest side $50$. Both angles at the ends of the longest side are acute, so the foot of this perpendicular lies on that side, and $\min GX^2=\dfrac{4K^2}{9\cdot2500}$.
+
+By Heron's formula in the form $16K^2=2(a^2b^2+b^2c^2+c^2a^2)-(a^4+b^4+c^4)$,
+\[16K^2=-x^2+6922x-2368521 .\]
+The condition $3\left(\dfrac{4039+2x}{9}-\dfrac{16K^2}{36\cdot2500}\right)=2028$ becomes $4039+2x-\dfrac{16K^2}{10000}=6084$, i.e.
+\[10000(2x-2045)=-x^2+6922x-2368521\iff x^2+13078x-18081479=0 .\]
+The discriminant is $13078^2+4\cdot18081479=243360000=15600^2$, so $x=\dfrac{-13078+15600}{2}=\boxed{1261}$ (the other root is negative). Indeed $31<\sqrt{1261}\approx35.5<50$, and then $m_a=\dfrac{81}{2}$, $\max GX^2=729$, $16K^2=4770000$, $\min GX^2=53$ and $3(729-53)=2028$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(50,0);
+real xa=(1261-961+2500)/100; pair A=(xa,sqrt(1261-xa^2));
+pair G=(A+B+C)/3, F=(G.x,0);
+draw(A--B--C--cycle); draw(G--F,red); draw(G--B,blue+dashed);
+real s=1.2; draw((F.x,0)--(F.x,s)--(F.x+s,s)--(F.x+s,0));
+dot(A);dot(B);dot(C);dot(G);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$G$",G,NE);
+label("$50$",(B+C)/2+(6,0),S); label("$31$",(A+C)/2,NE); label("$\sqrt{x}$",(A+B)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

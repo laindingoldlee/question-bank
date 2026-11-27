@@ -44,6 +44,10 @@ The full spec is `Question_Bank_Import_Prompt_Complete_Detailed.md` in the owner
 
 ## Status
 
+- 2026-11-27: high-school run batches 1-110 added from the retagged ZIPs in `C:\Users\laind\Downloads\Aops_High_29533\Aops_High_29533\batches\processed_batches_00NN_00NN\` (11 folders, 13,213 records). 1,737 of their IDs were already used by middle-school questions (the same AoPS thread scraped in both archives); the middle-school versions were kept and the high-school copies skipped, at the owner's request. 11,476 added; bank total 43,688.
+- Tag vocabulary is 288 tags (24 added 2026-11-27 for the high-school run). `tools/tag_groups.json` mirrors the spec's subject headings and must be updated whenever the spec's tag list changes; the copy of the spec is `docs/Question_Bank_Import_Prompt_Complete_Detailed.md` (the owner's Claude project holds the master copy). Middle-school questions have not been backfilled with the 24 new tags.
+- The page deletes its own copies of imported questions once their IDs are in the main data (owner only, once per visit), so folding imports into the repo frees the artifact database without manual deletes.
+
 - All 32,212 questions imported on 2026-11-15 from the old site's full export (`aops_question_bank_backup_all_middle.zip`, import format) with `tools/import_backup.py`. That export had no folders and no editorial notes, so `state/` starts empty.
 - Site data is about 38 MB; first results show in about 3 s and filters respond in under 0.5 s.
 - LaTeX clean-up done 2026-11-15 (see docs/latex_cleanup_2026-11-15.md): all bodies compile with pdflatex and display correctly on the site. Re-run tools/checks/ after bulk edits.

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3532894_number_theory_question_with_many_confusing_variables
+% Stable identity: aops-topic-3532894-q01
+\emph{Parity of $p$.} Modulo $3$: $5^p\equiv7^q\equiv1$, so $(-1)^p=1$ and $p$ is even.
+
+\emph{The case $m=2$} is impossible: $4\cdot3^n+5^p\equiv4+1=5\pmod8$, while $7^q\equiv1$ or $7\pmod 8$.
+
+\emph{The case $m=1$} is impossible. Modulo $8$, $2\cdot3^n+1\equiv7^q$; as $2\cdot3^n\equiv2$ or $6$, we need $2\cdot3^n\equiv6$, so $n$ is odd and $7^q\equiv7$, so $q$ is odd. Modulo $5$, using $3\equiv2^3$: $2^{1+3n}\equiv2^q$, so $q\equiv1+3n\pmod4$; with $n$ odd, $1+3n$ is even, so $q$ is even, a contradiction.
+
+\emph{So $m\ge3$.} Then modulo $8$: $5^p\equiv1$ (as $p$ is even), so $7^q\equiv1$ and $q$ is even. Write $p=2s$, $q=2r$:
+\[2^m3^n=(7^r-5^s)(7^r+5^s)=XY .\]
+Both factors are even and $\gcd(X,Y)$ divides $2\cdot7^r$ and $2\cdot5^s$, so $\gcd(X,Y)=2$. Hence exactly one of $X,Y$ has a single factor $2$, and $3^n$ divides exactly one of them. Since $Y>X$ and $Y>2$, there are three cases.
+
+\emph{(i) $X=2$, $Y=2^{m-1}3^n$.} If $s\ge2$, then $7^r\equiv2\pmod{25}$, impossible since the powers of $7$ modulo $25$ are $7,24,18,1$. So $s=1$, $7^r=7$, $r=1$, and $Y=12=2^2\cdot3$, giving $m=3$, $n=1$, $p=2$, $q=2$: indeed $8\cdot3+25=49$.
+
+\emph{(ii) $X=2^{m-1}$, $Y=2\cdot3^n$.} Since $v_2(Y)=1$ and $7^r+5^s\equiv(-1)^r+1\pmod4$, $r$ is even; then $3\mid Y$ forces $1+(-1)^s\equiv0\pmod3$, so $s$ is odd. Modulo $8$: $X\equiv1-5\equiv4$, so $X=4$, i.e. $7^r-5^s=4$. If $s=1$ then $7^r=9$, impossible; if $s\ge2$ then $7^r\equiv4\pmod{25}$, impossible as above.
+
+\emph{(iii) $X=2\cdot3^n$, $Y=2^{m-1}$.} Since $Y$ is a power of $2$, $3\nmid Y$, while $Y=7^r+5^s\equiv1+(-1)^s\pmod3$; hence $s$ is even. Adding and subtracting, $7^r=3^n+2^{m-2}$ and $5^s=2^{m-2}-3^n$. Modulo $3$, $1\equiv5^s\equiv2^{m-2}$, so $m-2=2u$ is even. With $s=2v$:
+\[3^n=2^{2u}-5^{2v}=(2^u-5^v)(2^u+5^v).\]
+The two factors are coprime (their gcd divides $2^{u+1}$ and is odd), so $2^u-5^v=1$. Modulo $4$ (as $v\ge1$), $2^u=5^v+1\equiv2$, so $u=1$ and $5^v=1$, contradicting $v\ge1$.
+
+Therefore the only solution is $\boxed{(m,n,p,q)=(3,1,2,2)}$.

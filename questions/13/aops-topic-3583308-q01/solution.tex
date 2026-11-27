@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3583308_u2_original_problem
+% Stable identity: aops-topic-3583308-q01
+The handle has $\pi r_1^2\cdot4=25\pi$, so $r_1=\dfrac{5}{2}$ and the cone's base radius is $5$. With height $12$ the slant height is $\sqrt{12^2+5^2}=13$, so the curved surface area of the cone is $\pi\cdot5\cdot13=65\pi$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real R=5,Hh=12,r1=2.5;
+// handle: rectangle from x=-4 to 0, cone from x=0 to 12 (tip at x=12)
+draw((-4,-r1)--(0,-r1)--(0,r1)--(-4,r1)--cycle,brown);
+draw((0,-R)--(12,0)--(0,R)--cycle,gray);
+draw(ellipse((0,0),0.8,R),gray+dashed);
+filldraw((10.8,-0.5)--(12,0)--(10.8,0.5)--cycle,lightgray,black);
+draw((0,0)--(12,0),dashed);
+label("$12$",(6,0),S);label("$4$",(-2,-r1),S);label("$r_1=2.5$",(-2,-1));label("$5$",(0,R*0.6),E);
+label("$13$",(6,R/2+0.3),NE);label("tip",(11.4,0.6),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The tip is a cone similar to the whole cone with ratio $\dfrac{1}{10}$, so its curved area is $\left(\dfrac{1}{10}\right)^2\cdot65\pi=\boxed{\dfrac{13\pi}{20}}$ square inches.

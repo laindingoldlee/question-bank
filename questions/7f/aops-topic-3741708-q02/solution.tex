@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3741708_2019_omk_muda_part_a_malaysia_intermediate
+% Stable identity: aops-topic-3741708-q02
+Let the square have side $s$. The triangles $PAB$ and $PCD$ have bases $s$ and heights summing to $s$, so their areas sum to $\dfrac{s^2}{2}$; the same holds for $PBC$ and $PDA$. So the four areas split into two opposite pairs with equal sums. The fourth area $x$ pairs with one of the given areas, and the other two given areas form the other pair:
+\[20+30=45+x\Rightarrow x=5,\qquad 20+45=30+x\Rightarrow x=35,\qquad 30+45=20+x\Rightarrow x=55 .\]
+Each case is realisable: if the pairs are $\{u,u'\}$ and $\{w,w'\}$ with $u+u'=w+w'=\dfrac{s^2}{2}$, put $P$ at distances $\dfrac{2u}{s}$ and $\dfrac{2w}{s}$ from two adjacent sides; both are less than $s$, so $P$ is inside. (For $x=5$: $s=10$ and $P$ at distances $4$ and $1$ from $AB$ and $DA$, as in the figure.) So there are $\boxed{3}$ possibilities.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(10,0),C=(10,10),D=(0,10),P=(1,4);
+draw(A--B--C--D--cycle); draw(P--A);draw(P--B);draw(P--C);draw(P--D);
+dot(P);label("$P$",P,W);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$20$",(4,1.6));label("$45$",(7.5,4.6));label("$30$",(4,7.5));label("$5$",(0.55,4.9),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

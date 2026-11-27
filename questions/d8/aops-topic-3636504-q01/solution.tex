@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3636504_cd23_bc_if_ac2bc_angle_bisector_of_c120o_2022_germany_r2_94
+% Stable identity: aops-topic-3636504-q01
+Let $BC=a$, so $AC=2a$, and let $CD=d$. The bisector splits the $120^\circ$ angle into two $60^\circ$ angles, and $D$ lies on the segment $AB$, so $[ABC]=[ACD]+[DCB]$:
+\[\dfrac{1}{2}\cdot2a\cdot a\sin120^\circ=\dfrac{1}{2}\cdot2a\cdot d\sin60^\circ+\dfrac{1}{2}\cdot a\cdot d\sin60^\circ .\]
+Since $\sin120^\circ=\sin60^\circ\ne0$, this gives $2a^2=3ad$, so $d=\dfrac{2}{3}a$, i.e. $CD=\dfrac{2}{3}BC$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(3,0),A=6*dir(120); pair D=extension(A,B,C,C+dir(60));
+draw(A--B--C--cycle,linewidth(1)); draw(C--D,blue+linewidth(0.9)); dot(D);
+label("$A$",A,NW); label("$B$",B,SE); label("$C$",C,SW); label("$D$",D,NE);
+label("$a$",(B+C)/2,S); label("$2a$",(A+C)/2,SW); label("$60^\circ$",C+0.9*dir(90),fontsize(8pt)); label("$60^\circ$",C+0.9*dir(25),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

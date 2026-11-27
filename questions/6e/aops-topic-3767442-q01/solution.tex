@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3767442_fun_with_tetration_christmas_2025_mock_aime_8
+% Stable identity: aops-topic-3767442-q01
+Put $f_0(a,n)=n$. Note $p-1=2^{16}$, so every order modulo $p$ is a power of $2$.
+
+\textbf{The key reduction.} If $a$ is odd and $m=2^j$ (or $m=p$), then $a$ is invertible mod $m$, and $a^X\equiv a^Y\pmod m$ iff $X\equiv Y\pmod{\operatorname{ord}_m(a)}$. Hence
+\[f_\ell(a,\cdot)\bmod m\text{ is constant}\iff f_{\ell-1}(a,\cdot)\bmod \operatorname{ord}_m(a)\text{ is constant}.\tag{$*$}\]
+Also $f_0=n$ is constant modulo $2^j$ only for $j=0$, and $f_\ell$ is odd for $\ell\ge1$ when $a$ is odd.
+
+\textbf{An $a$ with $g(a)=10$.} Take $a=3$. It is a primitive root mod $65537$ (it is a quadratic non-residue, and the non-residues are exactly the elements of order $2^{16}$), and $3\equiv3\pmod8$, so $\operatorname{ord}_{2^j}(3)=2^{j-2}$ for $j\ge3$, $\operatorname{ord}_4(3)=2$ and $\operatorname{ord}_2(3)=1$. Applying $(*)$ repeatedly, $f_k \bmod p$ is constant iff
+\[f_{k-1}\bmod 2^{16},\ f_{k-2}\bmod 2^{14},\ \dots,\ f_{k-7}\bmod 2^{4},\ f_{k-8}\bmod 2^{2},\ f_{k-9}\bmod 2\]
+is constant (each condition equivalent to the next). The last holds iff $k-9\ge1$. So $g(3)=10$.
+
+\textbf{No $a$ does better.} Let $a$ be odd. Define $h(0)=0$, $h(1)=1$, $h(2)=2$ and $h(j)=h(j-2)+1$ for $j\ge3$. By induction, $f_\ell \bmod 2^j$ is constant for all $\ell\ge h(j)$: for $j=1$ because $f_\ell$ is odd for $\ell\ge1$; for $j=2$ because $\operatorname{ord}_4(a)\mid2$; for $j\ge3$ because $\operatorname{ord}_{2^j}(a)\mid2^{j-2}$ and $(*)$. Then $h(16)=h(2)+7=9$, and since $\operatorname{ord}_p(a)\mid2^{16}$, $f_k\bmod p$ is constant for $k\ge10$. Let $a$ be even. If $a\ge4$, then $f_3(a,n)\ge a^a\ge256$, so $2^{16}\mid f_4(a,n)$ and $f_5(a,n)\equiv1\pmod p$ by Fermat; if $a=2$, then $f_4(2,n)\ge16$, so $2^{16}\mid f_5$ and $f_6\equiv1\pmod p$. So $g(a)\le6$ for even $a$, and $g(1)=1$.
+
+The maximum is $\boxed{10}$.

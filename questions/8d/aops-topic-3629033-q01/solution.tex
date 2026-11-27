@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3629033_problem_4_france_tst_2024
+% Stable identity: aops-topic-3629033-q01
+Answer: exactly when $3\mid mn$.
+
+Number the rows $0,\dots,m-1$ and columns $0,\dots,n-1$, and give cell $(i,j)$ the class $i+j\bmod3$. A move on the square with top-left cell $(i,j)$ flips $(i,j)$, $(i+1,j+1)$ and one of $(i,j+1)$, $(i+1,j)$, whose classes are $s$, $s+2$, $s+1$ with $s=i+j$. So \textbf{every move flips exactly one coin of each class.}
+
+\textbf{Necessity.} Suppose $k$ moves make all coins tails. Then every coin is flipped an odd number of times, so the number of flips in class $t$ has the parity of the size $n_t$ of the class; but it also equals $k$. Hence $n_0\equiv n_1\equiv n_2\pmod2$. Now three consecutive rows contain, in each column, one cell of each class, and so do three consecutive cells of a row; removing such blocks changes all $n_t$ by the same amount and so does not affect whether they have equal parities. If $3\nmid m$ and $3\nmid n$, we reduce to an $r\times s$ corner with $r,s\in\{1,2\}$, whose class sizes are $(1,0,0)$, $(1,1,0)$ or $(1,2,1)$ up to order, never all of one parity. So $3\mid mn$ is necessary.
+
+\textbf{Sufficiency.} Moves commute and two equal moves cancel, so only the set of moves used matters. A $2\times3$ block can be finished by two moves: the square at columns $0,1$ flipping its bottom-left coin, and the square at columns $1,2$ flipping its top-right coin; together they flip the six cells once each. A $3\times3$ block can be finished by five moves (top-left corners and extra coin): $(0,0)$ TR, $(0,1)$ TR, $(0,1)$ BL, $(1,0)$ BL, $(1,1)$ TR; one checks that each of the nine cells is flipped once or three times.
+
+The rule is symmetric under transposing the grid (TL and BR stay, TR and BL swap), so we may assume $3\mid n$. Every $m\ge2$ is a sum of $2$'s and $3$'s, so the $m\times n$ grid splits into $2\times3$ and $3\times3$ blocks, each of which can be finished with moves inside the block. Hence all $(m,n)$ with $3\mid mn$ work.

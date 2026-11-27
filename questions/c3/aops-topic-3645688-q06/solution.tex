@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3645688_2024_gim_team_round_girls_in_math_at_yale
+% Stable identity: aops-topic-3645688-q06
+Each of the $16$ cubes has $6$ faces, and each pair of face-sharing cubes hides $2$ faces. So the surface area is $96-2e$, where $e$ is the number of face-sharing pairs among the remaining cubes. A connected arrangement of $16$ cubes has $e\ge15$ (a connected graph on $16$ vertices has at least $15$ edges), so the area is at most $96-30=66$.
+
+This is attained when the $16$ cubes share faces exactly along the edges of a tree, for example the following layers (shaded cells are kept; the three layers are stacked in order, each viewed from above with the same orientation):
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+void layer(pair o,string[] rows,string t){
+ for(int y=0;y<3;++y) for(int x=0;x<3;++x){
+   path q=shift(o+(x,2-y))*unitsquare;
+   if(substr(rows[y],x,1)=="#") fill(q,rgb(0.85,0.9,1));
+   draw(q);
+ }
+ label(t,o+(1.5,-0.5),S);
+}
+layer((0,0),new string[]{"#.#",".##",".#."},"bottom layer");
+layer((4,0),new string[]{"#..","#..","###"},"middle layer");
+layer((8,0),new string[]{"#.#",".##","#.#"},"top layer");
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In each layer the kept cells and their vertical neighbours can be checked: the $16$ cubes have exactly $15$ shared faces and form a connected solid. So the maximum surface area is $\boxed{66}$.

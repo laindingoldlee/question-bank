@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2576360_amc12_abc__2021_denmark_mohr_p4
+% Stable identity: aops-topic-2576360-q01
+Extend $BM$ to meet line $CA$ at $B'$. In triangle $BCB'$ the bisector of angle $C$ is perpendicular to $BB'$, so the triangle is isosceles with $CB'=CB$, and the bisector $CM$ is also a median: $M$ is the midpoint of $BB'$. Since $CB'=CB<CA$, the point $B'$ lies on segment $CA$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), A=(7,0), B=3.6*dir(64);
+pair u=dir(32);
+pair M=dot(B,u)*u; pair Bp=(abs(B),0);
+draw(A--B--C--cycle,linewidth(0.8)); draw(C--1.15*abs(A)*dir(32)*0.75,gray);
+draw(B--Bp,blue); draw(A--M,red); draw(C--M,red);
+draw(M+0.25*u--M+0.25*u+0.25*unit(B-M)--M+0.25*unit(B-M));
+dot(A);dot(B);dot(C);dot(M);dot(Bp);
+label("$A$",A,SE); label("$B$",B,N); label("$C$",C,SW); label("$M$",M,W); label("$B'$",Bp,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Because $B'$ lies on line $AC$ and $M$ is the midpoint of $BB'$, the distance from $M$ to line $AC$ is half the distance from $B$ to line $AC$. Triangles $AMC$ and $ABC$ share the base $AC$, so
+\[[AMC]=\dfrac{1}{2}\cdot AC\cdot d(M,AC)=\dfrac{1}{2}\cdot AC\cdot\dfrac{1}{2}d(B,AC)=\dfrac{1}{2}[ABC].\ \blacksquare\]

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3696335_geometry_from_latvia_open_mo_grade_7_1994_1999
+% Stable identity: aops-topic-3696335-q01
+Since $\angle XCY=90^\circ$, the point $C$ lies on the circle $\omega$ with diameter $XY$ (Thales). Since $\angle XOY=90^\circ$, the point $O$ also lies on $\omega$. So $O$ is a point, other than $C$, where the bisector of angle $XCY$ meets $\omega$.
+
+The bisector of the inscribed angle $XCY$ meets $\omega$ again at the midpoint of the arc $XY$ not containing $C$: indeed, if it meets $\omega$ at $O$, then the inscribed angles $\angle XCO$ and $\angle OCY$ are equal ($45^\circ$ each), so they cut off equal arcs $XO$ and $OY$. Equal arcs have equal chords, hence $OX=OY$. $\blacksquare$
+
+(Alternatively, $OX$ and $OY$ subtend the equal inscribed angles $45^\circ$ at $C$, and in a circle equal inscribed angles stand on equal chords.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=4, b=2.2; real s=(a+b)/2;
+pair C=(0,0), X=(a,0), Y=(0,b), O=(s,s);
+draw((0,0)--(5.2,0)); draw((0,0)--(0,4.8));
+draw(C--(4.8,4.8),gray+dashed);
+draw(circle((X+Y)/2,abs(X-Y)/2),blue);
+draw(X--O--Y,red); draw(X--Y,gray);
+draw((0.3,0)--(0.3,0.3)--(0,0.3));
+pair u=unit(X-O), v=unit(Y-O); draw(O+0.3*u--O+0.3*(u+v)--O+0.3*v);
+dot(C); dot(X); dot(Y); dot(O);
+label("$C$",C,SW); label("$X$",X,S); label("$Y$",Y,W); label("$O$",O,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

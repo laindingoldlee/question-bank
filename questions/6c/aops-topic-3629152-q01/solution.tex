@@ -1,0 +1,37 @@
+% Source: https://artofproblemsolving.com/community/c4h3629152_a_geometry_problem
+% Stable identity: aops-topic-3629152-q01
+Write $\alpha,\beta,\gamma$ for the angles of $ABC$ and $a=BC$. Since $BC$ is the shortest side, $\alpha$ is the smallest angle, so $\alpha<60^\circ$ and $\alpha<\beta,\gamma$, which makes $E$ and $F$ interior points of the sides.
+
+\textbf{Basic facts.} Triangles $CBE$ and $CAB$ share the angle at $C$ and have $\angle CBE=\alpha=\angle CAB$, so they are similar: $\angle BEC=\beta$, $CE\cdot CA=a^2$ and $BE=\dfrac{a\sin\gamma}{\sin\beta}$. Likewise $\angle BFC=\gamma$, $BF\cdot BA=a^2$ and $CF=\dfrac{a\sin\beta}{\sin\gamma}$. In triangle $KBC$ the base angles are both $\alpha$, so $KB=KC=\dfrac{a}{2\cos\alpha}$ and $\angle BKC=180^\circ-2\alpha$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0.3,2.5), B=(0,0), C=(1.6,0);
+pair Ep=(1.18085642,0.80604534), F=(0.12113565,1.00946372), K=(0.8,0.54607509), Q=(0.58156997,0.54607509), J=(0.8,1.684), T=(0.06552901,0.54607509), Sp=(1.31604096,0.54607509);
+draw(circle(J,0.95700366),gray);
+draw(circle((0.691,1.115),0.57935),dashed+deepgreen);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(B--Ep,blue); draw(C--F,blue);
+draw(Q--Ep,red); draw(Q--F,red);
+draw(T--Sp,orange);
+dot(A);dot(B);dot(C);dot(Ep);dot(F);dot(K);dot(Q);dot(J);dot(T);dot(Sp);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$E$",Ep,E); label("$F$",F,W);
+label("$K$",K,dir(-60)); label("$Q$",Q,dir(-120)); label("$J$",J,E); label("$T$",T,W); label("$S$",Sp,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+
+\textbf{(a)} The tangents from $Q$ make $\angle EQF=180^\circ-2\angle EAF=180^\circ-2\alpha$ (the angle $\alpha$ at $A$ is acute, so $Q$ lies on the opposite side of $EF$ from $A$). Also $\angle EKF=\angle BKC=180^\circ-2\alpha$ (vertical angles). The point $K$ is the intersection of the diagonals of the convex quadrilateral $BCEF$, so it also lies on the side of $EF$ away from $A$. Thus $Q$ and $K$ see the segment $EF$ under equal angles from the same side, and $E,F,Q,K$ are concyclic.
+
+\textbf{(b)} The power of $B$ with respect to $(J)$ is $BF\cdot BA=a^2$ (as $F$ lies between $B$ and $A$), and the power of $C$ is $CE\cdot CA=a^2$. Since the power of a point $X$ equals $XJ^2-r^2$, where $r$ is the radius of $(J)$, we get $JB^2=JC^2$, i.e. $JB=JC$.
+
+\textbf{(c)} \emph{Line $QK$ is parallel to $BC$.} On the circle $EFQK$ we have $QE=QF$, so $Q$ is the midpoint of the arc $EF$ that contains $K$; hence $KQ$ is the external bisector of $\angle EKF$. This angle is vertical to $\angle BKC$, so $KQ$ is also the external bisector of $\angle BKC$ in the isosceles triangle $KBC$, which is parallel to $BC$.
+
+\emph{Lengths along the line.} Since $TS\parallel BC$, in triangle $TKF$ we get $\angle TKF=\angle KCB=\alpha$ and $\angle KTF=\beta$, so $\angle TFK=\gamma$ and $TK=\dfrac{KF\sin\gamma}{\sin\beta}$. Similarly in triangle $SKE$: $\angle SKE=\alpha$, $\angle KSE=\gamma$, $\angle KES=\beta$, and $SK=\dfrac{KE\sin\beta}{\sin\gamma}$. With $KE=BE-BK$ and $KF=CF-CK$ this gives
+\[TK-SK=\dfrac{KF\sin\gamma}{\sin\beta}-\dfrac{KE\sin\beta}{\sin\gamma}=\dfrac{a}{2\cos\alpha}\left(\dfrac{\sin\beta}{\sin\gamma}-\dfrac{\sin\gamma}{\sin\beta}\right),\qquad KF-KE=a\left(\dfrac{\sin\beta}{\sin\gamma}-\dfrac{\sin\gamma}{\sin\beta}\right).\]
+(If $\beta=\gamma$, then $KE=KF$, the computation below gives $KQ=0$, so $Q=K$ and $QT=KT=KS$ by symmetry. Assume $\beta>\gamma$, so $KF>KE$, as in the figure; the case $\beta<\gamma$ is the mirror image.)
+
+\emph{Length $KQ$.} Since $KF>KE$, the order on the circle is $E,K,Q,F$, and Ptolemy's theorem for $EKQF$ gives $EK\cdot QF+KQ\cdot EF=EQ\cdot KF$. With $QE=QF$ and $EF=2\,QE\cos\alpha$ (the base angles of the isosceles triangle $QEF$ equal the tangent-chord angle $\alpha$), this becomes
+\[KQ=\dfrac{KF-KE}{2\cos\alpha}=TK-SK .\]
+Moreover $Q$ lies on the same side of $K$ as $F$, i.e. on the side of $T$. Therefore $QT=TK-KQ=SK$, which is what we wanted.

@@ -1,0 +1,39 @@
+% Source: https://artofproblemsolving.com/community/c4h3616440_protassov_problem
+% Stable identity: aops-topic-3616440-q01
+\textbf{Setup.} $D$ is an interior point of chord $BC$ of $\omega$, so $D$ lies inside $\omega$; hence $\gamma$ is internally tangent to $\omega$. Since $AB\ne AC$, the common tangent at $T$ is not parallel to $BC$; let it meet $BC$ at $X$. Then $XT=XD$ (tangents to $\gamma$), and $\angle ITX=\angle IDX=90^\circ$, so $T$, $I$, $D$ lie on the circle $\kappa$ with diameter $IX$. We show that $Q\in\kappa$.
+
+Since $T$ lies on both $\kappa$ and $\omega$, it suffices to show that $A$ has the same power with respect to $\kappa$ and $\omega$: then the second intersection $Q'$ of line $AT$ with $\kappa$ satisfies $AT\cdot AQ'=AT\cdot AQ$, so $Q'=Q$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real l=2.2, m=1, n=2; real s=l+m+n; real r=sqrt(l*m*n/s);
+pair D=(0,0), B=(-m,0), C=(n,0), I=(0,r);
+real k=(r/(m*n))*((m+n)^2/4-m*m*n*n/(4*r*r)); pair Ow=((n-m)/2,k); real R=sqrt(((m+n)/2)^2+k*k);
+pair T=Ow+R*unit(I-Ow);
+pair A=(l*(m-n)/(m+n),2*r*s/(m+n));
+pair X=(m*n/(m-n),0);
+pair[] ip=intersectionpoints(circle(Ow,R),A--(A+4*(T-A)));
+pair Q=ip[0]; for(int i=0;i<ip.length;++i) if(abs(ip[i]-T)>abs(Q-T)) Q=ip[i];
+draw(circle(Ow,R),gray); draw(circle(I,r),blue); draw(A--B--C--cycle,linewidth(0.9));
+draw(X--C,gray+dashed); draw(X--T,gray+dashed); draw(A--Q,deepgreen);
+draw(circle((I+X)/2,abs(I-X)/2),red+dashed);
+dot(T); dot(Q); dot(I); dot(D); dot(X);
+label("$A$",A,N); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,S); label("$I$",I,NE); label("$T$",T,SW); label("$Q$",Q,S); label("$X$",X,S);
+label("$\omega$",Ow+R*dir(20),NE,gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Coordinates.} Let $l=s-a$, $m=s-b$, $n=s-c$ be the tangent lengths from $A,B,C$, with $s=l+m+n$. Put $D=(0,0)$, $B=(-m,0)$, $C=(n,0)$, $I=(0,r)$, where $r^2=\dfrac{lmn}{s}$. From $AB^2-AC^2=(l+m)^2-(l+n)^2$ and the height $\dfrac{2rs}{m+n}$,
+\[A=\left(\dfrac{l(m-n)}{m+n},\ \dfrac{2rs}{m+n}\right).\]
+The centre of $\omega$ is $\left(\dfrac{n-m}{2},k\right)$ with radius $R$, $R^2=\left(\dfrac{m+n}{2}\right)^2+k^2$. Internal tangency means $|IO_\omega|=R-r$; squaring and simplifying gives $2r(R-k)=mn$, and then eliminating $R$ gives
+\[2k=\dfrac{r(m+n)^2}{2mn}-\dfrac{mn}{2r}.\]
+For a point $P=(x,y)$:
+\[\operatorname{pow}_\omega(P)=x^2+y^2-(n-m)x-2ky-mn,\qquad \operatorname{pow}_\kappa(P)=(P-I)\cdot(P-X)=x^2+y^2-x_Xx-ry,\]
+where $X=(x_X,0)$ and $XD^2=XB\cdot XC$ gives $x_X=\dfrac{mn}{m-n}$. The difference is the linear function
+\[\delta(P)=\left(x_X-(n-m)\right)x+(r-2k)y-mn=\dfrac{m^2-mn+n^2}{m-n}\,x+(r-2k)\,y-mn.\]
+At $P=A$: the first term is $\dfrac{l(m^2-mn+n^2)}{m+n}$, and, using $sr^2=lmn$,
+\[(r-2k)\cdot\dfrac{2rs}{m+n}=\dfrac{2sr^2-\dfrac{sr^2(m+n)^2}{mn}+smn}{m+n}=\dfrac{2lmn-l(m+n)^2+smn}{m+n}.\]
+Adding, the numerator is $l(m^2-mn+n^2+2mn-m^2-2mn-n^2)+smn=mn(s-l)=mn(m+n)$, so $\delta(A)=mn-mn=0$.
+
+Thus $A$ has equal powers with respect to $\kappa$ and $\omega$, so $Q\in\kappa$, and $T,I,D,Q$ are concyclic (on the circle with diameter $IX$).

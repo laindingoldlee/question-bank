@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3629843_series_of_three_common_model_in_geometry
+% Stable identity: aops-topic-3629843-q13
+Write $a=BC$, $b=CA$, $c=AB$ and $A,B,C$ for the angles.
+
+\emph{(a)} $\angle AFB=\angle ADB=\angle AEB=90^\circ$, so all five points lie on the circle with diameter $AB$.
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair ft(pair P,pair A,pair B){pair d=B-A; return A+dot(P-A,d)/dot(d,d)*d;}
+pair cc(pair A,pair B,pair C){pair m1=(A+B)/2,m2=(A+C)/2; return extension(m1,m1+rotate(90)*(B-A),m2,m2+rotate(90)*(C-A));}
+pair sec(pair P,pair Q,pair O){pair d=Q-P; real t=-2*dot(P-O,d)/dot(d,d); return P+t*d;}
+pair B=(0,0),C=(4,0),A=(1.3,2.9);
+pair D=ft(A,B,C),Ep=ft(B,C,A),F=ft(C,A,B),H=extension(A,D,B,Ep),O=cc(A,B,C); real R=abs(A-O); pair M=(B+C)/2;
+
+pair t=rotate(90)*(A-O); pair F3=ft(B,A,A+t); pair K=F3+Ep-A; pair M3=extension(C,K,A,F3); pair N3=ft(A,B,M3); pair Fc=F;
+draw(circle(O,R),gray); draw(A-0.5*t--A+0.9*t,gray); draw(A--B--C--cycle,linewidth(1));draw(A--D,gray); draw(B--Ep,gray);
+draw(B--F3,deepgreen); draw(C--M3,orange); draw(B--M3,red); draw(A--N3,red+dashed); draw(N3--Ep,blue); draw(F3--K,purple+dashed);
+dot(A); label("$A$",A,N);dot(B); label("$B$",B,SW);dot(C); label("$C$",C,SE);dot(D); label("$D$",D,S);dot(Ep); label("$E$",Ep,NE);dot(H); label("$H$",H,E);dot(F3); label("$F$",F3,N);dot(K); label("$K$",K,E);dot(M3); label("$M$",M3,N);dot(N3); label("$N$",N3,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{(b)} \emph{Locating $K$.} The altitude of triangle $BEF$ from $E$ is perpendicular to $BF$, hence parallel to the tangent $AF$; the altitude from $F$ is perpendicular to $BE$, hence parallel to $AC$. So $AFKE$ is a parallelogram: $EK\parallel AF$ and $EK=AF$.
+
+Since $EK\parallel AM$ and $E$ lies on segment $CA$, the homothety with centre $C$ taking $E$ to $A$ takes $K$ to $M$; so $\dfrac{AM}{EK}=\dfrac{CA}{CE}$, i.e. $\dfrac{AM}{AC}=\dfrac{AF}{EC}$, and $M$ lies on ray $AF$.
+
+$F$ is on the ray of the tangent making an acute angle with $AB$, so by the tangent-chord angle $\angle BAF=\angle C$, and $\angle ABF=90^\circ-\angle C=\angle CBE$.
+
+\emph{(c)} From right triangles, $AF=c\cos C$ and $EC=a\cos C$, so $AM=\dfrac{AF\cdot AC}{EC}=\dfrac{bc}{a}$. In triangles $BAM$ and $BCA$: $\angle BAM=\angle BAF=\angle C=\angle BCA$ and $\dfrac{AM}{AB}=\dfrac{b}{a}=\dfrac{CA}{CB}$. So they are similar (SAS) and $\angle ABM=\angle CBA$. As $M$ and $C$ are on opposite sides of $AB$, $BA$ bisects $\angle MBC$.
+
+Hence the reflection in line $AB$ swaps lines $BC$ and $BM$ and fixes $A$, so it maps $D$ (the foot from $A$ to $BC$) to $N$ (the foot from $A$ to $BM$). Let $F_c$ be the foot of the altitude from $C$. Since $A,C,D,F_c$ lie on the circle with diameter $AC$, $\angle BF_cD=\angle C$; since $B,C,E,F_c$ lie on the circle with diameter $BC$, $\angle AF_cE=\angle C$. Reflecting ray $F_cD$ in $AB$ gives the ray from $F_c$ making angle $C$ with $F_cB$ on the other side of $AB$, which is the extension of $EF_c$ beyond $F_c$ (vertical angles). So $N$ lies on line $EF_c$. Finally, $EF_c$ is parallel to the tangent at $A$ (both make the angle $C$ with $AB$), so line $EF_c$ is the line through $E$ parallel to $AF$, which is line $EK$. Therefore $N$, $K$, $E$ are collinear.

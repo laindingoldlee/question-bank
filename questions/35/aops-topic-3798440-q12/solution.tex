@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3798440_2025_test_round_of_city_zhautykov_olympiad_8_grade
+% Stable identity: aops-topic-3798440-q12
+Since $\angle BPA=\angle PAD=\angle BAP$, triangle $ABP$ is isosceles and $BP=AB=1$. Let $AD=BC=x$ and let $S$ be the area of the parallelogram.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(0.2588,0.9659),D=(7,0),C=B+D; pair u=unit(B-A)+unit(D-A);
+pair P=extension(A,A+u,B,C), Q=extension(A,A+u,B,D);
+fill(C--D--Q--P--cycle,paleblue); fill(B--P--Q--cycle,palered);
+draw(A--B--C--D--cycle,linewidth(1)); draw(B--D); draw(A--P,red);
+label("$A$",A,SW); label("$B$",B,NW); label("$C$",C,NE); label("$D$",D,SE); label("$P$",P,N); label("$Q$",Q,SE);
+label("$1$",(A+B)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangles $QBP$ and $QDA$ are similar ($BP\parallel AD$) with ratio $\dfrac{BP}{AD}=\dfrac{1}{x}$, so $\dfrac{BQ}{BD}=\dfrac{1}{1+x}$. Then
+\[[BPQ]=\dfrac{BQ}{BD}\cdot[BPD]=\dfrac{1}{1+x}\cdot\dfrac{BP}{BC}\cdot[BCD]=\dfrac{1}{x(x+1)}\cdot\dfrac {S}{2} .\]
+Also $[CDQP]=[BCD]-[BPQ]=\dfrac {S}{2}-[BPQ]$. The condition $[CDQP]=55[BPQ]$ gives $\dfrac {S}{2}=56[BPQ]$, so $x(x+1)=56$ and $AD=x=\boxed{7}$.

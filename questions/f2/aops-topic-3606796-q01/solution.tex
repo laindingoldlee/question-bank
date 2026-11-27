@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3606796_angle_chasing_question
+% Stable identity: aops-topic-3606796-q01
+Let $BD$ and $CE$ meet at the incentre $I$, and write $\beta=\dfrac {B}{2}$, $\gamma=\dfrac {C}{2}$.
+\begin{asy}
+usepackage("amsmath");
+size(12cm);
+defaultpen(fontsize(10pt));
+real Bd=12, Cd=72; pair B=(0,0), C=(1,0);
+pair A=extension(B,B+dir(Bd),C,C+dir(180-Cd));
+real a=abs(B-C), b=abs(C-A), c=abs(A-B);
+pair D=(a*A+c*C)/(a+c), Ep=(a*A+b*B)/(a+b);
+pair I=extension(B,D,C,Ep);
+draw(A--B--C--cycle,linewidth(1));
+draw(B--D,blue); draw(C--Ep,blue); draw(D--Ep,red);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(I);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep,NW); label("$I$",I,SW);
+label("$24^\circ$",D+0.07*unit(unit(B-D)+unit(Ep-D)),red+fontsize(8pt)); label("$18^\circ$",Ep+0.09*unit(unit(C-Ep)+unit(D-Ep)),red+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Angle $A$.} In triangle $IDE$, $\angle DIE=180^\circ-24^\circ-18^\circ=138^\circ$, and $\angle DIE=\angle BIC=90^\circ+\dfrac {A}{2}$. So $A=96^\circ$ and $\beta+\gamma=42^\circ$.
+
+\emph{Angles $B$, $C$.} In triangle $IDC$: $\angle ICD=\gamma$ and $\angle DIC=180^\circ-\angle BIC=42^\circ$, so $\angle IDC=138^\circ-\gamma$ and by the law of sines $ID=\dfrac{IC\sin\gamma}{\sin(138^\circ-\gamma)}$. Similarly $IE=\dfrac{IB\sin\beta}{\sin(138^\circ-\beta)}$. In triangle $IBC$, $\dfrac{IC}{IB}=\dfrac{\sin\beta}{\sin\gamma}$. Hence
+\[\dfrac{ID}{IE}=\dfrac{\sin(138^\circ-\beta)}{\sin(138^\circ-\gamma)}=\dfrac{\sin(42^\circ+\beta)}{\sin(84^\circ-\beta)}\]
+(using $138^\circ-\gamma=96^\circ+\beta$ and $\sin(180^\circ-t)=\sin t$). In triangle $IDE$ the law of sines gives $\dfrac{ID}{IE}=\dfrac{\sin18^\circ}{\sin24^\circ}$. So
+\[\dfrac{\sin(42^\circ+\beta)}{\sin(84^\circ-\beta)}=\dfrac{\sin18^\circ}{\sin24^\circ}.\]
+On $0<\beta<42^\circ$ the left side is strictly increasing (numerator increases, denominator decreases), so there is at most one solution. $\beta=6^\circ$ works: we need $\sin48^\circ\sin24^\circ=\sin18^\circ\sin78^\circ$, i.e. $\cos24^\circ-\cos72^\circ=\cos60^\circ-\cos96^\circ$. Since $\cos24^\circ+\cos96^\circ=2\cos60^\circ\cos36^\circ=\cos36^\circ$, this is $\cos36^\circ-\cos72^\circ=\dfrac{1}{2}$, a known identity (it follows from $\cos36^\circ=\dfrac{1+\sqrt5}{4}$ and $\cos72^\circ=\dfrac{\sqrt5-1}{4}$).
+
+Hence $\beta=6^\circ$, $\gamma=36^\circ$, and
+\[\boxed{\angle A=96^\circ,\ \angle B=12^\circ,\ \angle C=72^\circ}.\]

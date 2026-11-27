@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3818177_random_problems_40
+% Stable identity: aops-topic-3818177-q03
+Number the places $1,\dots,9$ around the circle and call a block of three consecutive places \emph{rainbow} if it has all three colours.
+
+\textbf{Reduction.} An arrangement with exactly one rainbow block has no rotational symmetry (a rotation fixing it would move the rainbow block to another rainbow block, since a rotation by $3$ or $6$ places moves every block). So each such arrangement up to rotation corresponds to exactly one placement with the rainbow block in places $1,2,3$. There are $6$ orders of the colours in that block, and by renaming colours all orders give the same count, so the answer is $6N$, where $N$ is the number of placements with places $1,2,3$ equal to $R,G,Y$ and no other rainbow block.
+
+\textbf{Counting $N$.} Places $4,\dots,9$ hold $R,R,G,G,Y,Y$; call them $a,b,c,d,e,f$. The blocks through places $1$--$3$ give $a\ne R$ (block $G,Y,a$) and $f\ne Y$ (block $f,R,G$). We use the fact that if two neighbours differ, the next ball must repeat one of their colours.
+
+\emph{Case $a=Y$, $f=R$.} Then $b,c,d,e$ are $Y,G,G,R$. If $b=G$: $c=G$ leaves $d,e=Y,R$ and the block $G,d,e$ is rainbow; $c=Y$ forces $d=G$ (no $Y$ left), $e=R$, and $Y,G,R$ is rainbow. If $b=R$: the block $Y,R,c$ forces $c=Y$, and then $R,Y,d$ needs $d\in\{R,Y\}$, none left. So $b=Y$; then $c=R$ gives the rainbow $Y,R,G$, and $c=G$, $d=R$ gives $Y,G,R$. Only $c=d=G$, $e=R$ remains: $RGY\,YYGGRR$, which works.
+
+\emph{Case $a=G$, $f=R$.} Then $b,c,d,e$ are $R,G,Y,Y$, and the block $Y,G,b$ forces $b\in\{Y,G\}$. If $b=Y$, the block $G,Y,c$ forces $c\in\{G,Y\}$: $c=G$ forces $d=Y$, $e=R$ and $G,Y,R$ is rainbow; $c=Y$ leaves $d,e=G,R$ and $Y,d,e$ is rainbow. So $b=G$, and $c,d,e$ are $R,Y,Y$; $c=R$ makes $G,R,d$ rainbow, so $c=Y$, then $d=Y$ (else $G,Y,R$), $e=R$: $RGY\,GGYYRR$, which works.
+
+\emph{Case $a=G$, $f=G$.} Then $b,c,d,e$ are $R,R,Y,Y$. The block $Y,G,b$ forces $b=Y$, the block $G,Y,c$ forces $c=Y$, and $d=e=R$: $RGY\,GYYRRG$, which works (its last blocks are $R,R,G$, $R,G,R$, $G,R,G$).
+
+\emph{Case $a=Y$, $f=G$.} Then $b,c,d,e$ are $Y,R,R,G$. If $b=G$, the block $Y,G,c$ forces $c=Y$ and then $G,Y,d$ needs $d\in\{G,Y\}$, none left. If $b=R$: $c=Y$ forces $d=R$, $e=G$ and $Y,R,G$ is rainbow; $c=R$ leaves $d,e=Y,G$ and $R,d,e$ is rainbow. So $b=Y$; $c=G$ makes $Y,G,R$, so $c=R$, then $d=R$ (with $d=G$ the block $Y,R,G$ would be rainbow), $e=G$: $RGY\,YYRRGG$, which works.
+
+So $N=4$ and the answer is $6\cdot4=\boxed{24}$. (A computer check over all $\dfrac{9!}{3!\,3!\,3!}=1680$ placements confirms $216=9\cdot24$ placements with exactly one rainbow block.)

@@ -1,0 +1,58 @@
+% Source: https://artofproblemsolving.com/community/c4h2036820_ct_bisects_mp_amanbmbk_circumcircle_related_kharkiv_city_x_2018_ukr
+% Stable identity: aops-topic-2036820-q01
+Let the circle $MNK$ meet the line $AC$ again at $N'$ (the second intersection; $N'=N$ if the circle is tangent there).
+
+\emph{Two pairs of parallel lines.} The point $A$ lies outside the circle (the circle meets ray $AB$ at $M$ and $P$, both on segment $AB$), so by power of a point $AM\cdot AP=AN\cdot AN'$ with $N'$ on ray $AN$. Since $AM=AN$, we get $AP=AN'$. Triangles $AMN$ and $APN'$ are isosceles with the same apex angle $A$, so $MN\parallel PN'$ (both are perpendicular to the bisector of angle $A$). In the same way, $BM\cdot BP=BK\cdot BQ$ and $BM=BK$ give $BP=BQ$, so $MK\parallel PQ$ (both perpendicular to the bisector of angle $B$).
+
+\emph{A parallelogram.} Let $R=MK\cap PN'$. Then $TM\parallel PR$ (as $MN\parallel PN'$) and $TP\parallel MR$ (as $PQ\parallel MK$), so $TMRP$ is a parallelogram, and its diagonal $TR$ passes through the midpoint of the other diagonal $MP$.
+
+\emph{Pascal's theorem.} Apply Pascal's theorem to the hexagon $MKQPN'N$ inscribed in the circle. The intersections of opposite sides,
+\[MK\cap PN'=R,\qquad KQ\cap N'N=BC\cap AC=C,\qquad QP\cap NM=T,\]
+are collinear. So $C$ lies on line $TR$, which bisects $MP$. Hence the line $CT$ bisects the segment $MP$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(1.5000,5.0000);
+pair B=(0.0000,0.0000);
+pair C=(7.0000,0.0000);
+pair M=(0.9000,3.0000);
+pair Np=(3.0450,3.5954);
+pair K=(3.1321,0.0000);
+pair Pp=(0.4756,1.5852);
+pair Q=(1.6550,0.0000);
+pair T=(-0.3242,2.6602);
+pair Rr=(1.6998,1.9250);
+pair N2=(4.1380,2.6018);
+pair Z=(0.6878,2.2926);
+draw(circle((2.3936,1.7809),1.9279),blue);
+draw(A--B--C--cycle); draw(T--Np,gray); draw(T--Q,gray);
+draw(M--Rr,heavygreen+dashed); draw(Pp--Rr,heavygreen+dashed); draw(Rr--N2,heavygreen+dotted);
+draw(T--C,red+linewidth(0.9));
+dot(A);
+label("$A$",A,N);
+dot(B);
+label("$B$",B,SW);
+dot(C);
+label("$C$",C,SE);
+dot(M);
+label("$M$",M,E);
+dot(Np);
+label("$N$",Np,NE);
+dot(K);
+label("$K$",K,S);
+dot(Pp);
+label("$P$",Pp,W);
+dot(Q);
+label("$Q$",Q,S);
+dot(T);
+label("$T$",T,W);
+dot(Rr);
+label("$R$",Rr,S);
+dot(N2);
+label("$N'$",N2,NE);
+dot(Z);
+label("$Z$",Z,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c3h3861840_fall_2025_lmt_team_round
+% Stable identity: aops-topic-3861840-q13
+The distances differ, so line $AB$ meets $\ell$ at a point $M$. Moving from $A$ to $B$ the distance to $\ell$ drops by $4$ over a length of $5$, so $AB$ meets $\ell$ at an angle with sine $\dfrac{4}{5}$, and
+\[MB=\dfrac{3}{\dfrac{4}{5}}=\dfrac{15}{4},\qquad MA=\dfrac{7}{\dfrac{4}{5}}=\dfrac{35}{4}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair Mm=(0,0); real s=4/5,c=3/5; pair B=Mm+(15/4)*(c,s), A=Mm+(35/4)*(c,s); real m=5*sqrt(21)/4;
+pair Sp=(m,0),Tp=(-m,0);
+draw((-8,0)--(9,0),linewidth(0.9)); draw(Mm--A,gray);
+pair O1=(m, (m^2+ (0)^2)/1);
+dot(A);dot(B);dot(Sp);dot(Tp);dot(Mm);
+label("$A$",A,N);label("$B$",B,NW);label("$S$",Sp,S);label("$T$",Tp,S);label("$M$",Mm,S);label("$\ell$",(9,0),E);
+draw(A--(A.x,0),dotted); draw(B--(B.x,0),dotted); label("$7$",(A.x,3.5),E); label("$3$",(B.x,1.5),E);
+real k1=( (A.x-m)^2+A.y^2 )/(2*A.y); draw(circle((m,k1),k1),blue);
+real k2=( (A.x+m)^2+A.y^2 )/(2*A.y); draw(circle((-m,k2),k2),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the power of the point $M$, a circle through $A$ and $B$ tangent to $\ell$ at $S$ satisfies $MS^2=MA\cdot MB=\dfrac{525}{16}$. So $MS=MT=\dfrac{5\sqrt{21}}{4}$ with $S$ and $T$ on opposite sides of $M$, and
+\[ST=\boxed{\dfrac{5\sqrt{21}}{2}}.\]

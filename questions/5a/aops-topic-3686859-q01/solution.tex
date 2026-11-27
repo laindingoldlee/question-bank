@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3686859_gd__ge_if_acb60o_incenter_lithuania_mo_2014_ixx_p2
+% Stable identity: aops-topic-3686859-q01
+$G$ is the incentre, so
+\[\angle AGB=180^\circ-\dfrac{\angle A}{2}-\dfrac{\angle B}{2}=90^\circ+\dfrac{\angle C}{2}=120^\circ,\]
+and $\angle DGE=\angle AGB=120^\circ$ (vertical angles). Hence $\angle DGE+\angle DCE=120^\circ+60^\circ=180^\circ$, so the quadrilateral $CDGE$ is cyclic.
+
+In this circle the chords $GD$ and $GE$ subtend the angles $\angle GCD$ and $\angle GCE$ at $C$. These are equal because $CG$ bisects angle $C$ (the three bisectors are concurrent). Equal inscribed angles subtend equal chords, so $GD=GE$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), B=(5,0), A=3.6*dir(60);
+real a=abs(B-C), bb=abs(C-A), c=abs(A-B);
+pair G=(a*A+bb*B+c*C)/(a+bb+c);
+pair D=extension(A,G,B,C), Ep=extension(B,G,A,C);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D); draw(B--Ep); draw(C--G,dashed);
+draw(G--D,red+linewidth(1)); draw(G--Ep,red+linewidth(1));
+dot(G);dot(D);dot(Ep);
+label("$A$",A,N);label("$B$",B,SE);label("$C$",C,SW);label("$D$",D,S);label("$E$",Ep,NW);label("$G$",G,E);
+label("$60^\circ$",C,(3.5,1.2));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

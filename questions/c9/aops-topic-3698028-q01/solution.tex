@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3698028_pmo28_qualis_ii3_lengths_and_angles_in_a_heptagon
+% Stable identity: aops-topic-3698028-q01
+Let $\theta=\dfrac{180^\circ}{7}$, the side be $s$, and $R$ the circumradius. A chord spanning $k$ sides has length $2R\sin k\theta$, so $s=2R\sin\theta$ and $DG=2R\sin3\theta$ ($D$ and $G$ are three steps apart).
+
+\textbf{A heptagon identity.} With $7\theta=180^\circ$ we have $\cos5\theta=-\cos2\theta$ and $\cos4\theta=-\cos3\theta$, so by product-to-sum
+\[2\left(\sin2\theta\sin3\theta-\sin\theta\sin3\theta-\sin\theta\sin2\theta\right)=(\cos\theta-\cos5\theta)-(\cos2\theta-\cos4\theta)-(\cos\theta-\cos3\theta)=0 .\]
+Dividing by $\sin\theta\sin2\theta$: $\dfrac{\sin3\theta}{\sin\theta}-1=\dfrac{\sin3\theta}{\sin2\theta}$, i.e. $DG-s=s\,\dfrac{\sin3\theta}{\sin2\theta}$.
+
+\textbf{The angle.} $\angle GFB$ is inscribed in the arc $GAB$ of two sides, so $\angle GFB=2\theta$. Let $X'$ be the point of segment $FB$ with $\angle X'GF=3\theta$. Then $\angle FX'G=7\theta-2\theta-3\theta=2\theta$, and by the law of sines in triangle $FX'G$,
+\[FX'=s\,\dfrac{\sin3\theta}{\sin2\theta}=DG-s .\]
+So $X'=X$, and $x=3\theta=\dfrac{540}{7}\approx77.14$. The nearest integer is $\boxed{77}$, answer (c).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<7;++k) V.push(dir(90+360*k/7));
+pair A=V[0],B=V[1],C=V[2],D=V[3],Ep=V[4],F=V[5],G=V[6];
+draw(A--B--C--D--Ep--F--G--cycle,linewidth(0.9));
+real t=(abs(D-G)-abs(F-G))/abs(B-F); pair X=F+t*(B-F);
+draw(B--F,gray); draw(D--G,dashed+gray); draw(G--X,blue);
+dot(X);
+label("$A$",A,dir(90));label("$B$",B,dir(90+360/7));label("$C$",C,dir(90+720/7));label("$D$",D,dir(90+1080/7));
+label("$E$",Ep,dir(90+1440/7));label("$F$",F,dir(90+1800/7));label("$G$",G,dir(90+2160/7));label("$X$",X,N);
+label("$x^\circ$",G+0.3*dir(240),blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

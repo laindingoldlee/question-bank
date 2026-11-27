@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3131422_2021_mmaths_mathathon_rounds_45__math_majors_of_america_tournament_for_hs
+% Stable identity: aops-topic-3131422-q12
+\emph{Shape of $DEF$.} The triangles $ADF$, $BED$, $CFE$ have angles $60^\circ$ at $A,B,C$ and $\angle ADF=180^\circ-60^\circ-\angle BDE=\angle BED$, etc.; with $DF=ED=FE$ they are congruent. So $AD=BE=CF=p$ and $DB=EC=FA=q$. The rotation by $120^\circ$ about the centre $O$ of $ABC$ maps $D\to E\to F$, so $O$ is also the centre of the circle $DEF$.
+
+\emph{Finding $p,q$.} By the law of cosines in $ADF$, $DF^2=p^2+q^2-pq$, so
+\[\dfrac{[DEF]}{[ABC]}=\dfrac{p^2-pq+q^2}{(p+q)^2}=1-\dfrac{3pq}{(p+q)^2}=\dfrac{97}{196}\iff\dfrac{pq}{(p+q)^2}=\dfrac{33}{196}.\]
+With $\gcd(p,q)=1$ we have $\gcd\left(pq,(p+q)^2\right)=1$, so $pq=33$ and $p+q=14$: $\{p,q\}=\{3,11\}$ and $AB=14$.
+
+\emph{The hexagon.} The circle has centre $O$, whose foot on $AB$ is the midpoint of $AB$; the two intersection points $D,G$ on $AB$ are symmetric about it, so $AG=DB=q$ and $GB=AD=p$. The same holds on every side, so near each vertex of $ABC$ there are two hexagon vertices at distance $\min(p,q)=3$ from it, cutting off an equilateral corner triangle of side $3$. The hexagon is $ABC$ minus three such corners:
+\[[\text{hexagon}]=\dfrac{\sqrt3}{4}\left(14^2-3\cdot3^2\right)=\dfrac{\sqrt3}{4}\cdot169=\dfrac{\sqrt3}{4}\cdot13^2 .\]
+The required side length is $\boxed{13}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,14*sqrt(3)/2), B=(-7,0), C=(7,0), O=(A+B+C)/3;
+pair D=A+3*unit(B-A), E=B+3*unit(C-B), F=C+3*unit(A-C);
+pair G=A+11*unit(B-A), H=B+11*unit(C-B), I=C+11*unit(A-C);
+draw(A--B--C--cycle);
+draw(circle(O,abs(D-O)),gray);
+draw(D--E--F--cycle,blue);
+filldraw(D--G--E--H--F--I--cycle,palegreen+opacity(0.4),heavygreen);
+dot(D);dot(E);dot(F);dot(G);dot(H);dot(I);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$D$",D,NW); label("$E$",E,S); label("$F$",F,E); label("$G$",G,W); label("$H$",H,S); label("$I$",I,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

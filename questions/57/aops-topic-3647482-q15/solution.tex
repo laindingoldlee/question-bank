@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c3h3647482_2025_emcc_speed_accuracy_test__exeter_math_club_competition
+% Stable identity: aops-topic-3647482-q15
+Let $\angle B=\beta$ and $\angle C=\gamma$, with $\beta+\gamma=70^\circ$. Triangle $ABD$ is isosceles with $BA=BD$, so $\angle BAD=\dfrac{180^\circ-\beta}{2}$. Similarly $\angle CAE=\dfrac{180^\circ-\gamma}{2}$.
+
+Because $\angle A$ is obtuse, $BD=AB<BC$ and $CE=AC<BC$, and $BD+CE=AB+AC>BC$, so the order on $BC$ is $B,E,D,C$ and the angles $BAD$ and $CAE$ overlap in $\angle DAE$. Hence
+\[\angle BAD+\angle CAE=\angle A+\angle DAE,\]
+\[\angle DAE=180^\circ-\dfrac{\beta+\gamma}{2}-110^\circ=180^\circ-35^\circ-110^\circ=\boxed{35}^\circ .\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real b=30, c=40;
+pair B=(0,0), C=(6,0);
+real ab=6*sin(c*pi/180)/sin(110*pi/180), ac=6*sin(b*pi/180)/sin(110*pi/180);
+pair A=ab*dir(b);
+pair D=(ab,0), Ep=(6-ac,0);
+draw(A--B--C--cycle); draw(A--D,blue); draw(A--Ep,blue);
+draw(arc(A,0.6,degrees(Ep-A),degrees(D-A)),red);
+label("$35^\circ$",A+1.0*dir((degrees(Ep-A)+degrees(D-A))/2),red);
+label("$110^\circ$",A+0.45*dir(90),N);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

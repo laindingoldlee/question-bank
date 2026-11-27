@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3729222_2025_stanford_math_tournament_guts_rounds_15
+% Stable identity: aops-topic-3729222-q10
+Let $O$ be the centre. Each side of an equilateral triangle inscribed in a unit circle is at distance $\dfrac{1}{2}$ from $O$, so the hexagon has apothem $\dfrac{1}{2}$ and its vertices are at distance $\dfrac{1}{\sqrt3}$ from $O$.
+
+Consider a region between two adjacent points of the star. It is bounded by two sides (one from each triangle) meeting at a hexagon vertex $V$, and by an arc of $\Omega$. Around $V$ there are the hexagon angle $120^\circ$ and two $60^\circ$ angles of the small triangles forming the star points, so the region has angle $360^\circ-240^\circ=120^\circ$ at $V$, bisected by the ray $OV$. By symmetry the centre $Q$ of $\omega$ lies on this ray; write $OQ=d$ and let $r$ be the radius.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real k=1/sqrt(3);
+pair P(real a){return dir(a);}
+draw(unitcircle,gray);
+draw(P(90)--P(210)--P(330)--cycle,linewidth(0.9));
+draw(P(270)--P(30)--P(150)--cycle,linewidth(0.9));
+dot((0,0)); label("$O$",(0,0),S);
+real d=3*(2-sqrt(3)); real r=1-d;
+pair Q=d*dir(60); draw(circle(Q,r),blue); dot(Q,blue);
+pair V=k*dir(60); dot(V); label("$V$",V,SW);
+draw((0,0)--dir(60),dashed);
+label("$\Omega$",dir(200),W); label("$\omega$",Q+(r,0),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Tangency to the two sides (which make $60^\circ$ with the bisector) gives $r=(d-\dfrac{1}{\sqrt3})\sin60^\circ$, and internal tangency to $\Omega$ gives $d+r=1$. Hence
+\[\dfrac{\sqrt3}{2}d-\dfrac{1}{2}=1-d\quad\Longrightarrow\quad d=\dfrac{3}{2+\sqrt3}=3(2-\sqrt3),\]
+and $r=1-d=\boxed{3\sqrt3-5}\approx0.196$.

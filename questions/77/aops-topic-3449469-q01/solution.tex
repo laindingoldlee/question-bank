@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3449469_pmo27_qualis_i1_basic_convex_quadrilateral_angles_problem
+% Stable identity: aops-topic-3449469-q01
+Let $\angle C=x$. Then $\angle B=2x$ and $\angle A=\angle D=4x$. The angles of a convex quadrilateral add to $360^\circ$, so
+\[4x+2x+x+4x=11x=360^\circ,\qquad x=\dfrac{360^\circ}{11}\approx32.7^\circ .\]
+Rounded, $\angle C\approx33^\circ$, answer $\boxed{\text{(c)}}$. (The other angles are about $65.5^\circ$, $130.9^\circ$, $130.9^\circ$; all are less than $180^\circ$, so such a convex quadrilateral exists, as in the figure.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real c=360/11;
+pair A=(0,0), D=(1.6,0), B=A+1.2*dir(4*c);
+pair C=extension(B,B+dir(4*c+180+2*c),D,D+dir(180-4*c));
+draw(A--B--C--D--cycle);
+label("$A$",A,SW); label("$B$",B,NW); label("$C$",C,NE); label("$D$",D,SE);
+pair bis(pair V,pair P,pair Q){return unit(unit(P-V)+unit(Q-V));}
+label("$4x$",A+0.3*bis(A,B,D)); label("$2x$",B+0.38*bis(B,A,C)); label("$x$",C+0.6*bis(C,B,D)); label("$4x$",D+0.3*bis(D,C,A));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

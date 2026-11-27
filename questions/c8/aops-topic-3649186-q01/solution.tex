@@ -1,0 +1,8 @@
+% Source: https://artofproblemsolving.com/community/c4h3649186_2019_canadian_mathematics_olympiad_problem_3
+% Stable identity: aops-topic-3649186-q01
+Number rows $0,\ldots,2m-1$ and columns $0,\ldots,2n-1$, and say cell $(r,c)$ is white when $r+c$ is even. (The other colouring is the mirror image and gives the same count.) Cut the board into $mn$ blocks of size $2\times2$. Block $(i,j)$ consists of rows $2i,2i+1$ and columns $2j,2j+1$, and its white cells are $(2i,2j)$ (call it the top cell $T_{ij}$) and $(2i+1,2j+1)$ (the bottom cell $U_{ij}$). These two are diagonally adjacent, so each block holds at most one counter. Since there are $mn$ counters and $mn$ blocks, every block holds exactly one.
+
+Two white cells are diagonally adjacent when they differ by $(\pm1,\pm1)$. Apart from $T_{ij}U_{ij}$ itself, the pairs that are diagonally adjacent are $U_{ij}$ with $T_{i,j+1}$, $T_{i+1,j}$ and $T_{i+1,j+1}$. So a placement is valid exactly when: if block $(i,j)$ uses its bottom cell, then blocks $(i,j+1)$, $(i+1,j)$, $(i+1,j+1)$ (where they exist) also use their bottom cells.
+
+So the set of blocks using the bottom cell is closed under moving right or down in the $m\times n$ array of blocks. Such a set is determined by a staircase: in each row $i$ it is a final segment of the row, of length $\ell_i$, with $\ell_0\le\ell_1\le\cdots\le\ell_{m-1}$, $0\le\ell_i\le n$. Conversely every such staircase gives a valid placement. The boundary of the staircase is a lattice path with $m$ unit steps of one kind and $n$ of the other, and every such path occurs once, so the number of placements is
+\[\boxed{\dbinom{m+n}{m}}.\]

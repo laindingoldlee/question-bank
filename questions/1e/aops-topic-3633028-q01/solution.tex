@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3633028_usa_tst_for_vimc_2025_a7_a_wild_bubo_spawns
+% Stable identity: aops-topic-3633028-q01
+Let $u=|x|\ge0$ and, for $a>0$, let $h_a(u)$ be the result of applying $v\mapsto|v-a|$ to $u$ a total of $2025$ times.
+
+\emph{Claim: $h_a(u)$ is the distance from $u$ to the nearest of the odd multiples $a,3a,5a,\dots,2025a$.} If $0\le v\le a$, one step gives $a-v\in[0,a]$ and the next gives $v$ back. If $u=ja+v$ with $0\le v\le a$ and $j<2025$, the first $j$ steps just subtract $a$, reaching $v$, and the remaining $2025-j$ steps alternate, ending at $a-v$ if $j$ is even and at $v$ if $j$ is odd. In both cases this is the distance from $u$ to the nearest odd multiple of $a$ (the odd multiple $ja+a$ or $ja$ respectively). If $u\ge2025a$, all steps subtract and $h_a(u)=u-2025a$, again the distance to the nearest allowed odd multiple $2025a$.
+
+So the equation is $|u-ia|=|u-jb|$ where $a=2024$, $b=2025$, and $ia$, $jb$ ($i,j$ odd, between $1$ and $2025$) are the nearest allowed odd multiples to $u$. We cannot have $ia=jb$ (the left side is even, the right side odd), so $u=\dfrac{ia+jb}{2}$, and the common distance is $\dfrac{|jb-ia|}{2}$.
+
+For $u\ge2025b$ the difference $h_a-h_b=2025$, and for $2026a\le u\le2025b$ we have $h_a\ge a>1\ge h_b$; otherwise the nearest odd multiples are within $a$ and $b$, so $|jb-ia|\le2a=4048$. Write $j-i=2t$; then $jb-ia=2024(j-i)+j=4048t+j$ with $1\le j\le2025$. This lies in $[-4048,4048]$ only for $t=0$ ($i=j$) and $t=-1$ ($i=j+2$). Conversely, for these pairs $|u-ia|=|u-jb|=\dfrac{|jb-ia|}{2}\le\dfrac{4047}{2}<a<b$, so $ia$ and $jb$ really are the nearest allowed odd multiples and $u$ is a solution.
+
+Counting: $i=j$ with $j$ odd in $[1,2025]$ gives $1013$ solutions, and $i=j+2\le2025$ gives $1012$; all the values $u=\dfrac{ia+jb}{2}$ are distinct and positive. That is $2025$ positive values of $u=|x|$, each giving two values of $x$. Total: $\boxed{4050}$ real solutions.

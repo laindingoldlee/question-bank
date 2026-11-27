@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3485022_number_of_dodecagons_otis_mock_aime_2025_i_4
+% Stable identity: aops-topic-3485022-q01
+An equiangular dodecagon is convex with all exterior angles $30^\circ$, so (going counterclockwise) its sides point in the directions $0^\circ,30^\circ,\dots,330^\circ$, one side for each direction. Only the directions $0^\circ$ and $180^\circ$ are horizontal, so $GH$ and $AB$ are opposite sides: $GH$ (from $H$ to $G$) has direction $0^\circ$ and $BA$ has direction $180^\circ$. Let the sides between $G$ and $B$ have lengths $s_1,\dots,s_5$ in directions $30^\circ,60^\circ,90^\circ,120^\circ,150^\circ$; their vector sum must be $\overrightarrow{GB}=(0,10+12\sqrt3)$.
+
+The horizontal component gives
+\[\dfrac{\sqrt3}{2}(s_1-s_5)+\dfrac{1}{2}(s_2-s_4)=0 ,\]
+and since the $s_i$ are integers and $\sqrt3$ is irrational, $s_1=s_5$ and $s_2=s_4$. The vertical component gives
+\[\dfrac{s_1+s_5}{2}+\dfrac{\sqrt3}{2}(s_2+s_4)+s_3=s_1+s_3+\sqrt3\,s_2=10+12\sqrt3,\]
+so $s_2=s_4=12$ and $s_1+s_3=10$ with $s_1,s_3\ge1$: $9$ choices. Conversely each choice gives a valid chain from $G$ to $B$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real r3=sqrt(3); real h=10+12*r3; real s1=4,s3=6,t1=2,t3=8;
+pair[] v; pair p=(0,0); v.push(p);
+real[] L={8,s1,12,s3,12,s1,8,t1,12,t3,12,t1};
+for(int k=0;k<11;++k){p=p+L[k]*dir(30*k); v.push(p);}
+path P=v[0]--v[1]--v[2]--v[3]--v[4]--v[5]--v[6]--v[7]--v[8]--v[9]--v[10]--v[11]--cycle;
+fill(P,rgb(0.9,0.93,1)); draw(P,linewidth(0.8));
+draw(v[0]--v[1],red+linewidth(1.6)); draw(v[6]--v[7],red+linewidth(1.6));
+label("$H$",v[0],SW); label("$G$",v[1],SE); label("$B$",v[6],NE); label("$A$",v[7],NW);
+label("$8$",(v[0]+v[1])/2,S); label("$8$",(v[6]+v[7])/2,N);
+label("$s_1$",(v[1]+v[2])/2,SE); label("$12$",(v[2]+v[3])/2,E); label("$s_3$",(v[3]+v[4])/2,E); label("$12$",(v[4]+v[5])/2,E); label("$s_1$",(v[5]+v[6])/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In the same way the five sides from $A$ down to $H$ (directions $210^\circ,\dots,330^\circ$) must sum to $(0,-10-12\sqrt3)$, which again gives $9$ independent choices. Every pair of choices closes up into an equiangular dodecagon with integer sides containing $AB$ and $GH$, so the answer is $9\cdot9=\boxed{81}$.

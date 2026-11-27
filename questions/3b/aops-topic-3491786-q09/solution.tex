@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3491786_farml_2018__team_event_10_problems
+% Stable identity: aops-topic-3491786-q09
+Let $R$ be the radius; we need $R^2$.
+
+\textbf{The origin is inside $\omega$.} Otherwise both $x$-intercepts lie on one side of the origin and both $y$-intercepts on one side, say $(p,0),(q,0),(0,s),(0,t)$ with $0<p<q$, $0<s<t$, and power of the origin gives $pq=st$. The convex quadrilateral then has two sides on the (perpendicular) axes, so its parallel sides must be the other two: $(p,0)(0,s)\parallel(q,0)(0,t)$, i.e. $\dfrac {p}{s}=\dfrac {q}{t}$. With $pq=st$ this gives $p=s$, $q=t$; the area is $\dfrac{q^2-p^2}{2}=20$ and the perimeter $2(q-p)+\sqrt2(p+q)=18$. Putting $\sigma=p+q$, $\delta=q-p$: $\sigma\delta=40$ and $2\delta+\sqrt2\sigma=18$ give $\sqrt2\sigma^2-18\sigma+80=0$, whose discriminant $324-320\sqrt2$ is negative. Impossible.
+
+\textbf{So the diagonals lie on the axes.} Then $A,C$ are on one axis and $B,D$ on the other, on opposite sides of the origin, and the diagonals are perpendicular. A cyclic trapezoid is isosceles, and an isosceles trapezoid with perpendicular diagonals has diagonal segments $u,v,v,u$ as in the figure, i.e. $A=(u,0)$, $B=(0,v)$, $C=(-v,0)$, $D=(0,-u)$ (up to symmetry; power of the origin $uv=vu$ holds). Its parallel sides are $AD=\sqrt2u$ and $BC=\sqrt2v$ and its legs have length $\sqrt{u^2+v^2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real u=(sqrt(40)+1)/2, v=(sqrt(40)-1)/2;
+pair A=(u,0),B=(0,v),C=(-v,0),D=(0,-u),O=(0.5,-0.5);
+draw((-4.2,0)--(4.4,0),gray,Arrow);draw((0,-4.4)--(0,4.2),gray,Arrow);
+draw(circle(O,sqrt(10.25)),blue);
+draw(A--B--C--D--cycle);
+dot(A);dot(B);dot(C);dot(D);dot(O);
+label("$A$",A,NE);label("$B$",B,NE);label("$C$",C,NW);label("$D$",D,SE);label("$O$",O,SE);
+label("$u$",A/2,S);label("$v$",B/2,W);label("$v$",C/2,S);label("$u$",D/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Area: $\dfrac{(u+v)^2}{2}=20$, so $u+v=2\sqrt{10}$. Perimeter: $\sqrt2(u+v)+2\sqrt{u^2+v^2}=4\sqrt5+2\sqrt{u^2+v^2}=18$, so
+\[u^2+v^2=(9-2\sqrt5)^2=101-36\sqrt5 .\]
+(This is consistent: $uv=\dfrac{40-(101-36\sqrt5)}{2}=\dfrac{36\sqrt5-61}{2}>0$ and $(u-v)^2=162-72\sqrt5>0$.)
+
+For two perpendicular chords meeting at a point that cuts them into $u,v$ and $v,u$, the radius satisfies $4R^2=u^2+v^2+v^2+u^2$. (Directly: the centre is $O=\left(\dfrac{u-v}{2},-\dfrac{u-v}{2}\right)$, and $OA^2=\left(\dfrac{u+v}{2}\right)^2+\left(\dfrac{u-v}{2}\right)^2=\dfrac{u^2+v^2}{2}$.) Hence
+\[\dfrac{[\omega]}{\pi}=R^2=\dfrac{u^2+v^2}{2}=\boxed{\dfrac{101-36\sqrt5}{2}}\approx10.25 .\]
+The value is forced, so this is also the largest possible value.

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c3h3790244_2019_test_round_of_city_zhautykov_olympiad_8_grade
+% Stable identity: aops-topic-3790244-q12
+Let $\angle B=x$. Walk along the chain of isosceles triangles.
+
+\begin{asy}
+usepackage("amsmath");
+size(3cm);
+defaultpen(fontsize(10pt));
+real x=20; real ba=1+2*Cos(20); pair B=(0,0); pair A=ba*dir(90+x/2), C=ba*dir(90-x/2);
+pair L=2*Cos(20)*dir(90+x/2), K=dir(90-x/2), M=(1+2*Cos(40))*dir(90-x/2);
+draw(A--B--C--cycle,linewidth(1)); draw(B--K--L--M--A--C,blue);
+dot(A);dot(B);dot(C);dot(K);dot(L);dot(M);
+label("$A$",A,NW); label("$B$",B,S); label("$C$",C,NE); label("$K$",K,E); label("$L$",L,W); label("$M$",M,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item $BK=KL$: $\angle KLB=\angle KBL=x$, and the exterior angle $\angle LKM=2x$.
+\item $KL=LM$: $\angle LMK=\angle LKM=2x$, so $\angle KLM=180^\circ-4x$.
+\item On line $AB$ at $L$: $\angle MLA=180^\circ-x-(180^\circ-4x)=3x$. Since $LM=MA$, $\angle MAL=3x$ and $\angle LMA=180^\circ-6x$.
+\item On line $BC$ at $M$: $\angle AMC=180^\circ-2x-(180^\circ-6x)=4x$. Since $MA=AC$, $\angle ACM=4x$.
+\end{itemize}
+But $\angle ACB=\dfrac{180^\circ-x}{2}$, so $4x=\dfrac{180^\circ-x}{2}$, giving $x=20^\circ$. Hence $\angle MLK=180^\circ-4x=\boxed{100^\circ}$. (Check: $\angle A=3x+(180^\circ-8x)=80^\circ$, as it must be.)

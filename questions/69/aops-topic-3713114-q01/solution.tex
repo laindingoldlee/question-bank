@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3713114_my_homework
+% Stable identity: aops-topic-3713114-q01
+(a) With $s=\dfrac{a+b+c}{2}$, the tangent length from $B$ is $BD=s-b=\dfrac{a+c-b}{2}<\dfrac {a}{2}=BM$. So
+\[DM=\dfrac {a}{2}-\dfrac{a+c-b}{2}=\boxed{\dfrac{b-c}{2}}.\]
+
+(b) Extend $BK$ to meet line $AC$ at $B_1$. Line $AI$ bisects angle $A$ and is perpendicular to $BB_1$, so it is the perpendicular bisector of $BB_1$ (triangle $ABB_1$ is isosceles with apex $A$): $AB_1=AB=c$ and $K$ is the midpoint of $BB_1$. Since $c<b$, $B_1$ lies on segment $AC$ and $B_1C=b-c$. In triangle $BB_1C$, $MK$ joins the midpoints of $BC$ and $BB_1$, so $MK=\dfrac{B_1C}{2}=\dfrac{b-c}{2}$.
+
+Similarly extend $CL$ to meet line $AB$ at $C_1$; then $AC_1=AC=b$, $C_1$ lies on ray $AB$ beyond $B$, $BC_1=b-c$, $L$ is the midpoint of $CC_1$, and $ML=\dfrac{BC_1}{2}=\dfrac{b-c}{2}$.
+
+Together with (a), $MD=MK=ML=\dfrac{b-c}{2}$, so $M$ is the circumcentre of triangle $DKL$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(6,0),A=(1.2,3.6);
+real a=length(C-B), b=length(C-A), c=length(B-A);
+pair I=(a*A+b*B+c*C)/(a+b+c);
+pair u=unit(I-A);
+pair K=A+dot(B-A,u)*u, L=A+dot(C-A,u)*u;
+pair D=(I.x,0), M=(B+C)/2;
+draw(A--B--C--cycle,linewidth(0.9));
+draw(circle(I,I.y),gray);
+draw(A--(A+1.25*(L-A)),gray);
+draw(B--K,dashed); draw(C--L,dashed);
+draw(circle(M,(b-c)/2),blue);
+dot(I); dot(K); dot(L); dot(D); dot(M);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,W);
+label("$K$",K,(1,0.4)); label("$L$",L,W); label("$D$",D,S); label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

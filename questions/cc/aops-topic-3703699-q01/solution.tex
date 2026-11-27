@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3703699_area_among_semicircles_2006_czech_and_slovak_juniors_p2_iii_z9
+% Stable identity: aops-topic-3703699-q01
+Let $O$ be the midpoint of $AB$. Then $OC=OD=CD=1$, so triangle $OCD$ is equilateral and $\angle COD=60^\circ$.
+
+The crescent is the small semicircle minus the circular segment of the large circle cut off by $CD$:
+\[[\text{segment}]=[\text{sector }COD]-[\triangle COD]=\dfrac{\pi}{6}-\dfrac{\sqrt3}{4},\qquad[\text{small semicircle}]=\dfrac{1}{2}\pi\left(\dfrac{1}{2}\right)^2=\dfrac{\pi}{8} .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real h=sqrt(3)/2; pair Cc=(-0.5,h),Dd=(0.5,h),Q=(0,h);
+fill(arc(Q,0.5,0,180)--arc(O,1,120,60,CW)--cycle,gray(0.65));
+draw(arc(O,1,0,180),linewidth(1)); draw((-1,0)--(1,0),linewidth(1));
+draw(arc(Q,0.5,0,180)); draw(Cc--Dd);
+draw(O--Cc,dashed); draw(O--Dd,dashed);
+label("$A$",(-1,0),SW); label("$B$",(1,0),SE); label("$C$",Cc,W); label("$D$",Dd,E); label("$O$",O,S); label("$60^\circ$",O,(0,3.2),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[[\text{crescent}]=\dfrac{\pi}{8}-\dfrac{\pi}{6}+\dfrac{\sqrt3}{4}=\boxed{\dfrac{\sqrt3}{4}-\dfrac{\pi}{24}\text{ cm}^2}\approx0.302\text{ cm}^2 .\]

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3834187_geo_question_in_volume_1_aops
+% Stable identity: aops-topic-3834187-q01
+(a) Let $h$ hexagons and $p$ pentagons. Count pairs (vertex, face containing it). Each vertex lies on exactly two hexagons and one pentagon.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+void reg(int n, real th, pen p){ real al=180*(n-2)/n; real R=1/(2*Sin(180/n)); pair c=R*dir(th+al/2);
+  real ph=th+al/2+180; path g; for(int k=0;k<n;++k) g=g--(c+R*dir(ph+360*k/n)); g=g--cycle; filldraw(g,p,black); }
+reg(5,0,lightgray); reg(6,108,palecyan); reg(6,228,palecyan);
+dot((0,0)); label("$V$",(0,0),4*dir(354),Fill(white));
+label("pentagon",0.75*dir(54),fontsize(7pt)); label("hexagon",1.0*dir(168),fontsize(7pt)); label("hexagon",1.0*dir(288),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item Hexagon-vertex pairs: $6h=2\cdot60$, so $h=20$.
+\item Pentagon-vertex pairs: $5p=1\cdot60$, so $p=12$.
+\end{itemize}
+Indeed $h+p=32$. As a check with edges: $\dfrac{6h+5p}{2}=\dfrac{120+60}{2}=90$. So there are $\boxed{20}$ hexagons.
+
+(b) The total number of vertex-face incidences is $6h+5p$, and each vertex is counted $3$ times (once for each face at it), so the correct equation is $\dfrac{6h+5p}{3}=60$. The student put the factor $2$ (two hexagons per vertex) on the face side, where it does not belong: the factor $6$ in $6h$ already counts each hexagon's vertices, and the ``two hexagons per vertex'' is what the division by $3$ (or the separate count $6h=2\cdot60$) accounts for. With $h+p=32$, the correct equation gives $6h+5(32-h)=180$, so $h=20$ again.

@@ -1,0 +1,37 @@
+% Source: https://artofproblemsolving.com/community/c4h3836142_2021_amc_10a_problem_17
+% Stable identity: aops-topic-3836142-q01
+\textbf{(a)} Everything up to $\dfrac{BC}{BA}=\dfrac{CO}{AO}$ is correct: $\angle ABD=\angle BDC$ (alternate angles, $AB\parallel CD$) and $\angle BDC=\angle DBC$ (as $CB=CD$), and the angle bisector theorem applies. The error is the SAS step. SAS similarity needs the equal angles to be \emph{included} between the proportional sides. The proportional sides are $BC,CO$ in triangle $BCO$ (meeting at $C$) and $BA,AO$ in triangle $BAO$ (meeting at $A$), but the equal angles $\angle CBO=\angle ABO$ are at $B$, opposite the sides $CO$ and $AO$. That is SSA, which is not a similarity criterion; in fact the triangles are not similar here, and $AC$ is not perpendicular to $BD$.
+
+\textbf{(b)} Put $D=(0,0)$, $B=(d,0)$ and, since $AD\perp BD$, $A=(0,h)$. As $CB=CD$, $C$ lies on the perpendicular bisector $x=\dfrac {d}{2}$ of $BD$, and $CD\parallel AB$ means $C$ is a multiple of $B-A=(d,-h)$, so $C=\left(\dfrac {d}{2},-\dfrac {h}{2}\right)$. Then $CD=43$ gives $\dfrac{d^2+h^2}{4}=43^2$, i.e.\ $d^2+h^2=86^2$.
+
+Line $AC$ meets the $x$-axis where $h-\dfrac{3h}{2}\lambda=0$, i.e.\ $\lambda=\dfrac{2}{3}$, at $O=\left(\dfrac {d}{3},0\right)$; and $P=\left(\dfrac {d}{2},0\right)$. So $OP=\dfrac {d}{6}=11$, $d=66$, and
+\[AD=h=\sqrt{86^2-66^2}=\sqrt{20\cdot152}=\sqrt{3040}=4\sqrt{190}.\]
+Thus $m+n=4+190=\boxed{\textbf{(D)}\ 194}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0.0000,55.1362);
+pair B=(66.0000,0.0000);
+pair C=(33.0000,-27.5681);
+pair D=(0.0000,0.0000);
+pair O=(22.0000,0.0000);
+pair Pp=(33.0000,0.0000);
+draw(A--B--C--D--cycle); draw(A--C); draw(B--D); draw(C--Pp,dashed);
+draw(D+(4,0)--D+(4,4)--D+(0,4));
+label("$43$",(B+C)*0.5,SE); label("$43$",(C+D)*0.5,SW); label("$11$",(O+Pp)*0.5,N);
+dot(A);
+label("$A$",A,N);
+dot(B);
+label("$B$",B,E);
+dot(C);
+label("$C$",C,S);
+dot(D);
+label("$D$",D,W);
+dot(O);
+label("$O$",O,NW);
+dot(Pp);
+label("$P$",Pp,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3469439_what_is_an_isogonal_conjugate_and_why_is_it_useful
+% Stable identity: aops-topic-3469439-q01
+Let $\angle BAP=\alpha_1$, $\angle PAC=\alpha_2$, $\angle CBP=\beta_1$, $\angle PBA=\beta_2$, $\angle ACP=\gamma_1$, $\angle PCB=\gamma_2$. Since $AP$, $BP$, $CP$ concur at $P$, the trigonometric form of Ceva's theorem gives
+\[\dfrac{\sin\alpha_1}{\sin\alpha_2}\cdot\dfrac{\sin\beta_1}{\sin\beta_2}\cdot\dfrac{\sin\gamma_1}{\sin\gamma_2}=1 .\]
+Reflecting $AP$ in the bisector of angle $A$ gives a line $AX$ inside angle $A$ with $\angle BAX=\alpha_2$ and $\angle XAC=\alpha_1$: the two parts of the angle are swapped. The same happens at $B$ and $C$. For the three reflected cevians (each meets the opposite side internally) the Ceva product is
+\[\dfrac{\sin\alpha_2}{\sin\alpha_1}\cdot\dfrac{\sin\beta_2}{\sin\beta_1}\cdot\dfrac{\sin\gamma_2}{\sin\gamma_1}=\dfrac{1}{1}=1,\]
+so by the converse of trigonometric Ceva they are concurrent.
+
+(Why it is useful: angle conditions at $P$ turn into angle conditions at $P^*$ with the roles of the two sides swapped, e.g. the circumcentre and orthocentre are isogonal conjugates, as are the centroid and the symmedian point; many olympiad proofs move a hard condition at $P$ to an easier one at $P^*$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(1.5,4), B=(0,0), C=(6,0), P=(2.6,1.4), Q=(1.71361502,1.49715839);
+draw(A--B--C--cycle);
+draw(A--P,blue); draw(B--P,blue); draw(C--P,blue);
+draw(A--Q,red+dashed); draw(B--Q,red+dashed); draw(C--Q,red+dashed);
+dot(P,blue); dot(Q,red);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$P$",P,SE,blue); label("$P^*$",Q,W,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

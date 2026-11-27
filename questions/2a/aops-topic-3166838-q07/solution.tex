@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3166838_2018_mmaths_individual_round__math_majors_of_america_tournament_for_high_school
+% Stable identity: aops-topic-3166838-q07
+Let $AB=BC=CD=a$, $AC=BD=d$ (the quadrilateral is an isosceles trapezoid) and $AD=e$. Ptolemy's theorem gives $d^2=a^2+ae$, so $e=\dfrac{d^2-a^2}{a}$. Triangle $ABC$ needs $d<2a$, and $e>0$ needs $d>a$; conversely any such $a,d$ give a valid configuration (the circle through $A,B,C$ and the point $D$ with $CD=a$).
+
+So we need integers $a<d<2a$ with $a\mid d^2$, and we minimise $3a+e$.
+$a=1,2,3$: no $d$ ($d$ strictly between $a$ and $2a$ with $a\mid d^2$ fails: $a=2$, $d=3$; $a=3$, $d=4,5$).
+$a=4$: $d=6$ works, $e=\dfrac{36-16}{4}=5$, perimeter $17$.
+$a\ge5$: $e=\dfrac{d^2-a^2}{a}\ge\dfrac{(a+1)^2-a^2}{a}>2$, so $e\ge3$ and the perimeter is at least $18$.
+The minimum is $\boxed{17}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real R=8/sqrt(7);
+real th=2*aSin(2/R);
+pair A=R*dir(200),B=R*dir(200+th),C=R*dir(200+2*th),D=R*dir(200+3*th);
+draw(circle((0,0),R),gray);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--C,dashed); draw(B--D,dashed);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,NE);
+label("$4$",(A+B)/2,SW); label("$4$",(B+C)/2,S); label("$4$",(C+D)/2,E); label("$5$",(A+D)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

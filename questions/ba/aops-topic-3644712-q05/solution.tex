@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3644712_2024_scmc_spring_team_round_a__southern_california_math_competition
+% Stable identity: aops-topic-3644712-q05
+This is the Morley triangle, which is equilateral with side $8R\sin\dfrac {A}{3}\sin\dfrac {B}{3}\sin\dfrac {C}{3}$, where $R$ is the circumradius. Here $R=\dfrac{BC}{2}=2\sqrt2$, $\dfrac {A}{3}=30^\circ$ and $\dfrac {B}{3}=\dfrac {C}{3}=15^\circ$, so the side is
+\[s=16\sqrt2\cdot\dfrac{1}{2}\cdot\sin^215^\circ=8\sqrt2\cdot\dfrac{1-\cos30^\circ}{2}=4\sqrt2\left(1-\dfrac{\sqrt3}{2}\right)=4\sqrt2-2\sqrt6 .\]
+Then $s^2=32+24-16\sqrt{12}=56-32\sqrt3$ and the area is
+\[\dfrac{\sqrt3}{4}s^2=14\sqrt3-24=\boxed{14\sqrt3-24}\approx0.249 .\]
+
+(Directly: with $A=(0,0)$, $B=(4,0)$, $C=(0,4)$, the trisectors at $B$ and $C$ adjacent to $BC$ meet on the line $y=x$ at the point $P$ with $\angle PBC=15^\circ$; the other two points are reflections of each other in $y=x$, and the coordinates confirm the value.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(0,4);
+draw(A--B--C--cycle);
+pair X(pair P, real a1, pair Q, real a2){ return extension(P,P+dir(a1),Q,Q+dir(a2)); }
+pair P1=X(B,180-30,C,-90+30);
+pair P2=X(A,30,B,180-15);
+pair P3=X(A,60,C,-90+15);
+draw(B--P1,gray); draw(C--P1,gray); draw(A--P2,gray); draw(B--P2,gray); draw(A--P3,gray); draw(C--P3,gray);
+draw(P1--P2--P3--cycle,red+linewidth(1));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

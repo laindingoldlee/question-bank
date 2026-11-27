@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3272507_directed_angles_lemma_proof
+% Stable identity: aops-topic-3272507-q01
+(a) If $C$ is diametrically opposite $A$, then $\measuredangle OAC=0^\circ$ and $\measuredangle CBA=90^\circ$ (Thales), and the claim holds. Otherwise let $A'$ be the point diametrically opposite $A$, so $A'\ne C$ and $O$ lies on line $AA'$. Then:
+\begin{itemize}
+\item $\measuredangle OAC=\measuredangle A'AC$, since lines $AO$ and $AA'$ coincide;
+\item $\measuredangle ACA'=90^\circ$, since $AA'$ is a diameter (and $\pm90^\circ$ are equal modulo $180^\circ$);
+\item $\measuredangle CA'A=\measuredangle CBA$, since $A,B,C,A'$ are concyclic (directed inscribed angles on the chord $CA$).
+\end{itemize}
+For any triangle, directed angles satisfy $\measuredangle A'AC+\measuredangle ACA'+\measuredangle CA'A=0^\circ$, because the sum telescopes: $\measuredangle(AA',AC)+\measuredangle(AC,CA')+\measuredangle(CA',A'A)=\measuredangle(AA',A'A)=0^\circ$. Therefore
+\[\measuredangle OAC=-90^\circ-\measuredangle CBA=90^\circ-\measuredangle CBA\pmod{180^\circ}.\ \blacksquare\]
+
+(b) Directed angles live modulo $180^\circ$, so $2x\equiv2y\pmod{180^\circ}$ only gives $x\equiv y\pmod{90^\circ}$: either $x\equiv y$ or $x\equiv y+90^\circ\pmod{180^\circ}$. From $2\measuredangle OAC=-2\measuredangle CBA$ we learn only that $\measuredangle OAC$ is $-\measuredangle CBA$ or $90^\circ-\measuredangle CBA$, without knowing which. To decide, one needs undoubled information such as the right angle $\measuredangle ACA'=90^\circ$ used in (a). (The doubled relation is exactly what the central angle theorem gives, since the central angle is twice the inscribed angle; the factor $2$ loses the needed $90^\circ$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=dir(200), B=dir(110), C=dir(330), Ap=-A;
+draw(unitcircle,gray);
+draw(A--B--C--cycle); draw(A--Ap,dashed); draw(C--Ap,blue);
+pair u=unit(A-C), v=unit(Ap-C); draw(C+0.1*u--C+0.1*(u+v)--C+0.1*v,blue);
+dot(O); dot(A); dot(B); dot(C); dot(Ap);
+label("$O$",O,N); label("$A$",A,W); label("$B$",B,N); label("$C$",C,SE); label("$A'$",Ap,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3882522_sfmo_2026_individual_round
+% Stable identity: aops-topic-3882522-q09
+A circle centred at a vertex passes through exactly two other centres only if $R$ equals the side $s$ of the decagon (passing through the two neighbours). Let the circumradius be $\rho=\dfrac{s}{2\sin18^\circ}$. Two circles meet iff the distance between their centres is less than $2s$. The distance between vertices $k$ steps apart is $2\rho\sin(18k^\circ)$, and
+\[\sin18^\circ<\sin36^\circ\approx0.588<2\sin18^\circ\approx0.618<\sin54^\circ .\]
+So only neighbours ($k=1$) and next-neighbours ($k=2$) intersect: $10+10=20$ pairs, each meeting in $2$ points, $40$ points counted with multiplicity.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real s=1; real rho=s/(2*sin(pi/10));
+pair[] V; for(int i=0;i<10;++i) V.push(rho*dir(90+36i));
+for(int i=0;i<10;++i){ draw(circle(V[i],s),gray(0.4)+0.5); }
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--V[8]--V[9]--cycle,blue);
+for(int i=0;i<10;++i) dot(V[i],blue);
+// intersections of circles 0 and 1, and of circles 9 and 1 (through V[0])
+pair m=(V[0]+V[1])/2; pair n=unit(V[1]-V[0]); pair hp=(-n.y,n.x)*sqrt(1-0.25);
+dot(m+hp,red); dot(m-hp,red); dot(V[0],red);
+pair r0=2*((V[9]+V[1])/2)-V[0]; dot(r0,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+These $40$ points are distinct (the red points in the figure show one point of each kind).
+\begin{itemize}
+\item Neighbours $V_i,V_{i+1}$: the apexes of the two equilateral triangles on $V_iV_{i+1}$, at distances about $1.539s\pm0.866s$ from the centre $O$. Each lies on exactly these two circles.
+\item Next-neighbours $V_{i-1},V_{i+1}$: the vertex $V_i$ itself (at distance $\rho\approx1.618s$ from $O$) and its reflection in $V_{i-1}V_{i+1}$, at distance $\rho(2\cos36^\circ-1)=s$ from $O$. The circle centred at $V_j$ passes through no vertex other than its neighbours, so each vertex lies on exactly two circles.
+\end{itemize}
+The four kinds of points lie at four different distances from $O$ (about $0.673s$, $s$, $1.618s$ and $2.405s$). Within each kind the $10$ points are at different angles, so they are all distinct. The total is $\boxed{40}$.

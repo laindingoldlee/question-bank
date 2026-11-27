@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3776465_2026_kazakhstan_district_olympiad_for_rural_schools_9_grade_q2630
+% Stable identity: aops-topic-3776465-q29
+Place $O$ at the origin with the chords on the lines $x=-2$, $x=0$, $x=2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw(circle((0,0),4),linewidth(0.9));
+real h=sqrt(12);
+fill(arc((0,0),4,-60,60)--cycle,lightgray);
+draw(arc((0,0),4,-60,60),linewidth(0.9));
+draw((-2,-h)--(-2,h)); draw((0,-4)--(0,4)); draw((2,-h)--(2,h));
+draw((0,0)--(2,h),dashed); draw((0,0)--(2,-h),dashed);
+dot((0,0)); label("$O$",(0,0),W);
+label("$4$",(1,h/2),NW); label("$2$",(1,0),S); draw((0,0)--(2,0),dotted);
+label("$120^\circ$",(0.5,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Outer region} (shaded, $x\ge2$). The chord $x=2$ meets the circle at $(2,\pm2\sqrt3)$, and the radii to these points make angles of $\pm60^\circ$ with the $x$-axis, so the region is a circular segment with central angle $120^\circ$. Its area is the sector minus the triangle:
+\[\dfrac{120}{360}\pi\cdot4^2-\dfrac{1}{2}\cdot4^2\sin120^\circ=\dfrac{16\pi}{3}-4\sqrt3 .\]
+\emph{Inner region} ($0\le x\le2$). It is half the disc minus the outer segment:
+\[8\pi-\left(\dfrac{16\pi}{3}-4\sqrt3\right)=\dfrac{8\pi}{3}+4\sqrt3 .\]
+By symmetry the four regions have areas
+\[\boxed{\dfrac{16\pi}{3}-4\sqrt3,\quad\dfrac{8\pi}{3}+4\sqrt3,\quad\dfrac{8\pi}{3}+4\sqrt3,\quad\dfrac{16\pi}{3}-4\sqrt3}\]
+(they add up to $16\pi$). The posted answer choice $\dfrac{16}{3}\pi-4\sqrt3$ is the area of an outer region.

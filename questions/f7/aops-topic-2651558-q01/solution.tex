@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h2651558_aecbkd90o_acebcf_cdfbdk_2016_armenia_nmo_82
+% Stable identity: aops-topic-2651558-q01
+Complete the semicircle to the full circle $\omega$ with diameter $AB$, and let $F'$ and $K'$ be the reflections of $F$ and $K$ in the line $AB$; they lie on the other half of $\omega$.
+
+\emph{$E$, $C$, $F'$ are collinear.} By the reflection, $\angle BCF'=\angle BCF=\angle ACE$. The rays $CA$ and $CB$ are opposite, $E$ lies on one side of $AB$ and $F'$ on the other, so the equal angles $\angle ACE$ and $\angle BCF'$ are vertical angles and the ray $CF'$ is opposite to the ray $CE$. Hence $C$ lies on the segment $EF'$.
+
+\emph{$F$, $D$, $K'$ are collinear.} Since $C$ lies on segment $AD$, the ray $DC$ is the ray $DA$. By the reflection, $\angle BDK'=\angle BDK=\angle CDF=\angle ADF$, and as before these are vertical angles, so $D$ lies on the segment $FK'$.
+
+Now use inscribed angles in $\omega$. Since $C$ is on segment $EF'$,
+\[\angle AEC=\angle AEF'=\dfrac{1}{2}\,\overset{\frown}{AF'},\]
+where $\overset{\frown}{AF'}$ is the arc not containing $E$, i.e. the arc on the lower half from $A$ to $F'$. By the reflection this arc has the same measure as the arc $\overset{\frown}{AF}$ of the upper semicircle.
+
+Similarly, reflecting in $AB$ gives $\angle BKD=\angle BK'D$, and since $D$ is on segment $FK'$,
+\[\angle BKD=\angle BK'F=\dfrac{1}{2}\,\overset{\frown}{BF},\]
+the arc from $B$ to $F$ not containing $K'$, i.e. the arc of the upper semicircle.
+
+Adding, and using that $F$ splits the upper semicircle ($180^\circ$) into the arcs $AF$ and $FB$,
+\[\angle AEC+\angle BKD=\dfrac{1}{2}\left(\overset{\frown}{AF}+\overset{\frown}{FB}\right)=\dfrac{1}{2}\cdot180^\circ=90^\circ.\qquad\blacksquare\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=(-1,0), B=(1,0);
+pair Ep=dir(150), F=dir(95), K=dir(40), Fr=dir(-95), Kr=dir(-40);
+draw(arc(O,1,0,180)); draw(arc(O,1,180,360),gray+dashed);
+draw(A--B);
+pair C=extension(Ep,Fr,A,B), D=extension(F,Kr,A,B);
+draw(Ep--C,blue); draw(C--Fr,blue+dashed); draw(C--F,blue);
+draw(F--D,red); draw(D--Kr,red+dashed); draw(D--K,red);
+draw(A--Ep,deepgreen); draw(B--K,deepgreen);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(K);dot(Fr);dot(Kr);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,S); label("$D$",D,S);
+label("$E$",Ep,NW); label("$F$",F,N); label("$K$",K,NE); label("$F'$",Fr,S); label("$K'$",Kr,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

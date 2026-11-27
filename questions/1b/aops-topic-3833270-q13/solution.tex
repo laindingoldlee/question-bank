@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3833270_2023_bmmt_relay_round
+% Stable identity: aops-topic-3833270-q13
+$BA$ is tangent to both circles, so by power of a point $BD\cdot BE=BF\cdot BG=22^2=484$: $BE=\dfrac{484}{9}$ and $BG=121$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(22,0); real r1=12,r2=8; pair O1=(0,r1),O2=(0,-r2);
+draw(circle(O1,r1)); draw(circle(O2,r2)); draw((-14,0)--(26,0)); dot(A); dot(B); label("$A$",A,NW); label("$B$",B,S); label("$l$",(26,0),E);
+pair[] P1=intersectionpoints(B--(B+60*dir(160)),circle(O1,r1)); pair[] P2=intersectionpoints(B--(B+60*dir(200)),circle(O2,r2));
+pair D=P1[0],Ep=P1[1],F=P2[0],G=P2[1]; draw(B--Ep,blue); draw(B--G,red); dot(D);dot(Ep);dot(F);dot(G);
+label("$D$",D,N); label("$E$",Ep,NW); label("$F$",F,S); label("$G$",G,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangles $BDG$ and $BFE$ share the angle at $B$ and have $\dfrac{BD}{BF}=\dfrac{9}{4}=\dfrac{9\cdot121}{484}=\dfrac{BG}{BE}$, so they are similar and $\dfrac{DG}{FE}=\dfrac{BD}{BF}=\boxed{\dfrac{9}{4}}$.

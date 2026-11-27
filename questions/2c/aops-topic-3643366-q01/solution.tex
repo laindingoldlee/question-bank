@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3643366_math_problem
+% Stable identity: aops-topic-3643366-q01
+(a), (b) Both functions have period $2\pi$: $\sin(\theta+2\pi)=\sin\theta$ and $\cos(\theta+2\pi)=\cos\theta$.
+
+(c) $0.1$ mm $=0.01$ cm. Since $\sin t-\cos t=\sqrt2\sin\left(t-\dfrac{\pi}{4}\right)$, the condition is
+\[\left|\sin u\right|\le\dfrac{0.01}{\sqrt2}=\dfrac{\sqrt2}{200},\qquad u=t-\dfrac{\pi}{4}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return sin(x);} real g(real x){return cos(x);}
+draw((-0.2,0)--(6.6,0),Arrow(4)); draw((0,-1.25)--(0,1.3),Arrow(4));
+draw(graph(f,0,2pi),blue); draw(graph(g,0,2pi),red);
+dot((pi/4,sqrt(2)/2)); dot((5pi/4,-sqrt(2)/2));
+label("$\sin t$",(2.2,sin(2.2)),N,blue); label("$\cos t$",(3.4,cos(3.4)),S,red);
+label("$\dfrac{\pi}{4}$",(pi/4,0),S); label("$\dfrac{5\pi}{4}$",(5pi/4,0),N); label("$t$",(6.6,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let $\varepsilon=\arcsin\dfrac{\sqrt2}{200}$. In each period of length $2\pi$, $|\sin u|\le\sin\varepsilon$ on the two intervals $[-\varepsilon,\varepsilon]$ and $[\pi-\varepsilon,\pi+\varepsilon]$, of total length $4\varepsilon$ (around the two crossing points $t=\dfrac{\pi}{4}$ and $t=\dfrac{5\pi}{4}$). The fraction of time is
+\[\dfrac{4\varepsilon}{2\pi}=\boxed{\dfrac{2}{\pi}\arcsin\dfrac{\sqrt2}{200}}\approx0.0045,\]
+about $0.45\%$ of the time.

@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3723920_another_question
+% Stable identity: aops-topic-3723920-q01
+\textbf{Direct count.} At most one digit can occur $3$ or more times in $5$ places. A digit occurring exactly $3$ times: $10\cdot\dbinom53\cdot9^2=8100$; exactly $4$ times: $10\cdot\dbinom54\cdot9=450$; $5$ times: $10$. Total $8100+450+10=\boxed{8560}$.
+
+\textbf{The formula.} Fix the repeated digit $d$ (this gives the factor $10$ at the end). Counting "choose $3$ positions for $d$, fill the other $2$ positions arbitrarily" gives $N_3=\dbinom53\cdot10^2=1000$. This counts a sequence in which $d$ appears exactly $k$ times $\dbinom k3$ times: once if $k=3$, $4$ times if $k=4$, $10$ times if $k=5$. Similarly "choose $4$ positions for $d$, fill the remaining one arbitrarily" gives $N_4=\dbinom54\cdot10=50$, counting a sequence with $k$ copies of $d$ exactly $\dbinom k4$ times ($1$ for $k=4$, $5$ for $k=5$), and $N_5=1$.
+
+We want weights $1,\alpha,\beta$ with $N_3+\alpha N_4+\beta N_5$ counting each sequence with $k\ge3$ exactly once:
+\[k=3:\ 1=1;\qquad k=4:\ 4+\alpha=1\Rightarrow\alpha=-3;\qquad k=5:\ 10+5\alpha+\beta=1\Rightarrow\beta=6 .\]
+These are the inclusion-exclusion coefficients $(-1)^{j-3}\dbinom{j-1}{2}$. So for each digit the count is $1000-3\cdot50+6\cdot1=856$, and the total is $10\cdot856=8560$. (Subtracting $1\cdot50$ is wrong because a sequence with four $d$'s was counted $4$ times, not twice; this is why the coefficient is $3$, and then the all-$d$ sequence, counted $10-15=-5$ times, needs $+6$.)

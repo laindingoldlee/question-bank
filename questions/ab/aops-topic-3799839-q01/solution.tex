@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3799839_too_many_isosceles_triangles_onmas_2007
+% Stable identity: aops-topic-3799839-q01
+Triangles $ABC$ and $DCB$ are congruent (SSS: $AB=DC$, $BC=CB$, $AC=DB$), so $\angle ABC=\angle BCD=\beta$ and $ABCD$ is symmetric about the perpendicular bisector of $BC$: an isosceles trapezoid with $AD\parallel BC$. Take $AB=BC=CD=1$. Dropping perpendiculars from $A$ and $D$ to line $BC$, the projections of the legs are $-\cos\beta$ each, so
+\[AD=1-2\cos\beta,\qquad AC^2=1+1-2\cos\beta=2-2\cos\beta .\]
+With $c=\cos\beta$, $AD=AC$ gives $(1-2c)^2=2-2c$, i.e.\ $4c^2-2c-1=0$, $c=\dfrac{1\pm\sqrt5}{4}$. Convexity requires $AD=1-2c>0$, i.e.\ $c<\dfrac{1}{2}$, so $c=\dfrac{1-\sqrt5}{4}=\cos108^\circ$ and $\angle ABC=\boxed{108^\circ}$.
+
+Indeed $A,B,C,D$ are four consecutive vertices of a regular pentagon:
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(90+72*0),B=dir(90+72*1),C=dir(90+72*2),D=dir(90+72*3); pair Ep=dir(90+72*4);
+draw(A--B--C--D--cycle,linewidth(1)); draw(D--Ep--A,gray+dashed); draw(A--C,blue); draw(B--D,blue);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,SW); label("$D$",D,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

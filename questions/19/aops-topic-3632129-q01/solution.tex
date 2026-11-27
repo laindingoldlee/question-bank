@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3632129_something_similar_to_moaa_2022t7
+% Stable identity: aops-topic-3632129-q01
+The disc of radius $2$ misses the fence exactly when $P$ is at distance more than $2$ from the diagonal. (For $P$ inside the rectangle, the foot of the perpendicular to the diagonal lies on the diagonal segment, since this holds for all four corners and the rectangle is convex.)
+
+The diagonal (length $50$) splits the rectangle into two $30$-$40$-$50$ right triangles of area $600$, each with altitude $\dfrac{30\cdot40}{50}=24$ to the diagonal. In each triangle, the points at distance more than $2$ from the hypotenuse form a smaller triangle similar to it, with altitude $24-2=22$, i.e. scale factor $\dfrac{22}{24}=\dfrac{11}{12}$ (it is cut off by the line parallel to the hypotenuse, with the same right-angle vertex). Hence the favourable area is $2\cdot600\cdot\left(\dfrac{11}{12}\right)^2$, and the probability is
+\[\left(\dfrac{11}{12}\right)^2=\boxed{\dfrac{121}{144}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(40,0),C=(40,30),D=(0,30);
+draw(A--B--C--D--cycle);
+draw(A--C,brown+linewidth(1.2));
+pair u=unit(C-A), nrm=(-u.y,u.x);
+real k=22/24;
+pair c1=(A+B+C)/3;
+path t1=(40-40*k*1,0)--(40,0)--(40,30*k);
+fill((40*(1-k),0)--(40,0)--(40,30*k)--cycle,lightgreen+opacity(0.6));
+fill((0,30*(1-k))--(0,30)--(40*k,30)--cycle,lightgreen+opacity(0.6));
+label("$40$",(20,0),S);label("$30$",(40,15),E);
+label("$2$",(20,15)+nrm,NW,fontsize(8pt));
+label("fence",(26,19.5),SE,brown+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

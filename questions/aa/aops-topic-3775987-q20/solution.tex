@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c3h3775987_2026_emcc_guts_round
+% Stable identity: aops-topic-3775987-q20
+\textbf{$AFE$ is a right isosceles triangle.} We have $\angle FAE=45^\circ=\angle BDC=\angle FDE$, and $A$, $D$ are on the same side of $FE$, so $A,D,E,F$ are concyclic. Then $\angle AFE=180^\circ-\angle ADE=90^\circ$, so triangle $AFE$ is right-angled with a $45^\circ$ angle, and $FA=FE$.
+
+\textbf{Triangle $CEF$ is equilateral.} $F$ lies on the diagonal $BD$, the axis of symmetry swapping $A$ and $C$, so $FA=FC$. Hence $FE=FA=FC=CE$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+real e=2-sqrt(3), cf=1-e;
+pair A=(0,0), B=(1,0), C=(1,1), D=(0,1), Ep=(e,1);
+real t=(1+sqrt(2*cf^2-1))/2;
+pair F=(t,1-t);
+draw(A--B--C--D--cycle,linewidth(1)); draw(B--D,gray);
+draw(A--Ep,blue); draw(A--F,blue);
+draw(F--Ep--C--cycle,red);
+dot(F); dot(Ep);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$E$",Ep,N); label("$F$",F,W);
+label("$45^\circ$",A+0.3*dir(52),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $\angle FCD=\angle FCE=60^\circ$. In triangle $FCD$, $\angle FDC=45^\circ$ and $\angle CFD=75^\circ$, so by the law of sines
+\[CE=CF=\dfrac{CD\sin45^\circ}{\sin75^\circ}=\dfrac{\dfrac{\sqrt2}{2}}{\dfrac{\sqrt6+\sqrt2}{4}}=\sqrt3-1 .\]
+Then $DE=1-CE=2-\sqrt3$ and
+\[AE=\sqrt{1+(2-\sqrt3)^2}=\sqrt{8-4\sqrt3}=\boxed{\sqrt6-\sqrt2}.\]

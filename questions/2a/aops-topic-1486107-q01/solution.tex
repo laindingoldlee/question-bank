@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h1486107_2011_amc12b
+% Stable identity: aops-topic-1486107-q01
+Since $\angle B=120^\circ$, $\angle A=\angle C=60^\circ$, so triangles $ABD$ and $CBD$ are equilateral with side $2$, and the rhombus has area $2\cdot\sqrt3=2\sqrt3$.
+\begin{enumerate}
+\item Inside the equilateral triangle $ABD$, the points closer to $B$ than to $A$ and $D$ form the kite bounded by the perpendicular bisectors of $BA$ and $BD$; these meet at the centre $O_1$ of the triangle. By symmetry the three such kites of triangle $ABD$ are congruent, so each has area $\dfrac{\sqrt3}{3}$. Every point of this kite is also closer to $B$ than to $C$ (the kite is convex and its vertices are; e.g. $O_1B=\dfrac{2}{\sqrt3}<O_1C=\dfrac{4}{\sqrt3}$). The same holds in triangle $CBD$. Hence
+\[[R]=2\cdot\dfrac{\sqrt3}{3}=\boxed{\dfrac{2\sqrt3}{3}}\quad\textbf{(C)}.\]
+\item The four regions are not congruent: the rhombus is not symmetric under a map taking $B$ to $A$ (the angles at $A$ and $B$ differ), so nothing forces the four regions to have equal areas. In fact the regions of the obtuse vertices $B$ and $D$ each have area $\dfrac{2\sqrt3}{3}$, while those of $A$ and $C$ have area $\dfrac{\sqrt3}{3}$ each; the total is still $2\sqrt3$.
+\end{enumerate}
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), D=(2,0), A=(1,sqrt(3)), C=(1,-sqrt(3));
+pair O1=(1,1/sqrt(3)), O2=(1,-1/sqrt(3));
+pair M1=(A+B)/2, M2=(B+C)/2;
+filldraw(B--M1--O1--O2--M2--cycle,lightblue,blue);
+draw(A--B--C--D--cycle);
+draw(B--D,dashed+gray);draw(A--C,dashed+gray);
+draw(M1--O1--A,gray+dotted);
+dot(O1);dot(O2);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,S);label("$D$",D,E);
+label("$R$",(0.62,0.25),fontsize(9pt));label("$120^\circ$",(0.32,-0.12),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

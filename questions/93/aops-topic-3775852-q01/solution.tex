@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c3h3775852_mathcounts_mock_question
+% Stable identity: aops-topic-3775852-q01
+Put $A=(0,0)$, $B=(75,0)$, $C=(75,100)$, $D=(0,100)$, so $AC=125$.
+
+\textbf{Which sides are parallel?} The sides of $AEDC$ are $AE$, $ED$, $DC$, $CA$.
+\begin{itemize}
+\item If $AE\parallel DC$ and the legs $ED=CA=125$, then $E=(e,0)$ with $e^2+100^2=125^2$, so $e=\pm75$. For $e=75$, $E=B$ and $ABDC$ is self-crossing; for $e=-75$, $AEDC$ has $\overrightarrow{AE}=-\overrightarrow{DC}$ and is a parallelogram, not an isosceles trapezoid.
+\item So $ED\parallel AC$ with legs $AE=DC=75$ and diagonals $AD=EC=100$. Then $E$ is the mirror image of $D$ in the perpendicular bisector of $AC$; equivalently, $E$ is the reflection of $B$ in line $AC$ (both have distance $75$ from $A$ and $100$ from $C$, and $E$ is on $D$'s side).
+\end{itemize}
+The foot of the perpendicular from $B$ to $AC$ is $\dfrac{75\cdot3}{5}\cdot\dfrac{(3,4)}{5}=(27,36)$, so $E=2(27,36)-(75,0)=(-21,72)$. Check: $ED=(21,28)\parallel(3,4)$, $AE=\sqrt{21^2+72^2}=75$, and $A,E,D,C$ is convex.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(75,0), C=(75,100), D=(0,100), Ep=(-21,72);
+fill(A--B--C--D--Ep--cycle,paleyellow);
+draw(A--B--C--D--cycle,linewidth(1)); draw(D--Ep--A,linewidth(1));
+draw(A--C,dashed); draw(Ep--D,blue+linewidth(1));
+dot(Ep);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$E$",Ep,W);
+label("$75$",(37.5,0),S); label("$100$",(75,50),E); label("$75$",(A+Ep)/2,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$E$ lies outside the rectangle, beyond side $AD$, so the pentagon is the rectangle plus triangle $ADE$, whose base $AD=100$ has height $21$:
+\[[ABCDE]=75\cdot100+\dfrac{1}{2}\cdot100\cdot21=7500+1050=\boxed{8550}.\]

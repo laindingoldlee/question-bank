@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c3h1939245_2019_mathcounts_national_team_round_9
+% Stable identity: aops-topic-1939245-q09
+Put $C=(0,0)$, $A=(0,6)$, $B=(8,0)$, so triangle $ABC$ is $x\ge0$, $y\ge0$, $3x+4y\le24$. The clockwise rotation turns the leg $CA$ (pointing up) into a leg pointing right and the leg $CB$ (pointing right) into a leg pointing down. So if $C'=(u,t)$, then $A'=(u+6,t)$, $B'=(u,t-8)$, and the copy is $x\ge u$, $y\le t$, $4(x-u)-3(y-t)\le24$. The two hypotenuses are perpendicular.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real t=168/37;
+pair C=(0,0), A=(0,6), B=(8,0);
+pair Cp=(0,t), Ap=(6,t), Bp=(0,t-8);
+pair X1=((24-3t)/4,0), ys=((24-4*(24+9t)/25)/3,(24+9t)/25), X2=((24-4t)/3,t);
+fill(C--X1--ys--X2--Cp--cycle,palegreen);
+draw(A--B--C--cycle,linewidth(1));
+draw(Ap--Bp--Cp--cycle,blue+linewidth(0.9));
+dot(C); dot(Cp,blue);
+label("$C$",C,SW); label("$A$",A,W); label("$B$",B,S);
+label("$C'$",Cp,W,blue); label("$A'$",Ap,E,blue); label("$B'$",Bp,W,blue);
+draw((-0.9,0)--(-0.9,t),Arrows(TeXHead)); label("$t$",(-0.9,t/2),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The best copy has $C'$ on line $CA$.} Fix $t$ and slide the copy sideways. If $u<0$, the left side $x=u$ of the copy lies outside triangle $ABC$, and moving right only pushes the hypotenuse $A'B'$ outwards, so the overlap grows. If $u>0$, moving the copy left by a small amount $\delta$ adds a strip of width $\delta$ along its left side, whose height is the whole length $t$ of the side inside $ABC$, and removes a strip of width $\delta$ along $A'B'$, whose height is only the height $y^\ast$ of the part of $A'B'$ that bounds the overlap; this is smaller than $t$, so the overlap grows. Hence $u=0$, and $CC'=t$.
+
+\textbf{Choosing $t$.} With $u=0$, the overlap at height $y$ (for $0\le y\le t$) runs from $x=0$ to the smaller of $\dfrac{24-4y}{3}$ (line $AB$) and $\dfrac{24-3t+3y}{4}$ (line $A'B'$). These are equal at $y^\ast=\dfrac{24+9t}{25}$, and $A'B'$ is the active boundary below $y^\ast$. So
+\[\text{Area}(t)=\int_0^{y^\ast}\dfrac{24-3t+3y}{4}\,dy+\int_{y^\ast}^{t}\dfrac{24-4y}{3}\,dy .\]
+Differentiating (the terms coming from the moving limit $y^\ast$ cancel, since the integrands agree there):
+\[\text{Area}'(t)=-\dfrac{3}{4}y^\ast+\dfrac{24-4t}{3}=-\dfrac{3(24+9t)}{100}+\dfrac{24-4t}{3}.\]
+This decreases in $t$, and it is zero when $100(24-4t)=9(24+9t)$, i.e. $481t=2184$, so $t=\dfrac{2184}{481}=\dfrac{168}{37}$. Then $y^\ast\approx2.59<t$ and $\dfrac{24-4t}{3}>0$, so the shape is as described, and this $t$ gives the maximum (the overlap is about $15.57$).
+
+Therefore $CC'=\dfrac{168}{37}\approx\boxed{4.54}$ units.

@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h1893457_geometry__incicles_and_incenters
+% Stable identity: aops-topic-1893457-q01
+Let $r$ be the inradius, $s$ the semiperimeter and $\Delta=rs$ the area. The tangent parallel to $BC$ is at distance $2r$ from $BC$, so it cuts off near $A$ a triangle similar to $ABC$ with ratio $\dfrac{h_a-2r}{h_a}$, where $h_a=\dfrac{2\Delta}{a}$. Since $\dfrac{2r}{h_a}=\dfrac{ra}{\Delta}=\dfrac {a}{s}$, its inradius is
+\[r_1=r\left(1-\dfrac {a}{s}\right)=\dfrac{r(s-a)}{s},\]
+and similarly $r_2=\dfrac{r(s-b)}{s}$, $r_3=\dfrac{r(s-c)}{s}$. Adding, $r_1+r_2+r_3=\dfrac{r(3s-2s)}{s}=r$.
+
+For sides $51,52,53$: $s=78$ and by Heron's formula
+\[\Delta=\sqrt{78\cdot27\cdot26\cdot25}=\sqrt{1368900}=1170,\]
+so $r=\dfrac{1170}{78}=15$. Hence $r_1+r_2+r_3=15$ and the answer is $\boxed{15}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(52,0), A=(24,45), I=(25,15); real r=15;
+pair refl(pair P,pair Q,pair X){pair u=unit(Q-P); pair F=P+dot(X-P,u)*u; return X+2*(I-(P+dot(I-P,u)*u));}
+draw(A--B--C--cycle); draw(circle(I,r));
+// tangent parallel to BC, AB, CA
+pair a1=refl(B,C,B), a2=refl(B,C,C);
+pair b1=refl(C,A,C), b2=refl(C,A,A);
+pair c1=refl(A,B,A), c2=refl(A,B,B);
+pair p1=extension(a1,a2,A,B), p2=extension(a1,a2,A,C);
+pair q1=extension(b1,b2,B,C), q2=extension(b1,b2,A,B);
+pair s1=extension(c1,c2,B,C), s2=extension(c1,c2,A,C);
+draw(p1--p2,blue); draw(q1--q2,blue); draw(s1--s2,blue);
+fill(A--p1--p2--cycle,opacity(0.15)+blue); fill(B--q1--q2--cycle,opacity(0.15)+blue); fill(C--s1--s2--cycle,opacity(0.15)+blue);
+dot(I); label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,S);
+label("$51$",(A+B)/2,NW); label("$52$",(B+C)/2,S); label("$53$",(A+C)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

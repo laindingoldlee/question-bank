@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h2874565_2022_smt_team_round__stanford_math_tournament
+% Stable identity: aops-topic-2874565-q06
+\emph{No path moves left.} Suppose a path first moves left, from column $j+1$ to column $j$. It reached column $j+1$ through column $j$, so it already used one cell of column $j$, and now it is in the other one. Every cell of column $j$ is then used, and the cell of column $j+1$ in the current row is the one it came from; so the path is trapped in columns $\le j$, but the target is in column $10>j$. Contradiction.
+
+So the path goes through the columns from left to right, and in each column it either stays in one row or makes one vertical step. It starts in row $1$ and ends in row $2$, so the number of vertical steps is odd. Conversely, every set $V$ of columns with $|V|$ odd gives exactly one path (step vertically in exactly those columns). Its length is $10+|V|$ cells.
+
+Hence the total length is
+\[\sum_{k\text{ odd}}\dbinom{10}{k}(10+k)=10\cdot2^9+10\cdot2^8=5120+2560=\boxed{7680},\]
+using $\sum_{k\text{ odd}}\dbinom nk=2^{n-1}$ and $\sum_{k\text{ odd}}k\dbinom nk=n\sum_{k\text{ odd}}\dbinom{n-1}{k-1}=n2^{n-2}$. (A direct computer enumeration of the $512$ paths agrees.)

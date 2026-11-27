@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3731060_6th_cabri_clubs_1997_round_2_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731060-q05
+In a rhombus the diagonals bisect each other at right angles. So $BD$ is the perpendicular bisector of the chord $AC$, and the perpendicular bisector of a chord passes through the centre. Hence the line $BD$ is the line $OB$, and $AC$ is a chord perpendicular to $OB$ whose midpoint $M$ lies on line $OB$ (for $B=O$, take any line through $O$).
+
+Put coordinates with $O$ at the origin and $B=(d,0)$, and let $M=(t,0)$ with $-R<t<R$. Then $AM=\sqrt{R^2-t^2}$, $BM=|d-t|$ and $D$ is the reflection of $B$ in $M$, so
+\[[ABCD]=\dfrac{1}{2}\cdot AC\cdot BD=2\sqrt{R^2-t^2}\,|d-t| .\]
+For $0<t<R$ we have $|d+t|\ge|d-t|$, so the point $-t$ is at least as good as $t$; hence the maximum is attained with $t\le0$, where $d-t>0$. Maximise $g(t)=(R^2-t^2)(d-t)^2$:
+\[g'(t)=-2(d-t)\left(R^2+dt-2t^2\right),\]
+and on $(-R,0]$ the factor $R^2+dt-2t^2$ vanishes only at
+\[t_0=\dfrac{d-\sqrt{d^2+8R^2}}{4},\]
+being negative to its left and positive to its right; so $g$ increases up to $t_0$ and decreases after it ($g\to0$ at $t=-R$). The maximum is at $t=t_0$.
+
+Construction: build $k=\sqrt{d^2+8R^2}$ as the hypotenuse of a right triangle with legs $d$ and $2\sqrt2R$ (the diagonal of a square of side $2R$). Mark $M$ on the ray from $B$ through $O$, beyond $O$, with $OM=\dfrac{k-d}{4}$. The chord of $K$ through $M$ perpendicular to $OB$ is $AC$, and $D$ is the reflection of $B$ in $M$. The maximum area is
+\[2\sqrt{R^2-t_0^2}\,(d-t_0)=\dfrac{3d+k}{2}\sqrt{\dfrac{4R^2-d^2+dk}{8}}.\]
+(For $B=O$ this gives $OM=\dfrac{R}{\sqrt2}$ and the square of area $R^2$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=3,d=1.2; pair O=(0,0),B=(d,0);
+real t=(d-sqrt(d*d+8*R*R))/4; pair M=(t,0); real h=sqrt(R*R-t*t);
+pair A=(t,h),C=(t,-h),D=2*M-B;
+draw(circle(O,R),gray);
+draw(A--B--C--D--cycle,blue+linewidth(0.9));
+draw(A--C,dashed); draw(D--B,dashed);
+dot(O);dot(B);dot(M);dot(A);dot(C);dot(D);
+label("$O$",O,N);label("$B$",B,E);label("$M$",M,SE);label("$A$",A,N);label("$C$",C,S);label("$D$",D,W);
+label("$K$",R*dir(40),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

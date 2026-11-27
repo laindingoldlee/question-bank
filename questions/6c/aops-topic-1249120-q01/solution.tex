@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h1249120_double_trouble_in_triangle
+% Stable identity: aops-topic-1249120-q01
+Let $\angle ACB=\gamma$, so $\angle ABC=2\gamma$, and let the bisector of angle $B$ meet $AC$ at $D$. Then $\angle DBC=\gamma=\angle DCB$, so $DB=DC$. Triangles $ABD$ and $ACB$ share angle $A$ and have $\angle ABD=\gamma=\angle ACB$, so they are similar:
+\[\dfrac{AB}{AC}=\dfrac{AD}{AB}=\dfrac{BD}{CB}.\]
+Hence $AB^2=AD\cdot AC$ and $BD=\dfrac{AB\cdot BC}{AC}$. Since $AD=AC-DC=AC-BD$,
+\[AB^2=AC\left(AC-\dfrac{AB\cdot BC}{AC}\right)=AC^2-AB\cdot BC,\qquad\text{so}\qquad AC^2=AB\,(AB+BC).\]
+With $AB=x$: $784=x(x+33)$, i.e. $x^2+33x-784=0=(x-16)(x+49)$. So $AB=\boxed{16}$. (Check: the law of cosines gives $\cos C=\dfrac{28^2+33^2-16^2}{2\cdot28\cdot33}=\dfrac{3}{4}$ and $\cos B=\dfrac{16^2+33^2-28^2}{2\cdot16\cdot33}=\dfrac{1}{8}=2\cdot\dfrac{9}{16}-1=\cos2C$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real c=16, a=33, b=28;
+pair B=(0,0), C=(a,0);
+real cosB=(c^2+a^2-b^2)/(2*c*a);
+pair A=c*(cosB,sqrt(1-cosB^2));
+pair D=A+(C-A)*(c/(c+a));
+draw(A--B--C--cycle,linewidth(1)); draw(B--D,blue);
+dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE);
+label("$16$",(A+B)/2,NW); label("$33$",(B+C)/2,S); label("$28$",(A+C)/2,NE);
+label("$\gamma$",B+4*dir(aTan(A.y/A.x)*3/4),fontsize(8pt)); label("$\gamma$",C+(-5,0.9),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

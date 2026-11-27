@@ -1,0 +1,38 @@
+% Source: https://artofproblemsolving.com/community/c4h3886191_2026_discus_mock_aime_11__triangle_integer_conditions
+% Stable identity: aops-topic-3886191-q01
+Let $H$ be the midpoint of $BC$, $s=BH$ and $h=AH$. A point $D$ on $BC$ at signed distance $x$ from $H$ has $BD=s+x$, $CD=s-x$ and $AD=\sqrt{h^2+x^2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair Bp=(-8,0), C=(8,0), A=(0,4), H=(0,0), D1=(3,0), D2=(-3,0);
+draw(A--Bp--C--cycle); draw(A--H,dashed); draw(A--D1,blue); draw(A--D2,blue);
+dot(H); dot(D1); dot(D2);
+label("$A$",A,N); label("$B$",Bp,W); label("$C$",C,E); label("$H$",H,S); label("$D$",D1,S); label("$D'$",D2,S);
+label("$h$",(0,2),W); label("$x$",(1.5,0),N); label("$s$",(-5.5,0),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The reflection of a good point in $AH$ is again good, so good points other than $H$ come in pairs. Since there are exactly three, $H$ is good: $s=BH$ is an integer and $h=AH$ is an integer, so $BC=2s$ is even. The other good points then have integer $x$, and exactly one $x\in\{1,\dots,s-1\}$ must make $h^2+x^2$ a perfect square. The triangle is obtuse at $A$ exactly when $s>h$, and its area is $sh\le500$ (automatically an integer).
+
+For each $h$, let $x_1<x_2$ be the two smallest positive integers with $h^2+x^2$ a square (the legs paired with $h$ in Pythagorean triples). The condition is $x_1<s\le x_2$, together with $s>h$ and $s\le\left\lfloor\dfrac{500}{h}\right\rfloor$. The values $h=1,2$ have no partner. Since $s>h$ and $sh\le500$, we have $h\le22$. Counting the admissible $s$:
+\[\begin{array}{c|c|c|c}
+h&\text{smallest partners}&\text{admissible }s&\text{count}\\\hline
+3&4&5\text{ to }166&162\\
+4&3&5\text{ to }125&121\\
+5&12&13\text{ to }100&88\\
+6&8&9\text{ to }83&75\\
+7&24&25\text{ to }71&47\\
+8&6,\ 15&9\text{ to }15&7\\
+9&12,\ 40&13\text{ to }40&28\\
+10&24&25\text{ to }50&26\\
+15&8,\ 20&16\text{ to }20&5\\
+16&12,\ 30&17\text{ to }30&14\\
+18&24,\ 80&25\text{ to }27&3\\
+20&15,\ 21&21&1\\
+21&20,\ 28&22\text{ to }23&2\\
+\end{array}\]
+For $h=3,4,5,6,7,10$ there is only one partner $x_1$, so the upper limit is $\left\lfloor\dfrac{500}{h}\right\rfloor$.
+(For $h=11,13,14,17,19,22$ the smallest partner already exceeds $\dfrac{500}{h}$. For $h=12$ the partners $5$ and $9$ are both below $h$.) The total is
+\[162+121+88+75+47+7+28+26+5+14+3+1+2=\boxed{579}.\]

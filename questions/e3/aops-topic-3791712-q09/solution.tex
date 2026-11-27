@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3791712_2026_brumo_guts_round_geometry_problems
+% Stable identity: aops-topic-3791712-q09
+The three long diagonals have length $2$ and the six short diagonals have length $\sqrt3$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<6;++k) V.push(dir(60*k));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--cycle);
+for(int k=0;k<3;++k) draw(V[k]--V[k+3],red);
+for(int k=0;k<6;++k) draw(V[k]--V[(k+2)%6],blue+dashed);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The triangle is equilateral with side $2$, area $\sqrt3$. The new hexagon has side $\sqrt3$, area $\dfrac{3\sqrt3}{2}\cdot3=\dfrac{9\sqrt3}{2}$. The ratio is $\sqrt3\cdot\dfrac{2}{9\sqrt3}=\boxed{\dfrac{2}{9}}$.

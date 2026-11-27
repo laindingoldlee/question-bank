@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3591434_iwymic_2007i8_distances_from_a_point_to_vertex_of_quadrilateral
+% Stable identity: aops-topic-3591434-q01
+For fixed side lengths $a,b,c,d$, Bretschneider's formula gives
+\[K^2=(s-a)(s-b)(s-c)(s-d)-abcd\cos^2\dfrac{\theta}{2},\]
+where $s$ is the semiperimeter and $\theta$ is the sum of two opposite angles. So the area is largest when $\cos\dfrac{\theta}{2}=0$, i.e. when the quadrilateral is cyclic, and then (Brahmagupta) $K=\sqrt{(s-a)(s-b)(s-c)(s-d)}$. Such a cyclic quadrilateral exists because each side is less than the sum of the other three ($8<12$).
+
+Here $s=10$, so $K_{\max}=\sqrt{9\cdot6\cdot3\cdot2}=\sqrt{324}=\boxed{18}$.
+
+A concrete optimal shape: since $1^2+8^2=65=4^2+7^2$, put sides $1,8$ at a right angle and $7,4$ at a right angle on the common hypotenuse $AC=\sqrt{65}$. Both right angles subtend the diameter $AC$, so the quadrilateral is cyclic, with area $\dfrac{1\cdot8}{2}+\dfrac{4\cdot7}{2}=4+14=18$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,1),B=(0,0),C=(8,0);
+pair[] I=intersectionpoints(circle(A,4),circle(C,7));
+pair D=(I[0].y>I[1].y)?I[0]:I[1];
+pair O=(A+C)/2;
+draw(circle(O,sqrt(65)/2),gray);
+draw(A--B--C--D--cycle,blue+1); draw(A--C,dashed);
+draw((0.4,0)--(0.4,0.4)--(0,0.4));
+pair u=unit(A-D),v=unit(C-D); draw(D+0.4u--D+0.4u+0.4v--D+0.4v);
+label("$A$",A,W); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,N);
+label("$1$",(A+B)/2,W); label("$8$",(B+C)/2,S); label("$7$",(C+D)/2,NE); label("$4$",(D+A)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

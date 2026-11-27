@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3681871_star_pentagon__2022_uqqamt_ps_competition_82
+% Stable identity: aops-topic-3681871-q01
+Each line of the star, say $AC$, is split by two inner vertices into three pieces: two outer pieces (tip to inner vertex) and one side of the inner pentagon in the middle. Let $P_{\text{out}}=9$ be the sum of the ten outer pieces and $P_{\text{in}}$ the perimeter of the inner pentagon.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair[] T; for(int k=0;k<5;++k) T.push(dir(90+72*k));
+pair A=T[0],B=T[1],C=T[2],D=T[3],Ep=T[4];
+// lines of the star: AC, CE, EB, BD, DA ; X' = inner vertex opposite X
+pair Ap=extension(B,D,C,Ep), Bp=extension(C,Ep,D,A), Cp=extension(D,A,Ep,B), Dp=extension(Ep,B,A,C), Ep2=extension(A,C,B,D);
+fill(A--Bp--C--cycle,paleblue);
+draw(A--C--Ep--B--D--cycle,linewidth(0.9));
+draw(Ap--Bp--Cp--Dp--Ep2--cycle,red+linewidth(0.9));
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,SW);label("$D$",D,SE);label("$E$",Ep,E);
+label("$A'$",Ap,unit(Ap)*(-1));label("$B'$",Bp,unit(Bp)*(-1));label("$C'$",Cp,unit(Cp)*(-1));label("$D'$",Dp,unit(Dp)*(-1));label("$E'$",Ep2,unit(Ep2)*(-1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Consider the triangle $AB'C$ (shaded). Its side $AC$ is a whole line of the star: two outer pieces and one inner side. Its side $AB'$ lies along line $AD$ from the tip $A$ to the second inner vertex $B'$ on it, so it is one outer piece plus one inner side; similarly $CB'$ along line $CE$.
+
+Adding the perimeters of all five triangles:
+\begin{itemize}
+\item the five whole lines contribute every outer piece once and every inner side once: $P_{\text{out}}+P_{\text{in}}$;
+\item the ten sides of the second kind (each line of the star is used twice, once from each end) contribute every outer piece once and every inner side twice: $P_{\text{out}}+2P_{\text{in}}$.
+\end{itemize}
+So $5\cdot6=2P_{\text{out}}+3P_{\text{in}}$, i.e. $30=18+3P_{\text{in}}$, and $P_{\text{in}}=\boxed{4}$.

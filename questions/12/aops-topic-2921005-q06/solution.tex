@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h2921005_argentina_nmo_round_3_zonal_geo__level_2_1995__2005
+% Stable identity: aops-topic-2921005-q06
+Take $A=(0,0)$, $B=(37,0)$, $C=(37,10)$, $D=(0,10)$, $P=(13,0)$. The direction of $PC$ is $(24,10)$, so the line through $A$ parallel to it meets $y=10$ at $R=(24,10)$. Since $Q$ and $P$ are on line $PC$ and $R$ and $S$ are on the parallel line $AR$, the sides $PQ$ and $RS$ lie along these lines and the sides $QR$ and $SP$ are perpendicular to them: $Q$ is the foot of the perpendicular from $R$ to $PC$ and $S$ the foot from $P$ to $AR$.
+\begin{itemize}
+\item $PC=\sqrt{24^2+10^2}=26$.
+\item The width $QR$ is the distance between the parallel lines. Parallelogram $APCR$ has base $AP=13$ and height $10$, so its area is $130$, and the distance is $\dfrac{130}{PC}=5$.
+\item $PQ$ is the projection of $\overrightarrow{PR}=(11,10)$ on the direction $\dfrac{(24,10)}{26}$: $PQ=\dfrac{264+100}{26}=14$.
+\end{itemize}
+The area is $PQ\cdot QR=14\cdot5=\boxed{70}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(37,0), C=(37,10), D=(0,10), P=(13,0), R=(24,10);
+pair u=unit(C-P);
+pair Q=P+dot(R-P,u)*u, Sx=A+dot(P-A,u)*u;
+draw(A--B--C--D--cycle,linewidth(1)); draw(P--C); draw(A--R);
+fill(P--Q--R--Sx--cycle,palegreen); draw(P--Q--R--Sx--cycle,blue);
+dot(P); dot(Q); dot(R); dot(Sx);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$P$",P,S); label("$Q$",Q,SE); label("$R$",R,N); label("$S$",Sx,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

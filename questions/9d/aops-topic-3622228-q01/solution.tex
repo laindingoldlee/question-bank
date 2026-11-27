@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3622228_geometry_problem_wrong
+% Stable identity: aops-topic-3622228-q01
+Let $O$ be the centre, $R$ the radius, and let arc $AB$ measure $2\theta$, so arc $AC$ (through $B$) measures $4\theta$, with $0<4\theta<360^\circ$. A chord subtending a central angle $\varphi$ has length $2R\sin\dfrac{\varphi}{2}$, also for $\varphi>180^\circ$. So
+\[AB=2R\sin\theta=5,\qquad AC=2R\sin2\theta=4R\sin\theta\cos\theta=7 .\]
+Dividing, $2\cos\theta=\dfrac{7}{5}$, so $\cos\theta=\dfrac{7}{10}$ and $\sin\theta=\dfrac{\sqrt{51}}{10}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real R=sqrt(625/51); real th=degrees(acos(0.7));
+pair O=(0,0), A=R*dir(90), B=R*dir(90-2th), C=R*dir(90-4th);
+draw(circle(O,R));
+draw(arc(O,1.1R,90-4th,90),blue+linewidth(0.9),EndArrow(4));
+draw(A--B,red); draw(A--C,red); draw(O--A,dashed); draw(O--B,dashed); draw(O--C,dashed);
+dot(O);dot(A);dot(B);dot(C);
+label("$O$",O,NE);label("$A$",A,N);label("$B$",B,E);label("$C$",C,S);
+label("$5$",(A+B)/2,SW);label("$7$",0.62*A+0.38*C,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{(a)} Since $\cos\theta=0.7<\dfrac{\sqrt2}{2}$, we have $\theta>45^\circ$ (indeed $\theta\approx45.57^\circ$), so arc $AC$ measures $4\theta\approx182.3^\circ>180^\circ$. Thus the two conditions ``arc $AC$ is twice arc $AB$'' and ``both arcs are less than $180^\circ$'' contradict each other; this is why a computation assuming $B$ lies on the minor arc $AC$ produces a negative distance.
+
+\textbf{(b)} From $2R\sin\theta=5$,
+\[R^2=\dfrac{25}{4\sin^2\theta}=\dfrac{25}{4\cdot\dfrac{51}{100}}=\dfrac{625}{51},\]
+so the area of the circle is $\boxed{\dfrac{625\pi}{51}}$.

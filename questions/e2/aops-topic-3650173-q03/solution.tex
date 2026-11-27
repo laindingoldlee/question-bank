@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3650173_problems_bc_i_was_bored
+% Stable identity: aops-topic-3650173-q03
+Track the longest suffix of the words said so far that is a beginning of the pattern $6767$. After a "6" this suffix is $6$ or $676$; after a "7" it is $67$ or nothing (when the last two words were $77$). Let $e_1,e_2,e_3$ be the expected numbers of further days needed when the matched suffix is $6$, $67$, $676$ respectively, and $f$ the expected number when the last word was "7" and nothing is matched. With $p=\dfrac{7}{10}$ (same word) and $q=\dfrac{3}{10}$ (switch):
+\begin{itemize}
+\item From $6$ (prefix $6$): "6" again keeps prefix $6$; "7" gives $67$: $e_1=1+pe_1+qe_2$.
+\item From $67$: "7" gives $77$, no prefix; "6" gives $676$: $e_2=1+pf+qe_3$.
+\item From $676$: "6" gives $66$, prefix $6$; "7" completes the pattern: $e_3=1+pe_1$.
+\item From no prefix (last "7"): "7" stays; "6" gives prefix $6$: $f=1+pf+qe_1$.
+\end{itemize}
+From the first equation, $qe_1=1+qe_2$, so $e_2=e_1-\dfrac{1}{q}=e_1-\dfrac{10}{3}$. From the last, $qf=1+qe_1$, so $f=e_1+\dfrac{10}{3}$. Substituting $f$ and $e_3$ into the second equation,
+\[e_2=1+\dfrac{7}{10}\left(e_1+\dfrac{10}{3}\right)+\dfrac{3}{10}\left(1+\dfrac{7}{10}e_1\right)=\dfrac{109}{30}+\dfrac{91}{100}e_1 .\]
+Hence $e_1-\dfrac{10}{3}=\dfrac{109}{30}+\dfrac{91}{100}e_1$, i.e. $\dfrac{9}{100}e_1=\dfrac{209}{30}$, so
+\[e_1=\dfrac{209}{30}\cdot\dfrac{100}{9}=\dfrac{2090}{27}.\]
+On day $0$ he said "6", so the process starts in the state with matched prefix $6$, and the expected value of $n$ is $\boxed{\dfrac{2090}{27}}\approx77.4$.

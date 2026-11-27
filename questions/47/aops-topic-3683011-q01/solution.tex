@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3683011_equilateral___pbapcb_pcapac_abc60o__2025_zhautykov_city_vii_p3
+% Stable identity: aops-topic-3683011-q01
+Let the common angle be $x$. Then $\angle C=2x$, $\angle A=180^\circ-60^\circ-2x=120^\circ-2x$, so $\angle PAB=120^\circ-3x$ and $\angle PBC=60^\circ-x$; positivity gives $0<x<40^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=4*dir(60); pair P=(A+B+C)/3;
+draw(A--B--C--cycle,linewidth(1)); draw(A--P); draw(B--P); draw(C--P); dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$P$",P,S+0.4*E);
+label("$x$",B+0.75*dir(165),fontsize(8pt)); label("$x$",C+0.75*dir(255),fontsize(8pt)); label("$x$",C+0.75*dir(285),fontsize(8pt)); label("$x$",A+0.75*dir(45),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the trigonometric form of Ceva's theorem for the point $P$,
+\[\dfrac{\sin(120^\circ-3x)}{\sin x}\cdot\dfrac{\sin x}{\sin x}\cdot\dfrac{\sin(60^\circ-x)}{\sin x}=1,\quad\text{i.e.}\quad \sin(120^\circ-3x)\sin(60^\circ-x)=\sin^2x .\]
+Using product-to-sum formulas, $2\sin(120^\circ-3x)\sin(60^\circ-x)=\cos(60^\circ-2x)-\cos(180^\circ-4x)=\cos(60^\circ-2x)+\cos4x$ and $2\sin^2x=1-\cos2x$. With $y=2x\in(0^\circ,80^\circ)$ the equation becomes
+\[\cos(60^\circ-y)+\cos y+\cos2y=1\iff f(y):=\sqrt3\cos(y-30^\circ)+\cos2y=1,\]
+because $\cos(60^\circ-y)+\cos y=2\cos30^\circ\cos(30^\circ-y)$.
+
+Now $f'(y)=-\sqrt3\sin(y-30^\circ)-2\sin2y$ (in radian measure). On $[30^\circ,80^\circ)$ both terms are negative. On $(0^\circ,30^\circ)$, $f'(y)=\sqrt3\sin(30^\circ-y)-2\sin2y$ is strictly decreasing, so it changes sign at most once. Hence $f$ first increases and then decreases on $(0^\circ,80^\circ)$. Since $f(0^\circ)=\dfrac{3}{2}+1=\dfrac{5}{2}>1$, $f>1$ on the increasing part, and on the decreasing part $f$ takes the value $1$ at most once. As $f(60^\circ)=\sqrt3\cdot\dfrac{\sqrt3}{2}+\cos120^\circ=1$, the only solution is $y=60^\circ$, i.e.\ $x=30^\circ$.
+
+Then $\angle C=60^\circ$ and $\angle A=60^\circ$, so $ABC$ is equilateral. $\blacksquare$

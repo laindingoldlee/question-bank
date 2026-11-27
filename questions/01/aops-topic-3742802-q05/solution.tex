@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3742802_2021_omk_muda_part_a_malaysia_intermediate
+% Stable identity: aops-topic-3742802-q05
+Each removed piece is an isosceles right triangle with legs $a$; its hypotenuse $a\sqrt2$ is a side of the octagon, and so is the remaining middle part $5-2a$ of each side of the square.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+real s=5,a=5/(2+sqrt(2));
+path oct=(a,0)--(s-a,0)--(s,a)--(s,s-a)--(s-a,s)--(a,s)--(0,s-a)--(0,a)--cycle;
+fill((0,0)--(a,0)--(0,a)--cycle,rgb(1,0.85,0.8)); fill((s,0)--(s,a)--(s-a,0)--cycle,rgb(1,0.85,0.8));
+fill((s,s)--(s-a,s)--(s,s-a)--cycle,rgb(1,0.85,0.8)); fill((0,s)--(0,s-a)--(a,s)--cycle,rgb(1,0.85,0.8));
+draw((0,0)--(s,0)--(s,s)--(0,s)--cycle,linewidth(1)); draw(oct,blue+linewidth(1));
+label("$a$",(a/2,0),S); label("$a$",(0,a/2),W); label("$a\sqrt2$",(s/2,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $a\sqrt2=5-2a$, $a=\dfrac{5}{2+\sqrt2}$, and the removed area is
+\[4\cdot\dfrac{a^2}{2}=2a^2=\dfrac{50}{6+4\sqrt2}=\dfrac{25}{3+2\sqrt2}=25\left(3-2\sqrt2\right)\approx4.29 .\]
+To the nearest integer: $\boxed{4}$.

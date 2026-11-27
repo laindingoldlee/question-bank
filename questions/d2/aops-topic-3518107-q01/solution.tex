@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3518107_combinatorics_puzzle
+% Stable identity: aops-topic-3518107-q01
+Let $v_j\in\{0,1\}$ be the truth value of the statement of $a_j$ ($1$ = true). If $a_j$ refers to machine $f(j)$, put $e_j=0$ for ``T'' and $e_j=1$ for ``F''. The statement of $a_j$ is correct exactly when $v_j=v_{f(j)}\oplus e_j$ (addition mod $2$), so we need $v$ with
+\[v_j=v_{f(j)}\oplus e_j\qquad (j=1,2,3,4).\]
+
+\emph{Structure.} The map $f:\{1,2,3,4\}\to\{1,2,3,4\}$ is a functional graph: each component contains exactly one cycle, with trees hanging into it. Around a cycle $j\to f(j)\to\dots\to j$, the equations force $v_j=v_j\oplus(\text{sum of the }e\text{'s on the cycle})$, so a solution exists only if every cycle carries an even number of F's. Conversely, if this holds, choose $v$ freely at one vertex of each cycle, propagate around the cycle (it closes up), and then the values on the tree vertices are forced and consistent. So the statements are consistent if and only if every cycle of $f$ has an even number of F-labels.
+
+\emph{Counting.} Fix $f$ with $c$ cycles (equivalently $c$ components). Among the $2^4$ choices of T/F labels, each cycle independently has an even number of F's for exactly half of its labelings, so $2^{4-c}$ labelings are consistent. Let $N_c$ be the number of maps $f$ with $c$ components:
+\begin{itemize}
+\item $N_4=1$ (the identity).
+\item $N_3$: two vertices form one component and the others are fixed points. A component on $2$ vertices is a $2$-cycle or a fixed point with the other vertex mapped to it: $3$ ways. So $N_3=\dbinom42\cdot3=18$.
+\item $N_2$: a connected functional graph on $3$ vertices: of the $27$ maps, $9$ have two components and $1$ has three, leaving $17$. Splits $3+1$ give $4\cdot17=68$; splits $2+2$ give $3\cdot3\cdot3=27$. So $N_2=95$.
+\item $N_1=4^4-95-18-1=142$.
+\end{itemize}
+The number of consistent outcomes is
+\[8N_1+4N_2+2N_3+N_4=1136+380+36+1=1553\]
+out of $8^4=4096$, so the probability is $\boxed{\dfrac{1553}{4096}}$.
+
+Remark. A consistent outcome with $c$ cycles has exactly $2^c$ valid truth assignments (one free value per cycle), so counting (outcome, assignment) pairs as the post suggests gives $\sum_f 2^{4-c}\cdot2^{c}=16\cdot256=4096$ pairs: on average exactly one valid assignment per outcome.

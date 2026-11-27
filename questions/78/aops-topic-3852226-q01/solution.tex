@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3852226_2026_lynbrook_math_open_team_p7
+% Stable identity: aops-topic-3852226-q01
+Look at two consecutive rows. In a unit square whose two bottom vertices have different colours, the top two must also have different colours; if the bottom two have the same colour, the top two must both have the other colour.
+
+\emph{Case 1: row $0$ alternates in colour.} Then every square above it has differently coloured bottom vertices, so row $1$ also alternates, and it can be either alternating pattern ($2$ choices, set by its first point). By induction each row alternates and is chosen freely: there are $2$ choices for row $0$ and $2$ for each of the other $10$ rows, $2^{11}$ colourings.
+
+\emph{Case 2: row $0$ has two adjacent points of the same colour.} Above that pair, row $1$ is the complement. Moving sideways square by square, if row $1$ is the complement of row $0$ at one corner, it stays the complement at the next (when the bottom pair is equal, the top pair is the complement; when it differs, the top pair differs). So row $1$ is the complement of row $0$, it again has two equal adjacent points, and every later row is forced. Row $0$ can be any of the $2^{11}-2$ non-alternating colourings.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+int[] row0={1,0,1,1,0,1};
+for(int i=0;i<6;++i) for(int j=0;j<4;++j){
+  int v=row0[i]; if(j%2==1) v=1-v;
+  dot((i,j), v==1 ? deepgreen+linewidth(5) : red+linewidth(5));
+}
+for(int i=0;i<6;++i) draw((i,0)--(i,3),gray+0.3);
+for(int j=0;j<4;++j) draw((0,j)--(5,j),gray+0.3);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The figure shows a Case 2 colouring on a smaller grid: each row is the complement of the one below.) The total is
+\[2^{11}+2^{11}-2=\boxed{4094}.\]

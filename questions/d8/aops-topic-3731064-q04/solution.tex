@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3731064_6th_cabri_clubs_1997_finals_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731064-q04
+The reflection of a point $X$ in a point $Y$ is $2Y-X$ (in position vectors). Hence
+\begin{align*}
+C_I&=2A-C,\\
+C_{II}&=2B-C_I=2B-2A+C,\\
+C_{III}&=2C-C_{II}=2A-2B+C,\\
+C_{IV}&=2A-C_{III}=2B-C,\\
+C_V&=2B-C_{IV}=C.
+\end{align*}
+So $C_V$ coincides with $C$.$\qquad\blacksquare$
+
+(Geometrically: two point reflections compose to a translation, by twice the vector between the centres. The six reflections in $A,B,C,A,B,C$, starting from $C$, are the translations by $2\overrightarrow{AB}$, $2\overrightarrow{CA}$, $2\overrightarrow{BC}$ applied after the first reflection; and $C$ itself is the result of the reflection in $C$ applied to $C$, so the chain closes up.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(1,3);
+pair C1=2A-C,C2=2B-C1,C3=2C-C2,C4=2A-C3,C5=2B-C4;
+draw(A--B--C--cycle,linewidth(0.9));
+draw(C--C1--C2--C3--C4--C5,gray+dashed);
+dot(C1);dot(C2);dot(C3);dot(C4);
+label("$A$",A,SW);label("$B$",B,S);label("$C=C_V$",C,2*N);
+label("$C_I$",C1,S);label("$C_{II}$",C2,E);label("$C_{III}$",C3,W);label("$C_{IV}$",C4,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

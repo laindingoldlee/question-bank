@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3646201_coincidence
+% Stable identity: aops-topic-3646201-q01
+Let $x=\cos t$. As $t$ runs over $[0,\pi]$, $x$ runs over $[-1,1]$ exactly once, so the curve is the graph of $y=\dfrac{1}{2}\cos(a\arccos x)$. It remains to show $\cos(at)=T_a(\cos t)$ with $T_a$ a polynomial of degree $a$ (and leading coefficient $2^{a-1}$).
+
+From $\cos((n+1)t)+\cos((n-1)t)=2\cos t\cos(nt)$ we get
+\[\cos((n+1)t)=2\cos t\cos(nt)-\cos((n-1)t).\]
+Define $T_0=1$, $T_1=x$, $T_{n+1}=2xT_n-T_{n-1}$. By induction $\cos(nt)=T_n(\cos t)$ for all $n\ge0$, and $T_n$ has degree $n$ with leading coefficient $2^{n-1}$ for $n\ge1$ (the term $2xT_n$ raises the degree by one and doubles the leading coefficient, while $T_{n-1}$ has lower degree). For example $T_2=2x^2-1$, $T_3=4x^3-3x$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real a=3;
+path g=graph(new pair(real t){return (cos(t),cos(a*t));},0,pi,200);
+draw((-1.25,0)--(1.25,0),gray,Arrow); draw((0,-1.2)--(0,1.25),gray,Arrow);
+draw(g,blue+linewidth(1));
+dot((1,1)); dot((-1,-1)); label("$y=4x^3-3x$",(0.55,-1.05),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the curve is the graph of $y=\dfrac{1}{2}T_a(x)$, a polynomial of degree $a$: it is no coincidence. (These are the Chebyshev polynomials.) $\blacksquare$

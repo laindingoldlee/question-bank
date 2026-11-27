@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2671386_indonesia_regional_mo_2003
+% Stable identity: aops-topic-2671386-q03
+Use coordinates $A=(0,0,0)$, $B=(1,0,0)$, $C=(1,1,0)$, $D=(0,1,0)$, $E=(0,0,1)$, $F=(1,0,1)$, $G=(1,1,1)$, $H=(0,1,1)$. Then $P=\left(0,0,\dfrac{1}{2}\right)$ and $Q=\left(1,1,\dfrac{1}{2}\right)$.
+
+The midpoint of $DF$ and the midpoint of $PQ$ are both $\left(\dfrac{1}{2},\dfrac{1}{2},\dfrac{1}{2}\right)$, so $DPFQ$ is a (planar) parallelogram. Its adjacent sides are equal: $DP^2=0^2+1^2+\left(\dfrac{1}{2}\right)^2=\dfrac{5}{4}$ and $PF^2=1^2+0^2+\left(\dfrac{1}{2}\right)^2=\dfrac{5}{4}$. So it is a rhombus, with diagonals $DF=\sqrt3$ and $PQ=\sqrt2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.45*y,z+0.3*y);}
+pair A=pr(0,0,0),B=pr(1,0,0),C=pr(1,1,0),D=pr(0,1,0),Ep=pr(0,0,1),F=pr(1,0,1),G=pr(1,1,1),H=pr(0,1,1),P=pr(0,0,0.5),Q=pr(1,1,0.5);
+draw(A--B--F--Ep--cycle); draw(B--C--G--F); draw(Ep--H--G); draw(A--D--C,dashed); draw(D--H,dashed);
+draw(D--P--F--Q--cycle,blue); draw(D--F,dashed+gray); draw(P--Q,dashed+gray);
+dot(P);dot(Q);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,E);label("$D$",D,NW);label("$E$",Ep,W);label("$F$",F,NW);label("$G$",G,NE);label("$H$",H,N);label("$P$",P,W);label("$Q$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Its area is $\dfrac{1}{2}\cdot\sqrt3\cdot\sqrt2=\boxed{\dfrac{\sqrt6}{2}}$.

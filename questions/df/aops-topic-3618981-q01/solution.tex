@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3618981_a_combinatorics_stranger
+% Stable identity: aops-topic-3618981-q01
+Let $m=n+10$ and work modulo $m$. Since there are at least $20$ distinct remainders, $n\ge20$, and we can choose $10$ disjoint pairs $(u_1,v_1),\dots,(u_{10},v_{10})$ among the $a_i$ with $u_j\not\equiv v_j$ in each pair. List the numbers in the order
+\[e_1,\dots,e_{n-20},\ u_1,v_1,\ u_2,v_2,\ \dots,\ u_{10},v_{10},\]
+where the $e_i$ are the other numbers. Let $S_0=0,S_1,\dots,S_n$ be the prefix sums of this list ($n+1$ numbers). For each pair, let $T_j$ be the prefix sum just before $u_j$, and add the number $T_j+v_j$ (as if $v_j$ came before $u_j$). This gives $n+1+10=m+1$ numbers, so two of them are congruent modulo $m$. In every case their difference is a sum over a nonempty set of the $a_i$:
+\begin{itemize}
+\item Two prefix sums $S_i\equiv S_k$, $i<k$: the block of terms $i+1,\dots,k$ has sum $\equiv0$.
+\item $T_j+v_j\equiv S_k$. If $S_k=T_j$, then $v_j\equiv0$. If $S_k=T_j+u_j$, then $u_j\equiv v_j$, which is excluded. If $S_k$ comes later, $S_k-(T_j+v_j)$ is $u_j$ plus the terms after $v_j$ up to position $k$. If $S_k$ comes earlier, $(T_j+v_j)-S_k$ is the terms after position $k$ up to $T_j$, plus $v_j$.
+\item $T_j+v_j\equiv T_l+v_l$ with $j<l$: $(T_l+v_l)-(T_j+v_j)$ is $u_j$ plus all terms strictly between $v_j$ and $u_l$, plus $v_l$.
+\end{itemize}
+In each case the sum is of a nonempty set of distinct terms and is divisible by $m=n+10$, as required.

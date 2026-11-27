@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3643062_2024_dmi_individual_round__downtown_mathematics_invitational
+% Stable identity: aops-topic-3643062-q06
+Let the common radius be $r$. The base angles are $30^\circ$. Put $BC$ on the $x$-axis with the midpoint of $BC$ at the origin; by symmetry the circles touch each other on the axis of symmetry, so their centres are $(\mp r,r)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real r=1/(2*sqrt(3)); real hb=r*(3+sqrt(3)); real h=hb/sqrt(3);
+pair B=(-hb,0),C=(hb,0),A=(0,h);
+pair O1=(-r,r),O2=(r,r);
+draw(A--B--C--cycle,linewidth(1)); draw(circle(O1,r),blue); draw(circle(O2,r),blue);
+pair T=B+r*(2+sqrt(3))*unit(A-B); dot(T); dot(O1); dot(O2);
+draw(A--T,red+linewidth(1)); label("$\dfrac{1}{2}$",(A+T)/2,NW,red);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$C_1$",O1+(0,-r),S,blue); label("$C_2$",O2+(0,-r),S,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The centre of $C_1$ lies on the bisector of $\angle B=30^\circ$, so its tangent points on $BC$ and $BA$ are at distance $\dfrac{r}{\tan15^\circ}=r(2+\sqrt3)$ from $B$. Hence half the base is $\dfrac{BC}{2}=r(2+\sqrt3)+r=r(3+\sqrt3)$, and
+\[AB=\dfrac{BC}{2\cos30^\circ}=\dfrac{2r(3+\sqrt3)}{\sqrt3}=r(2\sqrt3+2).\]
+The tangent point on $AB$ is at distance $AB-r(2+\sqrt3)=r\sqrt3$ from $A$. So $r\sqrt3=\dfrac{1}{2}$, $r=\dfrac{1}{2\sqrt3}$. The height is $\dfrac{BC}{2}\tan30^\circ$, so
+\[[ABC]=\left(\dfrac{BC}{2}\right)^2\tan30^\circ=\dfrac{r^2(3+\sqrt3)^2}{\sqrt3}=\dfrac{12+6\sqrt3}{12\sqrt3}=\boxed{\dfrac{3+2\sqrt3}{6}}.\]

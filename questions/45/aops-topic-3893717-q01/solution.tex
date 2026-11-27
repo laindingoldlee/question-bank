@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3893717_ioqm_2025_28th_september_q13
+% Stable identity: aops-topic-3893717-q01
+The midpoints of $AB$, $BC$, $CD$, $DA$ form a parallelogram (Varignon) whose sides are parallel to the diagonals $AC$ and $BD$ and half as long. The segments joining midpoints of opposite sides of $ABCD$ are the diagonals of this parallelogram. A parallelogram with equal diagonals is a rectangle, so its sides are perpendicular, and hence $AC\perp BD$.
+
+For a convex quadrilateral with perpendicular diagonals $p$ and $q$, the area is $\dfrac{1}{2}pq$ (the diagonals split it into four right triangles). So the area is $\dfrac{1}{2}\cdot12\cdot16=\boxed{96}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(-5,0), C=(7,0), B=(0,6), D=(0,-10), O=(0,0);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--C); draw(B--D);
+draw(O+(0.5,0)--O+(0.5,0.5)--O+(0,0.5));
+pair m1=(A+B)/2, m2=(B+C)/2, m3=(C+D)/2, m4=(D+A)/2;
+draw(m1--m2--m3--m4--cycle,blue+dashed); draw(m1--m3,red); draw(m2--m4,red);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,W);label("$B$",B,N);label("$C$",C,E);label("$D$",D,S);
+label("$12$",(4,0),S);label("$16$",(0,-6.5),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

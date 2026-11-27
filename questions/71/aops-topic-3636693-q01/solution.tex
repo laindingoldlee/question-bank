@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3636693_textbook_vector_questions
+% Stable identity: aops-topic-3636693-q01
+(a) $\vec v\cdot\vec w=10-9-6=-5$, $|\vec v|=\sqrt{4+9+36}=7$ and $|\vec w|=\sqrt{25+9+1}=\sqrt{35}$. So
+\[\cos\theta=\dfrac{-5}{7\sqrt{35}}=-\dfrac{\sqrt{35}}{49},\qquad\theta=\boxed{\arccos\left(-\dfrac{\sqrt{35}}{49}\right)}\approx96.9^\circ .\]
+
+(b) A vector perpendicular to both is the cross product
+\[\vec v\times\vec w=\begin{vmatrix}\hat{\imath}&\hat{\jmath}&\hat k\\2&-3&6\\5&3&-1\end{vmatrix}=(3-18)\hat{\imath}-(-2-30)\hat{\jmath}+(6+15)\hat k=-15\hat{\imath}+32\hat{\jmath}+21\hat k,\]
+with length $\sqrt{225+1024+441}=\sqrt{1690}=13\sqrt{10}$. (Check: $(-15,32,21)\cdot(2,-3,6)=-30-96+126=0$ and $(-15,32,21)\cdot(5,3,-1)=-75+96-21=0$.) The unit vectors perpendicular to both are
+\[\boxed{\pm\dfrac{1}{13\sqrt{10}}\left(-15\hat{\imath}+32\hat{\jmath}+21\hat k\right)} .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); pair X=(-0.9,-0.55), Y=(1,0), Z=(0,1);
+draw(O--1.4*X,gray,Arrow(5)); draw(O--1.6*Y,gray,Arrow(5)); draw(O--1.6*Z,gray,Arrow(5));
+label("$x$",1.4*X,SW,gray); label("$y$",1.6*Y,E,gray); label("$z$",1.6*Z,N,gray);
+pair P(real a,real b,real c){return (a*X+b*Y+c*Z)/7;}
+pair v=P(2,-3,6), w=P(5,3,-1), n=P(-15,32,21)/4;
+draw(O--v,blue+linewidth(1),Arrow(7)); draw(O--w,red+linewidth(1),Arrow(7)); draw(O--n,deepgreen+linewidth(1),Arrow(7));
+label("$\vec v$",v,NW,blue); label("$\vec w$",w,SE,red); label("$\vec v\times\vec w$",n,NE,deepgreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

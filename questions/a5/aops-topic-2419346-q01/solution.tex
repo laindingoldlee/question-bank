@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h2419346_ioqm_2021_p24
+% Stable identity: aops-topic-2419346-q01
+The shadow is bounded by the two tangent lines from $L=(0,16)$ to the circle.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair L=(0,16),Cc=(6,10); real m1=(-9+sqrt(17))/8, m2=(-9-sqrt(17))/8;
+pair X1=(-16/m1,0),X2=(-16/m2,0);
+draw((-1,0)--(28,0),gray); draw((0,-1)--(0,17),gray);
+draw(circle(Cc,2),linewidth(0.9)); draw(L--X1,blue); draw(L--X2,blue); draw(X2--X1,red+linewidth(1.5));
+dot(L);dot(Cc); label("$L(0,16)$",L,E); label("$(6,10)$",Cc,NE);
+label("shadow",(X1+X2)/2,S,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+A line $y=16+sx$ through $L$ is tangent to the circle iff its distance from $(6,10)$ is $2$:
+\[\dfrac{|6s+6|}{\sqrt{s^2+1}}=2\iff9(s+1)^2=s^2+1\iff4s^2+9s+4=0 .\]
+The roots $s_1,s_2$ satisfy $s_1s_2=1$ and $|s_1-s_2|=\dfrac{\sqrt{81-64}}{4}=\dfrac{\sqrt{17}}{4}$. The lines meet the $x$-axis at $x=-\dfrac{16}{s}$, so the shadow has length
+\[16\left|\dfrac{1}{s_1}-\dfrac{1}{s_2}\right|=16\cdot\dfrac{|s_2-s_1|}{s_1s_2}=4\sqrt{17}.\]
+Hence $m+n=4+17=\boxed{21}$.

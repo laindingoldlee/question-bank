@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3614425_120_degrees_arc
+% Stable identity: aops-topic-3614425-q01
+The radius is $OA=8$, and $\angle AOM=\angle MOB=60^\circ$.
+
+\textbf{$OD$ and $MD$.} In triangle $OMD$, $OM=8$ and $\angle MOD=60^\circ$. In the cyclic quadrilateral $OCMD$, $OM$ bisects $\angle COD$, so the chords $MC$ and $MD$ are equal. By the law of cosines $MC^2=64+9-24=49$, so $MD=7$, and then $49=64+OD^2-8\,OD$ gives $OD=3$ or $OD=5$. If $OD=3$, then $D$ would be the reflection of $C$ in line $OM$, the quadrilateral $OCMD$ would be symmetric in $OM$ and $\angle OCM=\angle ODM$; being opposite angles of a cyclic quadrilateral they would both be $90^\circ$, which forces $OC=OM\cos60^\circ=4\ne3$. So $OD=5$. (Equivalently, Ptolemy's theorem gives $OC+OD=OM$.)
+
+\textbf{The line $ND$.} In the small circle, the chords $ON$ and $OM$ are equal (both are radii of $\Pi$), so they subtend equal angles at $D$: line $DO$ bisects the angle between lines $DN$ and $DM$. Hence line $DN$ is the reflection of line $DM$ in line $OB$. This reflection maps $\Pi$ to itself, so it maps the chord of $\Pi$ along line $DM$ to the chord $NE$, and the two pieces into which $D$ cuts the chord are preserved.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real R=8; pair O=(0,0),A=(R,0),B=R*dir(120),M=R*dir(60),C=(3,0),D=5*dir(120);
+pair Np=(92/49,220*sqrt(3)/49),Ep=(-8,0);
+draw(circle(O,R));
+pair cc=(1.5,13*sqrt(3)/6); draw(circle(cc,abs(cc-O)),gray);
+draw(O--A); draw(O--B); draw(Np--Ep,blue); draw(M--D,red+dashed);
+dot(O);dot(A);dot(B);dot(M);dot(C);dot(D);dot(Np);dot(Ep);
+label("$O$",O,S); label("$A$",A,E); label("$B$",B,NW); label("$M$",M,NE); label("$C$",C,S); label("$D$",D,W); label("$N$",Np,N); label("$E$",Ep,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Power of $D$.} $D$ is inside $\Pi$ with power $R^2-OD^2=64-25=39$. On the chord along line $MD$ one piece is $DM=7$, so the other is $\dfrac{39}{7}$. Therefore
+\[NE=7+\dfrac{39}{7}=\dfrac{88}{7},\]
+and $a+b=\boxed{95}$. (Coordinates confirm: with $O=(0,0)$, $A=(8,0)$ one gets $N=\left(\dfrac{92}{49},\dfrac{220\sqrt3}{49}\right)$, $D=\left(-\dfrac{5}{2},\dfrac{5\sqrt3}{2}\right)$, $DN=\dfrac{39}{7}$, $DE=7$ and $E=(-8,0)$, the reflection of $M$ in $OB$.)

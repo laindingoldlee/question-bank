@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3705403_sides_of_triangle_in_geom_progression_2001_spain_local_m_p3
+% Stable identity: aops-topic-3705403-q01
+Let $\varphi=\dfrac{1+\sqrt5}{2}$, so $\varphi^2=\varphi+1$. Replacing $r$ by $\dfrac{1}{r}$ lists the same sides in reverse order, so first take $r\ge1$ with sides proportional to $1,r,r^2$.
+
+\textbf{Existence.} The only non-trivial triangle inequality is $1+r>r^2$, i.e. $r<\varphi$.
+
+\textbf{Type.} The largest side is $r^2$, so the triangle is acute, right or obtuse according as $1+r^2$ is greater than, equal to, or less than $r^4$. Solving $t^2-t-1=0$ for $t=r^2$ gives $r^2=\varphi$. Hence:
+\begin{itemize}
+\item acute for $1\le r<\sqrt{\varphi}$;
+\item right for $r=\sqrt{\varphi}$ (sides $1,\sqrt\varphi,\varphi$);
+\item obtuse for $\sqrt{\varphi}<r<\varphi$.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real phi=(1+sqrt(5))/2; real s=1.8; pair C=(0,0),A=(s*sqrt(phi),0),B=(0,s);
+draw(A--B--C--cycle,linewidth(1)); draw(C+(0.15,0)--C+(0.15,0.15)--C+(0,0.15));
+label("$1$",(B+C)/2,W); label("$\sqrt{\varphi}$",(A+C)/2,S); label("$\varphi$",(A+B)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the symmetry $r\leftrightarrow\dfrac{1}{r}$, the complete answer (with $\sqrt\varphi\approx1.272$, $\varphi\approx1.618$):
+\[\boxed{\begin{array}{ll}\text{acute:}&\dfrac{1}{\sqrt\varphi}<r<\sqrt\varphi\\[2mm] \text{right:}&r=\sqrt\varphi\ \text{ or }\ r=\dfrac{1}{\sqrt\varphi}\\[2mm] \text{obtuse:}&\dfrac{1}{\varphi}<r<\dfrac{1}{\sqrt\varphi}\ \text{ or }\ \sqrt\varphi<r<\varphi\end{array}}\]
+where $\varphi=\dfrac{1+\sqrt5}{2}$; for other $r$ there is no triangle.

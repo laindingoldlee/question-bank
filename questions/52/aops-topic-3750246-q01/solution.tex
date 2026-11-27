@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3750246_a_random_problem
+% Stable identity: aops-topic-3750246-q01
+Number the seats $0,1,\ldots,13$ around the table (indices mod $14$).
+
+\textbf{Case 1: someone moves to the right and the person to his right does not come back.} Suppose person $i$ moves to seat $i+1$ and person $i+1$ also moves right, to $i+2$. Seat $i$ must still be filled; person $i+1$ has left in the other direction, so person $i-1$ must move right into seat $i$. Repeating the argument, everybody moves right. Similarly, if two neighbours both move left, everybody moves left. These give $2$ arrangements.
+
+\textbf{Case 2: otherwise.} If person $i$ moves right to seat $i+1$, then person $i+1$ must move left to seat $i$ (the seat $i+1$ must be vacated, and moving right is excluded by Case 1). So every move is a swap of two neighbours, and the arrangement is determined by a set of disjoint neighbouring pairs, i.e. a matching in the $14$-cycle. Conversely every matching gives a valid arrangement.
+
+The number of matchings of a path with $m$ vertices is the Fibonacci number $F_{m+1}$ ($F_1=F_2=1$), because the last vertex is either unmatched or matched with its neighbour. In the $n$-cycle, either the pair $\{0,n-1\}$ is not used (a path on $n$ vertices: $F_{n+1}$ matchings) or it is used (a path on $n-2$ vertices remains: $F_{n-1}$ matchings). For $n=14$ this is $F_{15}+F_{13}=610+233=843$ (the Lucas number $L_{14}$).
+
+The total is $843+2=\boxed{845}$.

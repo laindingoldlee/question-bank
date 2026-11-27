@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3644289_tangent_circles
+% Stable identity: aops-topic-3644289-q01
+Let $I$ be the incentre and $I_A$ the excentre opposite $A$; let $M$ be the midpoint of arc $BC$ not containing $A$.
+
+Circle $ADE$. Reflect $A$ in the external bisector at $B$ to $A'$ and in the external bisector at $C$ to $A''$. These lines are the perpendicular bisectors of $AA'$ and $AA''$, so $D$, $E$ are the midpoints of $AA'$, $AA''$, and the circle $AA'A''$ has its centre on both external bisectors, i.e. at $I_A$. The homothety with centre $A$ and ratio $\dfrac{1}{2}$ maps $A'\mapsto D$, $A''\mapsto E$, so circle $ADE$ is the circle with diameter $AI_A$; it passes through $I_A$ and its centre lies on line $AI_A$.
+
+Circle $BOC$. The points $B$, $I$, $C$, $I_A$ lie on the circle with diameter $II_A$, whose centre is $M$ (incentre-excentre lemma). Since $\angle A=60^\circ$, $\angle BOC=120^\circ=90^\circ+\dfrac{\angle A}{2}=\angle BIC$, and $O$, $I$ lie on the same side of $BC$, so $O$ lies on this circle too. Hence circle $BOC$ has centre $M$ and passes through $I_A$.
+
+Both circles pass through $I_A$, and their centres (the midpoint of $AI_A$, and $M$) lie on the line $AI_A$, which passes through $I_A$. Two circles through a common point whose centres are collinear with that point are tangent there. So the circles $ADE$ and $BOC$ are tangent at $I_A$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(6,0); pair A=(2,0)+4*dir(70);
+// adjust A so that angle A = 60 (computed numerically)
+real ang(pair P,pair Q,pair R){ return degrees(acos(dot(Q-P,R-P)/(abs(Q-P)*abs(R-P)))); }
+real t=0; for(int i=0;i<200;++i){ pair X=(3,0)+(0,1)*(1+i*0.05); if(ang(X,B,C)<=60){ A=X+(-0.8,0); break; } }
+real a=abs(B-C), b=abs(A-C), c=abs(A-B);
+pair IA=(-a*A+b*B+c*C)/(-a+b+c), I=(a*A+b*B+c*C)/(a+b+c);
+pair M=(I+IA)/2;
+draw(A--B--C--cycle);
+draw(circle((A+IA)/2,abs(A-IA)/2),blue); draw(circle(M,abs(M-B)),red);
+draw(A--IA,dashed); dot(IA); dot(M); dot(I);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$I_A$",IA,S); label("$M$",M,E); label("$I$",I,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

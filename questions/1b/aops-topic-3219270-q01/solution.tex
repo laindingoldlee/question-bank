@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3219270_2019_mock_aime_m_13_starting_with_a_1006020_triangle
+% Stable identity: aops-topic-3219270-q01
+Here $\angle C=60^\circ$. Write $BC=\alpha=5\sqrt5$ and $AB=\gamma$. By the law of sines, $\gamma=\dfrac{\alpha\sin60^\circ}{\sin100^\circ}=\dfrac{\alpha\sin60^\circ}{\sin80^\circ}$. Both triangles have the angle $20^\circ$ at $B$, so
+\[[ABE]+[ABC]=\dfrac{1}{2}\gamma\sin20^\circ\left(BE+BC\right)=\dfrac{1}{2}\gamma\sin20^\circ\left(\dfrac{\gamma}{2}+\alpha\right).\]
+Substituting $\gamma$,
+\[\dfrac{[ABE]+[ABC]}{\alpha^2}=\dfrac{\sin60^\circ\sin20^\circ}{2\sin80^\circ}+\dfrac{\sin^260^\circ\sin20^\circ}{4\sin^280^\circ}.\]
+We claim this equals $\dfrac{\sqrt3}{8}$. Multiplying by $\dfrac{8\sin^280^\circ}{\sqrt3}$, the claim becomes
+\[2\sin20^\circ\sin80^\circ+\dfrac{\sqrt3}{2}\sin20^\circ=\sin^280^\circ .\]
+Now $2\sin20^\circ\sin80^\circ=\cos60^\circ-\cos100^\circ=\dfrac{1}{2}+\sin10^\circ$ and $\sin^280^\circ=\dfrac{1-\cos160^\circ}{2}=\dfrac{1}{2}+\dfrac{1}{2}\cos20^\circ$, so the claim is
+\[\sin10^\circ=\dfrac{1}{2}\cos20^\circ-\dfrac{\sqrt3}{2}\sin20^\circ=\cos(20^\circ+60^\circ)=\cos80^\circ,\]
+which is true. Hence
+\[[ABE]+[ABC]=\dfrac{\sqrt3}{8}\cdot125=\dfrac{125\sqrt3}{8},\]
+and $a+b+c=125+3+8=\boxed{136}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real a=5*sqrt(5); real c=a*Sin(60)/Sin(100);
+pair B=(0,0), C=(a,0), A=c*dir(20), Ep=(c/2,0);
+draw(A--B--C--cycle); draw(A--Ep,blue);
+fill(A--B--Ep--cycle,lightblue+opacity(0.4));
+dot(A);dot(B);dot(C);dot(Ep);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$E$",Ep,S);
+label("$20^\circ$",B,(6,1.2)); label("$60^\circ$",C,(-5,1.6)); label("$100^\circ$",A,(0.6,-2.2));
+label("$5\sqrt5$",(a/2+2.5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3497157_pmo23_qualifying_i9_shapes_everywhere
+% Stable identity: aops-topic-3497157-q01
+Take $ABCD$ with side $1$: $A=(0,0)$, $B=(1,0)$, $C=(1,1)$, $D=(0,1)$, and $G=(g,0)$, $E=(0,-g)$, $F=(g,-g)$ with $0<g<1$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real g=0.4; pair A=(0,0),B=(1,0),C=(1,1),D=(0,1),G=(g,0),Ep=(0,-g),F=(g,-g);
+fill(D--Ep--F--B--C--cycle,rgb(0.9,0.93,1));
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--Ep--F--G,linewidth(1));
+draw(D--Ep--F--B--C--cycle,blue); fill(Ep--G--C--cycle,rgb(1,0.8,0.8)); draw(Ep--G--C--cycle,red);
+label("$A$",A,NW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$G$",G,N); label("$E$",Ep,SW); label("$F$",F,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Triangle $EGC$:}
+\[[EGC]=\dfrac{1}{2}\left|(g)(1+g)-(g)(1)\right|=\dfrac{g^2}{2},\]
+using the vectors $G-E=(g,g)$ and $C-E=(1,1+g)$.
+
+\textbf{Pentagon $DEFBC$:} it consists of the square $ABCD$ (area $1$) and the quadrilateral $AEFB$ below $AB$, a trapezoid with parallel sides $AB=1$ and $EF=g$ and height $g$: area $\dfrac{(1+g)g}{2}$. So the pentagon has area $1+\dfrac{g+g^2}{2}$.
+
+The condition $\dfrac{g^2}{2}=\dfrac{1}{16}\left(1+\dfrac{g+g^2}{2}\right)$ gives $16g^2=2+g+g^2$, i.e. $15g^2-g-2=0$, $(5g-2)(3g+1)=0$, so $g=\dfrac{2}{5}$. The ratio of the areas is $g^2:1=\boxed{\text{(a) }4:25}$.

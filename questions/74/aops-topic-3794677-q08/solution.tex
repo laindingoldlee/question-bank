@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c3h3794677_2022_test_round_of_city_zhautykov_olympiad_7_grade
+% Stable identity: aops-topic-3794677-q08
+Let $\angle ABC=3\beta$ and $\angle ACB=3\gamma$, so $3\beta+3\gamma=120^\circ$ and $\beta+\gamma=40^\circ$. Since $E$ is inside triangle $BPC$, $E$ is the meeting point of the trisectors next to $BC$, and $P$ of the other two:
+\[\angle PBE=\angle EBC=\beta,\qquad \angle PCE=\angle ECB=\gamma.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(6,0); real be=25, ga=15;
+pair A=extension(B,B+dir(3*be),C,C+dir(180-3*ga));
+pair P=extension(B,B+dir(2*be),C,C+dir(180-2*ga));
+pair Ep=extension(B,B+dir(be),C,C+dir(180-ga));
+draw(A--B--C--cycle,linewidth(0.9));
+draw(B--P,blue); draw(C--P,blue); draw(B--Ep,red); draw(C--Ep,red); draw(P--Ep,dashed);
+dot(A);dot(B);dot(C);dot(P);dot(Ep);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$P$",P,N); label("$E$",Ep,S);
+label("$60^\circ$",A+0.75*dir(285),fontsize(8pt));
+label("$x$",P+0.5*dir(255),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $BE$ and $CE$ bisect the angles $PBC$ and $PCB$ of triangle $PBC$, and $E$ is its incentre. Hence $PE$ bisects $\angle BPC$. In triangle $PBC$,
+\[\angle BPC=180^\circ-2\beta-2\gamma=180^\circ-80^\circ=100^\circ,\]
+so $x=\dfrac{100}{2}=\boxed{50}$.

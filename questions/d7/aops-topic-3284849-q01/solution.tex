@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3284849_eoad_cyclic_pentagon____mexico_states_finals_20222
+% Stable identity: aops-topic-3284849-q01
+Since $PQ\parallel AD$ and $P$ lies on $AC$, the angle between $PQ$ and $PC$ equals the angle between $AD$ and $AC$:
+\[\angle QPC=\angle DAC .\]
+In the circle, $\angle DAC=\angle DBC$ (both subtend the arc $DC$). Hence $\angle QPC=\angle QBC$. The points $P$ and $B$ lie on the same side of line $QC$, so $B,P,Q,C$ are concyclic.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real R=1;
+pair A=dir(200),D=dir(-20),Ep=dir(90),B=dir(240),C=dir(305);
+pair P=extension(A,C,Ep,B),Q=extension(B,D,Ep,C);
+draw(circle(O,R)); draw(A--C); draw(Ep--B); draw(B--D); draw(Ep--C); draw(A--D,blue); draw(P--Q,blue+dashed);
+draw(Ep--O,red); dot(O); dot(P); dot(Q);
+label("$A$",A,W); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,E); label("$E$",Ep,N); label("$O$",O,NE); label("$P$",P,W); label("$Q$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In this circle $\angle PBQ=\angle PCQ$, that is,
+\[\angle EBD=\angle ACE .\]
+These are inscribed angles of the original circle subtending the arcs $ED$ and $AE$ (the arcs not containing $B$, $C$). Equal inscribed angles give equal arcs and equal chords, so $EA=ED$. Thus $E$ lies on the perpendicular bisector of $AD$, which also passes through the centre $O$. Therefore the line $EO$ is the perpendicular bisector of $AD$, and $EO\perp AD$. $\blacksquare$

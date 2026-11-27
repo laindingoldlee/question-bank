@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3646355_2025_gim_guts_round_6_9_girls_in_math_at_yale
+% Stable identity: aops-topic-3646355-q17
+Let $r$ be the radius. Since $\omega$ is tangent to the parallel lines $AB$ and $CD$, its diameter equals their distance, $2r$, and $Y$ is the point of $CD$ directly opposite $A$. Set $A=(0,0)$, $B=(b,0)$, $D=(d,2r)$, $C=(b+d,2r)$; the centre is $(0,r)$ and $Y=(0,2r)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r=10; pair A=(0,0),B=(20,0),D=(-15,20),C=(5,20),O=(0,10);
+draw(A--B--C--D--cycle,linewidth(1)); draw(circle(O,r),blue);
+pair Z=D*(4*r^2/(15^2+400)); pair Y=(0,20); pair X=B+(C-B)*20/25;
+dot(Z); dot(Y); dot(X); dot(O);
+label("$A$",A,S); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$Z$",Z,W); label("$Y$",Y,N); label("$X$",X,E); label("$O$",O,E);
+label("$16$",(A+Z)/2,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Tangent lengths: $CY=CX=5$, so $b+d=5$; and $BX=BA=b$, so $BC=b+5$. Hence $(b+5)^2=BC^2=d^2+4r^2=(5-b)^2+4r^2$, giving $r^2=5b$.
+
+The circle is $x^2+y^2-2ry=0$. Points of line $AD$ are $t(d,2r)$; substituting, $t^2(d^2+4r^2)=4r^2t$, so $Z$ has $t=\dfrac{4r^2}{d^2+4r^2}$ and
+\[AZ=t\sqrt{d^2+4r^2}=\dfrac{4r^2}{BC}=\dfrac{20b}{b+5}=16\ \Longrightarrow\ b=20 .\]
+Then $r^2=100$ and $k=\boxed{100}$. (Here $d=-15$, so $D=(-15,20)$, $C=(5,20)$, a valid parallelogram, and $X$ lies on segment $BC$.)

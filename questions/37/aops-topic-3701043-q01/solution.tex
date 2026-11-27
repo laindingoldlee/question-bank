@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3701043_perimeter_of_pentagon_2025_estonia_juniors_73
+% Stable identity: aops-topic-3701043-q01
+$C$ lies on both diagonals $AD$ and $BE$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(4.944,0),Ep=(12.944,0),A=(1.286,7.896),D=(10.820,-12.769);
+draw(A--B--D--Ep--cycle,linewidth(1)); draw(A--D); draw(B--Ep); draw(A--Ep);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,SW); label("$D$",D,S); label("$E$",Ep,E);
+label("$8$",(A+B)/2,W); label("$8$",(C+Ep)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Triangles $BAE$ and $DCE$ are congruent.} We have $AB=CE$ and $AE=CD$. For the included angles: $\angle ECD$ and $\angle BCA$ are vertical angles, and in triangle $ABC$
+\[\angle BCA=180^\circ-\angle ABC-\angle BAC=180^\circ-\angle ABE-\angle AEB=\angle BAE,\]
+using $\angle BAC=\angle AEC=\angle AEB$. So $\angle ECD=\angle BAE$, and by SAS (with $AB=CE$, $AE=CD$ and the included angles equal) $\triangle BAE\cong\triangle ECD$, where $A\leftrightarrow C$, $B\leftrightarrow E$, $E\leftrightarrow D$. Hence $BE=ED$.
+
+\emph{Perimeter.} From triangle $CDE$: $CD+DE+CE=35$, so $AE+BE=27$. Since $BE=BC+CE=BC+8$, this gives $AE+BC=19$. The perimeter of the pentagon is
+\[AB+BC+CD+DE+EA=8+BC+AE+BE+AE=8+(BC+AE)+(AE+BE)=8+19+27=\boxed{54}\ \text{cm}.\]
+(A configuration exists: for instance $BC=4\sqrt5-4$, $AE=23-4\sqrt5$, $BE=DE=4+4\sqrt5$.)

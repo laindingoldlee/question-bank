@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3580963_21st_pmo_national_orals_9
+% Stable identity: aops-topic-3580963-q01
+Let the side be $x$. In right triangles $ADP$ and $PCQ$ (right angles at $D$ and $C$), $\angle APD=90^\circ-\angle CPQ=\angle PQC$, so $\triangle ADP\sim\triangle PCQ$ (AA), with $AD\leftrightarrow PC$ and $AP\leftrightarrow PQ$. Hence
+\[\dfrac{AD}{PC}=\dfrac{AP}{PQ}=\dfrac{4}{3}\implies PC=\dfrac{3}{4}x,\qquad DP=x-\dfrac{3}{4}x=\dfrac {x}{4} .\]
+Pythagoras in $\triangle ADP$: $x^2+\dfrac{x^2}{16}=16$, so the area is
+\[x^2=\boxed{\dfrac{256}{17}}.\]
+(Also $CQ=\dfrac{3}{4}DP=\dfrac{3x}{16}<x$, so $Q$ is indeed on side $BC$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real x=sqrt(256/17);
+pair D=(0,0), C=(x,0), B=(x,x), A=(0,x), P=(x/4,0), Q=(x,3x/16);
+draw(A--B--C--D--cycle); draw(A--P--Q,blue+linewidth(0.9));
+pair u=unit(A-P), v=unit(Q-P); draw(P+0.25u--P+0.25u+0.25v--P+0.25v);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,SE); label("$D$",D,SW);
+label("$P$",P,S); label("$Q$",Q,E);
+label("$4$",(A+P)/2,W,blue); label("$3$",(P+Q)/2,NW,blue);
+label("$\dfrac{x}{4}$",(D+P)/2,S); label("$\dfrac{3x}{4}$",(P+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

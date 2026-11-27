@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3891040_geometric_training
+% Stable identity: aops-topic-3891040-q01
+We have $\angle B=30^\circ$, $\angle C=102^\circ$, so $\angle A=48^\circ$. Let $\angle DAB=x$, so $\angle CAD=48^\circ-x$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(1,0);
+pair A=extension(B,B+dir(30),C,C+dir(78));
+pair D=extension(B,B+dir(18),C,C+dir(141));
+draw(A--B--C--cycle,black+1); draw(B--D--C,blue); draw(A--D,red);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE);
+label("$18^\circ$",B+0.17*dir(9),fontsize(7pt)); label("$12^\circ$",B+0.2*dir(24),fontsize(7pt));
+label("$39^\circ$",C,(-6.6,1.5),fontsize(7pt)); label("$63^\circ$",C,(-2.2,5),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $AD$, $BD$, $CD$ concur at $D$, the trigonometric form of Ceva's theorem gives
+\[\dfrac{\sin x}{\sin(48^\circ-x)}\cdot\dfrac{\sin 18^\circ}{\sin12^\circ}\cdot\dfrac{\sin 63^\circ}{\sin39^\circ}=1 .\]
+The left factor $\dfrac{\sin x}{\sin(48^\circ-x)}$ is strictly increasing on $(0^\circ,48^\circ)$, so there is at most one solution. We show $x=15^\circ$ works, i.e.
+\[\sin15^\circ\sin18^\circ\sin63^\circ=\sin33^\circ\sin12^\circ\sin39^\circ .\]
+Using $2\sin u\sin v=\cos(u-v)-\cos(u+v)$ and $2\sin u\cos v=\sin(u+v)+\sin(u-v)$:
+\[4\sin15^\circ\sin18^\circ\sin63^\circ=2\sin15^\circ(\cos45^\circ-\cos81^\circ)=\sin60^\circ-\sin30^\circ-\sin96^\circ+\sin66^\circ,\]
+\[4\sin33^\circ\sin12^\circ\sin39^\circ=2\sin33^\circ(\cos27^\circ-\cos51^\circ)=\sin60^\circ+\sin6^\circ-\sin84^\circ+\sin18^\circ .\]
+As $\sin96^\circ=\sin84^\circ$, equality is equivalent to $\sin66^\circ-\sin6^\circ-\dfrac{1}{2}=\sin18^\circ$, i.e.\ (since $\sin66^\circ-\sin6^\circ=2\cos36^\circ\sin30^\circ=\cos36^\circ$) to
+\[\cos36^\circ-\cos72^\circ=\dfrac{1}{2} .\]
+This is true: $\cos36^\circ-\cos72^\circ=2\sin54^\circ\sin18^\circ=2\cos36^\circ\sin18^\circ=\dfrac{4\sin18^\circ\cos18^\circ\cos36^\circ}{2\cos18^\circ}=\dfrac{\sin72^\circ}{2\cos18^\circ}=\dfrac{1}{2}$.
+
+Hence $\angle DAB=\boxed{15^\circ}$.

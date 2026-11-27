@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3580857_help_me_
+% Stable identity: aops-topic-3580857-q01
+Put $h(t)=g(t)-1$. Since $g(f(x+y))=h(f(x+y))+1$ and $(2x+y)g(y)=(2x+y)h(y)+2x+y$, the equation becomes
+\[h\left(f(x+y)\right)=f(x)+(2x+y)h(y).\tag{$*$}\]
+\emph{Step 1.} $x=-y$ in $(*)$: $h(f(0))=f(-y)-y\,h(y)$, so with $K=h(f(0))$,
+\[f(-y)=K+y\,h(y).\tag{1}\]
+$x=0$ in $(*)$: $h(f(y))=f(0)+y\,h(y)$.\hfill(2)
+
+\emph{Step 2.} Use (2) for the left side of $(*)$ and (1) (as $f(x)=K-x\,h(-x)$) for $f(x)$:
+\[f(0)+(x+y)h(x+y)=K-x\,h(-x)+(2x+y)h(y).\tag{3}\]
+With $x=0$: $f(0)=K$. With $y=0$: $x\,h(x)=-x\,h(-x)+2x\,h(0)$, so $h(x)+h(-x)=2h(0)$. Write $h(x)=h_0+o(x)$ with $h_0=h(0)$ and $o$ odd. Substituting into (3), the $h_0$ terms cancel and
+\[(x+y)\,o(x+y)=x\,o(x)+(2x+y)\,o(y).\tag{4}\]
+\emph{Step 3.} Let $P(x)=x\,o(x)$. Swapping $x$ and $y$ in (4) and comparing: $P(x)+(2x+y)o(y)=P(y)+(2y+x)o(x)$. For $x,y\ne0$ use $o(t)=\dfrac{P(t)}{t}$:
+\[P(x)\left(1-\dfrac{2y+x}{x}\right)=P(y)\left(1-\dfrac{2x+y}{y}\right)\iff -\dfrac{2y}{x}P(x)=-\dfrac{2x}{y}P(y)\iff\dfrac{P(x)}{x^2}=\dfrac{P(y)}{y^2}.\]
+So $P(x)=cx^2$, i.e. $o(x)=cx$ for $x\ne0$, and $o(0)=0$. Hence $h(x)=h_0+cx$, and by (1), $f(x)=K-x\,h(-x)=K-h_0x+cx^2$.
+
+\emph{Step 4.} Put these into (2): $h_0+c\left(K-h_0y+cy^2\right)=K+h_0y+cy^2$ for all $y$. Comparing coefficients: $c^2=c$, $-ch_0=h_0$, $h_0+cK=K$. If $c=0$ then $h_0=0$ and $K=0$, so $f\equiv0$, contradicting $f(1)=2025$. So $c=1$, $h_0=0$, and $h(x)=x$, $f(x)=x^2+K$.
+
+\emph{Check.} For $f(x)=x^2+K$, $h(x)=x$: the left side of $(*)$ is $(x+y)^2+K$ and the right side is $x^2+K+(2x+y)y$, which agree.
+
+Finally $f(1)=1+K=2025$ gives $K=2024$. The only pair is
+\[\boxed{f(x)=x^2+2024,\quad g(x)=x+1}.\]

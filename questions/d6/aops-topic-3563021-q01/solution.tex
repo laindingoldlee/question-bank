@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3563021_trapezoid
+% Stable identity: aops-topic-3563021-q01
+A cyclic trapezoid is isosceles, so it is symmetric about the perpendicular bisector of $AB$ and $CD$, which contains $M$ and $O$. The vertical angles give $\angle BMC=\angle AMD=60^\circ$, so $\angle AMB=\angle CMD=120^\circ$; triangles $AMB$ and $CMD$ are isosceles with apex angle $120^\circ$, so $AB=\sqrt3\,MA$ and $CD=\sqrt3\,MC$.
+
+Place $M$ at the origin with the axis vertical and $AB$ above: with $MA=p$, $MC=q$,
+\[A=\left(-\dfrac{\sqrt3}{2}p,\dfrac {p}{2}\right),\qquad C=\left(\dfrac{\sqrt3}{2}q,-\dfrac {q}{2}\right),\qquad O=(0,o).\]
+From $OA=OC$: $\dfrac{3}{4}p^2+\left(\dfrac {p}{2}-o\right)^2=\dfrac{3}{4}q^2+\left(\dfrac {q}{2}+o\right)^2$, i.e. $p^2-po=q^2+qo$, so $o=p-q$. Hence $MO=|p-q|=10$ and
+\[|AB-CD|=\sqrt3\,|p-q|=10\sqrt3 .\]
+So $m=10$, $n=3$ and $m+n=\boxed{13}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(-13.8564,8.0000), B=(13.8564,8.0000), C=(5.1962,-3.0000), D=(-5.1962,-3.0000), O=(0.0000,10.0000), M=(0,0);
+draw(circle(O,abs(A-O)),gray);
+draw(A--B--C--D--cycle,black+linewidth(0.8)); draw(A--C,blue); draw(B--D,blue);
+draw(M--O,red); dot(M); dot(O);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,SE); label("$D$",D,SW); label("$M$",M,S); label("$O$",O,E);
+label("$60^\circ$",M,(-3.4,0),fontsize(8pt)); label("$10$",(M+O)/2,E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

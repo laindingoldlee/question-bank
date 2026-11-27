@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c3h3880731_isosceles_trapezoid_geometry_problem
+% Stable identity: aops-topic-3880731-q01
+\emph{Step 1: two isosceles triangles.} Since $PM\parallel BC$, $\angle AMP=\angle ABC=\angle BAD$ (base angles of the isosceles trapezoid), so $PA=PM$. Since $QN\parallel AC$, $\angle QNB=\angle CAB=\angle DBA$ (the trapezoid is symmetric), so $QB=QN$. Hence $P$ is the midpoint of arc $AM$ of circle $(APM)$ and the tangent to that circle at $P$ is parallel to $AB$; likewise the tangent to $(BQN)$ at $Q$ is parallel to $AB$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real a=4,c=2,h=3,t=0.5; pair A=(-a,0),B=(a,0),C=(c,h),D=(-c,h); pair P=A+t*(D-A);
+pair Q=extension(C,P,B,D); pair Mm=extension(P,P+(C-B),A,B); pair Nn=extension(Q,Q+(C-A),A,B);
+real r1=abs(P-A)^2/(2*P.y), r2=abs(Q-B)^2/(2*Q.y); pair O1=P-(0,r1), O2=Q-(0,r2);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(B--D,gray); draw(A--C,gray); draw(C--P,gray);
+draw(P--Mm,dashed); draw(Q--Nn,dashed); draw(circle(O1,r1),blue); draw(circle(O2,r2),red);
+draw((Nn.x-0.5,0)--A,gray+dotted);
+dot(P);dot(Q);dot(Mm);dot(Nn); label("$A$",A,S);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$P$",P,W);label("$Q$",Q,N);label("$M$",Mm,S);label("$N$",Nn,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Step 2: coordinates.} Put $A=(-a,0)$, $B=(a,0)$, $C=(c,h)$, $D=(-c,h)$ with $a>c>0$, $h>0$, and $P=A+t(D-A)$ with $0<t<1$. Write $s^2=AD^2=(a-c)^2+h^2$ and $d^2=BD^2=(a+c)^2+h^2$. By Step 1, circle $(APM)$ has $P$ as its top point, so its centre is $O_1=P-(0,r_1)$, and $O_1A=r_1$ gives
+\[r_1=\dfrac{AP^2}{2y_P}=\dfrac{t^2s^2}{2th}=\dfrac{ts^2}{2h}.\]
+Writing $Q=B+u(D-B)$, in the same way $O_2=Q-(0,r_2)$ with $r_2=\dfrac{BQ^2}{2y_Q}=\dfrac{ud^2}{2h}$.
+
+\emph{Step 3: the tangency condition.} Since $O_1-O_2=(P-Q)+(0,r_2-r_1)$,
+\[O_1O_2^2=PQ^2+2(y_P-y_Q)(r_2-r_1)+(r_2-r_1)^2,\]
+so the circles are internally tangent ($O_1O_2=|r_2-r_1|$) exactly when
+\[PQ^2=2(y_Q-y_P)(r_2-r_1)=(u-t)\left(ud^2-ts^2\right).\qquad(\ast)\]
+
+\emph{Step 4: computing $Q$.} Intersecting line $CP$ with line $BD$ gives, with $k=a(1-t)+c>0$,
+\[u=\dfrac{a(1-t)+ct}{k},\qquad Q-P=\dfrac{a(1-t)}{k}\Big(a(1-t)+c(1+t),\ h(1-t)\Big).\]
+Let $G=\left(a(1-t)+c(1+t)\right)^2+h^2(1-t)^2$. Then
+\[PQ^2=\dfrac{a^2(1-t)^2G}{k^2},\qquad u-t=\dfrac{a(1-t)^2}{k},\qquad ud^2-ts^2=\dfrac{aG}{k},\]
+the last by direct expansion. The product of the last two equals $PQ^2$, so $(\ast)$ holds, and the two circumcircles are (internally) tangent.

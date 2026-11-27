@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3606602_10_problems
+% Stable identity: aops-topic-3606602-q02
+Let $\angle QPS=2\alpha$; the diagonal $PR$ bisects it. Put $P=(0,0)$, $S=(3,0)$, $Q=(3\cos2\alpha,3\sin2\alpha)$. Since $QX\perp PS$, $X$ has the same $x$-coordinate as $Q$, and on line $PR$ (angle $\alpha$) it is $X=(3\cos2\alpha,\,3\cos2\alpha\tan\alpha)$. Hence
+\[QX=3\sin2\alpha-3\cos2\alpha\tan\alpha=\dfrac{3(\sin2\alpha\cos\alpha-\cos2\alpha\sin\alpha)}{\cos\alpha}=3\tan\alpha .\]
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real al=atan(2/3)*180/pi; pair P=(0,0),Sp=(3,0),Q=3*dir(2al),R=Q+Sp; pair X=(Q.x,Q.x*tan(al*pi/180));
+draw(P--Q--R--Sp--cycle,linewidth(0.9)); draw(P--R,gray); draw(Q--(Q.x,0),dashed); draw(Q--X,blue+linewidth(0.9));
+dot(P);dot(Q);dot(R);dot(Sp);dot(X,blue);
+label("$P$",P,SW); label("$Q$",Q,N); label("$R$",R,NE); label("$S$",Sp,SE); label("$X$",X,E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $\tan\alpha=\dfrac{2}{3}$ (and $\cos2\alpha=\dfrac{5}{13}>0$, so $X$ is indeed on segment $PR$). The area is
+\[9\sin2\alpha=9\cdot\dfrac{2\tan\alpha}{1+\tan^2\alpha}=9\cdot\dfrac{\dfrac{4}{3}}{\dfrac{13}{9}}=\dfrac{108}{13},\]
+and $m+n=\boxed{121}$.

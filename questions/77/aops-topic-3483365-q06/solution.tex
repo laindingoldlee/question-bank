@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3483365_farml_2017__team_event_10_problems
+% Stable identity: aops-topic-3483365-q06
+Walk around the polygon: at the vertices the direction turns by $180^\circ-120^\circ=60^\circ$, $60^\circ$ and $180^\circ-240^\circ=-60^\circ$ repeatedly, a total of $6\cdot60^\circ=360^\circ$, so the polygon closes up. Starting at the origin along the positive $x$-axis with steps of length $2$, the vertices are (writing $(x,y)$ as $(x,\ y'\sqrt3)$):
+\[(0,0),(2,0),(3,1),(2,2),(3,3),(2,4),(0,4),(-1,5),(-3,5),(-4,4),(-6,4),(-7,3),(-6,2),(-7,1),(-6,0),(-4,0),(-3,-1),(-1,-1).\]
+All of these are vertices of the triangular grid of side $2$, and the shoelace formula gives
+\[\text{Area}=\dfrac{\sqrt3}{2}\left|\sum(x_iy'_{i+1}-x_{i+1}y'_i)\right|=\dfrac{\sqrt3}{2}\cdot84=\boxed{42\sqrt3}.\]
+Equivalently the polygon is made of $42$ equilateral triangles of side $2$ (each of area $\sqrt3$): a regular hexagon of side $6$ ($54$ triangles) with two triangles cut away at each of its six corners.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair[] p={(0,0),(2,0),(3,1),(2,2),(3,3),(2,4),(0,4),(-1,5),(-3,5),(-4,4),(-6,4),(-7,3),(-6,2),(-7,1),(-6,0),(-4,0),(-3,-1),(-1,-1)};
+path g; for(int i=0;i<18;++i) g=g--(p[i].x,p[i].y*sqrt(3));
+g=g--cycle;
+filldraw(g,lightgray,linewidth(0.9));
+for(int i=0;i<18;++i) dot((p[i].x,p[i].y*sqrt(3)));
+label("$2$",(1,0),S,fontsize(8pt));
+label("$240^\circ$",(2,2*sqrt(3)),W,fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

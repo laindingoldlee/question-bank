@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3397976_assam_mathematics_olympiad_2022_category_iii_q10
+% Stable identity: aops-topic-3397976-q01
+Place $O$ at the origin with $A=(r,0)$, $B=(0,r)$, $C=(-r,0)$, $D=(0,-r)$ (the diagonals of a square inscribed in a circle are diameters and are perpendicular).
+
+\textbf{(a)} Then $P=\left(\dfrac {r}{2},\dfrac {r}{2}\right)$, $Q=\left(-\dfrac {r}{2},\dfrac {r}{2}\right)$, $R=\left(-\dfrac {r}{2},-\dfrac {r}{2}\right)$, $S=\left(\dfrac {r}{2},-\dfrac {r}{2}\right)$. These are the vertices of an axis-parallel square of side $r$ centred at $O$. (Synthetically: by the midline theorem $PQ$ and $SR$ are parallel to $AC$ with length $\dfrac{1}{2}AC$, and $QR$, $PS$ are parallel to $BD$ with length $\dfrac{1}{2}BD$; since $AC=BD$ and $AC\perp BD$, $PQRS$ is a square.)
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real r=2;pair O=(0,0),A=(r,0),B=(0,r),C=(-r,0),D=(0,-r);
+pair P=(A+B)/2,Q=(B+C)/2,Rr=(C+D)/2,Sq=(D+A)/2,T=(P+Q)/2;
+draw(circle(O,r),gray);draw(A--B--C--D--cycle);draw(P--Q--Rr--Sq--cycle,blue);
+draw(O--T,red);dot(O);dot(T,red);
+label("$A$",A,E);label("$B$",B,N);label("$C$",C,W);label("$D$",D,S);
+label("$P$",P,NE);label("$Q$",Q,NW);label("$R$",Rr,SW);label("$S$",Sq,SE);label("$O$",O,S);label("$T$",T,N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{(b)} The midpoint of $PQ$ is $T=\left(0,\dfrac {r}{2}\right)$, so $OT=\boxed{\dfrac {r}{2}}$.

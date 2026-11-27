@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3898280_ioqm_2026_p27
+% Stable identity: aops-topic-3898280-q01
+Call the quadrilateral $ABCD$ with $AB=\sqrt a$, $BC=\sqrt{a+3}$, $CD=\sqrt{a+2}$, $DA=\sqrt{2a+5}$ and $AC=BD=\sqrt{2a+5}$.
+
+In triangle $BCD$, $BC^2+CD^2=2a+5=BD^2$, so $\angle BCD=90^\circ$. Put $C=(0,0)$, $B=(\sqrt{a+3},0)$, $D=(0,\sqrt{a+2})$. Since $AC=AD$, the point $A$ lies on the perpendicular bisector of $CD$: $A=\left(x,\dfrac{\sqrt{a+2}}{2}\right)$ with $x>0$ and $x^2+\dfrac{a+2}{4}=2a+5$, i.e. $x^2=\dfrac{7a+18}{4}$.
+
+The condition $AB^2=a$ reads $x^2-2x\sqrt{a+3}+(a+3)+\dfrac{a+2}{4}=a$, that is $2x\sqrt{a+3}=x^2+3+\dfrac{a+2}{4}=2a+8$, so $x=\dfrac{a+4}{\sqrt{a+3}}$. Then
+\[\dfrac{(a+4)^2}{a+3}=\dfrac{7a+18}{4}\iff 4a^2+32a+64=7a^2+39a+54\iff 3a^2+7a-10=0\iff(3a+10)(a-1)=0,\]
+so $a=1$: the sides are $1,2,\sqrt3,\sqrt7$ and both diagonals are $\sqrt7$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=1;
+pair C=(0,0), B=(sqrt(a+3),0), D=(0,sqrt(a+2)), A=(sqrt((7a+18)/4),sqrt(a+2)/2);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,dashed); draw(B--D,dashed);
+draw((0.18,0)--(0.18,0.18)--(0,0.18));
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,E); label("$B$",B,SE); label("$C$",C,SW); label("$D$",D,NW);
+label("$1$",(A+B)/2,E); label("$2$",(B+C)/2,S); label("$\sqrt3$",(C+D)/2,W); label("$\sqrt7$",(A+D)/2,N);
+draw(arc(B,0.22,60,180)); label("$120^\circ$",B+0.62*dir(163),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Now the angles:
+\begin{itemize}
+\item $\angle C=90^\circ$;
+\item in triangle $ABC$, $\cos B=\dfrac{1+4-7}{2\cdot1\cdot2}=-\dfrac{1}{2}$, so $\angle B=120^\circ$;
+\item in triangle $ACD$, $\cos D=\dfrac{7+3-7}{2\sqrt7\sqrt3}=\dfrac{3}{2\sqrt{21}}\approx0.327$, so $\angle D\approx70.9^\circ$;
+\item $\angle A=360^\circ-90^\circ-120^\circ-\angle D\approx79.1^\circ$.
+\end{itemize}
+The largest angle is $120^\circ$ and the second largest is $90^\circ$, so $\theta=\boxed{30}$.

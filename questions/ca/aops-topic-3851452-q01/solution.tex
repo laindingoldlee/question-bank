@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c3h3851452_this_problem_broke_my_brain
+% Stable identity: aops-topic-3851452-q01
+Six rows of $5$ make $30$ places, so $6$ people must lie in two rows each. Place the people on the boundary of a hexagon: one at each of the $6$ corners (red) and $3$ more on each side (blue).
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int i=0;i<6;++i) V.push(dir(60*i)*3); draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--cycle,gray);
+for(int i=0;i<6;++i){ for(int j=0;j<4;++j){ dot(V[i]+(V[(i+1)%6]-V[i])*j/4, (j==0?red:blue)+5); } }
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Each side is a row of $2+3=5$ people, there are $6$ rows, and $6+6\cdot3=\boxed{24}$ people are used, each corner person belonging to two rows.

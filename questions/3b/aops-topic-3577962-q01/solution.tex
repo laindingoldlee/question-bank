@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3577962_great_geometry_with_squares_on_sides_of_triangles
+% Stable identity: aops-topic-3577962-q01
+Use complex numbers with $A,B,C$ in counterclockwise order. The outward direction from side $BC$ is obtained by rotating $\overrightarrow{BC}$ by $-90^\circ$, so
+\[A'=\dfrac{B+C}{2}-i\,\dfrac{C-B}{2},\qquad B'=\dfrac{C+A}{2}-i\,\dfrac{A-C}{2},\qquad C'=\dfrac{A+B}{2}-i\,\dfrac{B-A}{2}.\]
+Then
+\[C'-B'=\dfrac{B-C}{2}-i\,\dfrac{B+C-2A}{2},\qquad A'-A=\dfrac{B+C-2A}{2}+i\,\dfrac{B-C}{2}=i\,(C'-B').\]
+So $AA'$ is perpendicular to $B'C'$ (and equal to it in length). Hence the line $AA'$ is the line through $A'$ perpendicular to $B'C'$, i.e. the altitude of triangle $A'B'C'$ from $A'$. In the same way (cyclically) $BB'$ and $CC'$ are the altitudes from $B'$ and $C'$.
+
+Triangle $A'B'C'$ is non-degenerate: expanding with coordinates gives
+\[[A'B'C']=[ABC]+\dfrac{a^2+b^2+c^2}{8}>0 .\]
+The three altitudes of a triangle meet at its orthocentre, so $AA'$, $BB'$, $CC'$ are concurrent (at the orthocentre of $A'B'C'$, the outer Vecten point of $ABC$).
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.4),B=(0,0),C=(4.6,0);
+pair cen(pair X,pair Y,pair Z){ pair m=(X+Y)/2; pair v=rotate(90)*((Y-X)/2); if(dot(v,Z-m)>0) v=-v; return m+v; }
+void sq(pair X,pair Y,pair Z){ pair m=(X+Y)/2; pair v=rotate(90)*(Y-X); if(dot(v,Z-m)>0) v=-v; draw(X--Y--Y+v--X+v--cycle,gray); }
+sq(B,C,A); sq(C,A,B); sq(A,B,C);
+pair Ap=cen(B,C,A), Bp=cen(C,A,B), Cp=cen(A,B,C);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(A--Ap,red); draw(B--Bp,red); draw(C--Cp,red);
+draw(Ap--Bp--Cp--cycle,blue+dashed);
+pair X=extension(A,Ap,B,Bp); dot(X);
+dot(Ap); dot(Bp); dot(Cp);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E);
+label("$A'$",Ap,S); label("$B'$",Bp,NE); label("$C'$",Cp,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

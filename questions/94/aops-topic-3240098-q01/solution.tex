@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3240098_15_dropped_aime_problems_from_198388_10_pab_pbc_pca
+% Stable identity: aops-topic-3240098-q01
+Let $\omega=\angle PAB=\angle PBC=\angle PCA$ and use the usual notation $a=14$, $b=15$, $c=13$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(14,0),A=(5,12),P=(6.0562,3.4489);
+draw(A--B--C--cycle,linewidth(1)); draw(A--P--B^^P--C,blue);
+dot(P,blue); label("$P$",P,NE,blue);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$13$",(A+B)/2,W); label("$14$",(B+C)/2,S); label("$15$",(A+C)/2,NE);
+draw(arc(A,1.6,degrees(B-A),degrees(P-A)),red); draw(arc(B,2.2,0,degrees(P-B)),red); draw(arc(C,2.2,degrees(A-C),degrees(P-C)),red);
+label("$\omega$",A+1.9*dir((degrees(B-A)+degrees(P-A))/2),red);
+label("$\omega$",B+2.6*dir(degrees(P-B)/2),red);
+label("$\omega$",C+2.7*dir((degrees(A-C)+degrees(P-C))/2),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In triangle $ABP$, $\angle ABP=B-\omega$, so $\angle APB=180^\circ-B$ and the law of sines gives $BP=\dfrac{c\sin\omega}{\sin B}$. In triangle $BCP$, $\angle BCP=C-\omega$, so $\angle BPC=180^\circ-C$ and $BP=\dfrac{a\sin(C-\omega)}{\sin C}$. Equating, and using $\dfrac {c}{a}=\dfrac{\sin C}{\sin A}$,
+\[\dfrac{\sin C\sin\omega}{\sin A\sin B}=\dfrac{\sin(C-\omega)}{\sin C}=\cos\omega-\cot C\sin\omega .\]
+Dividing by $\sin\omega$ gives $\cot\omega=\cot C+\dfrac{\sin C}{\sin A\sin B}$, and since $\sin C=\sin(A+B)=\sin A\cos B+\cos A\sin B$,
+\[\cot\omega=\cot A+\cot B+\cot C .\]
+With area $K=84$ (Heron: $\sqrt{21\cdot7\cdot6\cdot8}$) and $\cot A=\dfrac{b^2+c^2-a^2}{4K}$ etc.,
+\[\cot\omega=\dfrac{a^2+b^2+c^2}{4K}=\dfrac{196+225+169}{336}=\dfrac{295}{168}.\]
+So $\tan\omega=\dfrac{168}{295}$ (in lowest terms, as $295=5\cdot59$ and $168=2^3\cdot3\cdot7$), and $m+n=\boxed{463}$.

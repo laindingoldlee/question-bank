@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3391048_1967_leningrad_math_olympiad__grade_8
+% Stable identity: aops-topic-3391048-q02
+Let the line $AB$ meet the outer circle again at $M$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real Ro=3, ri=1.6; pair O1=(0,0), A=(0,-3), O2=(0,-3+ri);
+pair B=O2+ri*dir(35);
+pair v=dir(35+90);
+path tl=(B-6*v)--(B+6*v);
+pair[] X=intersectionpoints(tl,circle(O1,Ro));
+pair C=X[0], D=X[1];
+pair[] Y=intersectionpoints((A)--(A+8*(B-A)/length(B-A)),circle(O1,Ro));
+pair M=Y[Y.length-1];
+draw(circle(O1,Ro),linewidth(0.9)); draw(circle(O2,ri),blue+linewidth(0.8));
+draw(C--D,red+linewidth(0.8)); draw(A--C); draw(A--D); draw(A--M,dashed);
+draw((M-2*v)--(M+2*v),gray+dashed);
+dot(A); dot(B); dot(C); dot(D); dot(M);
+label("$A$",A,S); label("$B$",B,dir(-60)); label("$C$",C,dir(C)); label("$D$",D,dir(D)); label("$M$",M,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The homothety with centre $A$ that maps the inner circle onto the outer circle (it exists because the circles are tangent at $A$) maps the point $B$ of the inner circle to the point $M$ of the outer circle on the ray $AB$. A homothety maps a tangent line to a parallel tangent line, so the tangent to the inner circle at $B$, namely $CD$, is parallel to the tangent to the outer circle at $M$ (dashed).
+
+The tangent at $M$ is perpendicular to the radius through $M$, so this radius is also perpendicular to the chord $CD$. A radius perpendicular to a chord bisects the chord and its arc, so $M$ is the midpoint of the arc $CD$ not containing $A$: the arcs $CM$ and $MD$ are equal. Inscribed angles on equal arcs are equal, so $\angle CAM=\angle MAD$, i.e. $AB$ (which is the line $AM$) bisects $\angle CAD$. $\blacksquare$

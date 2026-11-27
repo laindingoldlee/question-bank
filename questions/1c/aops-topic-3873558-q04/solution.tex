@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3873558_2026_indonesia_regional_mo_short_answer
+% Stable identity: aops-topic-3873558-q04
+Let $\Gamma_2$ have radius $\rho$ and let $d=AB$. Since $\Gamma_2$ lies inside $\Gamma_1$, the point of $\Gamma_2$ farthest from $A$, at distance $d+\rho$, is within $16$ of $A$: $d+\rho\le16$. The height of triangle $ABC$ from $C$ to line $AB$ is at most $BC\le\rho$. Hence
+\[[ABC]\le\dfrac{1}{2}d\rho\le\dfrac{1}{2}\left(\dfrac{d+\rho}{2}\right)^2\le\dfrac{1}{2}\cdot64=32 .\]
+Equality holds for $d=\rho=8$ ($\Gamma_2$ internally tangent to $\Gamma_1$) and $C$ on $\Gamma_2$ with $BC\perp AB$. The maximum area is $\boxed{32}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(8,0), C=(8,8);
+draw(circle(A,16),linewidth(0.8)); draw(circle(B,8),blue);
+fill(A--B--C--cycle,palegreen); draw(A--B--C--cycle,linewidth(0.9));
+draw(B+(0,0.9)--B+(-0.9,0.9)--B+(-0.9,0));
+dot(A);dot(B);dot(C);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);
+label("$8$",(A+B)/2,S);label("$8$",(B+C)/2,E);
+label("$\Gamma_1$",16*dir(135),NW);label("$\Gamma_2$",B+8*dir(-45),SE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

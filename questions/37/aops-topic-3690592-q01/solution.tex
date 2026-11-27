@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3690592_fake_fermat_point
+% Stable identity: aops-topic-3690592-q01
+Write $A,B,C$ also for the angles of the triangle. In triangle $A'BC$ the base angles are $\angle A'BC=\angle A'CB=45^\circ$ and $A'B=A'C$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.3,3),B=(0,0),C=(4,0);
+pair Ap=(B+C)/2+rotate(-90)*(C-B)/2, Bp=(C+A)/2+rotate(-90)*(A-C)/2, Cp=(A+B)/2+rotate(-90)*(B-A)/2;
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--Ap--C,gray); draw(C--Bp--A,gray); draw(A--Cp--B,gray);
+pair K=extension(A,Ap,B,Bp);
+draw(A--Ap,blue); draw(B--Bp,blue); draw(C--Cp,blue); dot(K,red);
+dot(A);dot(B);dot(C);dot(Ap);dot(Bp);dot(Cp);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$A'$",Ap,S);label("$B'$",Bp,NE);label("$C'$",Cp,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\angle ABA'=B+45^\circ<180^\circ$ and $\angle ACA'=C+45^\circ<180^\circ$ (the triangle is acute), the quadrilateral $ABA'C$ is convex, so segment $AA'$ crosses side $BC$ at an interior point and $AA'$ is a cevian. By the law of sines in triangles $ABA'$ and $ACA'$,
+\[\dfrac{\sin\angle BAA'}{A'B}=\dfrac{\sin\angle ABA'}{AA'},\qquad \dfrac{\sin\angle CAA'}{A'C}=\dfrac{\sin\angle ACA'}{AA'},\]
+and dividing, with $A'B=A'C$,
+\[\dfrac{\sin\angle BAA'}{\sin\angle A'AC}=\dfrac{\sin(B+45^\circ)}{\sin(C+45^\circ)}.\]
+Similarly
+\[\dfrac{\sin\angle CBB'}{\sin\angle B'BA}=\dfrac{\sin(C+45^\circ)}{\sin(A+45^\circ)},\qquad \dfrac{\sin\angle ACC'}{\sin\angle C'CB}=\dfrac{\sin(A+45^\circ)}{\sin(B+45^\circ)}.\]
+The product of the three ratios is $1$, so by the trigonometric form of Ceva's theorem the cevians $AA'$, $BB'$, $CC'$ are concurrent.

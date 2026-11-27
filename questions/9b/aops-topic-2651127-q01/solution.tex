@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h2651127_ecfc_in_cyclic_abcd_bccd_ebafda90o_2009_armenia_nmo_86
+% Stable identity: aops-topic-2651127-q01
+Let $\alpha=\angle BAC$. Equal chords $BC=CD$ subtend equal inscribed angles, so $\angle CAD=\angle BAC=\alpha$ and $\angle CBD=\angle CDB=\alpha$. Since $\angle BAD=2\alpha<180^\circ$, $\alpha<90^\circ$.
+
+In the right triangle $ABE$ (right angle at $B$), $AE=\dfrac{AB}{\cos\alpha}$, and $E$ lies on ray $AC$; similarly $AF=\dfrac{AD}{\cos\alpha}$ with $F$ on ray $AC$. So it suffices to show $AC=\dfrac{AE+AF}{2}$, i.e.
+\[AB+AD=2AC\cos\alpha ,\]
+because then $C$ is the midpoint of $EF$.
+
+In isosceles triangle $BCD$ with base angles $\alpha$, $BD=2BC\cos\alpha$. Ptolemy's theorem for $ABCD$ gives
+\[AC\cdot BD=AB\cdot CD+AD\cdot BC=BC\,(AB+AD),\]
+so $AC\cdot2BC\cos\alpha=BC(AB+AD)$, i.e.\ $AB+AD=2AC\cos\alpha$. Hence $C$ is the midpoint of $EF$ and $EC=FC$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(170),B=dir(70),C=dir(0),D=dir(-70);
+pair Ep=extension(A,C,B,B+rotate(90)*(B-A)), F=extension(A,C,D,D+rotate(90)*(D-A));
+draw(unitcircle); draw(A--B--C--D--cycle); draw(A--F); draw(B--Ep,blue); draw(D--F,blue); draw(B--D,dotted);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);
+label("$A$",A,W);label("$B$",B,N);label("$C$",C,NE);label("$D$",D,S);label("$E$",Ep,S);label("$F$",F,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

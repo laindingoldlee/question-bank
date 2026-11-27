@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3717563_midpoint_of_fg_lies_outside_cca_2019_german_lwm_22
+% Stable identity: aops-topic-3717563-q01
+Yes. Place $F=(0,0)$, $A=(-1,0)$, $B=(1,0)$, $C=(0,h)$ with $h>0$. The circumcentre is $(0,k)$ with $1+k^2=(h-k)^2$, so $k=\dfrac{h^2-1}{2h}$, and the second intersection of the axis $x=0$ with the circumcircle is
+\[G=(0,2k-h)=\left(0,-\dfrac{1}{h}\right),\qquad M=\left(0,-\dfrac{1}{2h}\right).\]
+Then $CM=h+\dfrac{1}{2h}$ and $CA=\sqrt{1+h^2}$, and
+\[CM^2=h^2+1+\dfrac{1}{4h^2}>h^2+1=CA^2 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real h=1.6;
+pair A=(-1,0),B=(1,0),C=(0,h),F=(0,0); real k=(h^2-1)/(2h); pair O=(0,k),G=(0,-1/h),M=(0,-1/(2*h));
+draw(circle(O,h-k),gray); draw(circle(C,sqrt(1+h^2)),blue+dashed);
+draw(A--B--C--cycle,linewidth(1)); draw(C--G);
+dot(F); dot(G); dot(M);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,N); label("$F$",F,NE); label("$G$",G,S); label("$M$",M,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $CM>CA$ for every such triangle: $M$ always lies outside the circle about $C$ through $A$. $\boxed{\text{Yes}}$

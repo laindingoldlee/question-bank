@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3874392_solvefire_gold_round_24_problem_8
+% Stable identity: aops-topic-3874392-q01
+The final triangle is uniformly distributed over the non-collinear triples of lamps.
+
+\textbf{Denominator.} In the full $5\times5$ grid the collinear triples are: rows and columns $10\cdot\binom53=100$; diagonals of slope $\pm1$: $2\left(1+4+10+4+1\right)=40$; slopes $\pm2,\pm\dfrac{1}{2}$: $4\cdot3=12$. Total $152$. Those using the centre: $\binom42=6$ on each of the middle row, middle column and two main diagonals, and $1$ on each of the four slope-$\pm2,\pm\dfrac{1}{2}$ lines through the centre: $24+4=28$. So the lamps have $152-28=124$ collinear triples and $\binom{24}3-124=2024-124=1900$ triangles.
+
+\textbf{Numerator.} Seen from the fountain $O=(2,2)$ (marked in the figure, with one triangle containing it), the lamps lie on $16$ rays, in angular order $\rho_0,\dots,\rho_{15}$ with $\rho_{i+8}$ opposite to $\rho_i$: the $8$ rays along axes and diagonals (even $i$) carry $2$ lamps each, the $8$ rays of slope $\pm2,\pm\dfrac{1}{2}$ (odd $i$) carry $1$ lamp each. $O$ is strictly inside a triangle iff its vertices lie on three different rays $\rho_i,\rho_j,\rho_k$ ($i<j<k$) with all three cyclic gaps $j-i$, $k-j$, $16-k+i$ at most $7$ (a gap of $8$ or more puts all three vertices in a closed half-plane through $O$; two vertices on one ray, or on opposite rays, also leave $O$ outside or on the boundary).
+
+Gap triples $(g_1,g_2,g_3)$ with $g_i\in[1,7]$ and sum $16$: writing $g_i=7-h_i$, $h_1+h_2+h_3=5$, so there are $\binom72=21$ ordered gap triples, and $\dfrac{16\cdot21}{3}=112$ ray triples. All gaps are even only for $(4,6,6)$ and its rotations, giving $16$ ray triples whose rays are all even ($8$) or all odd ($8$). The other $96$ have exactly two odd gaps, hence two rays of one parity and one of the other; by the shift $i\mapsto i+1$, $48$ have two even rays and $48$ have one. Weighting by lamps per ray:
+\[8\cdot2^3+48\cdot2^2+48\cdot2+8\cdot1=64+192+96+8=360 .\]
+So the probability is $\dfrac{360}{1900}=\dfrac{18}{95}$ and $m+n=\boxed{113}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair[] T={(0,0),(4,1),(1,4)};
+fill(T[0]--T[1]--T[2]--cycle,lightblue);
+draw(T[0]--T[1]--T[2]--cycle,blue+linewidth(0.9));
+for(int i=0;i<5;++i) for(int j=0;j<5;++j) if(!(i==2 && j==2)) dot((i,j));
+filldraw(circle((2,2),0.16),white,red+linewidth(1));
+label("$O$",(2,2),NE*1.3,red);
+for(int i=0;i<5;++i){ label("$"+string(i)+"$",(i,-0.35)); label("$"+string(i)+"$",(-0.35,i)); }
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3644347_farml_2021__team_event_10_problems
+% Stable identity: aops-topic-3644347-q06
+The equation is $\cos2020x-\cos2022x=1$, i.e. $2\sin2021x\sin x=1$, i.e. $\sin2021x=\dfrac{1}{2\sin x}$ with $0<x<\dfrac{\pi}{2}$. A solution needs $\dfrac{1}{2\sin x}\le1$, so $x\ge\dfrac{\pi}{6}$, and on $\left[\dfrac{\pi}{6},\dfrac{\pi}{2}\right)$ the right side decreases from $1$ to just above $\dfrac{1}{2}$.
+
+$\sin2021x$ is positive on the arches $\left(\dfrac{2k\pi}{2021},\dfrac{(2k+1)\pi}{2021}\right)$. Since $\dfrac{2021}{6}\approx336.83$, the arch $k=168$ contains $\dfrac{\pi}{6}$ but after $\dfrac{\pi}{6}$ its values are at most $\sin\left(\dfrac{2021\pi}{6}\right)=\sin\dfrac{5\pi}{6}=\dfrac{1}{2}$, while the right side is close to $1$ there, so it gives no solution. For $169\le k\le504$ the whole arch lies in $\left(\dfrac{\pi}{6},\dfrac{\pi}{2}\right)$ and its peak value $1$ exceeds the right side (even for $k=169$, whose peak is at $x=\dfrac{338.5\pi}{2021}$ where $\dfrac{1}{2\sin x}\approx0.9955$), while the arch starts and ends at $0$; the difference $\sin2021x-\dfrac{1}{2\sin x}$ is increasing on the rising part of the arch while it is negative and decreasing on the falling part once it is positive again (its derivative is dominated by $2021\cos2021x$, as the derivative of the right side is at most $2$ in size), so each such arch gives exactly $2$ solutions: $336\cdot2=672$. Finally $\dfrac{\pi}{2}=\dfrac{1010.5\pi}{2021}$ is the peak of arch $k=505$; on its rising half $\left[\dfrac{1010\pi}{2021},\dfrac{\pi}{2}\right)$ the sine rises from $0$ towards $1$ while the right side stays near $\dfrac{1}{2}$, giving $1$ more solution. The total is $\boxed{673}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){ return 1/(2*sin(x)); }
+real g(real x){ return sin(40*x); }
+draw(graph(g,pi/6-0.1,pi/2,400),gray); draw(graph(f,pi/6,pi/2),blue);
+draw((0.35,0)--(1.7,0),Arrow); draw((pi/6,-1.05)--(pi/6,1.1),dashed);
+label("$\dfrac{\pi}{6}$",(pi/6,-1.05),S); label("$\dfrac{\pi}{2}$",(pi/2,0),SE);
+label("$\dfrac{1}{2\sin x}$",(pi/2,0.5),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

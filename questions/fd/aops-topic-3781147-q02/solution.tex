@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3781147_double_and_triple_sum
+% Stable identity: aops-topic-3781147-q02
+\emph{The inner sums.} Since $\sum_{x\ge1}xt^x=\dfrac{t}{(1-t)^2}$, the sum of $x_1x_2\cdots x_k$ over all compositions $x_1+\cdots+x_k=s$ into positive parts is the coefficient of $t^s$ in
+\[\dfrac{t^k}{(1-t)^{2k}}=\sum_{j\ge0}\dbinom{2k-1+j}{2k-1}t^{k+j},\]
+namely $\dbinom{s+k-1}{2k-1}$ (take $j=s-k$). Hence
+\[T_k=\sum_{s\ge k}\dbinom{s+k-1}{2k-1}\dfrac{1}{s!}=\dfrac{1}{(2k-1)!}\sum_{s\ge k}\dfrac{(s+k-1)!}{(s-k)!\,s!}=\dfrac{1}{(2k-1)!}\sum_{t\ge0}\dfrac{P_k(t)}{t!},\]
+where $t=s-k$ and $P_k(t)=(t+k+1)(t+k+2)\cdots(t+2k-1)$ (a product of $k-1$ factors).
+
+\emph{(a)} For $k=3$, $P_3(t)=(t+4)(t+5)=t^2+9t+20$. Using $\sum\dfrac{1}{t!}=e$, $\sum\dfrac{t}{t!}=e$ and $\sum\dfrac{t^2}{t!}=\sum\dfrac{t(t-1)+t}{t!}=2e$,
+\[T_3=\dfrac{2e+9e+20e}{5!}=\boxed{\dfrac{31e}{120}} .\]
+
+\emph{(b)} In general $\sum_{t\ge0}\dfrac{t(t-1)\cdots(t-j+1)}{t!}=e$ for every $j\ge0$, so writing $P_k$ in the basis of falling powers, $P_k(t)=\sum_j c_j\,t(t-1)\cdots(t-j+1)$, gives
+\[T_k=\dfrac{e}{(2k-1)!}\sum_j c_j=\dfrac{e\,\mathbb{E}\left[P_k(X)\right]}{(2k-1)!},\]
+where $X$ is a Poisson random variable with mean $1$. For example $T_1=e$, $T_2=\dfrac{4e}{6}=\dfrac{2e}{3}$ (as in the previous item) and $T_3=\dfrac{31e}{120}$.

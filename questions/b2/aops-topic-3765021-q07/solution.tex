@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3765021_2024_kazakhstan_junior_district_olympiad_8_grade_q115
+% Stable identity: aops-topic-3765021-q07
+Number the hexagons in zigzag order $1,2,3,\dots$ as in the sketch.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+path hexa(pair c){return c+dir(30)--c+dir(90)--c+dir(150)--c+dir(210)--c+dir(270)--c+dir(330)--cycle;}
+real w=sqrt(3);
+for(int i=0;i<4;++i) draw(hexa((i*w,0)),linewidth(1));
+for(int i=0;i<3;++i) draw(hexa((i*w+w/2,-1.5)),linewidth(1));
+for(int i=0;i<7;++i){ pair c=(i%2==0)?((i#2)*w,0):((i#2)*w+w/2,-1.5); label("$"+string(i+1)+"$",c);}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hexagon $1$ needs $6$ sticks and hexagon $2$ shares one side with it, so it needs $5$ more. Every later hexagon shares a side with each of the two previous hexagons, so it needs $4$ new sticks. Hence $h\ge2$ hexagons use $6+5+4(h-2)=4h+3$ sticks. From $4h+3=2023$ we get $h=505$. Answer $\textbf{(A)}$.

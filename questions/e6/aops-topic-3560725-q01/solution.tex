@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3560725_china_mo_1996_p1
+% Stable identity: aops-topic-3560725-q01
+Let $M$ be the midpoint of $BC$ (the centre of the circle $\omega$ with diameter $BC$), let $D$ be the foot of the altitude from $A$, and let $B_1$ be the foot of the altitude from $B$ (on $AC$). Since $\angle A<90^\circ$, $A$ lies outside $\omega$, so the tangents exist.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(-1,0),C=(1,0),M=(0,0),A=(0.35,1.9);
+pair H=(A.x,(1-A.x^2)/A.y);
+real d=abs(A),ph=degrees(A),al=degrees(acos(1/d));
+pair P=dir(ph+al),Q=dir(ph-al);
+draw(unitcircle,gray);
+draw(A--B--C--cycle);
+draw(A--P,red);draw(A--Q,red);
+draw(P--Q,blue+linewidth(1));
+pair Dp=(A.x,0);draw(A--Dp,dashed);
+draw(B--(B+0.95*(H-B)*1.25),dashed+gray);draw(C--(C+1.25*(H-C)),dashed+gray);
+draw(A--M,gray);
+dot(A);dot(B);dot(C);dot(M);dot(P);dot(Q);dot(H,blue);dot(Dp);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$M$",M,S);label("$D$",Dp,S);
+label("$P$",P,W);label("$Q$",Q,E);label("$H$",H,NE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Step 1: $AH\cdot AD=AP^2$.} Since $\angle BB_1C=90^\circ$, $B_1$ lies on $\omega$, so by the power of the point $A$ with respect to $\omega$, $AP^2=AB_1\cdot AC$. Since $\angle HDC=\angle HB_1C=90^\circ$, the points $H,D,C,B_1$ lie on the circle with diameter $HC$; the power of $A$ with respect to that circle gives $AH\cdot AD=AB_1\cdot AC$. Hence $AH\cdot AD=AP^2$.
+
+\textbf{Step 2: the chord $PQ$.} By symmetry in the line $AM$, the chord $PQ$ is perpendicular to $AM$; let it meet $AM$ at $K$. In the right triangle $APM$ (right angle at $P$) with altitude $PK$, we have $AK\cdot AM=AP^2$.
+
+\textbf{Step 3.} Let the line $PQ$ meet the line $AD$ at $H'$. Since $\angle H'KM=90^\circ$ and $\angle H'DM=90^\circ$, the points $K$ and $D$ lie on the circle with diameter $H'M$. The power of $A$ with respect to this circle gives
+\[AH'\cdot AD=AK\cdot AM=AP^2=AH\cdot AD .\]
+Here $H'$ and $H$ both lie on the ray $AD$ (the triangle is acute, so $H$ lies between $A$ and $D$; and $AH'=\dfrac{AP^2}{AD}>0$ in the same direction), so $AH'=AH$ forces $H'=H$. Thus $H$ lies on $PQ$. $\blacksquare$
+
+\textbf{Remark.} With signed lengths the same argument works whenever $\angle A$ is acute (so that the tangents exist), including when $\angle B$ or $\angle C$ is obtuse.

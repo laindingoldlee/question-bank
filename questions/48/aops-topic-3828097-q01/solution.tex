@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3828097_triangle_with_integer_side_lengths
+% Stable identity: aops-topic-3828097-q01
+Let $AB=c$, $BC=a$, $CA=b=2007$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real k=1/500;
+real a=2230*k,b=2007*k,c=1338*k;
+pair B=(0,0),C=(a,0); real x=(a*a+c*c-b*b)/(2*a); pair A=(x,sqrt(c*c-x*x));
+pair Dp=(892*k,0);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--Dp,blue);
+pair d1=unit(B-A),d2=unit(Dp-A),d3=unit(C-A);
+draw(arc(A,0.45,degrees(d1),degrees(d2)),blue); draw(arc(A,0.55,degrees(d2),degrees(d3)),blue);
+dot(Dp);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",Dp,S);
+label("$c$",(A+B)/2,NW); label("$2007$",(A+C)/2,NE); label("$c$",(Dp+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the angle bisector theorem, $CD=\dfrac{ab}{b+c}$. The condition $CD=c$ gives $ab=c(b+c)$, i.e.
+\[2007a=c(c+2007).\]
+Now $2007=3^2\cdot223$ with $223$ prime. Since $223\mid c(c+2007)$ and $223\mid2007$, we get $223\mid c$; write $c=223t$. Then $2007a=223^2t(t+9)$, i.e.\ $9a=223\,t(t+9)$, so $9\mid t(t+9)$. As $t(t+9)\equiv t^2\pmod9$, this means $3\mid t$; write $t=3m$. Then
+\[c=669m,\qquad a=223m(m+3).\]
+Triangle inequalities: $a<b+c$ means $c(c+2007)<2007(2007+c)$, i.e.\ $c<2007$, so $m\le2$. And $b<a+c$ means $2007<223m(m+3)+669m$, i.e.\ $9<m^2+6m$, which fails for $m=1$ ($7<9$) and holds for $m=2$ ($16$). The third inequality $c<a+b$ is clear.
+
+So $m=2$: $\boxed{AB=1338,\ BC=2230}$. (Check: $CD=\dfrac{2230\cdot2007}{3345}=1338=AB$.)

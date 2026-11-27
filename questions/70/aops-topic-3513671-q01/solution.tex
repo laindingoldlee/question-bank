@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3513671_an_easy_but_fun_construction
+% Stable identity: aops-topic-3513671-q01
+\textbf{Key fact.} Place the origin at $O$ and write points as vectors. If $|A|=|B|=|C|=R$, the point $A+B+C$ is the orthocentre: $(A+B+C)-A=B+C$ satisfies $(B+C)\cdot(C-B)=|C|^2-|B|^2=0$, so it lies on the altitude from $A$, and similarly for the other altitudes. Hence $H=A+B+C$, i.e. the midpoint $M$ of $BC$ satisfies
+\[\overrightarrow{OM}=\dfrac{B+C}{2}=\dfrac{1}{2}\,\overrightarrow{AH}.\]
+\textbf{Construction.} Draw the circle $\omega$ with centre $O$ through $A$ (radius $R=OA$). Construct $M=O+\dfrac{1}{2}\overrightarrow{AH}$ (complete the parallelogram, or translate the midpoint of $AH$). Then $B,C$ are the endpoints of the chord of $\omega$ through $M$ perpendicular to $OM$ (if $M\ne O$).
+
+Conversely, if $B,C$ are so obtained, $O$ is the circumcentre of $ABC$ and $A+B+C=A+2M=H$, so $H$ is its orthocentre.
+
+\textbf{Discussion.}
+\begin{itemize}
+\item If $0<OM<R$, i.e. $0<AH<2\,OA$, the chord exists and is unique, giving exactly one triangle, provided $A$ is not an endpoint of that chord (if $A$ lies on the line through $M$ perpendicular to $OM$, the triangle degenerates and there is no solution).
+\item If $AH\ge2\,OA$ ($M$ on or outside $\omega$), there is no triangle.
+\item If $H=A$ ($M=O$), the triangle is right-angled at $A$ and $BC$ can be any diameter of $\omega$ not through $A$: infinitely many triangles.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); real R=2;
+pair A=R*dir(130), B=R*dir(200), C=R*dir(-20);
+pair H=A+B+C; pair M=(B+C)/2;
+draw(circle(O,R),gray);
+draw(A--B--C--cycle);
+draw(A--H,blue); draw(O--M,blue+dashed);
+draw(O--H,gray+dotted);
+dot(O);dot(H);dot(M);dot(A);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$O$",O,SE);label("$H$",H,W);label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

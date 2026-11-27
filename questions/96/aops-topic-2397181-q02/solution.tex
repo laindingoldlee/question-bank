@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2397181_min_area_min__perimeter_of_triangle_inscribed__in_cube_2009_unsw_s2_australia
+% Stable identity: aops-topic-2397181-q02
+Put $A=(0,0,0)$ and $G=(a,a,a)$. A segment on the surface lies in one face. The side from $A$ lies in a face through $A$ (one of $x=0$, $y=0$, $z=0$), and the side from $G$ in a face through $G$ (one of $x=a$, $y=a$, $z=a$). So the third vertex $X$ lies on the intersection of such faces: one of the six edges of the cube touching neither $A$ nor $G$. By symmetry take the edge from $(a,0,0)$ to $(a,a,0)$, and let $X=(a,t,0)$ with $0\le t\le a$.
+
+The area is $\dfrac{1}{2}\cdot AG\cdot h$, where $h$ is the distance from $X$ to the line $AG$, whose direction is $u=\dfrac{(1,1,1)}{\sqrt3}$:
+\[h^2=|X|^2-(X\cdot u)^2=a^2+t^2-\dfrac{(a+t)^2}{3}=\dfrac{2\left(a^2-at+t^2\right)}{3}=\dfrac{2}{3}\left(\left(t-\dfrac {a}{2}\right)^2+\dfrac{3a^2}{4}\right).\]
+This is smallest at $t=\dfrac {a}{2}$, where $h^2=\dfrac{a^2}{2}$. The smallest area is $\dfrac{1}{2}\cdot a\sqrt3\cdot\dfrac{a}{\sqrt2}=\boxed{\dfrac{\sqrt6}{4}a^2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.45*y,z+0.33*y);}
+pair a=pr(0,0,0),bb=pr(1,0,0),c=pr(1,1,0),d=pr(0,1,0),e=pr(0,0,1),f=pr(1,0,1),g=pr(1,1,1),h=pr(0,1,1),X=pr(1,0.5,0);
+draw(a--bb--f--e--cycle); draw(bb--c--g--f); draw(e--h--g); draw(a--d--c,dashed); draw(d--h,dashed);
+draw(a--g,red+linewidth(0.9)); draw(a--X,blue+linewidth(0.9)); draw(X--g,blue+linewidth(0.9));
+dot(a);dot(g);dot(X);
+label("$A$",a,SW);label("$G$",g,NE);label("$X$",X,SE);label("$a$",(a+bb)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

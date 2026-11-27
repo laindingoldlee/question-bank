@@ -1,0 +1,40 @@
+% Source: https://artofproblemsolving.com/community/c4h3557456_brumo_2025_team_round_problem_15
+% Stable identity: aops-topic-3557456-q01
+Let $AB=AC=x$, $AG=g$ and $AH=m$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real h=2.85356919, th=3.0915718;
+pair A=(0,h),B=(-1,0),C=(1,0);
+real kk=(h^2-1)/(2h); pair O=(0,kk); real R=h-kk;
+pair D=O+R*(cos(th),sin(th));
+pair Ep=extension(A,D,B,C),F=(A+C)/2,G=extension(Ep,F,A,B),H=extension(D,G,A,C);
+pair u=unit(G-D); real t=-2*dot(D-O,u); pair I=D+t*u;
+draw(circle(O,R),gray);
+draw(A--B--C--cycle);
+draw(Ep--B,gray);draw(A--Ep,gray);
+draw(Ep--F,heavygreen);
+draw(D--I,blue+linewidth(1));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(G);dot(H);dot(I);
+label("$A$",A,N);label("$B$",B,S);label("$C$",C,SE);label("$D$",D,W);label("$E$",Ep,SW);
+label("$F$",F,E);label("$G$",G,NW);label("$H$",H,NE);label("$I$",I,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Power of a point.} $G$ and $H$ lie on the chords $AB$ and $AC$, and on the chord $DI$, so
+\[g(x-g)=GA\cdot GB=GD\cdot GI=3\cdot6=18,\qquad m(x-m)=HA\cdot HC=HD\cdot HI=8\cdot1=8 .\]
+
+\textbf{A third relation.} Use vectors from $A$: let $\vec u,\vec v$ be the unit vectors along $AB$, $AC$. Then $G=g\vec u$, $H=m\vec v$, and $D$ lies on line $HG$ beyond $G$ with $DG:GH=3:5$, so
+\[D=G+\dfrac{3}{5}(G-H)=\dfrac{8g}{5}\vec u-\dfrac{3m}{5}\vec v .\]
+$E$ is the point of line $AD$ on line $BC$; writing $E=\lambda D=\alpha(x\vec u)+(1-\alpha)(x\vec v)$ gives $\alpha=\dfrac{8g\lambda}{5x}$, $1-\alpha=-\dfrac{3m\lambda}{5x}$, so $\dfrac{EC}{EB}=\left|\dfrac{\alpha}{1-\alpha}\right|=\dfrac{8g}{3m}$. Menelaus for triangle $ABC$ and the line $EGF$ (with $CF=FA$) gives $\dfrac{AG}{GB}=\dfrac{EC}{EB}$, i.e.
+\[\dfrac{g}{x-g}=\dfrac{8g}{3m}\qquad\Longrightarrow\qquad x-g=\dfrac{3m}{8}.\]
+
+\textbf{Solve.} Then $18=g(x-g)=\dfrac{3gm}{8}$, so $gm=48$. Also $x-m=g+\dfrac{3m}{8}-m=g-\dfrac{5m}{8}$, so $8=m(x-m)=gm-\dfrac{5m^2}{8}=48-\dfrac{5m^2}{8}$, giving $m^2=64$, $m=8$, $g=6$ and $x=6+3=9$.
+
+\textbf{The angle at $A$.} In triangle $AGH$, $GH^2=g^2+m^2-2gm\cos A$: $25=36+64-96\cos A$, so $\cos A=\dfrac{25}{32}$. Then
+\[AD^2=\left|\dfrac{48}{5}\vec u-\dfrac{24}{5}\vec v\right|^2=\dfrac{2304+576-2\cdot1152\cdot\dfrac{25}{32}}{25}=\dfrac{1080}{25}=\dfrac{216}{5}.\]
+
+\textbf{Finish.} Since $ADBC$ is cyclic, $\angle ADB=180^\circ-\angle ACB=180^\circ-\angle ABC=\angle ABE$, and triangles $ADB$ and $ABE$ share the angle at $A$; so they are similar and $AB^2=AD\cdot AE$. Hence
+\[AE=\dfrac{81}{AD}=81\sqrt{\dfrac{5}{216}}=\dfrac{81\sqrt5}{6\sqrt6}=\boxed{\dfrac{9\sqrt{30}}{4}}\approx12.32 .\]
+(A coordinate check with $AB=AC=9$, $\cos A=\dfrac{25}{32}$ confirms $DG=3$, $GH=5$, $HI=1$.)

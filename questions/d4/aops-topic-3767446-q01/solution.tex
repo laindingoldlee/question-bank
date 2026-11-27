@@ -1,0 +1,7 @@
+% Source: https://artofproblemsolving.com/community/c4h3767446_cute_permutations_christmas_2025_mock_aime_12
+% Stable identity: aops-topic-3767446-q01
+Let $s_j=(j\ j+1)$. A cute permutation uses a set $A$ of generators, each once. Non-adjacent generators commute, so the product depends only on, for each pair $s_j,s_{j+1}\in A$, which comes first. Different choices give different permutations: $s_j\in A$ iff $\sigma$ does not preserve $\{1,\dots,j\}$, and, for $s_j,s_{j+1}\in A$, the element $j+1$ ends to the left of its start iff $s_j$ is applied first (once it moves one way it can never return). Hence
+\[f(n)=\sum_{A\subseteq\{1,\dots,n-1\}}2^{\#\{j:\ s_j,s_{j+1}\in A\}} .\]
+With $x_L,y_L$ the weighted counts on $L$ generators with the last unused/used, $x_L=x_{L-1}+y_{L-1}$, $y_L=x_{L-1}+2y_{L-1}$, so the totals satisfy $t_L=3t_{L-1}-t_{L-2}$, $t_0=1$, $t_1=2$; thus $f(n)=F_{2n-1}$ ($1,2,5,13,34,\dots$). Then
+\[\dfrac{f(2027)}{f(2019)}=\dfrac{F_{4053}}{F_{4037}}=\varphi^{16}+\varepsilon,\]
+with $|\varepsilon|$ astronomically small, and $\varphi^{16}=L_{16}-\psi^{16}=2207-\psi^{16}$ with $0<\psi^{16}<0.001$. The nearest integer is $2207$, and the answer is $\boxed{207}$.

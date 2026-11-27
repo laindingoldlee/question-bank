@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3681874_squares_on_sides_of_convex_quad__2023_ompd_l1_p4__brazil
+% Stable identity: aops-topic-3681874-q01
+The octagon consists of the quadrilateral, the four squares and the four triangles $QBR$, $SCX$, $YDZ$, $WAP$ at the vertices.
+
+At $B$ the angles around the point are $90^\circ$ (square), $\angle ABC$, $90^\circ$ (square) and $\angle QBR$, so $\angle QBR=180^\circ-\angle ABC$. With $BQ=BA$ and $BR=BC$,
+\[[QBR]=\dfrac{1}{2}\,BA\cdot BC\sin\left(180^\circ-\angle B\right)=\dfrac{1}{2}\,BA\cdot BC\sin\angle B=[ABC].\]
+Similarly $[SCX]=[BCD]$, $[YDZ]=[CDA]$ and $[WAP]=[DAB]$. Since $[ABC]+[CDA]=[ABCD]$ and $[BCD]+[DAB]=[ABCD]$, the four triangles have total area $2\cdot18=36$.
+
+The squares have areas $4+16+64+36=120$. Hence the octagon has area
+\[18+120+36=\boxed{174}\ \text{cm}^2 .\]
+(Such a quadrilateral exists: with these sides the area ranges continuously up to the cyclic maximum $\sqrt{8\cdot6\cdot2\cdot4}=\sqrt{384}>18$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(2,0), C=(2.532,3.964), D=(-5.365,2.686);
+pair[] V={A,B,C,D};
+pair sq(pair U, pair V){ return rotate(-90)*(V-U); }
+pair Q=B+sq(A,B), P=A+sq(A,B);
+pair R=B+sq(B,C), Sx=C+sq(B,C);
+pair X=C+sq(C,D), Y=D+sq(C,D);
+pair Z=D+sq(D,A), Wp=A+sq(D,A);
+fill(A--B--Q--P--cycle,opacity(0.15)+blue); fill(B--C--Sx--R--cycle,opacity(0.15)+blue);
+fill(C--D--Y--X--cycle,opacity(0.15)+blue); fill(D--A--Wp--Z--cycle,opacity(0.15)+blue);
+fill(Q--B--R--cycle,opacity(0.2)+red); fill(Sx--C--X--cycle,opacity(0.2)+red); fill(Y--D--Z--cycle,opacity(0.2)+red); fill(Wp--A--P--cycle,opacity(0.2)+red);
+draw(A--B--C--D--cycle,linewidth(1));
+draw(P--Q--R--Sx--X--Y--Z--Wp--cycle);
+draw(A--P); draw(B--Q); draw(B--R); draw(C--Sx); draw(C--X); draw(D--Y); draw(D--Z); draw(A--Wp);
+label("$A$",A+(-0.25,0.35)); label("$B$",B+(0.25,0.35)); label("$C$",C,SW); label("$D$",D,SE);
+label("$P$",P,SE); label("$Q$",Q,SE); label("$R$",R,E); label("$S$",Sx,NE);
+label("$X$",X,N); label("$Y$",Y,NW); label("$Z$",Z,W); label("$W$",Wp,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

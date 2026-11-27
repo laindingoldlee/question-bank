@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2695026_2012_el_salvador_correspondence__qualifying_nmo_xii
+% Stable identity: aops-topic-2695026-q04
+Triangles $ADC$ and $ABC$ share the height from $C$, so $\dfrac{[ADC]}{[ABC]}=\dfrac{AD}{AB}$. In the right triangle, $AD=AC\cos A$ and $AC=AB\cos A$, so $\dfrac{AD}{AB}=\cos^2A=\dfrac{1}{4}$, and $\cos A=\dfrac{1}{2}$ ($A$ is acute).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),A=(0,3),B=(3*sqrt(3),0);
+pair D=A+dot(C-A,B-A)/dot(B-A,B-A)*(B-A);
+fill(A--D--C--cycle,lightblue);
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--D,red);
+draw(C+(0.3,0)--C+(0.3,0.3)--C+(0,0.3)); pair u=unit(B-A),w=unit(C-D); draw(D+0.3*u--D+0.3*u+0.3*w--D+0.3*w);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,N); label("$B$",B,E); label("$C$",C,SW); label("$D$",D,NE);
+label("$60^\circ$",A+0.6*dir(-50),fontsize(8pt)); label("$30^\circ$",B+0.9*dir(170),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $\boxed{\angle A=60^\circ,\ \angle B=30^\circ,\ \angle C=90^\circ}$.

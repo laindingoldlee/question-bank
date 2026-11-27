@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3697946_pmo28_qualis_i9_three_cylindrical_water_containers
+% Stable identity: aops-topic-3697946-q01
+Let $V$ be the common volume, $w$ the common amount of water and $h_i$ the heights. Container $i$ has base area $\dfrac {V}{h_i}$, so its water level is
+\[L_i=\dfrac{w}{V}\,h_i=\lambda h_i,\qquad\lambda=\dfrac {w}{V} .\]
+The conditions are $L_1=h_2$ and $L_2=h_3$: $\lambda\cdot400=h_2$ and $\lambda h_2=144$. Hence $400\lambda^2=144$, $\lambda=\dfrac{3}{5}$, $h_2=240$, and
+\[L_3=\lambda h_3=\dfrac{3}{5}\cdot144=\boxed{86.4\text{ cm}},\]
+answer (c).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real[] h={4,2.4,1.44}; real[] L={2.4,1.44,0.864};
+real x0=0;
+for(int i=0;i<3;++i){
+ real r=0.5*sqrt(4/h[i]); real e=0.18*r;
+ pair c=(x0+r,0);
+ path water=(x0,0)--(x0,L[i])--(x0+2r,L[i])--(x0+2r,0)--cycle;
+ fill(water,rgb(0.8,0.88,1));
+ draw(ellipse((x0+r,L[i]),r,e),blue);
+ draw((x0,0)--(x0,h[i])); draw((x0+2r,0)--(x0+2r,h[i]));
+ draw(ellipse((x0+r,h[i]),r,e));
+ draw(shift(x0+r,0)*xscale(r)*yscale(e)*arc((0,0),1,180,360));
+ label("$"+string(i+1)+"$",(x0+r,-0.4));
+ x0+=2r+0.6;
+}
+draw((-0.3,2.4)--(5.6,2.4),dashed+gray); draw((1.6,1.44)--(5.6,1.44),dashed+gray);
+label("$400$",(0,1.2),W); label("$144$",(x0-0.6,0.72),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

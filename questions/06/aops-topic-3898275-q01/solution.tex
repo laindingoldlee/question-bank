@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3898275_ioqm_2026_p22
+% Stable identity: aops-topic-3898275-q01
+The six blocks have $1+1+1+1+2+2=8$ digits. There are $6!=720$ orders, of which $5!=120$ start with the block $0$; this leaves $600$ orders. Different orders can give the same string: the block $10$ gives the same digits as the single blocks $1$ and $0$ written next to each other, and likewise $23$ with $2,3$.
+
+Given a string, its parsings differ only by which occurrence of $10$ is the block (if the single $1$ and $0$ are adjacent in that order) and similarly for $23$. Choose the canonical parsing: the block $10$ is the \emph{first} occurrence of $10$, and the block $23$ the first occurrence of $23$. An order is non-canonical exactly when the adjacent pair $1,0$ comes before the block $10$, or the adjacent pair $2,3$ comes before the block $23$.
+\begin{itemize}
+\item Pair $(1,0)$ glued before the block $10$: arrange the five units $(1,0),10,2,3,23$ with the glued pair before $10$: $\dfrac{5!}{2}=60$ orders (none starts with $0$).
+\item Pair $(2,3)$ glued before $23$: units $0,1,(2,3),10,23$: $\dfrac{5!}{2}=60$, minus those starting with $0$, $\dfrac{4!}{2}=12$: $48$ orders.
+\item Both: units $(1,0),10,(2,3),23$ with both conditions: $\dfrac{4!}{4}=6$ orders.
+\end{itemize}
+So $N=600-(60+48-6)=498$, confirmed by listing all orders by computer, and the digit sum of $N$ is $4+9+8=\boxed{21}$.

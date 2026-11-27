@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3649159_2025_gmc__gunn_math_competition_team_divisions_a_adv_b_starters
+% Stable identity: aops-topic-3649159-q09
+Put $O_1=(0,0)$, $O_2=(d,0)$, $A=(p,q)$, $B=(p,-q)$ with $q>0$. From $p^2+q^2=36$ and $(p-d)^2+q^2=64$, $p=\dfrac{d^2-28}{2d}$. The circle $\Gamma$ through $O_1,O_2,A$ is $x^2+y^2-dx+ey=0$ with $eq=dp-36$.
+
+Since $BF\parallel O_1O_2$, $F=(f,-q)$. $F\in\Gamma$ gives $f^2+q^2-df+36-dp=0$, and $O_2F=6$ gives $f^2-2df+d^2+q^2=36$. Subtracting, $df-dp-d^2+72=0$, so $f=p+d-\dfrac{72}{d}$. Then $O_2F=6$ reads $(f-d)^2=36-q^2=p^2$, i.e. $f-d=\pm p$. As $f-d=p-\dfrac{72}{d}\ne p$, we need $p-\dfrac{72}{d}=-p$, so $dp=36$, i.e. $\dfrac{d^2-28}{2}=36$, and $d=10$.
+
+Then $O_1A^2+O_2A^2=O_1O_2^2$: the circles are orthogonal, $A=\left(\dfrac{18}{5},\dfrac{24}{5}\right)$, $B=\left(\dfrac{18}{5},-\dfrac{24}{5}\right)$, $F=\left(\dfrac{32}{5},-\dfrac{24}{5}\right)$. Check of the configuration: the tangent to $\omega_2$ at $A$ is the line $AO_1$, so $C=-A$, and likewise $D=2O_2-A$; both have $y=-\dfrac{24}{5}$, so $CD$ is the line $y=-\dfrac{24}{5}$. $\Gamma$ is the circle with diameter $O_1O_2$, which meets this line at $B$ and $F$; so $E=B$ and $F$ is as found.
+
+By the shoelace formula for $A\left(\dfrac{18}{5},\dfrac{24}{5}\right)$, $B\left(\dfrac{18}{5},-\dfrac{24}{5}\right)$, $F\left(\dfrac{32}{5},-\dfrac{24}{5}\right)$, $O_2(10,0)$, the cross terms $x_iy_{i+1}-x_{i+1}y_i$ are $-\dfrac{864}{25}$, $\dfrac{336}{25}$, $48$, $48$, with sum $\dfrac{1872}{25}$, so
+\[[ABFO_2]=\boxed{\dfrac{936}{25}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0), O2=(10,0), A=(3.6,4.8), B=(3.6,-4.8), C=(-3.6,-4.8), D=(16.4,-4.8), F=(6.4,-4.8);
+draw(circle(O1,6)); draw(circle(O2,8)); draw(circle((5,0),5),gray+dashed);
+draw(C--D,blue); draw(A--C,gray); draw(A--D,gray); draw(O1--O2);
+fill(A--B--F--O2--cycle,palered); draw(A--B--F--O2--cycle,red);
+dot(O1); dot(O2); dot(A); dot(B); dot(C); dot(D); dot(F);
+label("$O_1$",O1,W); label("$O_2$",O2,E); label("$A$",A,N); label("$B=E$",B,S+0.7*W); label("$C$",C,SW); label("$D$",D,SE); label("$F$",F,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

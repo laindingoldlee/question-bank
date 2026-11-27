@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3594180_geometry
+% Stable identity: aops-topic-3594180-q01
+Let $AB=s$ and let $t$ be the common side of the two small triangles, so $BF=BD=t$ and $AG=AE=t$. On line $AB$ the triangle $AGE$ covers the segment $AE$ of length $t$ from $A$, and $BFD$ covers $BD$ of length $t$ from $B$; they overlap only if $2t>s$, in the segment $DE$ of length $2t-s$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real s=5,t=4; pair A=(0,0),B=(s,0),C=s*dir(60);
+pair Ep=(t,0),G=t*dir(60),D=(s-t,0),F=B+t*dir(120);
+pair X=extension(D,F,Ep,G);
+fill(D--Ep--X--cycle,palered);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(Ep--G,blue+linewidth(0.9)); draw(D--F,heavygreen+linewidth(0.9));
+dot(D);dot(Ep);dot(F);dot(G);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$D$",D,S);label("$E$",Ep,S);label("$F$",F,NE);label("$G$",G,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Inside $ABC$, triangle $BFD$ is the part on the $B$ side of $DF$, and $DF\parallel AC$; triangle $AGE$ is the part on the $A$ side of $EG$, and $EG\parallel BC$. So the overlap is the triangle bounded by $AB$, $DF$ and $EG$, whose sides are parallel to those of $ABC$: an equilateral triangle with side $DE=2t-s$ (shaded). Hence
+\[\left(\dfrac{2t-s}{s}\right)^2=\dfrac{9}{25}\implies\dfrac{2t}{s}-1=\dfrac{3}{5}\implies\dfrac {t}{s}=\dfrac{4}{5} .\]
+(If $2t\le s$ the triangles do not overlap in a region of positive area.) So $\dfrac{BF}{BC}=\dfrac{4}{5}$, the only possible value, and $a+b=\boxed{9}$.

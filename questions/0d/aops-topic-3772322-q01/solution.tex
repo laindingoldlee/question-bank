@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3772322_isi_sample_paper_2026_q_14
+% Stable identity: aops-topic-3772322-q01
+In triangle $BCD$, $\angle BCD=180^\circ-30^\circ-25^\circ=125^\circ$. Let $x=\angle ACB$, so $\angle ACD=125^\circ-x$. Then
+\[\angle ABC=130^\circ-x,\quad\angle ABD=100^\circ-x,\quad\angle ADC=x-5^\circ,\quad\angle ADB=x-30^\circ,\]
+and convexity requires $30^\circ<x<100^\circ$.
+
+By the law of sines in triangles $BCD$, $ABC$, $ACD$:
+\[\dfrac{BC}{CD}=\dfrac{\sin25^\circ}{\sin30^\circ}=2\sin25^\circ,\qquad AC=\dfrac{BC\sin(130^\circ-x)}{\sin50^\circ}=\dfrac{CD\sin(x-5^\circ)}{\sin60^\circ}.\]
+Hence
+\[\dfrac{\sin(130^\circ-x)}{\sin(x-5^\circ)}=\dfrac{\sin50^\circ}{2\sin25^\circ\sin60^\circ}=\dfrac{\cos25^\circ}{\sin60^\circ}=\dfrac{\sin65^\circ}{\sin60^\circ},\]
+using $\sin50^\circ=2\sin25^\circ\cos25^\circ$. The value $x=65^\circ$ satisfies this. It is the only solution: writing $y=x-5^\circ\in(25^\circ,95^\circ)$, the left side is $\dfrac{\sin(125^\circ-y)}{\sin y}=\sin125^\circ\cot y-\cos125^\circ$, which is strictly decreasing in $y$.
+
+So $x=65^\circ$, $\angle ABD=35^\circ$, and in triangle $ABE$
+\[\angle AEB=180^\circ-50^\circ-35^\circ=\boxed{95^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), D=(5,0);
+pair C=extension(B,B+dir(30),D,D+dir(180-25));
+pair A=extension(B,B+dir(-35),D,D+dir(180+85));   // angle ABD = 35, angle ADB = 35 (x = 65)
+pair Ep=extension(A,C,B,D);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--C,blue); draw(B--D,blue);
+label("$A$",A,S); label("$B$",B,W); label("$C$",C,N); label("$D$",D,E); label("$E$",Ep,NE);
+draw(arc(A,0.6,degrees(B-A),degrees(C-A)),red); draw(arc(A,0.75,degrees(C-A),degrees(D-A)),red);
+label("$50^\circ$",A+0.75*dir((degrees(B-A)+degrees(C-A))/2),red); label("$60^\circ$",A+0.95*dir((degrees(C-A)+degrees(D-A))/2),red);
+label("$30^\circ$",B+1.1*dir(15)); label("$25^\circ$",D+1.2*dir(167));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

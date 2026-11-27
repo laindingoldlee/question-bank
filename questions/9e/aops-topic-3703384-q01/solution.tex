@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3703384_pythagorean_theorem_proofs
+% Stable identity: aops-topic-3703384-q01
+Place the two triangles as in the figure: the legs $a,b$ of one and $b,a$ of the other lie along the bottom side, which has length $a+b$, and the vertical sides have lengths $a$ and $b$. The angle between the two hypotenuses at the common point is $180^\circ-(\alpha+\beta)=90^\circ$, where $\alpha,\beta$ are the acute angles of the right triangle, so the middle triangle is right isosceles with legs $c$.
+
+\emph{Errors.} (1) The middle triangle has area $\dfrac{1}{2}\cdot c\cdot c=\dfrac{c^2}{2}$, not $\dfrac {c}{2}$; the second area should be $ab+\dfrac{c^2}{2}$. (2) From $\dfrac{a^2+b^2}{2}=\dfrac{c^2}{2}$ one gets $a^2+b^2=c^2$ by \emph{multiplying} both sides by $2$, not dividing. (Also, the step ``$\dfrac{a^2+b^2}{2}=\dfrac{c^2}{}$'' in the post is garbled.) Moreover, the argument must check that the middle triangle really is a right triangle, as above.
+
+\emph{Correct proof.} The trapezoid has area $\dfrac{a+b}{2}(a+b)=\dfrac{a^2+b^2}{2}+ab$. Splitting it into the three right triangles gives area $2\cdot\dfrac{ab}{2}+\dfrac{c^2}{2}=ab+\dfrac{c^2}{2}$. Equating, $\dfrac{a^2+b^2}{2}=\dfrac{c^2}{2}$, and multiplying by $2$ gives $a^2+b^2=c^2$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=3, b=4;
+pair P0=(0,0), P1=(0,a), Q=(b,0), R0=(a+b,0), R1=(a+b,b);
+fill(P1--Q--R1--cycle,palegray);
+draw(P0--R0--R1--P1--cycle); draw(P1--Q--R1);
+draw((0.3,0)--(0.3,0.3)--(0,0.3)); draw((a+b-0.3,0)--(a+b-0.3,0.3)--(a+b,0.3));
+pair u=unit(P1-Q), v=unit(R1-Q); draw(Q+0.35*u--Q+0.35*(u+v)--Q+0.35*v);
+label("$a$",(P0+P1)/2,W); label("$b$",(P0+Q)/2,S); label("$a$",(Q+R0)/2,S); label("$b$",(R0+R1)/2,E);
+label("$c$",(P1+Q)/2,NE); label("$c$",(Q+R1)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

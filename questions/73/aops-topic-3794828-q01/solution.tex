@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3794828_maximum_pieces_from_five_straight_cuts
+% Stable identity: aops-topic-3794828-q01
+\textbf{Upper bound.} Look at the top of the cake. When the $k$-th cut is made, it meets each earlier cut at most once, so it is divided into at most $k$ segments, and each segment splits one existing piece into two. So the $k$-th cut adds at most $k$ pieces, and five cuts give at most
+\[1+1+2+3+4+5=16\]
+pieces.
+
+\textbf{Example.} Take five lines in general position whose $10$ crossing points all lie inside the cake, for example the five lines tangent to a small circle around the centre at the vertices of a regular pentagon:
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real R=1.5,r=0.3; draw(circle((0,0),R),linewidth(1));
+for(int k=0;k<5;++k){real a=90+72*k; pair p=r*dir(a), d=dir(a+90); real t=sqrt(R^2-r^2); draw((p-t*d)--(p+t*d),blue+0.8);}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+No two lines are parallel and no three meet at a point, so the $k$-th line crosses the previous $k-1$ lines at $k-1$ different points inside the cake and adds exactly $k$ pieces. This gives $\boxed{16}$ pieces.
+
+(If cuts may be made in any direction through a three-dimensional cake, five plane cuts give up to $26$ pieces.)

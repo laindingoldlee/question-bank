@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3859683_2025_moaa_gunga_bowl
+% Stable identity: aops-topic-3859683-q15
+Put $t=x+\dfrac{2025}{2024}$ and $k=\dfrac{2024}{2025}$; the curve becomes $y^2=k|t|$, the union of two parabolas $t=\pm\dfrac{y^2}{k}$ with common vertex, symmetric in both axes.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph; real k=2024/2025; real x0=-2025/2024;
+real fr(real y){return x0+y^2/k;} real fl(real y){return x0-y^2/k;}
+path pr=graph(new pair(real t){return (fr(t),t);},-2.2,2.2); path pl=graph(new pair(real t){return (fl(t),t);},-2.2,2.2);
+draw(pr,blue); draw(pl,blue); draw((-6,0)--(4,0),gray,Arrow); draw((0,-2.5)--(0,2.5),gray,Arrow);
+pair c=(x0,0); draw((c+(k,k))--(c+(-k,k))--(c+(-k,-k))--(c+(k,-k))--cycle,red+linewidth(1)); dot(c);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The square symmetric about both axes has vertices $(\pm s,\pm s)$ in the $(t,y)$ plane, and lies on the curve when $s^2=ks$, i.e.\ $s=k$. Its side is $2k=\dfrac{4048}{2025}$ (shifting $x$ to $t$ does not change lengths), and this is the square of the problem. Since $\gcd(4048,2025)=1$, $m+n=\boxed{6073}$.

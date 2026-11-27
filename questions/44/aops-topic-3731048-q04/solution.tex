@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3731048_6th_cabri_clubs_1997_round_1_level_1_5_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731048-q04
+From $AB=AD$ the parallelogram is a rhombus, and $AC=AB=BC$ makes triangles $ABC$, $ACD$ equilateral: a rhombus with side $s$ and angles $60^\circ$, $120^\circ$. Its distance between opposite sides (height) is $\dfrac{\sqrt3}{2}s$.
+
+The perpendicular bisectors of $AB$ and $CD$ are parallel (both perpendicular to $AB\parallel CD$) at distance equal to the distance between the midpoints of $AB$ and $CD$ measured along $AB$; with $A=(0,0)$, $B=(s,0)$, $D=s\left(-\dfrac{1}{2},\dfrac{\sqrt3}{2}\right)$ these bisectors are $x=\dfrac {s}{2}$ and $x=0$, at distance $\dfrac {s}{2}$. Likewise the bisectors of $BC$ and $DA$ are at distance $\dfrac {s}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(1,0),D=dir(120),C=B+D; draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,dashed);
+draw((0.5,-0.6)--(0.5,1.4),blue); draw((0,-0.3)--(0,1.4),blue);
+pair n=(-0.5,sqrt(3)/2); draw(((0.75,sqrt(3)/4)-1.2*(rotate(90)*n))--((0.75,sqrt(3)/4)+1.2*(rotate(90)*n)),blue);
+draw(((-0.25,sqrt(3)/4)-1.2*(rotate(90)*n))--((-0.25,sqrt(3)/4)+1.2*(rotate(90)*n)),blue);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The new figure has its sides perpendicular to those of $ABCD$, so it has the same angles: it is a rhombus with heights $\dfrac {s}{2}$, similar to $ABCD$ (rotated by $90^\circ$). The ratio of heights gives
+\[\dfrac{ABCD}{A'B'C'D'}=\dfrac{\dfrac{\sqrt3}{2}s}{\dfrac {s}{2}}=\boxed{\sqrt3}.\]

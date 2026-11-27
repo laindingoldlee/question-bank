@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3502583_pmo24_qualifying_ii8_a_triangles_package
+% Stable identity: aops-topic-3502583-q01
+Let $a=BC$, $b=CA$, $c=AB$; let the altitude from $A$ meet $BC$ at $D$, the median from $B$ meet $CA$ at its midpoint $M$, and the bisector from $C$ meet $AB$ at $F$. The concurrency forces the angles at $B$ and $C$ to be acute (otherwise $D$ is not on segment $BC$ and the cevians cannot meet inside), so $BD=c\cos B$, $DC=b\cos C$. By the angle bisector theorem $\dfrac{AF}{FB}=\dfrac {b}{a}$, and $\dfrac{CM}{MA}=1$. Ceva's theorem gives
+\[\dfrac{AF}{FB}\cdot\dfrac{BD}{DC}\cdot\dfrac{CM}{MA}=\dfrac {b}{a}\cdot\dfrac{c\cos B}{b\cos C}=1\iff c\cos B=a\cos C .\]
+By the law of cosines this is $\dfrac{a^2+c^2-b^2}{2a}=\dfrac{a^2+b^2-c^2}{2b}$, i.e. $b\left(a^2+c^2-b^2\right)=a\left(a^2+b^2-c^2\right)$. With $a=10$, $b=15$:
+\[15\left(c^2-125\right)=10\left(325-c^2\right)\iff25c^2=5125\iff c^2=205 .\]
+So $AB^2=\boxed{205}$. (Check: with $B=(0,0)$, $C=(10,0)$, $A=(4,\sqrt{189})$, the three cevians meet at $\left(4,\dfrac{2\sqrt{189}}{7}\right)$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(10,0), A=(4,sqrt(189));
+pair D=(4,0), M=(A+C)/2, F=A+(3/5)*(B-A);
+pair K=(4,2*sqrt(189)/7);
+draw(A--B--C--cycle);
+draw(A--D,blue); draw(B--M,red); draw(C--F,deepgreen);
+draw(D--D+(0.6,0)--D+(0.6,0.6)--D+(0,0.6));
+dot(K);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$D$",D,S); label("$M$",M,NE); label("$F$",F,W);
+label("$10$",(7,0),S,fontsize(9pt)); label("$15$",(A+M)/2,E,fontsize(9pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

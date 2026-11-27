@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c3h3789653_2018_test_round_of_city_zhautykov_olympiad_8_grade
+% Stable identity: aops-topic-3789653-q15
+Let $AB=AC=L$, $\gamma=\angle C$, and $CD=d$ with $0\le d<L$. Since $BC=2L\cos\gamma$, the law of cosines in triangle $BCD$ gives
+\[BD^2=BC^2+d^2-2\,BC\,d\cos\gamma=BC^2+d^2-\dfrac{BC^2}{L}d .\]
+The condition $BD^2=dL$ becomes
+\[d^2-\left(L+\dfrac{BC^2}{L}\right)d+BC^2=0\iff(d-L)\left(d-\dfrac{BC^2}{L}\right)=0 .\]
+The root $d=L$ is $D=A$, which is excluded, so $CD=\dfrac{BC^2}{L}$ and $BD^2=CD\cdot CA=BC^2$. Hence $BD=BC=\boxed{5}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,4),B=(-1.4434,0),C=(1.4434,0); real bc=2*1.4434, ac=abs(A-C); pair D=C+(bc^2/ac)*unit(A-C);
+draw(A--B--C--cycle,linewidth(1)); draw(B--D,blue+linewidth(1));
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,E); label("$5$",(B+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(Geometrically: $BC^2=CD\cdot CA$ means $\triangle CBD\sim\triangle CAB$, so triangle $BCD$ is isosceles like $ABC$, with $BD=BC$.)

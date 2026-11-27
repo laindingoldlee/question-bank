@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c3h3768248_2020_kazakhstan_junior_regional_olympiad_8_grade
+% Stable identity: aops-topic-3768248-q16
+Number the horizontal grid lines $1,\dots,6$ from top to bottom; each contains $6$ grid points. A diagonal in the $i$-th row of small squares joins a point of line $i$ to a point of line $i+1$. Let $x_i$ be the number of diagonals in row $i$.
+
+\textbf{A full row is all parallel.} If two neighbouring squares of a row both carry diagonals, they must be parallel (a falling diagonal followed by a rising one would meet at the common bottom corner, a rising one followed by a falling one at the common top corner). So $x_i=5$ forces all five diagonals of the row to be parallel; they then use five points on each of lines $i$ and $i+1$, and the unused points are a corner point at the left end of one line and at the right end of the other.
+
+\textbf{Upper bound.} Points on line $i$ (for $2\le i\le5$) are used by rows $i-1$ and $i$, so $x_{i-1}+x_i\le6$, and every $x_i\le5$. Hence
+\[x_1+x_2+x_3+x_4+x_5\le(x_1+x_2)+(x_3+x_4)+x_5\le6+6+5=17.\]
+Equality would need $x_5=5$, $x_4+x_5\le6$ so $x_4\le1$ and then $x_3=5$, $x_4=1$; similarly $x_2\le1$, $x_1=5$, $x_2=1$. Rows $1$ and $3$ are then full, so the only free point of line $2$ and the only free point of line $3$ are end points of their lines. The single diagonal of row $2$ must join these two free points, but a diagonal joins points in neighbouring columns, and two end points are either in the same column or $5$ columns apart. So $17$ is impossible, and at most $16$ diagonals can be drawn.
+
+\textbf{Sixteen diagonals.} The figure shows $4+2+4+2+4=16$ diagonals with no common points:
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<=5;++i){draw((0,i)--(5,i),gray(0.6)); draw((i,0)--(i,5),gray(0.6));}
+int[][] C={{2,0,1,1,1},{2,0,1,0,0},{2,2,0,2,2},{0,0,1,0,2},{1,1,1,0,2}};
+for(int r=0;r<5;++r) for(int j=0;j<5;++j){
+ if(C[r][j]==1) draw((j,5-r)--(j+1,4-r),blue+linewidth(1.2));
+ if(C[r][j]==2) draw((j+1,5-r)--(j,4-r),blue+linewidth(1.2));}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The answer is $16$, $\textbf{(A)}$.

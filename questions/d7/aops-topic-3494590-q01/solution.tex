@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3494590_angle_problem
+% Stable identity: aops-topic-3494590-q01
+In triangle $ABC$ we have $\angle ABC=16^\circ+48^\circ=64^\circ$ and $\angle BCA=58^\circ$, so $\angle BAC=58^\circ$ and $BA=BC$.
+
+In triangle $BCD$, $\angle DBC=48^\circ$ and $\angle BCD=58^\circ+30^\circ=88^\circ$, so $\angle BDC=44^\circ$ and by the law of sines
+\[\dfrac{BD}{BC}=\dfrac{\sin88^\circ}{\sin44^\circ}=2\cos44^\circ.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(4,0);
+pair A=extension(B,B+dir(64),C,C+dir(180-58));
+pair D=extension(B,B+dir(48),C,C+dir(180-88));
+draw(A--B--C--D--cycle); draw(B--D,blue); draw(A--C,gray);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE);
+label("$16^\circ$",B,(0.9,2.6),fontsize(8pt)); label("$48^\circ$",B,(3,0.9),fontsize(8pt));
+label("$58^\circ$",C,(-3.2,1.1),fontsize(8pt)); label("$30^\circ$",C,(-1.2,3.2),fontsize(8pt));
+label("$x$",D,(-2.6,-1.4),blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let $x=\angle ADB$. In triangle $ABD$, $\angle BAD=180^\circ-16^\circ-x=164^\circ-x$, and the law of sines with $BA=BC$ gives
+\[\dfrac{BD}{BC}=\dfrac{BD}{BA}=\dfrac{\sin(164^\circ-x)}{\sin x}.\]
+Hence we need
+\[\dfrac{\sin(164^\circ-x)}{\sin x}=2\cos44^\circ=2\sin46^\circ .\]
+For $x=30^\circ$ the left side is $\dfrac{\sin134^\circ}{\sin30^\circ}=2\sin46^\circ$, so $x=30^\circ$ works. It is the only solution in $(0^\circ,164^\circ)$, because
+\[\dfrac{\sin(164^\circ-x)}{\sin x}=\sin164^\circ\cot x-\cos164^\circ\]
+is strictly decreasing there. Therefore $\angle ADB=\boxed{30^\circ}$.

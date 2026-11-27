@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3624294_1000th_post_problems
+% Stable identity: aops-topic-3624294-q08
+Let the three lines make angles $\theta_1,\theta_2,\theta_3\in(0^\circ,180^\circ)$ with the positive $x$-axis, so $m_i=\tan\theta_i$. Since $m_1>m_2>0$, we have $0<\theta_2<\theta_1<90^\circ$, and $m_3<0$ gives $90^\circ<\theta_3<180^\circ$. Three lines meeting pairwise at $60^\circ$ have directions $\varphi,\varphi+60^\circ,\varphi+120^\circ$; so $\theta_1=\theta_2+60^\circ$, $\theta_3=\theta_2+120^\circ$, and $0<\theta_2<30^\circ$.
+
+Using the identity $\tan\theta\tan(60^\circ-\theta)\tan(60^\circ+\theta)=\tan3\theta$ and $\tan(\theta+120^\circ)=\tan(\theta-60^\circ)=-\tan(60^\circ-\theta)$,
+\[m_1m_2m_3=\tan\theta_2\tan(\theta_2+60^\circ)\tan(\theta_2+120^\circ)=-\tan3\theta_2 .\]
+Here $0<3\theta_2<90^\circ$, so the line $y=m_1m_2m_3x$ makes the acute angle $3\theta_2$ with the $x$-axis. Thus $3\theta_2=75^\circ$, $\theta_2=25^\circ$, and $\theta_1=85^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real L=2.2;
+draw((-L,0)--(L,0),gray);
+void ln(real a, pen p, string s){ draw(-L*dir(a)--L*dir(a),p); label(s,L*dir(a),dir(a),p);}
+ln(25,blue,"$y=m_2x$"); draw(-L*dir(85)--L*dir(85),blue); label("$y=m_1x$",-L*dir(85),S,blue); ln(145,blue,"$y=m_3x$"); ln(105,red+dashed,"$y=m_1m_2m_3x$");
+draw(arc((0,0),0.6,0,25)); label("$25^\circ$",0.6*dir(12),E);
+draw(arc((0,0),1.0,0,85)); label("$85^\circ$",1.0*dir(55),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The acute angle between $y=0$ and $y=m_1x$ is $\boxed{85^\circ}$.

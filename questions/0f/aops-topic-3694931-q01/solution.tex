@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3694931_triangle_angles_wanted__pentagon_related_2024_argentina_oma_regional_r4_l2_p3
+% Stable identity: aops-topic-3694931-q01
+Take $AB=1$, $A=(0,0)$, $B=(1,0)$ and $E=(\cos\theta,\sin\theta)$ with $\theta=\angle BAE\in\left(90^\circ,180^\circ\right)$. Then $ABFE$ is a rhombus, so $F=B+E-A=(1+\cos\theta,\sin\theta)$.
+
+Since $\angle ABC=90^\circ$, $BC=1$ and the pentagon is convex, $C=(1,1)$. Since $\angle AED=90^\circ$ and $ED=1$, $D$ is $E$ plus the vector $\overrightarrow{EA}$ rotated by $90^\circ$ towards the inside: $D=(\cos\theta+\sin\theta,\ \sin\theta-\cos\theta)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real t=120*pi/180;
+pair A=(0,0),B=(1,0),Ep=(cos(t),sin(t)),C=(1,1),D=(Ep.x+Ep.y,Ep.y-Ep.x),F=B+Ep;
+draw(A--B--C--D--Ep--cycle); draw(B--F,dashed); draw(Ep--F,dashed); draw(F--C--D--cycle,blue);
+draw(B+(0,0.1)--B+(-0.1,0.1)--B+(-0.1,0));
+dot(F);
+label("$A$",A,S);label("$B$",B,SE);label("$C$",C,E);label("$D$",D,N);label("$E$",Ep,W);label("$F$",F,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then
+\[\overrightarrow{FC}=(-\cos\theta,\ 1-\sin\theta),\qquad\overrightarrow{FD}=(\sin\theta-1,\ -\cos\theta).\]
+These vectors have the same length $\sqrt{\cos^2\theta+(1-\sin\theta)^2}$ (nonzero, as $\theta\ne90^\circ$) and their dot product is $-\cos\theta(\sin\theta-1)-(1-\sin\theta)\cos\theta=0$. So triangle $FCD$ is an isosceles right triangle:
+\[\angle CFD=\boxed{90^\circ},\qquad\angle FCD=\angle FDC=\boxed{45^\circ}.\]
+(Geometrically: $FD$ is $FC$ rotated by $90^\circ$ about $F$.)

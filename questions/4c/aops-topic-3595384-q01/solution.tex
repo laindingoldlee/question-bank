@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3595384_this_looks_easy_but_hard_geometry
+% Stable identity: aops-topic-3595384-q01
+\textbf{Locating $P$.} Take $AB=AC=1$ and vectors $u=\overrightarrow{AB}$, $w=\overrightarrow{AC}$, $\overrightarrow{AD}=ku$ with $k=AD>1$, so $BD=k-1$. Points of line $BM$ are $u+s\left(\dfrac{w+ku}{2}-u\right)$, and points of the parallel are $\lambda(w-u)$. Comparing coefficients of $u$ and $w$: $\dfrac {s}{2}=\lambda$ and $1+\dfrac{s(k-2)}{2}=-\lambda$, so $s=-\dfrac{2}{k-1}$ and
+\[\overrightarrow{AP}=\dfrac{u-w}{k-1}=\dfrac{\overrightarrow{CB}}{BD},\qquad AP=\dfrac{BC}{BD}.\]
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), C=4*dir(66);
+real t=0.5760215; pair D=(4*(1+t),0), M=(C+D)/2;
+pair P=extension(B,M,A,A+(B-C));
+real a=abs(D-C), b=abs(A-C), c=abs(A-D);
+pair I=(a*A+b*D+c*C)/(a+b+c);
+draw(A--D--C--cycle); draw(B--C,gray); draw(interp(A,P,-0.6)--interp(A,P,1.25),gray+dashed);
+draw(P--M,blue); draw(D--P,red); draw(D--I,red); dot(I); dot(M);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,N); label("$D$",D,E); label("$M$",M,NE); label("$P$",P,S); label("$I$",I,N);
+label("$x$",D+0.9*dir((degrees(B-D)+degrees(C-D))/2));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{$P$ is an excentre.} Since $AB=AC$, the line through $A$ parallel to $BC$ is the external bisector of angle $BAC$, which is angle $DAC$ of triangle $ADC$. The condition $\angle PDI=90^\circ$ says that $DP$ is perpendicular to the internal bisector $DI$, i.e. $DP$ is the external bisector at $D$. So $P$ is the intersection of the external bisectors at $A$ and $D$: the excentre of triangle $ADC$ opposite $C$. Hence $CP$ bisects angle $ACD$.
+
+\textbf{Two expressions for $AP$.} Let $x=\angle BDC=\angle ADC$; then $\angle ACD=114^\circ-x$ and $\angle BCD=57^\circ-x$, so $0<x<57$.
+\begin{itemize}
+\item Triangle $BCD$ has angles $123^\circ$ at $B$, $x$ at $D$, $57^\circ-x$ at $C$, so $BD=\dfrac{BC\sin(57^\circ-x)}{\sin x}$ and $AP=\dfrac{BC}{BD}=\dfrac{\sin x}{\sin(57^\circ-x)}$.
+\item In triangle $APC$: $\angle PAC=180^\circ-\angle ACB=123^\circ$ (as $AP\parallel CB$) and $\angle ACP=\dfrac{114^\circ-x}{2}=57^\circ-\dfrac {x}{2}$, so $\angle APC=\dfrac {x}{2}$ and $AP=\dfrac{AC\sin\left(57^\circ-\dfrac {x}{2}\right)}{\sin\dfrac {x}{2}}=\dfrac{\sin\left(57^\circ-\dfrac {x}{2}\right)}{\sin\dfrac {x}{2}}$.
+\end{itemize}
+With $y=\dfrac {x}{2}$ this gives $\sin2y\sin y=\sin(57^\circ-2y)\sin(57^\circ-y)$, and by product-to-sum,
+\[\cos y-\cos3y=\cos y-\cos(114^\circ-3y)\iff\cos3y=\cos(114^\circ-3y).\]
+With $0<3y<86^\circ$ this forces $3y=114^\circ-3y$, so $y=19^\circ$ and $x=38$. Therefore $6x=\boxed{228}$. (A numerical construction confirms $\angle PDI=90^\circ$ exactly when $\angle BDC=38^\circ$.)

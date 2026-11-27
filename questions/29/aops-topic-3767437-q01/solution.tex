@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3767437_no_using_photoshop_to_cheat_2025_christmas_mock_aime_3
+% Stable identity: aops-topic-3767437-q01
+Two unit disks overlap in a region of positive area iff their centres are less than $2$ apart. Each inner disk (e.g.\ centre $(1,1)$) is at distance $\sqrt2$ from two outer disks ($(0,2)$ and $(2,0)$), distance $2$ (tangent) from the other inner neighbours, and farther from everything else; outer disks are at distance at least $2\sqrt2$ from each other. So the overlap graph is the $8$-cycle shown dashed. Different overlapping pairs have lenses with no third disk covering them (the only triple contacts are tangency points), so a picture is determined by, and determines, which disk is on top in each of the $8$ lenses: an orientation of each edge of the cycle.
+
+An orientation comes from a height order iff it has no directed cycle, and every acyclic orientation is realised by a topological order. The $8$-cycle has $2^8$ orientations, of which exactly $2$ are directed cycles. So there are $2^8-2=\boxed{254}$ pictures. (Confirmed by rendering all $8!$ orders.)
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] c={(0,2),(2,0),(0,-2),(-2,0),(1,-1),(1,1),(-1,1),(-1,-1)};
+for(int i=0;i<8;++i){ draw(circle(c[i],1),(i<4?blue:red)); dot(c[i]); }
+draw((0,2)--(1,1)--(2,0)--(1,-1)--(0,-2)--(-1,-1)--(-2,0)--(-1,1)--cycle,gray+dashed);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

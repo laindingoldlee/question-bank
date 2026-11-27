@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3890643_amsp_admission_test_2007_c4_tangential_by_projections
+% Stable identity: aops-topic-3890643-q01
+We show that $P$ is equidistant from the four lines $A_1B_1$, $B_1C_1$, $C_1D_1$, $D_1A_1$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(200),B=dir(110),C=dir(30),D=dir(-60);
+pair P=extension(A,C,B,D);
+pair ft(pair X,pair Y){return X+dot(P-X,Y-X)/dot(Y-X,Y-X)*(Y-X);}
+pair A1=ft(A,B),B1=ft(B,C),C1=ft(C,D),D1=ft(D,A);
+draw(unitcircle,gray); draw(A--B--C--D--cycle,linewidth(1)); draw(A--C,gray); draw(B--D,gray);
+draw(A1--B1--C1--D1--cycle,blue);
+draw(P--A1,dashed); draw(P--B1,dashed); draw(P--C1,dashed); draw(P--D1,dashed);
+real rr=abs(P-ft(A1,B1)); draw(circle(P,rr),red);
+dot(P); label("$P$",P,S);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,NE); label("$D$",D,S);
+label("$A_1$",A1,NW); label("$B_1$",B1,NE); label("$C_1$",C1,SE); label("$D_1$",D1,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Distance from $P$ to $A_1B_1$.} The right angles at $A_1$ and $B_1$ put $P,A_1,B,B_1$ on the circle with diameter $PB$. In it the chord $A_1B_1$ subtends the angle $\angle A_1BB_1=\angle ABC$, so $A_1B_1=PB\sin\angle ABC$, while $\angle A_1PB_1=180^\circ-\angle ABC$. Therefore
+\[\operatorname{dist}(P,A_1B_1)=\dfrac{2[PA_1B_1]}{A_1B_1}=\dfrac{PA_1\cdot PB_1\sin\angle ABC}{PB\sin\angle ABC}=\dfrac{PA_1\cdot PB_1}{PB}.\]
+Now $PA_1=PB\sin\angle ABD$ and $PB_1=PB\sin\angle DBC$, so $\operatorname{dist}(P,A_1B_1)=PB\sin\angle ABD\sin\angle DBC$.
+
+\textbf{Comparing with $B_1C_1$.} In the same way, using vertex $C$, $\operatorname{dist}(P,B_1C_1)=\dfrac{PB_1\cdot PC_1}{PC}=PC\sin\angle ACB\sin\angle ACD$. But $PB\sin\angle DBC=PB_1=PC\sin\angle ACB$ (both are the distance from $P$ to $BC$), and $\angle ABD=\angle ACD$ because $ABCD$ is cyclic. Hence the two distances are equal. By the same argument at every vertex, $P$ has the same distance $\rho>0$ from all four lines.
+
+\textbf{$P$ is inside $A_1B_1C_1D_1$.} $A_1$ lies on $AB$, on the same side of line $BD$ as $A$, and $B_1$ on the side of $C$; so on the circle with diameter $PB$ the points $A_1,B_1$ separate $P$ from $B$, and $P$ lies on the opposite side of line $A_1B_1$ from $B$, i.e. inside the region left after cutting off the corner at $B$. The same holds at each corner, and $A_1B_1C_1D_1$, with one vertex on each side of the convex quadrilateral $ABCD$, is convex and equals $ABCD$ minus the four corner triangles. So $P$ is an interior point of $A_1B_1C_1D_1$, and the circle with centre $P$ and radius $\rho$ lies in all four half-planes and touches each side line at a point of the boundary: it is inscribed in $A_1B_1C_1D_1$. $\blacksquare$

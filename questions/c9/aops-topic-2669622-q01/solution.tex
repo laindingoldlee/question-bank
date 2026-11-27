@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2669622_abcd_is__if_agch_is_also__2010_philippine_mo_areas_p2
+% Stable identity: aops-topic-2669622-q01
+The diagonals $AC$ and $GH$ of the parallelogram $AGCH$ bisect each other, so the midpoint $O$ of $AC$ lies on $GH$, i.e. on line $BD$. In the convex quadrilateral $ABCD$ the diagonals meet in one point, so $O=AC\cap BD$ and $O$ is the midpoint of $AC$. It remains to show $OB=OD$.
+
+Take $O$ as origin and $BD$ as the $x$-axis: $A=(p,q)$, $C=(-p,-q)$ with $q>0$, $B=(b,0)$, $D=(-d,0)$ with $b,d>0$. Since $EF\parallel BD$, Thales gives $\dfrac{AE}{AB}=\dfrac{AF}{AD}=\lambda$ for some $0<\lambda<1$:
+\[E=A+\lambda(B-A),\qquad F=A+\lambda(D-A),\]
+so both have $y$-coordinate $q(1-\lambda)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),D=(1.5,2.5),C=B+D; real lam=0.5;
+pair Ep=A+lam*(B-A),Fp=A+lam*(D-A);
+pair G=extension(C,Ep,B,D),H=extension(C,Fp,B,D);
+draw(A--B--C--D--cycle,linewidth(1)); draw(B--D); draw(Ep--Fp,gray);
+draw(C--Ep,blue); draw(C--Fp,blue); draw(A--G--C--H--cycle,red+linewidth(0.9)); draw(A--C,dashed);
+dot(G);dot(H);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$E$",Ep,S); label("$F$",Fp,W); label("$G$",G,SE); label("$H$",H,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The point $C+t(E-C)$ has $y$-coordinate $-q+t\left(q(1-\lambda)+q\right)$, which is $0$ for $t=\dfrac{1}{2-\lambda}$. Hence
+\[G_x=-p+\dfrac{2p+\lambda(b-p)}{2-\lambda}=\dfrac{\lambda b}{2-\lambda},\qquad\text{and likewise}\qquad H_x=-\dfrac{\lambda d}{2-\lambda}.\]
+The midpoint of $GH$ is $O$, so $G_x+H_x=0$, i.e. $\dfrac{\lambda(b-d)}{2-\lambda}=0$ and $b=d$. Thus the diagonals of $ABCD$ bisect each other and $ABCD$ is a parallelogram. $\blacksquare$

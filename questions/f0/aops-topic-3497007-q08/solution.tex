@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3497007_pmo26_areas_i8_circle_in_sector_in_circle
+% Stable identity: aops-topic-3497007-q08
+Let the sector have centre $O$, radius $R$ and arc endpoints $A$, $B$.
+
+\emph{Small circle.} Its centre $P$ lies on the bisector of the $60^\circ$ angle, at distance $OP$ with $r=OP\sin30^\circ=\dfrac{OP}{2}$; tangency to the arc gives $OP+r=R$. So $r=\dfrac {R}{3}$.
+
+\emph{Large circle.} Triangle $OAB$ is equilateral with side $R$, so its circumradius is $\dfrac{R}{\sqrt3}$; its circumcentre $Q$ lies on the bisector at distance $\dfrac{R}{\sqrt3}$ from $O$. The arc is inside this circle: its farthest point from $Q$ is an endpoint or the midpoint $M$ of the arc, and $QM=R-\dfrac {R}{\sqrt3}<\dfrac{R}{\sqrt3}$. So the circle circumscribed about the sector has radius $\dfrac {R}{\sqrt3}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real R=3; pair O=(0,0), A=R*dir(60), B=R*dir(120);
+pair P=(0,2), Q=(0,R/sqrt(3));
+fill(circle(Q,R/sqrt(3)),lightgray); fill(circle(P,1),white);
+draw(circle(Q,R/sqrt(3)),black); draw(circle(P,1),blue);
+draw(O--A); draw(O--B); draw(arc(O,R,60,120));
+dot(O); dot(P,blue); dot(Q,red);
+label("$O$",O,S); label("$A$",A,E); label("$B$",B,W); label("$P$",P,E,blue); label("$Q$",Q,W,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The shaded area is
+\[\pi\left(\dfrac{R^2}{3}-\dfrac{R^2}{9}\right)=\dfrac{2\pi R^2}{9}=2\cdot\pi r^2 .\]
+Hence the smaller circle has area $\dfrac{2024}{2}=1012$, and the remainder is $\boxed{12}$.

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3645667_cncm_online_r4_5__spring_2021_31_circles
+% Stable identity: aops-topic-3645667-q01
+Let $O$ be the common centre; the centres of $A,B,C$ are at distance $d=2\sqrt3$ from $O$, so $D$ has radius $2\sqrt3+1$ and the centre $X$ of $E$ is uniform in the disc $\Omega$ of radius $r=2\sqrt3-1$ about $O$. The density of $M$ at $m$ is proportional to $\ell(m)$, the length of the boundary of the region $\{M\le m\}$ inside $\Omega$, i.e. the length of the parts of the three circles of radius $m$ about the centres $A,B,C$ that bound the intersection of the three discs and lie in $\Omega$.
+
+The region $\{M\le m\}$ is the intersection of three discs of radius $m$; it is bounded by three arcs (the arc of the circle about $A$ faces away from $A$), which meet at three corners lying on the rays from $O$ towards the centres. A corner on ray $OC$ at distance $t$ from $O$ is at distance $m$ from $A$, and $\angle AOC=120^\circ$, so $m^2=t^2+td+d^2$.
+
+While all three corners lie inside $\Omega$ ($t\le r$), the whole boundary counts, and it grows with $m$ (the regions increase). Once the corners leave $\Omega$, only the middle part of each arc lies in $\Omega$: the points of the circle of radius $m$ about $A$ inside $\Omega$ are those making an angle at most $\psi$ with the ray from $A$ through $O$, where $\cos\psi=\dfrac{m^2+d^2-r^2}{2md}$, giving $\ell(m)=6m\psi(m)$, which decreases in $m$ on this range (it falls from about $10.9$ at the switch to $0$ at $m=d+r$). Hence the density is largest exactly when the corners reach the circle $\partial\Omega$, i.e. at $t=r$:
+\[P^2=r^2+rd+d^2=\left(13-4\sqrt3\right)+\left(12-2\sqrt3\right)+12=37-6\sqrt3\approx26.61 .\]
+So $\left\lfloor P^2\right\rfloor=\boxed{26}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real d=2*sqrt(3), r=d-1;
+pair O=(0,0), A=d*dir(90), B=d*dir(210), C=d*dir(330);
+draw(circle(O,d+1)); draw(circle(O,r),dashed);
+draw(circle(A,1)); draw(circle(B,1)); draw(circle(C,1));
+real m=sqrt(37-6*sqrt(3));
+draw(circle(A,m),blue+0.3); 
+dot(A); dot(B); dot(C); dot(O);
+label("$A$",A+(0,1),N); label("$B$",B+1*dir(210),SW); label("$C$",C+1*dir(330),SE); label("$O$",O,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

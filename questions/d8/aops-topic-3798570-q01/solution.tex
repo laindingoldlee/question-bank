@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c3h3798570_paths_on_a_cube_from_a_to_c_1
+% Stable identity: aops-topic-3798570-q01
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(3,0),C=(4.2,1.2),D=(1.2,1.2); pair up=(0,3);
+draw(A--B--B+up--A+up--cycle); draw(B--C--C+up--B+up); draw(A+up--D+up--C+up);
+draw(A--D--C,dashed); draw(D--D+up,dashed);
+dot(A); dot(C+up,red);
+label("$A$",A,SW); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,NW);
+label("$A_1$",A+up,W); label("$B_1$",B+up,SE); label("$C_1$",C+up,NE); label("$D_1$",D+up,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Every vertex has degree $3$. Each time the walk passes through a vertex it uses two of its edges, so a vertex other than $A$ and $C_1$ is visited at most once; $A$ can be revisited at most once (start uses one edge, a later pass two), and so can $C_1$ (one pass, then the final arrival).
+
+\textbf{(i) No vertex repeated.} By symmetry the first step has $3$ choices, say $A\to B$; then $B\to C$ or $B\to B_1$, which are symmetric (the reflection in the plane $ABC_1D_1$ swaps them). After $A\to B\to C$ the path is forced except for when it stops: $C\to C_1$ (length $3$), or $C\to D\to D_1\to C_1$ (length $5$), or $C\to D\to D_1\to A_1\to B_1\to C_1$ (length $7$). That is $3\cdot2\cdot3=18$ walks.
+
+\textbf{(ii) $A$ revisited, $C_1$ not.} The walk starts with a cycle through $A$ avoiding $C_1$. A $6$-cycle through $A$ contains all three neighbours of $A$, so the walk could not leave $A$ afterwards; hence the cycle is one of the $3$ faces at $A$, traversed in $2$ directions. Then the walk takes the third edge at $A$ to a vertex $X$ and must reach $C_1$ avoiding the face: $X$ has exactly two other neighbours, both adjacent to $C_1$ and off the face, giving $2$ ways. That is $3\cdot2\cdot2=12$.
+
+\textbf{(iii) $C_1$ revisited, $A$ not.} Reversing the walk and applying the central symmetry of the cube (which swaps $A$ and $C_1$) gives a bijection with (ii): $12$ walks.
+
+\textbf{(iv) Both revisited.} The walk cannot be ``cycle at $A$, then a path, then a cycle at $C_1$'': the cycle at $A$ is a face at $A$ and the cycle at $C_1$ a face at $C_1$; these opposite faces contain all $8$ vertices, so the vertex $X$ reached after leaving $A$ lies on the face at $C_1$ and would be visited twice. So the walk is $A\leadsto C_1\leadsto A\leadsto C_1$, three edge-disjoint pieces whose interior vertices are distinct. Each piece has at least $2$ interior vertices and only $6$ are available, so each piece is a shortest path of length $3$ and together they use all six. The first piece can be any of the $6$ shortest paths; the second leaves $C_1$ along one of the $2$ unused edges and is then forced, and the third is forced: $6\cdot2=12$.
+
+Total: $18+12+12+12=\boxed{54}$.

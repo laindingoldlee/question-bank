@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3270199_properties_of_a_line
+% Stable identity: aops-topic-3270199-q01
+Let the line $AI$ meet the circumcircle again at $M$; since $AI$ bisects $\angle A$, $M$ is the midpoint of the arc $BC$ not containing $A$. Write $\alpha=\dfrac {A}{2}$, $\beta=\dfrac {B}{2}$.
+
+\emph{$MB=MI$.} We have $\angle MBC=\angle MAC=\alpha$ (same arc $MC$), so $\angle MBI=\angle MBC+\angle CBI=\alpha+\beta$. Also $\angle MIB$ is an exterior angle of triangle $ABI$, so $\angle MIB=\angle IAB+\angle IBA=\alpha+\beta$. Hence triangle $MBI$ is isosceles and $MI=MB$.
+
+\emph{Lengths.} By the extended law of sines in the circumcircle, $MB=2R\sin\angle MAB=2R\sin\alpha$. Dropping the perpendicular from $I$ to $AB$ (of length $r$) gives $AI=\dfrac{r}{\sin\alpha}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(100), B=dir(215), C=dir(325), O=(0,0), M=dir(270);
+real a=abs(B-C), bb=abs(C-A), c=abs(A-B);
+pair I=(a*A+bb*B+c*C)/(a+bb+c);
+real r=abs((C-B).x*(I-B).y-(C-B).y*(I-B).x)/abs(C-B);
+draw(unitcircle,blue); draw(A--B--C--cycle); draw(circle(I,r),gray);
+draw(A--M,heavygreen); draw(B--M--C,dashed); draw(O--I,red);
+dot(A); dot(B); dot(C); dot(O); dot(I); dot(M);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$O$",O,NE); label("$I$",I,W); label("$M$",M,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Power of the point $I$.} $I$ lies inside the circumcircle on the chord $AM$, so $AI\cdot IM=R^2-OI^2$. Therefore
+\[R^2-OI^2=\dfrac{r}{\sin\alpha}\cdot2R\sin\alpha=2Rr,\qquad\text{i.e.}\qquad OI^2=R^2-2Rr .\]
+Since $OI^2\ge0$, $R(R-2r)\ge0$, so $R\ge2r$, with equality iff $O=I$. If $O=I$, then the bisector of each angle passes through $O$, so it is also the perpendicular bisector of the opposite side; hence $AB=AC$ and $BA=BC$, and the triangle is equilateral. Conversely an equilateral triangle has $O=I$. $\blacksquare$

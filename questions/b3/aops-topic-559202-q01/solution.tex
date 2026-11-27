@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h559202_circle_chord
+% Stable identity: aops-topic-559202-q01
+The answer is $DC=l_1+l_2$ (Archimedes' broken-chord theorem).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+void ra(pair P, pair u, pair v, real s){draw(P+s*unit(u)--P+s*unit(u)+s*unit(v)--P+s*unit(v),gray);}
+pair O=(0,0); pair A=dir(200), B=dir(150), Ep=dir(90), C=dir(-20);
+pair D=B+dot(Ep-B,C-B)/dot(C-B,C-B)*(C-B);
+pair F=2D-B;
+draw(unitcircle,gray);
+draw(A--B--C,black+1); draw(Ep--D,blue);
+draw(Ep--A,dashed); draw(Ep--C,dashed); draw(Ep--B,red); draw(Ep--F,red);
+ra(D,Ep-D,C-D,0.06);
+dot(A);dot(B);dot(Ep);dot(C);dot(D);dot(F);
+label("$A$",A,W); label("$B$",B,NW); label("$E$",Ep,N); label("$C$",C,SE); label("$D$",D,S); label("$F$",F,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $E$ is the midpoint of the arc, $EA=EC$. The arc $BE$ is shorter than the arc $AE=EC$, so $EB<EC$; hence the foot $D$ of the perpendicular from $E$ is closer to $B$ than to $C$, i.e.\ $DB<DC$. Let $F$ be the point of segment $DC$ with $DF=DB$. Then $ED$ is the perpendicular bisector of $BF$, so $EF=EB$ and $\angle EFB=\angle EBF=\angle EBC$.
+
+Compare triangles $ABE$ and $CFE$:
+\begin{itemize}
+\item $\angle BAE=\angle BCE=\angle FCE$, since both inscribed angles stand on the chord $BE$ and $A$, $C$ lie on the same arc $BE$.
+\item In the cyclic quadrilateral $ABEC$, $\angle ABE=180^\circ-\angle ACE$. As $EA=EC$, $\angle ACE=\angle EAC$, and $\angle EAC=\angle EBC$ (both stand on the chord $EC$). So $\angle ABE=180^\circ-\angle EBC=180^\circ-\angle EFB=\angle CFE$.
+\item $EB=EF$.
+\end{itemize}
+By AAS the triangles are congruent, so $FC=AB=l_1$. Therefore
+\[DC=DF+FC=DB+AB=\boxed{l_1+l_2}.\]

@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c3h3799068_2026_test_round_of_national_zhautykov_olympiad_8_grade
+% Stable identity: aops-topic-3799068-q17
+Extend $BM$ to meet line $AD$ at $K$:
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),D=(22,0),B=(-8,16),C=(10,16); pair M=C+(D-C)*9/20; pair K=(44,0);
+pair u=unit(K-B); pair H=B+dot(A-B,u)*u;
+draw(A--B--C--D--cycle,linewidth(1)); draw(B--K); draw(D--K,dashed); draw(A--H,red); draw(D--H,blue+dashed);
+draw(H+0.9*unit(A-H)--H+0.9*unit(A-H)+0.9*unit(B-H)--H+0.9*unit(B-H));
+label("$A$",A,SW); label("$D$",D,S); label("$B$",B,NW); label("$C$",C,N); label("$M$",M,NE); label("$K$",K,SE); label("$H$",H,SW);
+label("$18$",(B+C)/2,N); label("$9$",(C+M)/2,NE); label("$11$",(M+D)/2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangles $MDK$ and $MCB$ are similar (vertical angles at $M$, alternate angles since $DK\parallel BC$), so $DK=BC\cdot\dfrac{MD}{MC}=18\cdot\dfrac{11}{9}=22$, and $K$ lies on the extension of $AD$ beyond $D$.
+
+In the right triangle $AHK$ (right angle at $H$), the point $D$ on the hypotenuse $AK$ satisfies $DA=DH$. The perpendicular bisector of $AH$ meets line $AK$ in a single point, and the midpoint of the hypotenuse is equidistant from $A$ and $H$; so $D$ is the midpoint of $AK$. Hence $AD=DK=\boxed{22}$.

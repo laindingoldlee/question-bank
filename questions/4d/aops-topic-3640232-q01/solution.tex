@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3640232_area_regular_hexagon_and_3_circles__ommc_sample_comp_20233
+% Stable identity: aops-topic-3640232-q01
+Let $s$ be the side and $r$ the radius: $\dfrac{3\sqrt3}{2}s^2=13$ gives $s\approx2.237$, and $\pi r^2=6$ gives $r\approx1.382$. Let $\mathbf v$ be the translation vector ($|\mathbf v|=1$).
+
+\textbf{Wedges.} Let $W_A$ be the angular region at $A$ bounded by rays $AB$ and $AF$ (angle $120^\circ$), and similarly $W_C$ (rays $CB$, $CD$) and $W_E$ (rays $ED$, $EF$). The hexagon lies in each wedge. The wedges point in directions $120^\circ$ apart, so if they are translated to a common apex, they tile the plane: each covers $120^\circ$, and their bisectors point from $A$, $C$, $E$ towards the centre.
+
+\textbf{Each circle only sees its own corner.} The part of $W_A$ outside the hexagon lies beyond the sides $BC,CD,DE,EF$, and its nearest points to $O_1=A+\mathbf v$ are $B$ and $F$, at distance $\sqrt{s^2-s+1}\approx1.94>r$; the same holds for $O_2$ in $W_C$ and $O_3$ in $W_E$ (by the computation of the distances to the four far sides). Hence the disc at $O_1$ meets the hexagon exactly in its intersection with $W_A$, and likewise for the others. The three discs are disjoint, since $O_1O_2=AC=s\sqrt3\approx3.87>2r$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real s=sqrt(26/(3*sqrt(3))), r=sqrt(6/pi);
+pair P(real d){return s*dir(d);}
+pair A=P(90),B=P(150),C=P(210),D=P(270),Ep=P(330),F=P(30); pair v=(0,-1);
+path h=A--B--C--D--Ep--F--cycle;
+fill(h,lightgray);
+fill(circle(A+v,r),white); fill(circle(C+v,r),white); fill(circle(Ep+v,r),white);
+clip(h);
+draw(h,linewidth(0.9));
+draw(circle(A+v,r),blue); draw(circle(C+v,r),blue); draw(circle(Ep+v,r),blue);
+draw(A--C--Ep--cycle,dashed); draw((A+v)--(C+v)--(Ep+v)--cycle,red+dashed);
+dot(A+v);dot(C+v);dot(Ep+v);
+label("$A$",A,N); label("$B$",B,NW); label("$C$",C,W); label("$D$",D,S); label("$E$",Ep,E); label("$F$",F,NE);
+label("$O_1$",A+v,NE); label("$O_2$",C+v,SW); label("$O_3$",Ep+v,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Adding up.} Translating everything at $A$, $C$, $E$ to a common point $Z$, the three pieces become the intersections of the single disc of radius $r$ centred at $Z+\mathbf v$ with the three translated wedges at $Z$. These wedges tile the plane, so the three pieces together have the area of a whole disc, $6$. (Without the translation, each disc would simply have a $120^\circ$ sector inside the hexagon.)
+
+So the area inside the hexagon and outside the circles is $13-6=\boxed{7}$.

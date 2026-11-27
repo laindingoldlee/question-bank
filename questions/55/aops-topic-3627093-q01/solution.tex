@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3627093_iimc_2021_ks3_t7
+% Stable identity: aops-topic-3627093-q01
+Put $A$ at the origin with unit vectors $u$ along $AB$ and $v$ along $AC$, and let $c=u\cdot v=\cos A$. Then $P=50u$, $R=46v$ and $Q=\dfrac{60u+68v}{2}=30u+34v$, so
+\[\vec{QP}=20u-34v,\qquad\vec{QR}=-30u+12v .\]
+Since $P$ and $R$ are opposite vertices of the square, $\angle PQR=90^\circ$:
+\[\vec{QP}\cdot\vec{QR}=-600+240c+1020c-408=1260c-1008=0\quad\Longrightarrow\quad c=\dfrac{4}{5} .\]
+Then $QP^2=400+1156-1360c=468$ and $QR^2=900+144-720c=468$, so $QP=QR$ and the square exists. Its area is $468$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real k=0.07;
+pair A=(0,0), B=(60*k,0), C=(54.4*k,40.8*k);
+pair P=(50*k,0), R=(36.8*k,27.6*k), Q=(B+C)/2, Sq=P+R-Q;
+draw(A--B--C--cycle,linewidth(0.9));
+fill(P--Q--R--Sq--cycle,lightblue); draw(P--Q--R--Sq--cycle,blue);
+dot(P);dot(Q);dot(R);dot(Sq);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("$P$",P,S); label("$Q$",Q,E); label("$R$",R,NW); label("$S$",Sq,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+With $\sin A=\dfrac{3}{5}$, the triangle has area $\dfrac{1}{2}\cdot60\cdot68\cdot\dfrac{3}{5}=1224$. The ratio is
+\[\dfrac{468}{1224}=\boxed{\dfrac{13}{34}}.\]

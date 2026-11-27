@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3583891_daily_problem_writing_practice
+% Stable identity: aops-topic-3583891-q02
+By symmetry in the $x$-axis we may take $\lambda\ge0$. The point $C$ moves on the line $x=10$. For a circle through $A$ and $B$, points inside it see $AB$ under a larger angle than points on it, and points outside under a smaller one (on the same side of $AB$). So the angle is largest where the line $x=10$ is tangent to a circle through $A$ and $B$.
+
+Such a circle has centre $O=(0,k)$ on the perpendicular bisector of $AB$ and radius $10$ (its distance to the line $x=10$). From $OA^2=25+k^2=100$ we get $k=5\sqrt3$, and the tangency point is $C=(10,5\sqrt3)$. Every other point of the line lies outside this circle.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real k=5*sqrt(3);
+pair A=(-5,0),B=(5,0),C=(10,k),O=(0,k);
+draw((-11,0)--(12,0),gray); draw((10,-6)--(10,16),gray);
+draw(circle(O,10),blue); draw(A--C--B,red); draw(A--B);
+dot(A);dot(B);dot(C);dot(O,blue);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,E);label("$O$",O,W,blue);label("$x=10$",(10,-6),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The chord $AB=10$ equals the radius, so the central angle $\angle AOB=60^\circ$. The point $C$ is on the major arc (it is level with $O$, on the far side from the chord $AB$), so $\angle ACB=\dfrac{1}{2}\cdot60^\circ=30^\circ$. The maximum is $\boxed{30^\circ}$.
+
+(Check: with $C=(10,5\sqrt3)$, $\vec{CA}=(-15,-5\sqrt3)$, $\vec{CB}=(-5,-5\sqrt3)$, and $\cos\angle ACB=\dfrac{75+75}{\sqrt{300}\cdot10}=\dfrac{\sqrt3}{2}$.)

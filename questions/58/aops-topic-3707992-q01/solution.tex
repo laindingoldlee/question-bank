@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3707992_shortest_distance_between_two_circles_one_in_other
+% Stable identity: aops-topic-3707992-q01
+Let $X\in\omega_1$ and $Y\in\omega_2$. By the triangle inequality,
+\[r_2=O_2Y\le O_2X+XY\le\left(O_2O_1+O_1X\right)+XY=d+r_1+XY,\]
+so $XY\ge r_2-r_1-d>0$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair O2=(0,0),O1=(0.8,0); real r2=3,r1=1;
+draw(circle(O2,r2),linewidth(1)); draw(circle(O1,r1),linewidth(1));
+pair Cp=O1+(r1,0),Dp=(r2,0); pair X=O1+r1*dir(120),Y=r2*dir(150);
+draw(O2--Dp,gray+dashed); draw(Cp--Dp,red+linewidth(1.2)); draw(X--Y,blue); draw(O2--Y,gray);
+dot(O1);dot(O2);dot(Cp);dot(Dp);dot(X);dot(Y);
+label("$O_2$",O2,SW); label("$O_1$",O1,S); label("$C$",Cp,SW); label("$D$",Dp,E); label("$X$",X,NE); label("$Y$",Y,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Attained.} If $d>0$, let $C$ be the point of $\omega_1$ on the ray $O_2O_1$ beyond $O_1$, and $D$ the point of $\omega_2$ on the same ray. Then $O_2C=d+r_1$ and $O_2D=r_2$, so $CD=r_2-r_1-d$. (If $d=0$ the circles are concentric and any radius gives such $C,D$.)
+
+\textbf{Only on the line of centres.} Equality in the chain requires equality in both triangle inequalities: $X$ lies on segment $O_2Y$, and $O_1$ lies on segment $O_2X$. So $O_2,O_1,X,Y$ are collinear in this order: the shortest segment lies on the line of centres, beyond $O_1$ as seen from $O_2$. $\blacksquare$

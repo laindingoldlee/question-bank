@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3636512_collinearity_by_two_squares_2019_germany_r2_93
+% Stable identity: aops-topic-3636512-q01
+a) Since $N$ lies on $ML$, $LN=a-b=16$; since $J$, $M$, $P$ are collinear with $M$ between them, $JP=a+b=80$. Hence $a=48$ cm and $b=32$ cm.
+
+b) Use coordinates (in cm) $M=(0,0)$, $L=(48,0)$, $K=(48,48)$, $J=(0,48)$, $N=(32,0)$, $P=(0,-32)$, $O=(32,-32)$. The line $JO$ is $(32t,\,48-80t)$; it meets the line $MN$ ($y=0$) at $t=\dfrac{3}{5}$, i.e. $S=\left(\dfrac{96}{5},0\right)$, which lies on the segment $MN$. Triangle $JSP$ has its side $JP=80$ on the line $x=0$ and its vertex $S$ at distance $\dfrac{96}{5}$ from it, so
+\[[JSP]=\dfrac{1}{2}\cdot80\cdot\dfrac{96}{5}=\boxed{768\text{ cm}^2}.\]
+
+c) The segment $KP$ is $(48s,\,-32+80s)$, $0\le s\le1$. At $s=\dfrac{2}{5}$ it passes through $\left(\dfrac{96}{5},0\right)=S$, and $0\le\dfrac{2}{5}\le1$. So $S$ lies on $KP$. (Without coordinates: triangles $JMS$ and $ONS$ are similar with ratio $\dfrac{JM}{ON}=\dfrac{48}{32}$, so $MS=\dfrac{3}{5}\cdot MN$; similarly the line $KP$ meets $ML$ at the point $S'$ with $\dfrac{MS'}{LS'}=\dfrac{MP}{LK}=\dfrac{32}{48}$, so $MS'=\dfrac{2}{5}\cdot48=\dfrac{96}{5}=MS$.) $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair M=(0,0),L=(48,0),K=(48,48),J=(0,48),Nn=(32,0),P=(0,-32),O=(32,-32),Sx=(19.2,0);
+draw(J--K--L--M--cycle,linewidth(1)); draw(M--Nn--O--P--cycle,linewidth(1));
+draw(J--O,blue); draw(K--P,red+dashed); filldraw(J--Sx--P--cycle,lightblue+opacity(0.5),blue);
+dot(Sx);
+label("$J$",J,NW); label("$K$",K,NE); label("$L$",L,SE); label("$M$",M,W); label("$N$",Nn,NE); label("$O$",O,SE); label("$P$",P,SW); label("$S$",Sx,NE);
+label("$16$",(40,0),S); label("$a=48$",(48,24),E); label("$b=32$",(32,-16),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

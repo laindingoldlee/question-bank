@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3731056_6th_cabri_clubs_1997_round_2_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731056-q03
+The configuration is symmetric in the three vertices (each circle is centred at the midpoint of a side and passes through the opposite vertex), so we may assume the right angle is at $A$. Put $A=(0,0)$, $B=(b,0)$, $C=(0,c)$.
+
+$C_A$ has centre $\left(\dfrac {b}{2},\dfrac {c}{2}\right)$ and passes through $A$: $x^2+y^2-bx-cy=0$.
+
+$C_B$ has centre $\left(0,\dfrac {c}{2}\right)$ and passes through $B$; the radius squared is $b^2+\dfrac{c^2}{4}$, so $x^2+y^2-cy=b^2$.
+
+$C_C$ has centre $\left(\dfrac {b}{2},0\right)$ and passes through $C$; the radius squared is $\dfrac{b^2}{4}+c^2$, so $x^2+y^2-bx=c^2$.
+
+The point $D=(b,c)$ satisfies all three: $b^2+c^2-b^2-c^2=0$, $b^2+c^2-c^2=b^2$ and $b^2+c^2-b^2=c^2$. So the three circles pass through $D$, the fourth vertex of the rectangle $ABDC$ (equivalently, the reflection of the right-angle vertex in the midpoint of the hypotenuse).$\qquad\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real bb=4,cc=3; pair A=(0,0),B=(bb,0),C=(0,cc),Dp=(bb,cc);
+pair ma=(B+C)/2,mb=(C+A)/2,mc=(A+B)/2;
+draw(circle(ma,abs(A-ma)),blue); draw(circle(mb,abs(B-mb)),red); draw(circle(mc,abs(C-mc)),heavygreen);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--Dp--C,dashed);
+dot(A);dot(B);dot(C);dot(Dp);dot(ma);dot(mb);dot(mc);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NW);label("$D$",Dp,NE);
+label("$m_A$",ma,NE);label("$m_B$",mb,W);label("$m_C$",mc,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3681260_pizza_and_toppings
+% Stable identity: aops-topic-3681260-q01
+Describe the half-disc of topping $i$ by its unit "direction" vector $u_i$, pointing from the centre to the middle of the covered half; then the covered half is the set of points $x$ of the pizza with $x\cdot u_i\ge0$. By the choice of the model, $u_1,u_2,u_3$ are independent and uniformly distributed on the unit circle.
+
+A region of positive area lies in all three halves exactly when there is a direction $x$ with $x\cdot u_i>0$ for $i=1,2,3$, i.e. when the three vectors $u_i$ lie in some open half-plane through the centre, i.e. when the three random points $u_1,u_2,u_3$ on the circle lie in a common semicircle. (If they do not lie in a semicircle, the three halves have only the centre in common.)
+
+The probability that three independent uniform points on a circle lie in a common semicircle is computed as follows. The events "all three points lie in the semicircle that starts at $u_i$ and goes counterclockwise" for $i=1,2,3$ are disjoint (apart from a probability-zero event), and their union is exactly the event that the points lie in some semicircle. Each has probability $\left(\dfrac{1}{2}\right)^2=\dfrac{1}{4}$ (the other two points must fall in that semicircle). Hence the probability is $3\cdot\dfrac{1}{4}=\boxed{\dfrac{3}{4}}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle);
+pair u1=dir(20), u2=dir(75), u3=dir(150);
+fill(arc((0,0),1,20-90,20+90)--cycle,opacity(0.15)+red);
+fill(arc((0,0),1,75-90,75+90)--cycle,opacity(0.15)+green);
+fill(arc((0,0),1,150-90,150+90)--cycle,opacity(0.15)+blue);
+draw((0,0)--0.8*u1,red,Arrow); draw((0,0)--0.8*u2,heavygreen,Arrow); draw((0,0)--0.8*u3,blue,Arrow);
+label("$u_1$",0.8*u1,E); label("$u_2$",0.8*u2,N); label("$u_3$",0.8*u3,W);
+dot((0,0));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

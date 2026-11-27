@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3635796_acute_triangle_by_touchpoints_2007_germany_r2_93
+% Stable identity: aops-topic-3635796-q01
+Let the circles have centres $O_1,O_2,O_3$ and radii $r_1,r_2,r_3$, and let $T_{ij}$ be the point where the circles with centres $O_i$ and $O_j$ touch. Since the tangency is external, $T_{ij}$ lies on the segment $O_iO_j$ with $O_iT_{ij}=r_i$ and $O_jT_{ij}=r_j$. In particular the centres are not collinear (otherwise the middle circle would separate the outer two, which could not touch), so $O_1O_2O_3$ is a triangle with angles $\omega_1,\omega_2,\omega_3$ at $O_1,O_2,O_3$.
+
+Look at the vertex $O_2$. We have $O_2T_{12}=O_2T_{23}=r_2$, so triangle $T_{12}O_2T_{23}$ is isosceles and
+\[\angle O_2T_{23}T_{12}=\dfrac{180^\circ-\omega_2}{2}=90^\circ-\dfrac{\omega_2}{2}.\]
+In the same way, at $O_3$, $\angle O_3T_{23}T_{13}=90^\circ-\dfrac{\omega_3}{2}$. The three angles at $T_{23}$ along the line $O_2O_3$ add up to $180^\circ$, so
+\[\angle T_{12}T_{23}T_{13}=180^\circ-\left(90^\circ-\dfrac{\omega_2}{2}\right)-\left(90^\circ-\dfrac{\omega_3}{2}\right)=\dfrac{\omega_2+\omega_3}{2}=90^\circ-\dfrac{\omega_1}{2}<90^\circ .\]
+By symmetry the angles of triangle $T_{12}T_{23}T_{13}$ are $90^\circ-\dfrac{\omega_1}{2}$, $90^\circ-\dfrac{\omega_2}{2}$ and $90^\circ-\dfrac{\omega_3}{2}$, all less than $90^\circ$. Hence the triangle of tangency points is acute-angled. (In fact the three tangency points are the points where the incircle of $O_1O_2O_3$ touches its sides.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0), O2=(5,0); real r1=2, r2=3, r3=1.6;
+real d13=r1+r3, d23=r2+r3; real x=(d13^2-d23^2+25)/10; pair O3=(x,sqrt(d13^2-x^2));
+draw(circle(O1,r1)); draw(circle(O2,r2)); draw(circle(O3,r3));
+draw(O1--O2--O3--cycle,gray);
+pair T12=O1+r1*unit(O2-O1), T13=O1+r1*unit(O3-O1), T23=O2+r2*unit(O3-O2);
+draw(T12--T23--T13--cycle,red+linewidth(1));
+dot(O1);dot(O2);dot(O3);dot(T12);dot(T13);dot(T23);
+label("$O_1$",O1,SW); label("$O_2$",O2,SE); label("$O_3$",O3,N);
+label("$T_{12}$",T12+(0,-0.55),S); label("$T_{13}$",T13,W); label("$T_{23}$",T23+(0.3,0.25),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

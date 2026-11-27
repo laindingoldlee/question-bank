@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3483056_2024_castle_mock_aime_8_pqrs__incirces_of_abd_acd_related
+% Stable identity: aops-topic-3483056-q01
+Both circles are tangent to line $AD$ at $X$, on opposite sides, so they are externally tangent at $X$, and the homothety with centre $X$ and ratio $-\dfrac{8}{5}$ maps $\omega_1$ to $\omega_2$. A line through $X$ meets $\omega_1$ at $P$ and $\omega_2$ at the image of $P$, so $R$ is the image of $P$, and likewise $S$ is the image of $Q$ under the inverse homothety (ratio $-\dfrac{5}{8}$).
+
+Coordinates: $X=(0,0)$, $A=(0,12)$, $O_1=(-5,0)$, $O_2=(8,0)$. The tangency point $P$ is the reflection of $X$ in line $AO_1$ (both tangents from $A$ to $\omega_1$ have length $12$), and $Q$ the reflection of $X$ in $AO_2$:
+\[P=\left(-\dfrac{1440}{169},\dfrac{600}{169}\right),\qquad Q=\left(\dfrac{144}{13},\dfrac{96}{13}\right),\]
+\[R=-\dfrac{8}{5}P=\left(\dfrac{2304}{169},-\dfrac{960}{169}\right),\qquad S=-\dfrac{5}{8}Q=\left(-\dfrac{90}{13},-\dfrac{60}{13}\right).\]
+The diagonals $PR$ and $QS$ of $PQRS$ both pass through $X$, with $\vec{PR}=-\dfrac{13}{5}P$ and $\vec{QS}=-\dfrac{13}{8}Q$, so
+\[[PQRS]=\dfrac{1}{2}\left|\vec{PR}\times\vec{QS}\right|=\dfrac{1}{2}\cdot\dfrac{169}{40}\left|P\times Q\right| .\]
+Here $P\times Q=-\dfrac{1440}{169}\cdot\dfrac{96}{13}-\dfrac{600}{169}\cdot\dfrac{144}{13}=-\dfrac{224640}{2197}$, so
+\[[PQRS]=\dfrac{1}{2}\cdot\dfrac{169}{40}\cdot\dfrac{224640}{2197}=\dfrac{1}{2}\cdot\dfrac{224640}{520}=\dfrac{1}{2}\cdot432=\boxed{216}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair X=(0,0), A=(0,12), O1=(-5,0), O2=(8,0);
+pair P=(-1440/169,600/169), Q=(144/13,96/13), R=(2304/169,-960/169), S=(-90/13,-60/13);
+draw(circle(O1,5),gray); draw(circle(O2,8),gray);
+draw(A--(0,-9));
+draw(A--P+0.6*(P-A)); draw(A--Q+0.4*(Q-A));
+filldraw(P--Q--R--S--cycle,paleblue+opacity(0.5),blue);
+draw(P--R,dashed); draw(Q--S,dashed);
+dot(X);dot(P);dot(Q);dot(R);dot(S);
+label("$A$",A,N); label("$X$",X,NE); label("$P$",P,W); label("$Q$",Q,NE); label("$R$",R,SE); label("$S$",S,SW);
+label("$\omega_1$",O1+(-5,0),W); label("$\omega_2$",O2+(8,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

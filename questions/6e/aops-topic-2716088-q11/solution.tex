@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h2716088_indonesia_regional_mo_2019_part_a
+% Stable identity: aops-topic-2716088-q11
+Since $\angle FBD=180^\circ-135^\circ=45^\circ$ and $\angle BFD=90^\circ$, triangle $BFD$ is right isosceles. Let $BF=FD=t$ and $AB=CD=c$. Take $F=(0,0)$, line $AB$ as the $x$-axis and line $FD$ as the $y$-axis:
+\[B=(t,0),\quad A=(t+c,0),\quad D=(0,t),\quad C=D+\dfrac{c}{\sqrt2}(-1,1)=\left(-\dfrac{c}{\sqrt2},\,t+\dfrac{c}{\sqrt2}\right),\]
+since $C$ lies on ray $BD$ beyond $D$ with $CD=c$. The ray $DF$ beyond $F$ is the negative $y$-axis.
+
+Rotate $A$ about $C$ by $45^\circ$ clockwise to get $E'$. With $\vec{CA}=(p,q)=\left(t+c+\dfrac{c}{\sqrt2},\,-t-\dfrac{c}{\sqrt2}\right)$, the rotation gives
+\[E'=C+\left(\dfrac{p+q}{\sqrt2},\dfrac{q-p}{\sqrt2}\right),\qquad p+q=c,\]
+so the $x$-coordinate of $E'$ is $-\dfrac{c}{\sqrt2}+\dfrac{c}{\sqrt2}=0$. Its $y$-coordinate is $t+\dfrac{c}{\sqrt2}-\dfrac{2t+c+\sqrt2c}{\sqrt2}=(1-\sqrt2)t-c<0$. So $E'$ is on ray $DF$ beyond $F$, and $\angle ACE'=45^\circ$.
+
+$E'$ is the only such point: as a point moves down the ray from $F$, the direction from $C$ to it turns steadily from $CF$ towards straight down, and $CA$ (same vertical component as $CF$, larger horizontal one) lies outside this range of directions, so $\angle ACE$ increases strictly and takes the value $45^\circ$ once. Hence $E=E'$.
+
+By construction $CE=CA$, so triangle $ACE$ is isosceles with apex angle $45^\circ$ at $C$, and
+\[\angle AEC=\dfrac{180^\circ-45^\circ}{2}=\boxed{67.5^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real t=1, c=1.6, s=sqrt(2);
+pair F=(0,0), B=(t,0), A=(t+c,0), D=(0,t), C=(-c/s,t+c/s);
+pair v=A-C; pair Ep=C+((v.x+v.y)/s,(v.y-v.x)/s);
+draw(A--B--C--cycle);
+draw(B--F,dashed); draw(D--Ep,gray);
+draw(C--Ep--A,blue);
+draw((0,0.15)--(0.15,0.15)--(0.15,0));
+dot(F);dot(D);dot(Ep);
+label("$A$",A,SE); label("$B$",B,S); label("$C$",C,NW); label("$D$",D,NE); label("$F$",F,NW); label("$E$",Ep,S);
+label("$45^\circ$",C+0.55*dir(-62),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3859978_rotating_cone_problem
+% Stable identity: aops-topic-3859978-q01
+The slant height is $\sqrt{5^2+12^2}=13$. The cone touches the ground along a slant line from the vertex $V$, so the point of the base circle touching the ground stays at distance $13$ from $V$ and traces a circle of radius $13$ on the ground, of length $2\pi\cdot13$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+unitsize(0.3cm);
+real al=aSin(5/13);
+pair V=(0,0), G=(13,0);
+pair T=13*dir(2*al);
+pair Mid=(G+T)/2;
+draw((-2,0)--(17,0),gray);
+draw(V--G,linewidth(0.9)); draw(V--T,linewidth(0.9));
+draw(G--T,linewidth(0.9));
+draw(V--Mid,dashed+blue);
+label("$V$",V,SW); label("$13$",(G+V)/2,S); label("$12$",(V+Mid)/2,dir(90+al),blue); label("$5$",(G+Mid)/2,E);
+dot(V); dot(Mid,blue);
+label("ground",(15,0),N,gray+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Rolling without slipping means that the arc of the base circle that has touched the ground equals the length of path traced on the ground. The base circle has circumference $2\pi\cdot5$, so during one full trip the cone turns about its axis
+\[\dfrac{2\pi\cdot13}{2\pi\cdot5}=\dfrac{13}{5}\]
+times. Hence $m+n=13+5=\boxed{18}$.

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3641005_2018_ramc_hs_individual_round__rochester_area_math_competition
+% Stable identity: aops-topic-3641005-q12
+In the right triangle $ADC$ (right angle at $D$), $DE$ is the altitude to the hypotenuse $AC=16$, so
+\[DE^2=CE\cdot EA=48,\qquad AD^2=AE\cdot AC=192 .\]
+Thus $DE=4\sqrt3$ and $\tan\angle DAC=\dfrac{DE}{AE}=\dfrac{4\sqrt3}{12}=\dfrac{1}{\sqrt3}$, so $\angle DAC=30^\circ$. In triangle $AGE$ we know $AE=12$, $AG=2\sqrt3$ and $\angle GAE=30^\circ$, so by the law of cosines
+\[EG^2=144+12-2\cdot12\cdot2\sqrt3\cdot\dfrac{\sqrt3}{2}=156-72=84,\qquad EG=\boxed{2\sqrt{21}}.\]
+The data are consistent: with $A=(0,0)$ and $C=(16,0)$ we get $E=(12,0)$, $D=\left(12,4\sqrt3\right)$, $G=\dfrac{1}{4}D=\left(3,\sqrt3\right)$, and $B=\left(4,12\sqrt3\right)$ on line $CD$ makes $AB$ perpendicular to $EG$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r3=sqrt(3);
+pair A=(0,0),C=(16,0),Ep=(12,0),D=(12,4*r3),G=(3,r3),B=(4,12*r3);
+pair u=unit(B-A); pair F=A+dot(Ep-A,u)*u;
+draw(A--B--C--cycle);
+draw(A--D); draw(D--Ep); draw(Ep--F);
+dot(G);
+label("$A$",A,SW);label("$B$",B,N);label("$C$",C,SE);label("$D$",D,NE);label("$E$",Ep,S);label("$F$",F,W);label("$G$",G,NW);
+label("$12$",(A+Ep)/2,S); label("$4$",(Ep+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

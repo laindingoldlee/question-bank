@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3614991_420th_post_celebration
+% Stable identity: aops-topic-3614991-q14
+Let $t$ be the common tangent at $P$, and let $T$ be a point of $t$ on the side of line $PA$ away from $D$, as in the figure. By the tangent-chord angle in $\Gamma_1$, $\angle TPA=\angle PDA$; in $\Gamma_2$, $\angle TPB=\angle PCB$. Hence
+\[\angle APB=\angle TPB-\angle TPA=\angle PCB-\angle PDA .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0),O2=(1.2,0); real R1=3,R2=1.8; pair P=(3,0);
+draw(circle(O1,R1)); draw(circle(O2,R2),blue);
+pair[] X=intersectionpoints((-4,-1)--(4,2.2),circle(O1,R1)); pair[] Y=intersectionpoints((-4,-1)--(4,2.2),circle(O2,R2));
+pair A=X[0],D=X[1],Bb=Y[0],Cc=Y[1];
+draw(A--D); draw(P--A,red); draw(P--Bb,red); draw(P--Cc,gray); draw(P--D,gray); draw((3,-2)--(3,2.5),dashed);
+label("$A$",A,NW); label("$B$",Bb,N); label("$C$",Cc,N); label("$D$",D,NE); label("$P$",P,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In triangle $PCD$, $\angle PCB$ is an exterior angle at $C$, so $\angle PCB=\angle CPD+\angle PDC$, and $\angle PDC=\angle PDA$ because $A,C,D$ are collinear with $C$ between $A$ and $D$. Therefore $\angle APB=\angle CPD$. $\blacksquare$

@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h2688323_1993_chile_classification__qualifying_nmo_v
+% Stable identity: aops-topic-2688323-q06
+Let the quadrilateral be $ABCD$ with $AB=a$, $BC=b$, $CD=c$, $DA=d$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,0),C=(4.2,2.6),D=(0.8,3);
+draw(A--B--C--D--cycle,linewidth(1)); draw(B--D,dashed);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$a$",(A+B)/2,S); label("$b$",(B+C)/2,E); label("$c$",(C+D)/2,N); label("$d$",(D+A)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Diagonal $BD$ splits it into triangles $ABD$ and $CBD$, so
+\[A=\dfrac{1}{2}ad\sin\angle A+\dfrac{1}{2}bc\sin\angle C\le\dfrac{1}{2}(ad+bc).\]
+Similarly, diagonal $AC$ gives $A\le\dfrac{1}{2}(ab+cd)$. Adding,
+\[2A\le\dfrac{1}{2}(ab+bc+cd+da)=\dfrac{1}{2}(a+c)(b+d),\qquad\text{so}\qquad A\le\dfrac{a+c}{2}\cdot\dfrac{b+d}{2}.\]
+Equality requires $\sin\angle A=\sin\angle B=\sin\angle C=\sin\angle D=1$, i.e.\ all four angles are right angles, so the quadrilateral is a rectangle; and for a rectangle ($a=c$, $b=d$) the formula gives $ab$, which is correct. So the formula is exact only for rectangles and overestimates the area otherwise. $\blacksquare$

@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3691374_classic_expected_value
+% Stable identity: aops-topic-3691374-q01
+A triangle whose vertices are interior points has each vertex at a crossing of two drawn chords, so its three sides lie on three chords that cross pairwise inside $\mathcal N$. Conversely three pairwise crossing chords bound exactly one such triangle (no three diagonals are concurrent).
+
+Three pairwise crossing chords have six distinct endpoints (chords with a common endpoint meet at a vertex of $\mathcal N$). If six vertices are $v_1,\dots,v_6$ in cyclic order, the only way to pair them into three pairwise crossing chords is $v_1v_4$, $v_2v_5$, $v_3v_6$: a chord $v_1v_2$ or $v_1v_3$ would leave an endpoint isolated on one side.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int i=0;i<9;++i) V.push(dir(90+40*i));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--V[8]--cycle,linewidth(0.9));
+draw(V[0]--V[4],blue); draw(V[1]--V[6],blue); draw(V[3]--V[7],blue);
+pair X=extension(V[0],V[4],V[1],V[6]), Y=extension(V[1],V[6],V[3],V[7]), Z=extension(V[3],V[7],V[0],V[4]);
+fill(X--Y--Z--cycle,palered); draw(X--Y--Z--cycle,red);
+for(int i=0;i<9;++i) dot(V[i]);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the triangles correspond to the $\dbinom96=84$ six-element sets of vertices, each with one specific triple of chords.
+
+A chord $uv$ is drawn exactly when $u$ chooses $v$ or $v$ chooses $u$; each happens with probability $\dfrac{1}{8}$, independently, so
+\[P(uv\text{ drawn})=1-\left(\dfrac{7}{8}\right)^2=\dfrac{15}{64}.\]
+The three chords of a triple have six distinct endpoints, so they depend on six different independent choices, and all three are drawn with probability $\left(\dfrac{15}{64}\right)^3$. By linearity of expectation the expected number is
+\[84\cdot\dfrac{3375}{262144}=\boxed{\dfrac{70875}{65536}}\approx1.081.\]

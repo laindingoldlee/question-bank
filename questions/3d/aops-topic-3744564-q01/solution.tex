@@ -1,0 +1,10 @@
+% Source: https://artofproblemsolving.com/community/c4h3744564_knmt_upper_combo_p2__lower_p4
+% Stable identity: aops-topic-3744564-q01
+Moves are only between neighbours, so a stationary distribution $\pi$ satisfies detailed balance:
+\[\pi(n)\cdot\dfrac{1}{n}=\pi(n+1)\cdot\dfrac{n}{n+1},\qquad\text{so}\qquad \pi(n+1)=\dfrac{n+1}{n^2}\pi(n).\]
+With $\pi(1)=C$ this gives $\pi(n)=\dfrac{Cn}{(n-1)!}$ (check: $\dfrac{\pi(n+1)}{\pi(n)}=\dfrac{n+1}{n!}\cdot\dfrac{(n-1)!}{n}=\dfrac{n+1}{n^2}$). Normalising,
+\[\sum_{n\ge1}\dfrac{n}{(n-1)!}=\sum_{k\ge0}\dfrac{k+1}{k!}=e+e=2e,\]
+so $\pi(n)=\dfrac{n}{2e\,(n-1)!}$, and
+\[E\left[\dfrac{1}{x}\right]=\sum_{n\ge1}\dfrac{1}{n}\cdot\dfrac{n}{2e\,(n-1)!}=\dfrac{1}{2e}\sum_{k\ge0}\dfrac{1}{k!}=\boxed{\dfrac{1}{2}}.\]
+
+Remark. Every step changes the parity of the position, so the walk has period $2$ and the distribution at time $t$ does not converge; it is the time average (or a large random time) that approaches $\pi$. Along even times the position is odd and $E\left[\dfrac{1}{x}\right]\to\dfrac{1+e^{-2}}{2}$, along odd times it tends to $\dfrac{1-e^{-2}}{2}$, and the average of the two is $\dfrac{1}{2}$.

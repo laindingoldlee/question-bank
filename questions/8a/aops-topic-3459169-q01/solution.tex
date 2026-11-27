@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3459169_league_of_legends_pentakill_montage
+% Stable identity: aops-topic-3459169-q01
+The values at the $61$ points $1,\dots,61$ determine a unique polynomial of degree at most $60$, and this is $f$. By Lagrange interpolation,
+\[f(62)=\sum_{k=1}^{61}f(k)\prod_{j\ne k}\dfrac{62-j}{k-j},\qquad\prod_{j\ne k}\dfrac{62-j}{k-j}=\dfrac{\dfrac{61!}{62-k}}{(-1)^{61-k}(k-1)!\,(61-k)!}=(-1)^{k-1}\dbinom{61}{k-1}.\]
+With $m=k-1$:
+\[f(62)=\sum_{m=30}^{60}(-1)^m(m-29)\dbinom{61}{m}.\]
+We use $\sum_{i=0}^{j}(-1)^i\dbinom ni=(-1)^j\dbinom{n-1}{j}$ and $m\dbinom{61}{m}=61\dbinom{60}{m-1}$:
+\[\sum_{m=30}^{60}(-1)^m m\dbinom{61}m=-61\sum_{i=29}^{59}(-1)^i\dbinom{60}{i}=-61\left[(-1)^{59}-(-1)^{28}\dbinom{59}{28}\right]=61\left(1+\dbinom{59}{28}\right),\]
+\[\sum_{m=30}^{60}(-1)^m\dbinom{61}{m}=(-1)^{60}\dbinom{60}{60}-(-1)^{29}\dbinom{60}{29}=1+\dbinom{60}{29}.\]
+Since $29\dbinom{60}{29}=60\dbinom{59}{28}$,
+\[f(62)=61+61\dbinom{59}{28}-29-60\dbinom{59}{28}=32+\dbinom{59}{28}.\]
+\textbf{Modulo $67$.} $\dbinom{59}{28}=\dfrac{59!}{28!\,31!}$. By Wilson, $66!\equiv-1$, and $66!=59!\cdot60\cdots66\equiv59!\cdot(-7)(-6)\cdots(-1)=59!\cdot(-1)^7\,7!$, so $59!\equiv\dfrac{1}{7!}=\dfrac{1}{5040}$. Since $5040=75\cdot67+15$, $59!\equiv15^{-1}\equiv9$ (as $15\cdot9=135=2\cdot67+1$). Multiplying out modulo $67$ step by step gives $28!\equiv62\equiv-5$ and $31!=28!\cdot29\cdot30\cdot31\equiv-5\cdot29\cdot30\cdot31\equiv21$. Hence $28!\,31!\equiv-105\equiv29$, and $29^{-1}\equiv37$ (as $29\cdot37=1073=16\cdot67+1$), so
+\[\dbinom{59}{28}\equiv9\cdot37=333\equiv65\pmod{67}.\]
+Therefore $f(62)\equiv32+65=97\equiv30\pmod{67}$. The answer is $30$.

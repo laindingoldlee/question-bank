@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3180835_2023_emcc_individual_speed_test__exeter_math_club_competition
+% Stable identity: aops-topic-3180835-q09
+Take $A=(0,0)$, $B=(7,0)$, $C=(7,7)$, $D=(0,7)$. Then $E=(3,0)$, $G=(4,7)$, and the inscribed square is $E=(3,0)$, $F=(7,3)$, $G=(4,7)$, $H=(0,4)$ (each side is a translate of $(4,3)$ or $(-3,4)$).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(7,0),C=(7,7),D=(0,7),Ep=(3,0),F=(7,3),G=(4,7),H=(0,4); real h=25/14; pair O=(3.5,3.5);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(Ep--F--G--H--cycle,blue);
+filldraw((O.x-h,O.y-h)--(O.x+h,O.y-h)--(O.x+h,O.y+h)--(O.x-h,O.y+h)--cycle,paleblue,red);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$E$",Ep,S);label("$F$",F,E);label("$G$",G,N);label("$H$",H,W);
+label("$P$",(O.x-h,O.y-h),SW);label("$Q$",(O.x+h,O.y-h),SE);label("$R$",(O.x+h,O.y+h),NE);label("$S$",(O.x-h,O.y+h),NW);
+label("$3$",(1.5,0),S);label("$4$",(2,7),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By symmetry the square $PQRS$ has the same centre $(3.5,3.5)$ as $EFGH$; with half-side $h$ its vertex $R=(3.5+h,3.5+h)$ lies on side $FG$, the line $4x+3y=37$. So $7(3.5+h)=37$, $h=\dfrac{25}{14}$, and the side length is $2h=\boxed{\dfrac{25}{7}}$. (The point $R=\left(\dfrac{37}{7},\dfrac{37}{7}\right)$ indeed lies between $F$ and $G$.)

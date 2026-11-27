@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3390651_questions_from_my_archive
+% Stable identity: aops-topic-3390651-q04
+We show that $\angle AMB=\angle CMD$. Let the line through $C$ perpendicular to $AC$ meet line $AD$ at $F$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(0,2), C=(2,0), M=(1,0), D=(4/3,2/3), Fp=(2,1), H=extension(A,D,B,M);
+draw(A--B--C--cycle,linewidth(0.8)); draw(B--M,blue); draw(A--Fp,red); draw(M--D,blue); draw(C--Fp,dashed); draw(D--Fp,dashed);
+draw(H+0.12*unit(A-H)--H+0.12*unit(A-H)+0.12*unit(B-H)--H+0.12*unit(B-H));
+draw((0.12,0)--(0.12,0.12)--(0,0.12));
+dot(A);dot(B);dot(C);dot(M);dot(D);dot(Fp);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,S); label("$M$",M,S); label("$D$",D,E); label("$F$",Fp,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangles $BAM$ and $ACF$ are right-angled at $A$ and $C$, and $AB=CA$. Also $\angle ABM=90^\circ-\angle AMB=\angle MAD=\angle CAF$, since $AD\perp BM$. By ASA they are congruent, so $CF=AM=MC$ and $\angle CFA=\angle AMB$.
+
+Next, $\angle ACB=45^\circ$ and $\angle FCD=90^\circ-45^\circ=45^\circ$. Triangles $MCD$ and $FCD$ therefore have $CM=CF$, $\angle MCD=\angle FCD$ and the common side $CD$, so they are congruent by SAS. Hence
+\[\angle CMD=\angle CFD=\angle CFA=\angle AMB .\]
+The ratio is $1:1$, so $q+r=\boxed{2}$.

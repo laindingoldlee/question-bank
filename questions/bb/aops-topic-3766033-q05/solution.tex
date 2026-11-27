@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c3h3766033_2019_kazakhstan_junior_district_olympiad_7_grade
+% Stable identity: aops-topic-3766033-q05
+Here $\angle ABC=120^\circ$, so $\angle ABD=60^\circ$. Take $BC=1$, $BD=2$, and let $H$ be the foot of the perpendicular from $A$ to line $CD$; it lies on ray $BD$ because $\angle ABD$ is acute.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(1,0),D=(3,0);
+real ca=sin(radians(120))/sin(radians(15)); pair A=ca*dir(45), H=(A.x,0);
+draw(C--D,linewidth(1)); draw(A--C,linewidth(1)); draw(A--B,linewidth(1)); draw(A--D,blue+linewidth(1)); draw(A--H,dashed);
+draw(H+(-0.12,0)--H+(-0.12,0.12)--H+(0,0.12));
+label("$C$",C,SW); label("$B$",B,S); label("$D$",D,SE); label("$A$",A,N); label("$H$",H,S);
+label("$45^\circ$",C,(3,1),fontsize(8pt)); label("$60^\circ$",B,(1.5,1.6),fontsize(8pt));
+label("$1$",(C+B)/2,S); label("$2$",(1.65,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Put $BH=x$. In right triangle $ABH$ with $\angle ABH=60^\circ$, $AH=x\sqrt3$. In right triangle $ACH$ with $\angle C=45^\circ$, $AH=CH=1+x$. So $x\sqrt3=1+x$, giving $x=\dfrac{1}{\sqrt3-1}=\dfrac{\sqrt3+1}{2}<2$; hence $H$ lies between $B$ and $D$, with
+\[HD=2-\dfrac{\sqrt3+1}{2}=\dfrac{3-\sqrt3}{2},\qquad AH=\dfrac{3+\sqrt3}{2}.\]
+Therefore
+\[\tan\angle ADC=\dfrac{AH}{HD}=\dfrac{3+\sqrt3}{3-\sqrt3}=\dfrac{(3+\sqrt3)^2}{6}=2+\sqrt3=\tan75^\circ,\]
+and $\angle ADC=\boxed{75^\circ}$.

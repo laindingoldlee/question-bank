@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3646965_2024_smt_guts_round_4_9__stanford_math_tournament
+% Stable identity: aops-topic-3646965-q10
+Ratios of areas do not change under affine maps, so the answer does not depend on the shape of the triangle. Put $A=(0,0)$, $B=(6,0)$, $C=(0,6)$, so $[ABC]=18$.
+
+Then $G=(2,2)$, $D=(0,3)$, $F=(3,3)$, $L=(1,1)$, $H=(4,1)$, $I=(1,4)$.
+
+\emph{$M=CL\cap BD$.} Line $CL$: $(t,6-5t)$. Line $BD$: $x+2y=6$. So $t+12-10t=6$, $t=\dfrac{2}{3}$ and $M=\left(\dfrac{2}{3},\dfrac{8}{3}\right)$.
+
+\emph{$K=CH\cap AF$.} Line $AF$ is $y=x$; line $CH$: $(4s,6-5s)$, so $4s=6-5s$, $s=\dfrac{2}{3}$ and $K=\left(\dfrac{8}{3},\dfrac{8}{3}\right)$.
+
+Going round the pentagon $I(1,4)$, $M\left(\dfrac{2}{3},\dfrac{8}{3}\right)$, $L(1,1)$, $H(4,1)$, $K\left(\dfrac{8}{3},\dfrac{8}{3}\right)$, the shoelace formula gives $2\cdot\text{area}=\sum(x_iy_{i+1}-x_{i+1}y_i)$:
+\[\left(\dfrac{8}{3}-\dfrac{8}{3}\right)+\left(\dfrac{2}{3}-\dfrac{8}{3}\right)+(1-4)+\left(\dfrac{32}{3}-\dfrac{8}{3}\right)+\left(\dfrac{32}{3}-\dfrac{8}{3}\right)=0-2-3+8+8=11,\]
+so the area is $\dfrac{11}{2}$ and the ratio is $\dfrac{11}{2\cdot18}=\boxed{\dfrac{11}{36}}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,1.8), B=(-1,0), C=(1,0);
+pair G=(A+B+C)/3, D=(A+C)/2, F=(B+C)/2, L=(A+G)/2, H=(G+B)/2, I=(C+G)/2;
+pair M=extension(C,L,B,D), K=extension(C,H,A,F);
+filldraw(I--M--L--H--K--cycle,lightblue,blue);
+draw(A--B--C--cycle);
+draw(C--L,gray); draw(B--D,gray); draw(C--H,gray); draw(A--F,gray);
+dot(G);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE); label("$F$",F,S);
+label("$L$",L,W); label("$H$",H,SW); label("$I$",I,SE); label("$M$",M,E); label("$K$",K,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

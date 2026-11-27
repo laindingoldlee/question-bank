@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3610208_2003_amc_12b_question_15_help
+% Stable identity: aops-topic-3610208-q01
+\textbf{Error 1 (the model).} Joining the centre $O$ to the vertices gives eight congruent \emph{isosceles} triangles with apex angle $\dfrac{360^\circ}{8}=45^\circ$, not equilateral ones (only the regular hexagon splits into equilateral triangles).
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<8;++k) V.push(dir(247.5+45*k));
+string[] L={"A","B","C","D","E","F","G","H"};
+fill(V[0]--V[1]--V[4]--V[5]--cycle,lightblue);
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--cycle);
+draw(V[0]--V[5],blue); draw(V[1]--V[4],blue);
+pair Oc=(0,0); draw(Oc--V[0],red+dashed); draw(Oc--V[1],red+dashed); draw(arc(Oc,0.22,247.5,292.5),red); label("$45^\circ$",0.36*dir(270),red+fontsize(8pt)); dot(Oc,red); label("$O$",Oc,N,red);
+for(int k=0;k<8;++k){dot(V[k]); label("$"+L[k]+"$",V[k],V[k]);}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Error 2 (arithmetic).} $\sqrt{6\sqrt3}\cdot\sqrt3=\sqrt{18\sqrt3}=3\sqrt{2\sqrt3}$, not $9\sqrt{2\sqrt3}$. With this corrected, the student's own computation gives
+\[\dfrac{\sqrt{6\sqrt3}}{6}\cdot\dfrac{\sqrt{2\sqrt3}}{2}=\dfrac{\sqrt{36}}{12}=\dfrac{1}{2} .\]
+
+\textbf{Why the idea still works.} Let $s=AB$ and let $h$ be the distance from $O$ to a side. The sides $AB$ and $EF$ are parallel, at distance $2h$, so $[ABEF]=s\cdot2h=4\cdot\dfrac{sh}{2}$, four times the area of one of the eight central triangles, whatever their shape. Hence $[ABEF]=\dfrac{4}{8}=\dfrac{1}{2}$.
+
+\textbf{Direct check.} The octagon is a square of side $s(1+\sqrt2)$ minus four corner triangles with legs $\dfrac{s}{\sqrt2}$, so its area is $s^2(1+\sqrt2)^2-s^2=2(1+\sqrt2)s^2$, while $[ABEF]=s\cdot s(1+\sqrt2)$, exactly half. The answer is $\boxed{\dfrac{1}{2}}$, choice (D).

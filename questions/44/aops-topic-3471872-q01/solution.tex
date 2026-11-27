@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3471872_incenterexcenter_configuration
+% Stable identity: aops-topic-3471872-q01
+Let $a=BC$ and let $s$ be the semiperimeter. Both excircles are tangent to line $BC$. The $B$-excircle touches line $BC$ at the point $T_B$ beyond $C$ with $BT_B=s$, and the $C$-excircle touches it at the point $T_C$ beyond $B$ with $CT_C=s$ (tangent lengths from a vertex to its excircle equal $s$).
+
+For the midpoint $M$ of $BC$: $MT_B=BT_B-BM=s-\dfrac {a}{2}$ and $MT_C=CT_C-CM=s-\dfrac {a}{2}$. Since line $BC$ is tangent to both circles, the powers of $M$ are $MT_B^2$ and $MT_C^2$, which are equal. So $M$ has equal power with respect to the two excircles, i.e. it lies on their radical axis.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(5,0),A=(1.5,3.2);
+real a=abs(B-C),b=abs(C-A),c=abs(A-B),s=(a+b+c)/2;
+pair IB=(a*A-b*B+c*C)/(a-b+c), IC=(a*A+b*B-c*C)/(a+b-c);
+real rb=abs(IB.y), rc=abs(IC.y);
+draw(circle(IB,rb),blue); draw(circle(IC,rc),red);
+draw((-s-0.5,0)--(s+0.5+0,0)); draw(A--B); draw(A--C);
+pair TB=(s,0),TC=(C.x-s,0),M=(a/2,0);
+dot(TB,blue); dot(TC,red); dot(M);
+label("$A$",A,N); label("$B$",B,S); label("$C$",C,S); label("$M$",M,S); label("$T_B$",TB,S,blue); label("$T_C$",TC,S,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

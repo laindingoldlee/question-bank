@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c3h3797834_parabola_triangle
+% Stable identity: aops-topic-3797834-q01
+Let the points be $(a,a^2)$, $(b,b^2)$, $(c,c^2)$ with integers $a<b<c$. By the shoelace formula the area is
+\[\dfrac{1}{2}\left|(b-a)(c-b)(c-a)\right|,\]
+so with $p=b-a\ge1$, $q=c-b\ge1$ we need $pq(p+q)=48$. Trying $p=1,2,3,\dots$: $p=1$ gives $q(q+1)=48$ (no); $p=2$ gives $q(q+2)=24$, $q=4$; $p=3$ gives $q(q+3)=16$ (no); $p=4$ gives $q(q+4)=12$, $q=2$; $p\ge5$ gives $pq(p+q)\ge5\cdot1\cdot6=30$ and $p=5,6$ fail ($q(q+5)=\dfrac{48}{5}$, $q(q+6)=8$), while $p\ge7$ gives at least $56$. So $\{p,q\}=\{2,4\}$.
+\begin{itemize}
+\item $(p,q)=(2,4)$: the $x$-coordinates are $a,a+2,a+6$ and $a^2+(a+2)^2+(a+6)^2=3a^2+16a+40$, minimised over integers at $a=-3$: $27-48+40=19$.
+\item $(p,q)=(4,2)$: $a,a+4,a+6$ give $3a^2+20a+52$, minimised at $a=-3$: $27-60+52=19$.
+\end{itemize}
+The smallest sum is $\boxed{19}$, e.g.\ for $X=(-3,9)$, $Y=(-1,1)$, $Z=(3,9)$, whose area is $\dfrac{1}{2}\cdot2\cdot4\cdot6=24$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph;
+draw(graph(new real(real x){return x^2;},-3.4,3.4),blue);
+draw((-4,0)--(4,0),Arrow);draw((0,-0.5)--(0,12),Arrow);
+pair X=(-3,9),Y=(-1,1),Z=(3,9);
+filldraw(X--Y--Z--cycle,rgb(1,0.85,0.85)+opacity(0.6),red);
+dot(X);dot(Y);dot(Z);
+label("$X(-3,9)$",X,W);label("$Y(-1,1)$",Y,2*W);label("$Z(3,9)$",Z,E);label("$y=x^2$",(3.3,11),E,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3632521_2025_indonesia_regional_short_answer_section
+% Stable identity: aops-topic-3632521-q03
+Let $\beta=\angle ABC$. Since $PB=PQ=PR$, the point $R$ lies on the circle with diameter $BQ$, so $\angle BRQ=90^\circ$ and $\angle RQB=90^\circ-\beta$. Also triangle $PBR$ is isosceles, so $\angle BPR=180^\circ-2\beta$ and $\angle RPC=2\beta$.
+
+In the isosceles triangle $QRC$, $\angle RQC=180^\circ-(90^\circ-\beta)=90^\circ+\beta$, so $\angle QCR=\dfrac{90^\circ-\beta}{2}$.
+
+Since $ACPR$ is cyclic, $\angle ACR=\angle APR=54^\circ$ (both subtend $AR$), and $\angle RAC=180^\circ-\angle RPC=180^\circ-2\beta$. Therefore
+\[\angle A=180^\circ-2\beta,\qquad \angle C=\angle ACR+\angle RCB=54^\circ+45^\circ-\dfrac{\beta}{2}.\]
+The angle sum gives $180^\circ-2\beta+\beta+99^\circ-\dfrac{\beta}{2}=180^\circ$, so $\dfrac{3\beta}{2}=99^\circ$ and $\angle ABC=\boxed{66^\circ}$. (Then $\angle A=48^\circ$, $\angle C=66^\circ$; the triangle is acute and the configuration exists, as the figure shows.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real B0=66;
+pair B=(0,0),C=(1,0),A=(0.5,0.5*Tan(66));
+real rho=1/(2*(1+Sin(66)));
+pair P=(rho,0),Q=(2*rho,0);
+pair R=2*rho*Cos(66)*dir(66);
+draw(A--B--C--cycle);
+draw(circle(P,rho),gray+dashed);
+draw(P--R,blue);draw(Q--R,red);draw(R--C,red);draw(A--P,heavygreen);
+path cc=circle(A,1);
+dot(A);dot(B);dot(C);dot(P);dot(Q);dot(R);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$P$",P,S);label("$Q$",Q,S);label("$R$",R,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

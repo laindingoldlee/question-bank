@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3701021_nmtc_inter_final_p4_2024
+% Stable identity: aops-topic-3701021-q04
+\emph{Lemma: $KPNH_a$ is a parallelogram.} In triangle $AKN$ the altitude from $K$ is perpendicular to $AN$, i.e. to line $AD$; the segment $PN$ is also perpendicular to $AD$, so the altitude from $K$ is parallel to $PN$. Similarly the altitude from $N$ is perpendicular to $AB$, hence parallel to $PK$. So $H_a$ is the intersection of the line through $K$ parallel to $PN$ and the line through $N$ parallel to $PK$, which is the fourth vertex of the parallelogram $PKH_aN$. In vectors,
+\[H_a=K+N-P .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(9,0),C=(5.5,6),D=(-2,3.5),P=(3,2.6);
+pair ft(pair X,pair Y){ return X+dot(P-X,Y-X)/dot(Y-X,Y-X)*(Y-X); }
+pair K=ft(A,B),L=ft(B,C),M=ft(C,D),Nn=ft(D,A);
+pair Ha=K+Nn-P,Hb=K+L-P,Hc=L+M-P,Hd=M+Nn-P;
+draw(A--B--C--D--cycle,linewidth(1));
+draw(P--K,gray(0.6)); draw(P--L,gray(0.6)); draw(P--M,gray(0.6)); draw(P--Nn,gray(0.6));
+draw(Ha--Hb--Hc--Hd--cycle,blue+linewidth(1));
+draw(K--Ha--Nn,dashed+gray(0.4));
+dot(P); dot(K); dot(L); dot(M); dot(Nn); dot(Ha); dot(Hb); dot(Hc); dot(Hd);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,N); label("$P$",P,NE);
+label("$K$",K,S); label("$L$",L,E); label("$M$",M,N); label("$N$",Nn,W);
+label("$H_a$",Ha,SW); label("$H_b$",Hb,SE); label("$H_c$",Hc,NE); label("$H_d$",Hd,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In the same way $H_b=K+L-P$, $H_c=L+M-P$ and $H_d=M+N-P$. Therefore
+\[H_a+H_c=K+L+M+N-2P=H_b+H_d ,\]
+so the diagonals $H_aH_c$ and $H_bH_d$ have the same midpoint, and $H_aH_bH_cH_d$ is a parallelogram (also $\overrightarrow{H_bH_a}=N-L=\overrightarrow{H_cH_d}$). $\blacksquare$

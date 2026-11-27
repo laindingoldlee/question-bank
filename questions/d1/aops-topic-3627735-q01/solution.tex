@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3627735_prove_in_every_regular_n_gon_there_is_one_and_only_one_center
+% Stable identity: aops-topic-3627735-q01
+Let $\theta$ be the interior angle and $s$ the side length.
+
+\textbf{Existence.} The bisectors of the angles at $A_1$ and $A_2$ make angles $\dfrac{\theta}{2}$ with the side $A_1A_2$; since $\dfrac{\theta}{2}+\dfrac{\theta}{2}<180^\circ$, they meet at a point $O$ on the inner side of $A_1A_2$, and triangle $OA_1A_2$ has equal base angles, so $OA_1=OA_2$.
+
+Now compare triangles $OA_2A_1$ and $OA_2A_3$: they share $OA_2$, have $A_2A_1=A_2A_3=s$, and $\angle OA_2A_1=\angle OA_2A_3=\dfrac{\theta}{2}$ because $OA_2$ bisects the angle at $A_2$. So they are congruent (SAS), giving $OA_3=OA_1$ and $\angle OA_3A_2=\angle OA_1A_2=\dfrac{\theta}{2}$, i.e. $OA_3$ bisects the angle at $A_3$. Repeating this step around the polygon, $O$ lies on every angle bisector and $OA_1=OA_2=\cdots=OA_n$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+int n=6; pair[] V; for(int i=0;i<n;++i) V.push(dir(90+360*i/n));
+for(int i=0;i<n;++i) draw(V[i]--V[(i+1)%n],linewidth(0.9));
+pair O=(0,0);
+for(int i=0;i<n;++i) draw(V[i]--O,blue+dashed);
+for(int i=0;i<n;++i) draw(O--(V[i]+V[(i+1)%n])/2,red);
+dot(O); label("$O$",O+0.13*dir(-75),Fill(white));
+label("$A_1$",V[0],N); label("$A_2$",V[1],NW); label("$A_3$",V[2],SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+
+\textbf{Perpendicular bisectors and sides.} Each triangle $OA_iA_{i+1}$ is isosceles with $OA_i=OA_{i+1}$, so $O$ lies on the perpendicular bisector of $A_iA_{i+1}$, and the distance from $O$ to that side is the height of the triangle. All these triangles are congruent (SSS), so the distances from $O$ to the sides are equal.
+
+\textbf{Uniqueness.} A point equidistant from all vertices lies on the perpendicular bisectors of $A_1A_2$ and $A_2A_3$. These two lines are not parallel, since $A_1,A_2,A_3$ are not collinear, so they meet in exactly one point. Hence $O$ is the only such point: the centre of the regular polygon is unique.
+
+(This answers the question in the post: the meeting point of the bisectors is on each perpendicular bisector because it is the apex of an isosceles triangle on that side.)

@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3761791_2025_knmt_combinatorics_r2_upper_p5
+% Stable identity: aops-topic-3761791-q01
+\emph{Recursion.} The last move into $m\ge2$ is either a step from $m-1$ or a jump from a proper divisor $d$ of $m$, so
+\[f(m)=f(m-1)+\sum_{d\mid m,\ d<m}f(d)\qquad(m\ge2).\]
+In particular $f$ is increasing, $f(2)=2$, $f(3)=3$, $f(4)=6$. Since every proper divisor is at most $\dfrac {m}{2}$, $f(m)\le f(m-1)+\dfrac {m}{2}f\left(\left\lfloor\dfrac {m}{2}\right\rfloor\right)$, which gives $f(m)\le m^2f\left(\left\lfloor\dfrac {m}{2}\right\rfloor\right)$ and hence $f(m)\le m^{2\log_2m}$. So both series converge.
+
+\emph{The relation.} Expanding $\dfrac{1}{2^n-1}=\sum_{k\ge1}2^{-kn}$ and collecting by $m=kn$,
+\[N=\sum_{m\ge1}\dfrac{g(m)}{2^m},\qquad g(m)=\sum_{d\mid m}f(d).\]
+By the recursion, $g(m)=f(m)+\bigl(f(m)-f(m-1)\bigr)=2f(m)-f(m-1)$ for $m\ge2$, while $g(1)=1$. Hence
+\[N=\dfrac{1}{2}+2\left(M-\dfrac{1}{2}\right)-\dfrac{M}{2}=\dfrac{3}{2}M-\dfrac{1}{2} .\]
+So $p=\dfrac{3}{2}$, $q=-\dfrac{1}{2}$, and $p\sqrt{2025}+q=\dfrac{3\cdot45-1}{2}=\boxed{67}$.

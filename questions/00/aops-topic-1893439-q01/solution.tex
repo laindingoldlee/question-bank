@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h1893439_parallel_diagonals_of_a_10gon
+% Stable identity: aops-topic-1893439-q01
+Label the vertices $0,1,\ldots,9$ in order. The chord joining $i$ and $j$ is perpendicular to the axis of symmetry through the midpoint of the arc between them, whose direction depends only on $i+j\pmod{10}$; so two chords are parallel exactly when $i+j\equiv i'+j'\pmod{10}$.
+
+Fix a residue $s$.
+\begin{itemize}
+\item $s$ even: the chords $\{i,j\}$ with $i+j\equiv s$, $i\ne j$, are obtained from the $10$ values of $i$ minus the two fixed points $i\equiv\dfrac {s}{2}$, $\dfrac {s}{2}+5$, giving $4$ chords. A side has $j=i\pm1$ and odd $i+j$, so all $4$ are diagonals: $\dbinom42=6$ parallel pairs.
+\item $s$ odd: there are $5$ chords, of which $2$ are sides; $3$ diagonals give $\dbinom32=3$ pairs.
+\end{itemize}
+With $5$ even and $5$ odd residues the total is $5\cdot6+5\cdot3=\boxed{45}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<10;++k) V.push(dir(90+36*k));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--V[8]--V[9]--cycle);
+draw(V[1]--V[9],blue); draw(V[2]--V[8],blue); draw(V[3]--V[7],blue); draw(V[4]--V[6],blue);
+for(int k=0;k<10;++k){dot(V[k]); label("$"+string(k)+"$",V[k],dir(90+36*k));}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3762453_cmm_2026_team_round
+% Stable identity: aops-topic-3762453-q02
+Take coordinates with $D$ at the origin, $A=(0,a)$, $B=(\beta,0)$, $C=(\gamma,0)$, and let $\mathbf u$ be a unit vector along $\ell$. Then $B'=A+\bigl((B-A)\cdot\mathbf u\bigr)\mathbf u$.
+
+A point $X=(0,y)$ of line $AD$ lies on the line through $B'$ perpendicular to $AC$ iff $(X-B')\cdot(C-A)=0$. Since $X\cdot(C-A)=-ay$ and
+\[B'\cdot(C-A)=A\cdot(C-A)+\bigl((B-A)\cdot\mathbf u\bigr)\bigl((C-A)\cdot\mathbf u\bigr)=-a^2+\bigl((B-A)\cdot\mathbf u\bigr)\bigl((C-A)\cdot\mathbf u\bigr),\]
+the intersection with $AD$ is at
+\[y=a-\dfrac{\bigl((B-A)\cdot\mathbf u\bigr)\bigl((C-A)\cdot\mathbf u\bigr)}{a}.\]
+This expression is symmetric in $B$ and $C$, so the line through $C'$ perpendicular to $AB$ meets $AD$ at the same point. (Neither line is parallel to $AD$, because $AC$ and $AB$ are not horizontal.) Hence the two lines meet on $AD$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(1.4000,4.0000), B=(0.0000,0.0000), C=(5.0000,0.0000), D=(1.4000,0.0000), Bp=(-1.1238,3.0787), Cp=(3.2883,4.6893), P=(1.4000,5.3502);
+draw(A--B--C--cycle); draw(A--D,gray);
+draw((A-6*(0.9394,0.3429))--(A+3.5*(0.9394,0.3429)),deepgreen);
+draw(B--Bp,gray+dotted); draw(C--Cp,gray+dotted);
+draw(Bp--P,blue); draw(Cp--P,red);
+dot(D); dot(Bp); dot(Cp); dot(P);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S);
+label("$B'$",Bp,NW); label("$C'$",Cp,NE); label("$P$",P,E); label("$\ell$",A+3.5*(0.9394,0.3429),E,deepgreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

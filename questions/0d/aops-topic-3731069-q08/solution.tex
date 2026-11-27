@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3731069_6th_cabri_clubs_1997_finals_level_2_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731069-q08
+Use position vectors with origin at the centre of the $2n$-gon, and let $a$ be its side. Reflection in $A_k$ gives $B_{k+1}=2A_k-B_k$, so by induction
+\[B_{2n}=2\left(A_{2n-1}-A_{2n-2}+A_{2n-3}-\cdots+A_1\right)-B_1 .\]
+
+(i) The vertices $A_1,A_3,\dots,A_{2n-1}$ form a regular $n$-gon with the same centre, so their sum is $0$; likewise $A_2+A_4+\cdots+A_{2n}=0$. Hence $A_1-A_2+A_3-\cdots+A_{2n-1}=A_{2n}$, and $B_{2n}=2A_{2n}-B_1$, i.e.\ $A_{2n}$ is the midpoint of $B_1B_{2n}$.
+
+(ii) Define also $B_{2n+1}=2A_{2n}-B_{2n}$; by (i), $B_{2n+1}=B_1$. Applying two reflections,
+\[B_{k+2}=2A_{k+1}-B_{k+1}=B_k+2\left(A_{k+1}-A_k\right),\]
+so each step $B_k\to B_{k+2}$ is a translation by twice the side vector $\overrightarrow{A_kA_{k+1}}$ (indices mod $2n$; the step from $B_{2n}$ to $B_2$ uses $B_2=2A_1-B_1=B_{2n}+2\overrightarrow{A_{2n}A_1}$). For the odd chain $B_1\to B_3\to\cdots\to B_{2n-1}\to B_1$ the steps are $2\overrightarrow{A_1A_2},2\overrightarrow{A_3A_4},\dots,2\overrightarrow{A_{2n-1}A_{2n}}$: $n$ vectors of length $2a$, each turned by $2\cdot\dfrac{360^\circ}{2n}=\dfrac{360^\circ}{n}$ from the previous one. A closed polygon whose sides are equal and whose direction turns by the constant angle $\dfrac{360^\circ}{n}$ is a regular $n$-gon with side $2a$. The even chain uses $2\overrightarrow{A_2A_3},\dots,2\overrightarrow{A_{2n}A_1}$ and is a regular $n$-gon with side $2a$ as well. So the two polygons are congruent.
+
+(iii) Each has perimeter $n\cdot2a=2na$, which is the perimeter of $A_1\cdots A_{2n}$.$\qquad\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair[] Av; for(int k=0;k<6;++k) Av.push(1.5*dir(30+60*k));
+draw(Av[0]--Av[1]--Av[2]--Av[3]--Av[4]--Av[5]--cycle,linewidth(0.9));
+pair[] Bv; Bv.push((0.6,-0.3)); for(int k=1;k<6;++k) Bv.push(2*Av[k-1]-Bv[k-1]);
+draw(Bv[0]--Bv[2]--Bv[4]--cycle,red); draw(Bv[1]--Bv[3]--Bv[5]--cycle,blue);
+for(int k=0;k<6;++k){dot(Bv[k]); label("$B_{"+string(k+1)+"}$",Bv[k],unit(Bv[k])); label("$A_{"+string(k+1)+"}$",Av[k],unit(Av[k]),gray);}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

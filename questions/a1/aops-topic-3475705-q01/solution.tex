@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3475705_ratio_of_areas
+% Stable identity: aops-topic-3475705-q01
+Put $A=(0,0)$, $B=(2w,0)$, $C=(2w,2h)$, $D=(0,2h)$; then $M=(w,0)$ and $K=(2w,h)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(4,3),D=(0,3); pair M=(2,0),K=(4,1.5),Ep=(8/3,1);
+filldraw(A--D--C--Ep--cycle,lightgray);
+filldraw(M--Ep--K--B--cycle,paleblue);
+draw(A--B--C--D--cycle); draw(C--M); draw(A--K);
+dot(Ep);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);label("$M$",M,S);label("$K$",K,E);label("$E$",Ep,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Points of $AK$ are $(2sw,sh)$ and points of $CM$ are $(2w-tw,\,2h-2th)$. Equating: $2s=2-t$ and $s=2-2t$, so $t=s=\dfrac{2}{3}$ and $E=\left(\dfrac{4w}{3},\dfrac{2h}{3}\right)$.
+
+By the shoelace formula,
+\[[MEKB]=\dfrac{1}{2}\left|w\cdot\dfrac{2h}{3}+\left(\dfrac{4w}{3}h-2w\cdot\dfrac{2h}{3}\right)+(0-2w\cdot h)+0\right|=\dfrac{2wh}{3},\]
+\[[ADCE]=\dfrac{1}{2}\left|0+(0-4wh)+\left(2w\cdot\dfrac{2h}{3}-\dfrac{4w}{3}\cdot2h\right)+0\right|=\dfrac{8wh}{3}.\]
+The ratio is $\dfrac{8}{3}:\dfrac{2}{3}=4:1$, answer $\boxed{\text{(C)}}$.

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2796896_ioqm_2022_p9
+% Stable identity: aops-topic-2796896-q01
+Compute a few terms: $P_0=(3,1)$, $P_1=(-4,-2)$, $P_2=(5,3)$, $P_3=(-6,-4)$. We claim
+\[P_{2m}=(3+2m,\ 1+2m),\qquad P_{2m+1}=(-4-2m,\ -2-2m).\]
+Indeed, from $(x,y)=(3+2m,1+2m)$: $-\dfrac{3x-y}{2}=-\dfrac{8+4m}{2}=-4-2m$ and $-\dfrac{x+y}{2}=-2-2m$; from $(x,y)=(-4-2m,-2-2m)$: $-\dfrac{3x-y}{2}=5+2m$ and $-\dfrac{x+y}{2}=3+2m$, which is $P_{2m+2}$. So the claim follows by induction.
+
+Thus $P_{96}=(99,97)$, $P_{98}=(101,99)$ lie on the line $y=x-2$ and $P_{97}=(-100,-98)$, $P_{99}=(-102,-100)$ lie on the line $y=x+2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+// schematic, not to scale
+pair d=unit((1,1)), n=unit((-1,1));
+pair P96=0.9*d-0.5*n, P98=2.1*d-0.5*n, P97=-2.1*d+0.5*n, P99=-3.3*d+0.5*n;
+draw(-4*d-0.5*n--3*d-0.5*n,gray); draw(-4*d+0.5*n--3*d+0.5*n,gray);
+draw(P96--P98--P97--P99--cycle,blue+linewidth(1));
+dot(P96);dot(P97);dot(P98);dot(P99);
+label("$P_{96}$",P96,SE); label("$P_{98}$",P98,SE); label("$P_{97}$",P97,NW); label("$P_{99}$",P99,NW);
+label("$y=x-2$",3*d-0.5*n,E,gray); label("$y=x+2$",3*d+0.5*n,E,gray);
+draw(-3.8*d-0.5*n--(-3.8)*d+0.5*n,dashed+red); label("$2\sqrt2$",-3.8*d,SW,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The polygon $P_{96}P_{97}P_{98}P_{99}$ in this order crosses itself; the quadrilateral with these four vertices is the trapezoid $P_{96}P_{98}P_{97}P_{99}$.) Its parallel sides have lengths $P_{96}P_{98}=P_{97}P_{99}=2\sqrt2$, and the distance between the lines $y=x-2$ and $y=x+2$ is $\dfrac{4}{\sqrt2}=2\sqrt2$. The area is
+\[\dfrac{2\sqrt2+2\sqrt2}{2}\cdot2\sqrt2=\boxed{8}.\]

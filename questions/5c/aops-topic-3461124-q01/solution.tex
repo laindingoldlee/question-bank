@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3461124_help_with_vectors_on_geometry_proof_problems
+% Stable identity: aops-topic-3461124-q01
+\textbf{1.} Put the origin at $O$ and write $\vec a,\vec b,\vec c$ for $\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$, so $|\vec a|=|\vec b|=|\vec c|=R$, and let $\vec h=\vec a+\vec b+\vec c$. Then
+\[\overrightarrow{AH}\cdot\overrightarrow{BC}=(\vec b+\vec c)\cdot(\vec c-\vec b)=|\vec c|^2-|\vec b|^2=0,\]
+so $AH\perp BC$ (or $H=A$). In the same way $BH\perp CA$ and $CH\perp AB$. Hence $H$ lies on all three altitudes: it is the orthocentre.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.6,2.4),B=(0,0),C=(3,0);
+pair O=(1.5,0.6375), H=A+B+C-2*O;
+draw(A--B--C--cycle);
+draw(circle(O,abs(A-O)),gray);
+draw(A--(A.x,0),gray+dashed); draw(B--(B+dot(A-B,C-A)/dot(C-A,C-A)*(C-A)),gray+dashed);
+draw(O--A,blue,Arrow); draw(O--B,blue,Arrow); draw(O--C,blue,Arrow); draw(O--H,red,Arrow);
+dot(O); dot(H);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$O$",O,SE);label("$H$",H,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{2.} For any origin, $\overrightarrow{OX}=\vec x-\vec o$ for every point $X$. The relation from part 1 reads $\vec h-\vec o=(\vec a-\vec o)+(\vec b-\vec o)+(\vec c-\vec o)$, i.e.
+\[\vec h=\vec a+\vec b+\vec c-2\vec o .\]
+This holds with every origin. With the origin at $O$ (so $\vec o=\vec 0$) it reduces to $\vec h=\vec a+\vec b+\vec c$.
+
+\textbf{Why the choice of origin does not matter.} The statement "$H$ is the orthocentre" and every geometric condition one proves (perpendicularity, collinearity, equal lengths, ...) are about points and differences of position vectors. They do not depend on where the origin is. Choosing the origin is like choosing coordinates: the triangle is arbitrary, and only the description of it changes. So a proof with the origin at the circumcentre proves the result for every triangle. What does depend on the origin is the \emph{formula}: $\vec h=\vec a+\vec b+\vec c$ is valid only when the origin is at $O$, and otherwise one must use $\vec h=\vec a+\vec b+\vec c-2\vec o$. $\blacksquare$

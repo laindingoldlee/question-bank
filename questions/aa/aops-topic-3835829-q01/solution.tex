@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3835829_hidden_property
+% Stable identity: aops-topic-3835829-q01
+Let $N=2048\cdot2026=2^{12}\cdot1013$ (note $1013$ is prime). If $\dfrac{a}{2026}+\dfrac{2048}{b}=k$ is an integer, then $k>0$ and
+\[m=2026k-a=2026\cdot\dfrac{2048}{b}=\dfrac {N}{b}\]
+is a positive integer, so $b\mid N$ and $a\equiv-\dfrac {N}{b}\pmod{2026}$. Conversely, if $b\mid N$ and $a\equiv-\dfrac {N}{b}\pmod{2026}$, then $\dfrac{a}{2026}+\dfrac{2048}{b}=\dfrac{a+\dfrac {N}{b}}{2026}$ is an integer. So we count, for each divisor $b$ of $N$, the integers $a$ with $0<a<b$ in the residue class $r_b\equiv-\dfrac {N}{b}\pmod{2026}$.
+
+\emph{$b=2^j\cdot1013$ with $1\le j\le12$.} Then $b=2026\cdot2^{j-1}$ and $\dfrac {N}{b}=2^{12-j}$, which is not divisible by $2026$, so $r_b\not\equiv0$. Among $1,2,\dots,b$ every residue class mod $2026$ occurs exactly $2^{j-1}$ times, and $b$ itself is in class $0$; so there are $2^{j-1}$ values of $a$. Total: $1+2+\cdots+2^{11}=4095$.
+
+\emph{$b=1013$.} Then $\dfrac {N}{b}=4096\equiv44$, so $a\equiv1982\pmod{2026}$, impossible for $0<a<1013$.
+
+\emph{$b=2^j$ with $0\le j\le11$.} Then $\dfrac {N}{b}=2^{11-j}\cdot2026\equiv0$, so $a$ is a positive multiple of $2026$ less than $2^j\le2048$: only $j=11$, $a=2026$, $b=2048$. One pair.
+
+\emph{$b=2^{12}=4096$.} Then $\dfrac {N}{b}=1013$, so $a\equiv-1013\equiv1013\pmod{2026}$ and $a<4096$: $a=1013$ or $3039$. Two pairs.
+
+The total is $4095+1+2=\boxed{4098}$.

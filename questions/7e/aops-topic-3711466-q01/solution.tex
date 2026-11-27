@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3711466_similarity_after_translating_the_abisector
+% Stable identity: aops-topic-3711466-q01
+Let $\mathbf u$ and $\mathbf v$ be the unit vectors from $A$ along $AB$ and $AC$, and write $c=AB$, $b=AC$, $t=BE=CD$, so $AE=e=c-t$ and $AD=d=b-t$. With $A$ as origin, every point is $\alpha\mathbf u+\beta\mathbf v$ with unique coordinates $(\alpha,\beta)$: $B=(c,0)$, $C=(0,b)$, $E=(e,0)$, $D=(0,d)$.
+
+The point $F$ lies on $BD$ and $CE$: $F=((1-\mu)c,\ \mu d)=(\nu e,\ (1-\nu)b)$. Eliminating $\nu$ gives $\mu(bc-de)=b(c-e)=bt$, hence
+\[F=(\alpha,\beta)=\left(\dfrac{cet}{bc-de},\ \dfrac{bdt}{bc-de}\right).\]
+Using $e=c-t$, $d=b-t$:
+\[ce-bd=(c-b)(b+c-t),\qquad bc-de=t(b+c-t),\qquad\text{so}\qquad \alpha-\beta=\dfrac{t(ce-bd)}{bc-de}=c-b .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.5),B=(0,0),C=(5,0);
+real c=abs(B-A),bb=abs(C-A),t=1.5;
+pair u=unit(B-A),v=unit(C-A);
+pair Ep=A+(c-t)*u,D=A+(bb-t)*v;
+pair F=extension(B,D,C,Ep);
+pair w=u+v;
+pair Hp=extension(F,F+w,A,B),G=extension(F,F+w,A,C);
+draw(A--B--C--cycle,linewidth(1)); draw(B--D); draw(C--Ep);
+draw(A--Hp,dashed); draw(Hp--G,blue);
+draw(A--A+1.6*unit(w),gray+dotted);
+dot(D); dot(Ep); dot(F); dot(G); dot(Hp);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep,W);
+label("$F$",F,S); label("$G$",G,NE); label("$H$",Hp,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The bisector of angle $A$ has direction $\mathbf u+\mathbf v$, so the line through $F$ is $\{(\alpha+s,\beta+s)\}$. It meets $AB$ ($\beta$-coordinate $0$) at $H=(\alpha-\beta,0)=(c-b,0)$ and $AC$ at $G=(0,\beta-\alpha)=(0,b-c)$. Since $b>c$, $G$ lies on segment $AC$ with $AG=b-c$, and $H$ lies on ray $BA$ beyond $A$ with $AH=b-c$. Therefore
+\[CG=b-(b-c)=c=AB,\qquad HE=AH+AE=(b-c)+(c-t)=b-t=AD .\]
+In particular $\dfrac{AB}{DA}=\dfrac{CG}{HE}$ (both sides equal $1$ after the substitutions $CG=AB$, $HE=AD$). $\blacksquare$

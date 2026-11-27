@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c3h3192706_2023_bmmt_individual_round__berkley_mini_math_tournament
+% Stable identity: aops-topic-3192706-q20
+By symmetry the centres form a regular octagon with side $2$ around the centre of $C$; its circumradius is $R=\dfrac{1}{\sin22.5^\circ}$:
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+real R=1/sin(pi/8); draw(circle((0,0),R-1),red); for(int i=0;i<8;++i){ draw(circle(R*dir(22.5+45*i),1)); dot(R*dir(22.5+45*i)); }
+draw(R*dir(22.5)--R*dir(67.5),dashed); draw((0,0)--R*dir(22.5),dashed); label("$2$",R*(dir(22.5)+dir(67.5))/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\sin^222.5^\circ=\dfrac{1-\cos45^\circ}{2}=\dfrac{2-\sqrt2}{4}$, $R^2=\dfrac{4}{2-\sqrt2}=4+2\sqrt2$. The radius of $C$ is $R-1=\boxed{\sqrt{4+2\sqrt2}-1}$.

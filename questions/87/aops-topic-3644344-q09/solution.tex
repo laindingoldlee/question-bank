@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3644344_farml_2020__team_event_10_problems
+% Stable identity: aops-topic-3644344-q09
+Let the arcs $BC$, $CD$, $DE$ (not containing other vertices) each measure $x$, and arcs $EA=y$, $AB=z$, so $3x+y+z=360^\circ$. The inscribed angle $\angle D=\angle CDE$ subtends the arc $EAB\ldots C$, so $\dfrac{x+y+z}{2}=126^\circ$, giving $x+y+z=252^\circ$ and $x=54^\circ$. Similarly $\angle BCD=\dfrac{z+y+x}{2}=126^\circ$.
+
+In $\triangle CDX$: $\angle XCD=180^\circ-126^\circ=54^\circ$ and $\angle XDC=54^\circ$, so its angles are $54^\circ,54^\circ,72^\circ$ with base $CD$. In $\triangle DEY$: $\angle YDE=54^\circ$ and $\angle YED=180^\circ-\angle DEA=180^\circ-\dfrac{z+2x}{2}$. For similarity, $\angle YED$ is $54^\circ$ or $72^\circ$. If it were $54^\circ$, $\triangle DEY$ would have base angles $54^\circ$ on the base $DE=CD$ and be congruent to $\triangle CDX$. So $\angle YED=72^\circ$, giving $\dfrac{z+108^\circ}{2}=108^\circ$, $z=108^\circ$ and $y=90^\circ$.
+
+Finally $\angle B=\angle ABC=\dfrac{y+2x}{2}=\dfrac{90^\circ+108^\circ}{2}=\boxed{99^\circ}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real[] arcs={0,108,162,216,270};
+// A at 0 deg, then arcs AB=108, BC=54, CD=54, DE=54, EA=90
+pair A=dir(90), B=dir(90+108), C=dir(90+162), D=dir(90+216), Ep=dir(90+270);
+draw(unitcircle,gray); draw(A--B--C--D--Ep--cycle);
+pair X=extension(B,C,D,Ep), Y=extension(A,Ep,C,D);
+draw(C--X--D,dashed); draw(D--Y--Ep,dashed);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,SW); label("$D$",D,SE); label("$E$",Ep,E); label("$X$",X,S); label("$Y$",Y,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

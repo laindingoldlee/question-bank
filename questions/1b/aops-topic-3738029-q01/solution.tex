@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3738029_4_vertices_red_4_blue_in_cyclic_octagon_1978_czech__slovak_nmo_z_ii_3b
+% Stable identity: aops-topic-3738029-q01
+\textbf{Answer: yes, always.}
+
+Number the vertices $1,2,\ldots,8$ around the circle. Two intersecting lines through no vertex divide the plane into four angles; for each angle to contain two vertices, both lines must cross the circle and the four angles cut the circle into four arcs with two consecutive vertices each. So we need one of the two pairings
+\[\mathcal P_1=\{12,34,56,78\},\qquad \mathcal P_2=\{23,45,67,81\}\]
+in which every pair has one red and one blue vertex. Conversely, if $\mathcal P_1$ works, take a chord from the gap between $8$ and $1$ to the gap between $4$ and $5$, and a chord from the gap between $2$ and $3$ to the gap between $6$ and $7$. Their endpoints alternate around the circle, so the chords cross inside the circle, and each of the four angles formed by the two lines contains exactly the two vertices of one pair. The same works for $\mathcal P_2$.
+
+Split the circular colour sequence into maximal runs of one colour. Since no three consecutive vertices share a colour, every run has length $1$ or $2$, and a pair of adjacent vertices is monochromatic exactly when it is a run of length $2$ (a "double"). A pairing fails only if it contains a double. If $d_R,d_B$ are the numbers of red and blue doubles and $s_R,s_B$ the numbers of single runs, then $2d_R+s_R=4=2d_B+s_B$ and, since runs alternate in colour, $d_R+s_R=d_B+s_B$. Hence $d_R=d_B=d\in\{0,1,2\}$.
+\begin{itemize}
+\item $d=0$: the colours alternate and both pairings work.
+\item $d=2$: then $s_R=s_B=0$ and the colouring is $RRBBRRBB$; the doubles are $12,34,56,78$, so $\mathcal P_2$ works.
+\item $d=1$: there are six runs, alternately red and blue, with one red double and one blue double. Going around from the start of the red double, the runs between the two doubles are all singles and there are $0$ or $2$ of them (the blue double is the $1$st, $3$rd or $5$th run after the red one, and in the last case it is the run just before the red double). Each single shifts the starting position by $1$ and the double by $2$, so the two doubles start at positions of the same parity. Hence both doubles belong to the same pairing, and the other pairing works.
+\end{itemize}
+In every case one of the pairings consists of red-blue pairs, so the two lines can always be drawn. (A check of all $\dbinom84$ colourings confirms this.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real[] ang={95,60,20,-30,-80,-130,-175,140};
+string[] col={"R","R","B","R","B","B","R","B"};
+pair[] V; for(int i=0;i<8;++i) V.push(dir(ang[i]));
+draw(unitcircle,gray);
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--cycle);
+pair g81=dir(117.5), g45=dir(-55), g23=dir(40), g67=dir(-152.5);
+draw(g81+0.2*(g81-g45)--g45+0.2*(g45-g81),deepgreen+1);
+draw(g23+0.2*(g23-g67)--g67+0.2*(g67-g23),deepgreen+1);
+for(int i=0;i<8;++i){ dot(V[i],col[i]=="R"?red:blue); label("$"+string(i+1)+"$",V[i],V[i],col[i]=="R"?red:blue); }
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

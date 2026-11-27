@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3514065_pmo26_qualifying_iii3_another_quadrilateral_unlocked
+% Stable identity: aops-topic-3514065-q01
+Put $A=(0,0)$, $B=(18,0)$, $C=(18,18)$, $D=(0,18)$, $P=(p,0)$ with $0\le p\le18$. Line $BD$ is $x+y=18$, so $S=(18+s,-s)$ for some $s>0$, and the line through $S$ parallel to $AB$ is $y=-s$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real p=6, s=648/(36-p);
+pair A=(0,0), B=(18,0), C=(18,18), D=(0,18), P=(p,0), Sp=(18+s,-s);
+pair T=P+(s/18)*(P-C), Q=extension(C,P,B,D);
+fill(P--B--Sp--T--cycle,paleblue);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(D--Sp,gray); draw(C--T,blue); draw(T--Sp,dashed);
+dot(Q);
+label("$A$",A,W); label("$B$",B,NE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,NW); label("$Q$",Q,E); label("$S$",Sp,E); label("$T$",T,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Points of line $CP$ are $C+\lambda(P-C)$: $\lambda=1$ gives $P$ and $\lambda=1+\dfrac {s}{18}$ gives $T$ (where $y=-s$). At $Q$, $x+y=18$ gives $\lambda(36-p)=18$, so $CQ=\dfrac{18}{36-p}\,CP$ and $PT=\dfrac{s}{18}\,CP$. The condition $PT=2CQ$ becomes $s=\dfrac{648}{36-p}$.
+
+$PBST$ is a trapezoid with $PB\parallel TS$ and height $s$. With $u=18-p$: $PB=u$ and $TS=u\left(1+\dfrac {s}{18}\right)+s$ (since $TS$ is the image of $PB$ under the homothety at $C$ with ratio $1+\dfrac {s}{18}$, plus the shift $s$ of $S$ beyond the line $x=18$). So
+\[[PBST]=\dfrac {s}{2}\left(2u+\dfrac{su}{18}+s\right)=\dfrac {s}{2}\left(2u+\dfrac{s(u+18)}{18}\right)=\dfrac {s}{2}\,(2u+36)=s(u+18)=s(36-p)=\boxed{648},\]
+using $s(36-p)=648$. The area does not depend on the position of $P$.

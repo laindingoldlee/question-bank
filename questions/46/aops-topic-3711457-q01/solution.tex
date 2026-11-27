@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3711457_cevians_to_the_circumcircle
+% Stable identity: aops-topic-3711457-q01
+Inscribed angles on the same arcs give $\angle PML=\angle CML=\angle CBL=\angle CBP$ and $\angle PLM=\angle BLM=\angle BCM=\angle BCP$, so triangles $PML$ and $PBC$ are similar (with $M\leftrightarrow B$, $L\leftrightarrow C$). Hence
+\[\dfrac{ML}{BC}=\dfrac{PM}{PB}.\]
+In the same way triangles $PMK$ and $PAC$ are similar, so $\dfrac{MK}{AC}=\dfrac{PM}{PA}$. Dividing,
+\[\dfrac{ML}{MK}=\dfrac{BC\cdot PA}{AC\cdot PB}=\dfrac{9\cdot8}{10\cdot7}=\boxed{\dfrac{36}{35}}.\]
+(The answer does not depend on the shape of the triangle.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),A=(10,0),B=9*dir(52);
+pair[] X=intersectionpoints(circle(A,8),circle(B,7));
+pair P=(X[0].x+X[0].y<X[1].x+X[1].y)?X[0]:X[1];
+pair mid1=(A+B)/2, mid2=(A+C)/2;
+pair O=extension(mid1,mid1+rotate(90)*(B-A),mid2,mid2+rotate(90)*(C-A));
+real R=length(A-O);
+pair sec(pair Z){ pair v=unit(P-Z); return Z+2*dot(O-Z,v)*v; }
+pair K=sec(A), L=sec(B), M=sec(C);
+draw(circle(O,R),gray);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(A--K); draw(B--L); draw(C--M);
+draw(M--L,blue); draw(M--K,red);
+dot(P);
+label("$A$",A,SE); label("$B$",B,N); label("$C$",C,W); label("$P$",P,SE);
+label("$K$",K,dir(K-O)); label("$L$",L,dir(L-O)); label("$M$",M,dir(M-O));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

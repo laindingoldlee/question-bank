@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3295392_prmo_2015_p12
+% Stable identity: aops-topic-3295392-q12
+Let $AP=x$, so $PD=20-x$. Triangles $APB$ and $DCP$ are similar (both right-angled, with $\angle APB=90^\circ-\angle DPC=\angle DCP$), so $\dfrac{AP}{AB}=\dfrac{DC}{DP}$, i.e.\ $x(20-x)=64$. Thus $x=4$ or $x=16$; by symmetry take $x=4$.
+
+For a right triangle with legs $p,q$ and hypotenuse $h$, the inradius is $\dfrac{p+q-h}{2}$. With $BP=\sqrt{80}$ and $CP=\sqrt{320}$:
+\[r_1=\dfrac{8+4-BP}{2},\qquad r_2=\dfrac{BP+CP-20}{2},\qquad r_3=\dfrac{8+16-CP}{2} .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(3.2cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), Bp=(8,0), C=(8,20), D=(0,20), P=(0,4);
+draw(A--Bp--C--D--cycle); draw(Bp--P--C);
+real r1=(8+4-sqrt(80))/2, r3=(8+16-sqrt(320))/2, r2=(sqrt(80)+sqrt(320)-20)/2;
+draw(circle((r1,r1),r1),blue); draw(circle((r3,20-r3),r3),blue);
+// incircle of BPC: incentre = (a*B+b*P+c*C)/(a+b+c) with a=PC, b=BC, c=BP opposite B,P,C
+real a=sqrt(320), bb=20, c=sqrt(80);
+pair I=(a*Bp+bb*P+c*C)/(a+bb+c); draw(circle(I,r2),blue);
+label("$A$",A,SW); label("$B$",Bp,SE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,W);
+label("$8$",(4,0),S); label("$20$",(8,10),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Adding, the square roots cancel:
+\[r_1+r_2+r_3=\dfrac{12+24-20}{2}=\boxed{8}.\]

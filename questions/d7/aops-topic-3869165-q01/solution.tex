@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3869165_solvefire_silver_round_23_problem_6
+% Stable identity: aops-topic-3869165-q01
+Put $O$ at the origin and $\ell$ along the positive $x$-axis, so $P_n=(n,h_n)$ and the ray $OP_n$ makes the angle $\theta_n=\arctan\dfrac{h_n}{n}$ with $\ell$. The points $P_n$ and $P_{n+2}$ have the same height, so $\theta_{n+2}<\theta_n$ and $\angle P_nOP_{n+2}=\theta_n-\theta_{n+2}$. The sum splits into two telescoping series, over odd and over even $n$:
+\[\sum_{n\text{ odd}}(\theta_n-\theta_{n+2})=\theta_1-\lim_{n\to\infty}\theta_n=\arctan1=45^\circ,\]
+\[\sum_{n\text{ even}}(\theta_n-\theta_{n+2})=\theta_2=\arctan\dfrac{2\sqrt3}{2}=\arctan\sqrt3=60^\circ,\]
+since $\theta_n\to0$. The total is $45^\circ+60^\circ=\boxed{105}$ degrees.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0);
+pair[] P; for(int n=1;n<=6;++n) P.push((n, n%2==1 ? 1 : 2*sqrt(3)));
+draw(O--(7.5,0),Arrow);
+fill(O--P[0]--P[2]--cycle,lightblue);
+fill(O--P[1]--P[3]--cycle,palegreen);
+for(int i=0;i<6;++i){ draw(O--P[i],gray); draw(P[i]--(P[i].x,0),dotted); dot(P[i]); label("$P_{"+string(i+1)+"}$",P[i],N); }
+draw(arc(O,1.0,0,45),blue); label("$45^\circ$",dir(22)*1.0,E,blue);
+draw(arc(O,0.6,0,60),deepgreen); label("$60^\circ$",dir(75)*0.6,NW,deepgreen);
+dot(O); label("$O$",O,SW); label("$\ell$",(7.5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3819845_usa_screening_for_mimc_2026_p10_dj_vu_i
+% Stable identity: aops-topic-3819845-q01
+Since $P$ is on the perpendicular bisector of $AB$, $PA=PB$ and $\angle PAB=\angle B$; similarly $QA=QC$ and $\angle QAC=\angle C$. The points lie in the order $B,P,Q,C$ (as $\angle PAB+\angle QAC=\angle B+\angle C=30^\circ<150^\circ$), so
+\[\angle PAQ=150^\circ-(\angle B+\angle C)=150^\circ-30^\circ=120^\circ,\]
+and
+\[AP+AQ=BP+QC=BC-PQ=150-73=77 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+real bt=2.9953094922585057;
+pair B=(0,0), C=(150,0);
+real c=300*Sin(30-bt);
+pair A=c*dir(bt);
+pair P=(68.20269348,0), Q=(141.20269348,0);
+draw(A--B--C--cycle,linewidth(0.8));
+draw(A--P,blue); draw(A--Q,blue);
+fill(A--P--Q--cycle,palegreen+opacity(0.6)); draw(A--P--Q--cycle,blue);
+dot(A);dot(B);dot(C);dot(P);dot(Q);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$P$",P,S); label("$Q$",Q,S);
+label("$73$",(P+Q)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the law of cosines in triangle $APQ$:
+\[73^2=AP^2+AQ^2+AP\cdot AQ=(AP+AQ)^2-AP\cdot AQ,\]
+so $AP\cdot AQ=77^2-73^2=4\cdot150=600$. Therefore
+\[[APQ]=\dfrac{1}{2}\cdot AP\cdot AQ\cdot\sin120^\circ=\dfrac{1}{2}\cdot600\cdot\dfrac{\sqrt3}{2}=\boxed{150\sqrt3}.\]
+(Such a triangle exists: e.g. $\angle B\approx3.0^\circ$, found numerically, gives $PQ=73$.)

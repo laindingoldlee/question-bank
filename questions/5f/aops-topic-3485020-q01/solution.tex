@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3485020_similar_triangles_otis_mock_aime_2025_i_2
+% Stable identity: aops-topic-3485020-q01
+In the right triangle $ACD$ (right angle at $C$), $AC=72\cos30^\circ=36\sqrt3$ and $CD=36$. In the right triangle $ABC$, $AB=AC\cos30^\circ=54$.
+
+Put $A$ at the origin with $AC$ along the positive $x$-axis; $D$ is above and $B$ below this axis (the quadrilateral is convex):
+\[C=(36\sqrt3,0),\quad D=72(\cos30^\circ,\sin30^\circ)=(36\sqrt3,36),\quad B=54(\cos30^\circ,-\sin30^\circ)=(27\sqrt3,-27).\]
+Then $M=(18\sqrt3,18)$ and $N=\dfrac{B+M}{2}=\left(\dfrac{45\sqrt3}{2},-\dfrac{9}{2}\right)$, so
+\[CN^2=\left(36\sqrt3-\dfrac{45\sqrt3}{2}\right)^2+\left(\dfrac{9}{2}\right)^2=\dfrac{729\cdot3}{4}+\dfrac{81}{4}=\dfrac{2268}{4}=\boxed{567}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real k=sqrt(3);
+pair A=(0,0),C=(3.6*k,0),D=(3.6*k,3.6),B=(2.7*k,-2.7),M=(A+D)/2,Nn=(B+M)/2;
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--C); draw(B--M,blue); draw(C--Nn,red);
+draw(C+(0,0.3)--C+(-0.3,0.3)--C+(-0.3,0));
+pair u=unit(A-B),v=unit(C-B); draw(B+0.3*u--B+0.3*u+0.3*v--B+0.3*v);
+dot(A);dot(B);dot(C);dot(D);dot(M);dot(Nn);
+label("$A$",A,W);label("$B$",B,S);label("$C$",C,E);label("$D$",D,NE);label("$M$",M,NW);label("$N$",Nn,SW);
+label("$30^\circ$",A+0.9*dir(15),fontsize(8pt));label("$30^\circ$",A+0.9*dir(-15),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

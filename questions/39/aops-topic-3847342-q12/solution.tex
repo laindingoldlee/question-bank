@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3847342_ktom_monthly_july_2016
+% Stable identity: aops-topic-3847342-q12
+Label the numbers $x_1,\dots,x_n$ clockwise (indices mod $n$), so $x_i>x_{i+1}+x_{i+2}$. We show $A(n)=\left\lfloor\dfrac {n}{2}\right\rfloor-1$.
+
+\emph{Sum and adjacency.} Adding all $n$ inequalities gives $S>2S$, so $S<0$; not all numbers are positive. If $x_i,x_{i+1}>0$ then $x_{i-1}>x_i+x_{i+1}>0$, and repeating, all numbers would be positive. So no two positive numbers are adjacent, and $A(n)\le\left\lfloor\dfrac {n}{2}\right\rfloor$.
+
+\emph{Equality is impossible.} If $n=2m$ and $m$ numbers are positive, they alternate: $x_1,x_3,\dots$ positive and $x_2,x_4,\dots$ negative. Adding the inequalities $x_{2i}>x_{2i+1}+x_{2i+2}$ over $i=1,\dots,m$ gives $\sum x_{2i}>\sum x_{2i+1}+\sum x_{2i}$, so the sum of the positive numbers is negative, a contradiction. If $n=2m+1$ and $m$ numbers are positive with no two adjacent, then up to rotation $x_1,x_3,\dots,x_{2m-1}>0$ and $x_2,x_4,\dots,x_{2m},x_{2m+1}<0$. Adding $x_{2i}>x_{2i+1}+x_{2i+2}$ for $i=1,\dots,m$ (with $x_{2m+2}=x_1$) and cancelling $x_4,\dots,x_{2m}$ gives $x_2>(x_1+x_3+\cdots+x_{2m-1})+x_{2m+1}$, while $x_{2m+1}>x_1+x_2$. Together $0>(x_1+x_3+\cdots+x_{2m-1})+x_1>0$, a contradiction.
+
+\emph{Construction with $\left\lfloor\dfrac {n}{2}\right\rfloor-1$ positives.} For $n=3$ take $-1,-1,-1$. For $n=2m\ge4$ take
+\[1,-a_1,1,-a_2,\dots,1,-a_{m-1},-b,-c\quad\text{with } b=2m,\ c=2m+2,\ a_i=2m+2+2i .\]
+The conditions are $a_{i+1}>a_i+1$, $a_{m-1}<b+c$, $c>b+1$, $a_1>c+1$ (all hold: $a_{m-1}=4m<4m+2$), and the conditions at the $1$'s hold since the next number is negative. For $n=2m+1\ge5$ take
+\[1,-a_1,\dots,1,-a_{m-1},-b,-c,-e\quad\text{with } b=c=2m+1,\ e=2m+3,\ a_i=2m+3+2i,\]
+where the conditions $a_{i+1}>a_i+1$, $a_{m-1}<b+c$, $b<c+e$, $e>c+1$, $a_1>e+1$ hold ($a_{m-1}=4m+1<4m+2$). These have $m-1=\left\lfloor\dfrac {n}{2}\right\rfloor-1$ positive numbers.
+
+So $A(n)=\left\lfloor\dfrac {n}{2}\right\rfloor-1$, which takes every value $0,1,\dots,1007$ for $3\le n\le2016$: $\boxed{1008}$ values.

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3775256_2025_kazakhstan_initial_olympiad_for_rural_schools_10_grade_q2630
+% Stable identity: aops-topic-3775256-q27
+Let $O$ be the centre of $\omega$, $r=2-\sqrt3$, and $M$ the midpoint of $BC$. The tangent lengths from $B$ and $C$ to $\omega$ are $BM=CM=1$, and the tangent length from $A$ is $AT=1$. For any point $X$ outside $\omega$, the tangent length $t$ satisfies $XO^2=t^2+r^2$. Hence
+\[OA=OB=OC=\sqrt{1+r^2},\]
+so $O$ is the circumcentre of $ABC$ and the circumradius is $R=\sqrt{1+(2-\sqrt3)^2}=\sqrt{8-4\sqrt3}=\sqrt6-\sqrt2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real r=2-sqrt(3), R=sqrt(6)-sqrt(2);
+pair B=(-1,0),C=(1,0),M=(0,0),O=(0,r);
+pair A=O+R*dir(100);
+draw(circle(O,R),gray+dashed);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(circle(O,r),blue);
+pair T=O+r*dir(degrees(A-O)+aCos(r/length(A-O)));
+draw(A--T,red); dot(T); dot(O); dot(M);
+draw(O--B,dotted); draw(O--C,dotted); draw(O--A,dotted);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$M$",M,S);label("$O$",O,NE,fontsize(8pt));label("$T$",T,W,red);
+label("$\omega$",O+r*dir(-30),E,blue+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the extended law of sines, $\sin A=\dfrac{BC}{2R}=\dfrac{1}{\sqrt6-\sqrt2}=\dfrac{\sqrt6+\sqrt2}{4}=\sin75^\circ$. The circumcentre $O$ lies inside the triangle on the same side of $BC$ as $A$ (it is the centre of a circle drawn inside the triangle), so $\angle A$ is acute and $\angle BAC=\boxed{75^\circ}$ $\textbf{(A)}$.

@@ -1,0 +1,10 @@
+% Source: https://artofproblemsolving.com/community/c4h3762383_cmm_2026_individual_round
+% Stable identity: aops-topic-3762383-q12
+Up to translation and order, the non-final states are $S_0$ (all equal) and $S_k$ ($k\ge1$): two equal and the third differing from them by $k$ (by symmetry the sign does not matter). Let $E_0$, $E_k$ be the expected remaining times.
+
+From $S_0$: with probability $\dfrac{1}{4}$ all flips agree (stay in $S_0$), otherwise we reach $S_1$. So $E_0=1+\dfrac{1}{4}E_0+\dfrac{3}{4}E_1$.
+
+From $S_k$: if the pair's flips differ (probability $\dfrac{1}{2}$) the numbers become distinct, except when $k=1$ and the single person flips so as to coincide (probability $\dfrac{1}{4}$ overall), which leads back to $S_1$. If the pair's flips agree (probability $\dfrac{1}{2}$), the gap changes by $-1,0,0,+1$ with equal probabilities. Hence
+\[E_1=1+\dfrac{1}{2}E_1+\dfrac{1}{8}E_0+\dfrac{1}{8}E_2,\qquad E_k=1+\dfrac{1}{4}E_k+\dfrac{1}{8}E_{k-1}+\dfrac{1}{8}E_{k+1}\ (k\ge2).\]
+The second equation is $E_{k+1}-6E_k+E_{k-1}=-8$, whose bounded solutions are $E_k=2+\lambda\rho^k$ with $\rho=3-2\sqrt2$ (the other root $3+2\sqrt2$ would make $E_k$ blow up). Substituting into the first two equations: $E_0=\dfrac{4}{3}+E_1$ and $\lambda\rho(3-\rho)=\dfrac{16}{3}$, with $3-\rho=2\sqrt2$, so $E_1=2+\lambda\rho=2+\dfrac{16}{6\sqrt2}=2+\dfrac{4\sqrt2}{3}$ and
+\[E_0=\boxed{\dfrac{10+4\sqrt2}{3}}\approx5.219 .\]

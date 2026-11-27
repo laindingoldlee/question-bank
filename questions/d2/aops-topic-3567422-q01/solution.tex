@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3567422_2_circles
+% Stable identity: aops-topic-3567422-q01
+Let $r_1,r_2$ be the radii of $(O)$ and $(O')$, and let $\alpha=\angle BAC$.
+
+\textbf{Chord through a point of tangency.} The line $AB$ is tangent to $(O)$ at $E$, and $EX$ is a chord. If the chord makes an angle $\theta$ with the tangent, then by the tangent-chord angle theorem the inscribed angle on $EX$ is $\theta$ (or $180^\circ-\theta$), so by the extended law of sines
+\[EX=2r_1\sin\theta=2r_1\sin\angle AEF .\]
+Similarly $FY=2r_2\sin\angle AFE$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(7,0),A=(2,4),M=(2.87854738,0),I1=(1.62766948,1.00595506),I2=(3.78538375,1.12762649);
+real r1=1.0059550619245652,r2=1.127626492569624;
+pair Ep=(0.72791592,1.45583184),F=(4.48980644,2.00815485),X=(2.36013608,1.69547538),Y=(2.85758628,1.76851131);
+draw(A--B--C--cycle);draw(A--M);
+draw(circle(I1,r1),blue);draw(circle(I2,r2),heavygreen);
+draw(Ep--F,red);
+dot(Ep);dot(F);dot(X);dot(Y);dot(I1);dot(I2);dot(M);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$M$",M,S);
+label("$E$",Ep,W);label("$F$",F,NE);label("$X$",X,NW);label("$Y$",Y,NE);label("$O$",I1,S);label("$O'$",I2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Law of sines in $AEF$.} $\dfrac{\sin\angle AEF}{\sin\angle AFE}=\dfrac{AF}{AE}$. Therefore
+\[\dfrac{EX}{FY}=\dfrac{r_1\,AF}{r_2\,AE}.\]
+\textbf{The bisector.} In triangle $ABM$ the centre $O$ lies on the bisector of $\angle BAM=\dfrac{\alpha}{2}$, so $r_1=AE\tan\dfrac{\alpha}{4}$. In triangle $ACM$, likewise, $r_2=AF\tan\dfrac{\alpha}{4}$ because $\angle CAM=\dfrac{\alpha}{2}$ as well. Hence $\dfrac{r_1}{AE}=\dfrac{r_2}{AF}$, i.e. $r_1\,AF=r_2\,AE$, and so $EX=FY$. $\blacksquare$

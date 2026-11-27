@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3684134_60o_anglew_wanted__2023_kazakstan_juniors_finals_7th_p1
+% Stable identity: aops-topic-3684134-q01
+Write $a=BC$, $b=CA$, $c=AB$, and let $I$ be the incentre. Let $\vec u=\dfrac{\vec{CB}}{a}$ be the unit vector from $C$ towards $B$. Since $X$ lies beyond $B$ with $BX=b$, we have $\vec{BX}=b\,\vec u$, and
+\[\vec{RP}=\dfrac{A+X}{2}-\dfrac{B+C}{2}=\dfrac{1}{2}\left(\vec{CA}+\vec{BX}\right)=\dfrac{1}{2}\left(\vec{CA}+b\,\vec u\right).\]
+This is half the sum of two vectors of the same length $b$, one along $CA$ and one along $CB$; so $\vec{RP}$ points along the internal bisector of angle $C$, in the direction of $\vec{CI}$.
+
+Similarly, with $\vec{CY}=c\,\dfrac{\vec{BC}}{a}$,
+\[\vec{RQ}=\dfrac{1}{2}\left(\vec{BA}+\vec{CY}\right),\]
+half the sum of two vectors of length $c$ along $BA$ and $BC$, so $\vec{RQ}$ points in the direction of $\vec{BI}$.
+
+Hence $\angle PRQ$ equals the angle between the vectors $\vec{CI}$ and $\vec{BI}$, which is $\angle BIC=180^\circ-\dfrac{\angle B+\angle C}{2}=90^\circ+\dfrac{\angle A}{2}$.
+
+The condition $\angle PRQ=2\angle A$ becomes $90^\circ+\dfrac{\angle A}{2}=2\angle A$, so $\angle BAC=60^\circ$. $\blacksquare$ (Conversely, if $\angle A=60^\circ$ then $\angle PRQ=120^\circ=2\angle A$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(7,0), A=(88/14, sqrt(64-(88/14)^2));
+pair X=(-5,0), Y=(15,0);
+real a=7, b=5, c=8;
+pair I=(a*A+b*B+c*C)/(a+b+c);
+pair P=(A+X)/2, Q=(A+Y)/2, R=(B+C)/2;
+draw(X--Y,gray); draw(A--B--C--cycle);
+draw(A--X,gray); draw(A--Y,gray);
+draw(R--P,red+linewidth(1)); draw(R--Q,red+linewidth(1));
+draw(C--I,blue+dashed); draw(B--I,blue+dashed);
+dot(A);dot(B);dot(C);dot(X);dot(Y);dot(P);dot(Q);dot(R);dot(I);
+label("$A$",A,N); label("$B$",B,S); label("$C$",C,S); label("$X$",X,S); label("$Y$",Y,S); label("$P$",P,NW); label("$Q$",Q,NE); label("$R$",R,S); label("$I$",I,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c3h3678631_2025_prom_for_girls_team_round__prisms_online_math_meet_for_girls
+% Stable identity: aops-topic-3678631-q10
+Each interior angle is $\dfrac{180(n-2)}{n}$ degrees. If $k$ of them (with $1\le k<n$) sum to $3300$, then
+\[\dfrac{180k(n-2)}{n}=3300\iff 3k(n-2)=55n\iff k=\dfrac{55n}{3(n-2)} .\]
+The condition $k<n$ gives $55<3(n-2)$, so $n\ge21$. Write $m=n-2\ge19$; then $3m\mid55(m+2)$, so $m\mid110$ and $3\mid55(m+2)$, i.e. $m\equiv1\pmod3$. The divisors of $110$ that are at least $19$ are $22,55,110$; of these $22$ and $55$ are $\equiv1\pmod3$ and $110\equiv2$. So $n=24$ ($k=20$, angles $165^\circ$) or $n=57$ ($k=19$, angles $\dfrac{9900}{57}^\circ$).
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+int n=24;
+pair[] V; for(int i=0;i<n;++i) V.push(dir(90+360*i/n));
+for(int i=0;i<n;++i) draw(V[i]--V[(i+1)%n],(i<20 ? blue : black)+linewidth(0.7));
+for(int i=1;i<=20;++i) dot(V[i%n],blue);
+label("$20$ of the $24$ angles, each $165^\circ$",(0,-1.25),fontsize(9pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Checks: $20\cdot165=3300$ and $19\cdot\dfrac{180\cdot55}{57}=\dfrac{180\cdot55}{3}=3300$. The possible values are $\boxed{n=24\text{ and }n=57}$.

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3729017_2025_stanford_math_tournament_discrete_round
+% Stable identity: aops-topic-3729017-q03
+Colour the $16$ lattice points like a chessboard by the parity of $x+y$. Every diagonal joins two points of the same colour, and the two corners in question have $x+y$ even. In each cell exactly one of the two diagonals joins its two ``even'' corners, so the even-even diagonals that are present are a random-looking subset of $9$ possible edges, one per cell, and the configuration of diagonals corresponds exactly to a subset of these $9$ edges. A path between the two corners uses only even-even diagonals.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<=3;++i){draw((i,0)--(i,3),gray); draw((0,i)--(3,i),gray);}
+for(int i=0;i<=3;++i) for(int j=0;j<=3;++j) if((i+j)%2==0) dot((i,j));
+draw((0,0)--(1,1)--(2,2)--(3,3),red+linewidth(1.2));
+draw((1,1)--(0,2)--(1,3)--(2,2),blue+linewidth(1.2)); draw((1,1)--(2,0)--(3,1)--(2,2),blue+linewidth(1.2));
+label("$e_0$",(0.5,0.5),SE); label("$e$",(1.5,1.5),SE); label("$e_1$",(2.5,2.5),SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The $9$ possible even edges form the graph in the figure: the corner $(0,0)$ is joined only to $(1,1)$ (edge $e_0$), the corner $(3,3)$ only to $(2,2)$ (edge $e_1$), and between $(1,1)$ and $(2,2)$ there are three routes: the direct edge $e$, and two disjoint paths of three edges, $(1,1)-(0,2)-(1,3)-(2,2)$ and $(1,1)-(2,0)-(3,1)-(2,2)$.
+
+So we need $e_0$ and $e_1$ present, and $(1,1)$ connected to $(2,2)$. Of the $2^7=128$ subsets of the other seven edges, the bad ones have $e$ absent and neither three-edge path complete: $1\cdot7\cdot7=49$. Hence the number of configurations is $128-49=\boxed{79}$.

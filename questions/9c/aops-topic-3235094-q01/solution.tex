@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3235094_2023_christmas_mock_aime_15_geo_at_15th_place__excircle
+% Stable identity: aops-topic-3235094-q01
+Let $a=500$, $b=600$, $c=400$, $s=750$. Tangent lengths to the $A$-excircle: $AE=AF=s=750$, $BD=BF=s-c=350$, $CD=CE=s-b=150$.
+
+\emph{$XY=XD$.} $EF$ is the chord of contact (polar) of $A$ with respect to the excircle. $X$ lies on it, so by La Hire's theorem $A$ lies on the polar of $X$. $X$ lies on the tangent $BC$ at $D$, so $D$ lies on the polar of $X$ too. Hence the polar of $X$ is line $AD$, and its points $D$, $Y$ on the circle are the points of tangency from $X$. So $XY$ is tangent to the excircle and $XY=XD$.
+
+\emph{Locating $X$.} Menelaus for triangle $ABC$ and line $FEX$ (lengths unsigned):
+\[\dfrac{AF}{FB}\cdot\dfrac{BX}{XC}\cdot\dfrac{CE}{EA}=1\ \Longrightarrow\ \dfrac{750}{350}\cdot\dfrac{BX}{XC}\cdot\dfrac{150}{750}=1\ \Longrightarrow\ \dfrac{BX}{XC}=\dfrac{7}{3}.\]
+$X$ is outside segment $BC$, beyond $C$; with $XC=t$, $\dfrac{t+500}{t}=\dfrac{7}{3}$ gives $t=375$. Therefore
+\[XY=XD=XC+CD=375+150=\boxed{525}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real a=5,b=6,c=4; pair B=(0,0),C=(a,0); real xa=(c*c-b*b+a*a)/(2*a); pair A=(xa,sqrt(c*c-xa*xa));
+real s=(a+b+c)/2; real ra=sqrt(s*(s-a)*(s-b)*(s-c))/(s-a);
+pair D=(s-c,0),I=(s-c,-ra); pair F=A+s*unit(B-A),Ep=A+s*unit(C-A);
+pair X=extension(Ep,F,B,C);
+pair[] P2=intersectionpoints(A--(A+3*(D-A)),circle(I,ra)); pair Y=(abs(P2[0]-D)>0.01)?P2[0]:P2[1];
+draw(circle(I,ra),gray); draw(A--B--C--cycle,linewidth(0.9)); draw(B--F,dashed); draw(C--Ep,dashed);
+draw(F--X,blue); draw(C--X); draw(A--Y,red); draw(X--Y,red+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(X);dot(Y);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,NE);label("$D$",D,NE);label("$E$",Ep,E);label("$F$",F,SW);label("$X$",X,NE);label("$Y$",Y,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

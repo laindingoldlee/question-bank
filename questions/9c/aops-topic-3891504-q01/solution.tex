@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3891504_amsp_admission_test_2010_c7___bisector_of_right_angle_bisects_also
+% Stable identity: aops-topic-3891504-q01
+Let the right angle be at $C$, with hypotenuse $AB$, altitude $CH$, median $CM$ and bisector $CL$ ($H,M,L$ on $AB$). If $CA=CB$ the three segments coincide and there is nothing to prove, so let $CA>CB$ (as in the figure), so that $\angle A<45^\circ<\angle B$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+void ra(pair P, pair u, pair v, real s){draw(P+s*unit(u)--P+s*unit(u)+s*unit(v)--P+s*unit(v),gray);}
+pair C=(0,0), A=(5,0), B=(0,3);
+pair M=(A+B)/2; pair H=A+dot(C-A,B-A)/dot(B-A,B-A)*(B-A);
+pair L=extension(C,C+dir(45),A,B);
+draw(A--B--C--cycle,black+1); draw(C--M,blue); draw(C--H,red); draw(C--L,deepgreen);
+ra(C,A-C,B-C,0.3); ra(H,C-H,A-H,0.2);
+dot(A);dot(B);dot(C);dot(M);dot(H);dot(L);
+label("$C$",C,SW); label("$A$",A,SE); label("$B$",B,NW); label("$M$",M,NE); label("$H$",H,N); label("$L$",L,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item $M$ is the centre of the circumcircle (Thales), so $MA=MC$ and $\angle ACM=\angle A$.
+\item In right triangle $CHB$, $\angle HCB=90^\circ-\angle B=\angle A$.
+\item $\angle ACL=\angle BCL=45^\circ$.
+\end{itemize}
+Since $\angle A<45^\circ$, ray $CM$ lies between $CA$ and $CL$, and ray $CH$ lies between $CL$ and $CB$. Therefore
+\[\angle MCL=\angle ACL-\angle ACM=45^\circ-\angle A=\angle BCL-\angle BCH=\angle LCH ,\]
+so $CL$ bisects $\angle MCH$.

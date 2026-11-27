@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3756368_assam_mathematics_olympiad_2024_p15
+% Stable identity: aops-topic-3756368-q15
+Going around the square, let the chosen point on the $i$-th side cut it into pieces $x_i$ and $1-x_i$ (with $0\le x_i\le1$) as in the figure, so that each side of the quadrilateral is the hypotenuse of a right triangle at a corner of the square with legs $1-x_i$ and $x_{i+1}$ (indices mod $4$):
+\[a^2+b^2+c^2+d^2=\sum_{i=1}^4\left[(1-x_i)^2+x_{i+1}^2\right]=\sum_{i=1}^4\left[x_i^2+(1-x_i)^2\right].\]
+For $0\le x\le1$, $x^2+(1-x)^2=\dfrac{1}{2}+2\left(x-\dfrac{1}{2}\right)^2$ lies in $\left[\dfrac{1}{2},1\right]$. Summing four such terms gives $2\le a^2+b^2+c^2+d^2\le4$.
+
+For the perimeter, for legs $u,v\ge0$ we have $\dfrac{u+v}{\sqrt2}\le\sqrt{u^2+v^2}\le u+v$ (the left by QM-AM, the right since $(u+v)^2\ge u^2+v^2$). The legs of the four corner triangles together make up the whole boundary of the square, of total length $4$. Summing,
+\[\dfrac{4}{\sqrt2}=2\sqrt2\le a+b+c+d\le4 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(1,0),C=(1,1),D=(0,1); pair P1=(0.35,0),P2=(1,0.6),P3=(0.7,1),P4=(0,0.25);
+draw(A--B--C--D--cycle,linewidth(0.9)); filldraw(P1--P2--P3--P4--cycle,paleblue,blue);
+dot(P1);dot(P2);dot(P3);dot(P4);
+label("$x_1$",(0.175,0),S); label("$1-x_1$",(0.675,0),S); label("$x_2$",(1,0.3),E); label("$1-x_2$",(1,0.8),E);
+label("$x_3$",(0.85,1),N); label("$1-x_3$",(0.35,1),N); label("$x_4$",(0,0.625),W); label("$1-x_4$",(0,0.125),W);
+label("$a$",(P1+P2)/2,NW); label("$b$",(P2+P3)/2,SW); label("$c$",(P3+P4)/2,SE); label("$d$",(P4+P1)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

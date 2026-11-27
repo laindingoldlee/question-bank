@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3472627_my_first_3_imo_solutions
+% Stable identity: aops-topic-3472627-q03
+\emph{One face.} For a triangle with perimeter $p$, semiperimeter $s=\dfrac {p}{2}$ and area $K$, AM-GM on $s-a$, $s-b$, $s-c$ (whose sum is $s$) gives $(s-a)(s-b)(s-c)\le\dfrac{s^3}{27}$, so by Heron
+\[K=\sqrt{s(s-a)(s-b)(s-c)}\le\dfrac{s^2}{3\sqrt3},\qquad r=\dfrac {K}{s}\le\dfrac{s}{3\sqrt3}=\dfrac{\sqrt3}{18}\,p,\]
+with equality only for an equilateral triangle.
+
+\emph{All faces.} Each edge of the tetrahedron lies on exactly two faces, so the four face perimeters add up to twice the total edge length, which is $2\cdot(1+1+1)=6$. Therefore
+\[r_A+r_B+r_C+r_D\le\dfrac{\sqrt3}{18}\cdot6=\dfrac{\sqrt3}{3}.\]
+Equality requires every face to be equilateral; then all six edges are equal, and the opposite-edge condition makes them all $\dfrac{1}{2}$, so $ABCD$ is the regular tetrahedron of edge $\dfrac{1}{2}$. Conversely, for that tetrahedron each face has $r=\dfrac{\sqrt3}{12}$, and the sum is $\dfrac{\sqrt3}{3}$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(2.6,1.2),D=(1.9,3.4);
+draw(A--B--D--cycle); draw(B--C--D); draw(A--C,dashed);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,E); label("$D$",D,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

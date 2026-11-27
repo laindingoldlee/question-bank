@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3729364_2025_stanford_math_tournament_guts_rounds_68
+% Stable identity: aops-topic-3729364-q21
+The conditions say that $\omega_3$ is orthogonal to $\omega_1$ and to $\omega_2$: the radius $O_1X$ is tangent to $\omega_3$, so $O_3X^2$, the squared radius $\rho^2$ of $\omega_3$, equals $O_1O_3^2-4$, the power of $O_3$ with respect to $\omega_1$. Likewise $\rho^2=O_2O_3^2-9$. So $O_3$ has equal powers with respect to $\omega_1,\omega_2$: it lies on their radical axis, and $\rho^2$ is that common power.
+
+Put $O_1=(0,0)$, $O_2=(7,0)$. The radical axis is $x^2-4=(x-7)^2-9$, i.e. $x=\dfrac{22}{7}$; let $H=(\dfrac{22}{7},0)$. For $O_3=(\dfrac{22}{7},t)$,
+\[\rho^2=\left(\dfrac{22}{7}\right)^2+t^2-4=t^2+\dfrac{288}{49}.\]
+The circle meets the $x$-axis where $(x-\dfrac{22}{7})^2+t^2=\rho^2$, i.e. $x-\dfrac{22}{7}=\pm\sqrt{\dfrac{288}{49}}=\pm\dfrac{12\sqrt2}{7}$, independently of $t$. (These are the limiting points of the coaxal family.)
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair O1=(0,0),O2=(7,0),H=(22/7,0); real t=2.2; pair O3=(22/7,t); real rho=sqrt(t^2+288/49);
+draw(circle(O1,2)); draw(circle(O2,3)); draw(circle(O3,rho),blue);
+draw((-2.5,0)--(10.5,0)); draw((22/7,-3.5)--(22/7,5.5),dashed);
+real k=12*sqrt(2)/7; dot((22/7-k,0)); dot((22/7+k,0)); label("$M$",(22/7-k,0),SW); label("$N$",(22/7+k,0),SE);
+dot(O1); dot(O2); dot(O3,blue); label("$O_1$",O1,SW); label("$O_2$",O2,SE); label("$O_3$",O3,NE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So every admissible $\omega_3$ gives $MN=\boxed{\dfrac{24\sqrt2}{7}}$, which is therefore also the maximum.

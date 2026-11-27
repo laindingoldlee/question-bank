@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3840495_hard_algebra_question
+% Stable identity: aops-topic-3840495-q01
+Put $w=\dfrac{y}{\sqrt3}$. The equations become
+\[x^2+w^2-2xw\cos150^\circ=5^2,\qquad w^2+z^2=3^2,\qquad z^2+x^2-2zx\cos120^\circ=4^2,\]
+since $xy=\sqrt3\,xw=-2xw\cos150^\circ$ and $zx=-2zx\cos120^\circ$. As in the figure, take a point $O$ and segments $OA=x$, $OB=w$, $OC=z$ with $\angle AOB=150^\circ$, $\angle BOC=90^\circ$, $\angle COA=120^\circ$ (these add to $360^\circ$). By the law of cosines, $AB=5$, $BC=3$, $CA=4$, so $ABC$ is a right triangle with area $6$. Splitting it into the three triangles at $O$:
+\[\dfrac{1}{2}xw\sin150^\circ+\dfrac{1}{2}wz+\dfrac{1}{2}zx\sin120^\circ=6,\qquad\text{i.e.}\qquad \dfrac{xw}{4}+\dfrac{wz}{2}+\dfrac{\sqrt3\,zx}{4}=6 .\]
+Substituting $w=\dfrac{y}{\sqrt3}$ and multiplying by $4\sqrt3$:
+\[xy+2yz+3zx=24\sqrt3,\qquad (xy+2yz+3zx)^2=\boxed{1728}.\]
+(Conversely the triangle with sides $3,4,5$ contains exactly one point $O$ seeing the sides at these angles, so a positive solution exists; numerically $x\approx2.779$, $y\approx4.150$, $z\approx1.805$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0.0000,0.0000);
+pair A=(0.0000,2.7793);
+pair B=(-1.1981,-2.0751);
+pair C=(1.5633,-0.9026);
+draw(A--B--C--cycle); draw(O--A,blue); draw(O--B,blue); draw(O--C,blue);
+label("$x$",(O+A)*0.5,E); label("$w$",(O+B)*0.5,SE); label("$z$",(O+C)*0.5,N);
+label("$5$",(A+B)*0.5,NW); label("$3$",(B+C)*0.5,S); label("$4$",(A+C)*0.5,NE);
+label("$150^\circ$",O+0.5*dir(165)); label("$90^\circ$",O+0.5*dir(285)); label("$120^\circ$",O+0.75*dir(15));
+dot(O);
+label("$O$",O,dir(60));
+dot(A);
+label("$A$",A,N);
+dot(B);
+label("$B$",B,SW);
+dot(C);
+label("$C$",C,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

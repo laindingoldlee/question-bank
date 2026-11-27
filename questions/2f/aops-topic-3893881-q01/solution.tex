@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3893881_amsp_admission_test_2011_b9_ap_bp2__2cp2
+% Stable identity: aops-topic-3893881-q01
+Let $r$ be the radius. Then $CA=CB=r$ and $\angle ACB=90^\circ$, so $AB=r\sqrt2$, and $AB$ is a diameter of the circumcircle $\omega$ of $ABC$.
+
+\textbf{Position of $P$.} If $A$ or $B$ is an endpoint of the diameter, say $A=M$, then $P=A$ and $(0-BM)^2=2r^2=2CP^2$ directly. Otherwise $A$ and $B$ lie strictly on one side of the line $MN$, so the segment $AB$ does not meet the line $MN$, which contains the chord $CP$ of $\omega$. Hence the chords $AB$ and $CP$ do not cross, and $C$, $P$ lie on the same arc $AB$ of $\omega$: the order on $\omega$ is $A,P,C,B$ or $A,C,P,B$. (If $MN$ is tangent to $\omega$ at $C$, then $P=C$, the figure is symmetric, $AP=BP$, and both sides are $0$.)
+
+\textbf{Ptolemy.} Suppose the order is $A,P,C,B$. Ptolemy's theorem for the cyclic quadrilateral $APCB$ gives
+\[AC\cdot PB=AP\cdot CB+PC\cdot AB\implies r\cdot BP=r\cdot AP+CP\cdot r\sqrt2\implies BP-AP=\sqrt2\,CP .\]
+In the order $A,C,P,B$ the same computation gives $AP-BP=\sqrt2\,CP$. In both cases squaring gives
+\[(AP-BP)^2=2CP^2 .\]
+(Equivalently: $C$ is the midpoint of an arc $AB$, so $PC$ is the external bisector of angle $APB$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), A=dir(150), B=dir(60), K=(A+B)/2, P=(2*K.x,0), Mq=(-1,0), Nq=(1,0);
+draw(arc(C,1,0,180),linewidth(0.9)); draw(Mq--Nq,linewidth(0.9));
+draw(circle(K,abs(A-B)/2),blue+dashed);
+draw(C--A); draw(C--B); draw(A--P,red); draw(B--P,red); draw(A--B,gray(0.5));
+pair u=unit(A-C), v=unit(B-C); draw(C+0.1*u--C+0.1*(u+v)--C+0.1*v);
+dot(A);dot(B);dot(C);dot(P);dot(Mq);dot(Nq);
+label("$A$",A,NW);label("$B$",B,NE);label("$C$",C,S);label("$P$",P,S);label("$M$",Mq,S);label("$N$",Nq,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2270742_pmc_10_problems_1115
+% Stable identity: aops-topic-2270742-q12
+With $BD=p$, $DC=14-p$: $15^2-p^2=13^2-(14-p)^2$ gives $225-p^2=169-196+28p-p^2$, so $p=9$, $DC=5$ and $AD=12$.
+
+In triangle $ADC$, $CF$ is the bisector of angle $C$, so by the angle bisector theorem $\dfrac{DF}{FA}=\dfrac{CD}{CA}=\dfrac{5}{13}$, and $DF=\dfrac{5}{18}\cdot12=\dfrac{10}{3}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(14,0),A=(9,12),D=(9,0),F=(9,10/3);
+pair Ep=extension(C,F,A,B);
+fill(C--F--D--cycle,rgb(0.85,0.9,1));
+draw(A--B--C--cycle,linewidth(1)); draw(A--D); draw(C--Ep);
+dot(F);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,NW); label("$F$",F,NW);
+label("$9$",(4.5,0),S); label("$5$",(11.5,0),S); label("$13$",(11.5,6),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$[CFD]=\dfrac{1}{2}\cdot DC\cdot DF=\dfrac{1}{2}\cdot5\cdot\dfrac{10}{3}=\dfrac{25}{3}$, answer $\boxed{\textbf{(C)}}$.

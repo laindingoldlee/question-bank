@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3502447_inequalities
+% Stable identity: aops-topic-3502447-q01
+Let $s=\dfrac {P}{2}$ and put $x=s-a$, $y=s-b$, $z=s-c>0$, so $x+y+z=s$ and $a=y+z$, $b=z+x$, $c=x+y$. Heron's formula and $S^2=P=2s$ give $s\,xyz=2s$, i.e. $xyz=2$.
+
+Since $R=\dfrac{abc}{4S}$ and $r=\dfrac {S}{s}$, we have $Rr=\dfrac{abc}{4s}$, so
+\[A=\dfrac{(x+y)(y+z)(z+x)}{4s}+\dfrac{1}{2s}.\]
+Using $(x+y)(y+z)(z+x)\ge\dfrac{8}{9}(x+y+z)(xy+yz+zx)$ and $(xy+yz+zx)^2\ge3xyz(x+y+z)=6s$,
+\[A\ge\dfrac{2}{9}(xy+yz+zx)+\dfrac{1}{2s}\ge\dfrac{2\sqrt6}{9}\sqrt s+\dfrac{1}{2s}=:g(s).\]
+By AM-GM, $s\ge3\sqrt[3]{xyz}=3\sqrt[3]2=:s_0$. Now $g'(s)=\dfrac{\sqrt6}{9\sqrt s}-\dfrac{1}{2s^2}\ge0$ iff $s^{\dfrac{3}{2}}\ge\dfrac{9}{2\sqrt6}$, which holds for $s\ge\dfrac{3}{2}$, in particular for $s\ge s_0$. Hence $A\ge g(s_0)$, and
+\[g(s_0)=\dfrac{2\sqrt6}{9}\sqrt{3\sqrt[3]2}+\dfrac{1}{6\sqrt[3]2}=\dfrac{2}{3}\sqrt[3]{4}+\dfrac{1}{6\sqrt[3]{2}}=\dfrac{1}{\sqrt[3]2}\left(\dfrac{4}{3}+\dfrac{1}{6}\right)=\dfrac{3}{2\sqrt[3]2}.\]
+All inequalities are equalities for $x=y=z=\sqrt[3]2$, i.e. the equilateral triangle with side $2\sqrt[3]2$ (then $S=\sqrt3\sqrt[3]4=\sqrt{P}$ with $P=6\sqrt[3]2$, and $Rr=\dfrac{a^2}{6}$). The minimum is
+\[A_{\min}=\dfrac{3}{2\sqrt[3]{2}}=\boxed{\dfrac{3\sqrt[3]{4}}{4}}\approx1.19 .\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real a=2*2^(1/3);
+pair A=(0,a*sqrt(3)/2), B=(-a/2,0), C=(a/2,0);
+pair O=(0,a*sqrt(3)/6);
+draw(circle(O,a/sqrt(3)),gray);
+draw(circle(O,a*sqrt(3)/6),blue);
+draw(A--B--C--cycle);
+draw(O--A,dashed); draw(O--(0,0),dashed+blue);
+dot(O);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE);
+label("$R$",(O+A)/2,E,fontsize(9pt)); label("$r$",O/2,E,blue+fontsize(9pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

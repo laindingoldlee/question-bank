@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3755821_quadrilateral_with_bcd_otis_mock_aime_202610
+% Stable identity: aops-topic-3755821-q01
+Let $\theta$ be the common angle. Put $D=(0,0)$ and $C=(c,0)$ with $c>0$, the quadrilateral above the $x$-axis. Going around $D\to C\to B\to A\to D$ counterclockwise, the direction turns left by the exterior angle $180^\circ-\theta$ at $C$ and at $B$, so the side vectors are
+\[\vec{DC}=c\,(1,0),\quad\vec{CB}=29\,(-\cos\theta,\sin\theta),\quad\vec{BA}=s\,(\cos2\theta,-\sin2\theta),\quad\vec{AD}=-41\,(\cos\theta,\sin\theta),\]
+where $s=AB$ and $A=41(\cos\theta,\sin\theta)$. The distance from $A$ to $CD$ is $41\sin\theta=40$, so $\sin\theta=\dfrac{40}{41}$ and $\cos\theta=\pm\dfrac{9}{41}$.
+
+The four vectors add up to zero. The $y$-components give $29\sin\theta-2s\sin\theta\cos\theta-41\sin\theta=0$, so $s\cos\theta=-6$. Hence $\cos\theta<0$: $\cos\theta=-\dfrac{9}{41}$ and $s=\dfrac{82}{3}$. The $x$-components give
+\[c=70\cos\theta-s\cos2\theta=-\dfrac{630}{41}+\dfrac{82}{3}\cdot\dfrac{1519}{1681}=\dfrac{-1890+3038}{123}=\dfrac{28}{3},\]
+using $\cos2\theta=2\cdot\dfrac{81}{1681}-1=-\dfrac{1519}{1681}$. So
+\[D=(0,0),\quad C=\left(\dfrac{28}{3},0\right),\quad B=C+\left(\dfrac{261}{41},\dfrac{1160}{41}\right)=\left(\dfrac{1931}{123},\dfrac{1160}{41}\right),\quad A=(-9,40).\]
+The shoelace formula gives
+\[k=\dfrac{1}{2}\left(\dfrac{28}{3}\cdot\dfrac{1160}{41}+40\cdot\dfrac{1931}{123}+9\cdot\dfrac{1160}{41}\right)=\dfrac{1}{2}\cdot\dfrac{32480+77240+31320}{123}=\dfrac{70520}{123}=\dfrac{1720}{3}\approx573.33,\]
+so $\lfloor k\rfloor=\boxed{573}$. (The quadrilateral is convex, with $\angle B=\angle C=\angle D=\arccos\left(-\dfrac{9}{41}\right)\approx102.7^\circ$ and $\angle A\approx52.0^\circ$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair D=(0,0), C=(28/3,0), B=(1931/123,1160/41), A=(-9,40), H=(-9,0);
+draw(A--B--C--D--cycle); draw(A--H,dashed); draw(H--D,dotted);
+draw((-9,0)--(-7.5,0)--(-7.5,1.5)--(-9,1.5));
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,SE); label("$D$",D,S); label("$H$",H,SW);
+label("$41$",(A+D)/2,E); label("$29$",(B+C)/2,E); label("$40$",(A+H)/2,W); label("$9$",(H+D)/2,S); label("$\dfrac{28}{3}$",(C+D)/2,S); label("$\dfrac{82}{3}$",(A+B)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

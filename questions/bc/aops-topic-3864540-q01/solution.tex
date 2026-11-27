@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h3864540_who_stole_the_answer_key
+% Stable identity: aops-topic-3864540-q01
+Since nothing is learned until the thief is named, a strategy is just a fixed list $S_1,\dots,S_k$. Give each student $v$ the vector $\chi(v)\in\{0,1\}^k$ recording membership in $S_1,\dots,S_k$. The pair (witness $w$, thief $t$) is caught in some round iff $\chi(w)\not\le\chi(t)$ (coordinatewise). If no round succeeds, the possible pairs are those with $\chi(w)\le\chi(t)$, and we can still name the thief if all these pairs have the same $t$.
+
+\emph{Six rounds suffice.} Give $20$ students the $20=\dbinom63$ distinct vectors with three $1$s, and give the last student $t_0$ the vector $111111$ (in every room). Two different weight-$3$ vectors are incomparable, and $111111\not\le$ any of them, so every pair is caught except pairs with thief $t_0$. If all six rounds give no information, the thief is $t_0$.
+
+\emph{Five rounds do not suffice.} Let $U$ be the set of students $t$ for which some $w\ne t$ has $\chi(w)\le\chi(t)$; if $U$ had two members $t_1,t_2$, the pairs $(w_1,t_1)$ and $(w_2,t_2)$ would both be unseparated, so a silent outcome would not determine the thief. So $|U|\le1$, and the at least $20$ students outside $U$ have pairwise incomparable (in particular distinct) vectors: an antichain of size $20$ in $\{0,1\}^k$. By Sperner's theorem an antichain in $\{0,1\}^5$ has at most $\dbinom52=10$ elements, so $k\ge6$.
+
+The answer is $\boxed{6}$. (Without using the deduction from a silent outcome one would need $\dbinom k{\lfloor \dfrac {k}{2}\rfloor}\ge21$, i.e.\ $7$ rounds.)

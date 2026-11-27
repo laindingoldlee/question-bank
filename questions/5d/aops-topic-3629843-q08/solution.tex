@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3629843_series_of_three_common_model_in_geometry
+% Stable identity: aops-topic-3629843-q08
+\emph{(a)} $B,C,E,F$ lie on the circle with diameter $BC$, so $\angle AEF=180^\circ-\angle FEC=\angle ABC$; with the common angle $A$ the triangles are similar.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair ft(pair P,pair A,pair B){pair d=B-A; return A+dot(P-A,d)/dot(d,d)*d;}
+pair cc(pair A,pair B,pair C){pair m1=(A+B)/2,m2=(A+C)/2; return extension(m1,m1+rotate(90)*(B-A),m2,m2+rotate(90)*(C-A));}
+pair sec(pair P,pair Q,pair O){pair d=Q-P; real t=-2*dot(P-O,d)/dot(d,d); return P+t*d;}
+pair B=(0,0),C=(4,0),A=(1.3,2.9);
+pair D=ft(A,B,C),Ep=ft(B,C,A),F=ft(C,A,B),H=extension(A,D,B,Ep),O=cc(A,B,C); real R=abs(A-O); pair M=(B+C)/2;
+
+pair K=extension(B,B+(F-C),A,D); pair Np=extension(H,M,B,K);
+draw(circle(O,R),gray); draw(A--B--C--cycle,linewidth(1));draw(A--D,gray); draw(B--Ep,gray); draw(C--F,gray);draw(D--K,gray); draw(B--K,deepgreen); draw(H--Np,orange); draw(A--Np,red); draw(Ep--F,blue);
+dot(A); label("$A$",A,N);dot(B); label("$B$",B,W);dot(C); label("$C$",C,E);dot(D); label("$D$",D,NE);dot(Ep); label("$E$",Ep,NE);dot(F); label("$F$",F,W);dot(H); label("$H$",H,W);dot(K); label("$K$",K,S);dot(M); label("$I$",M,S);dot(Np); label("$N$",Np,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{(b)} $BK\parallel CF\perp AB$, so $\angle ABK=90^\circ$ and $BD$ is the altitude to the hypotenuse of right triangle $ABK$; hence $AB^2=AD\cdot AK$. Next, triangles $HBC$ and $ABC$ share the base $BC$, so $\dfrac{HD}{AD}=\dfrac{[HBC]}{[ABC]}$; similarly for the other two, and since $H$ is inside the triangle the three areas add up to $[ABC]$, giving the sum $1$.
+
+\emph{(c)} Let $A'$ be the point of the circumcircle $(O)$ diametrically opposite $A$. Then $\angle ABA'=90^\circ$, so $A'$ lies on the line through $B$ perpendicular to $AB$, which is line $BK$. Also $BH\parallel A'C$ (both perpendicular to $AC$) and $CH\parallel A'B$ (both perpendicular to $AB$), so $BHCA'$ is a parallelogram and $I$ is the midpoint of $HA'$. Hence $A'$ is on ray $HI$ and on line $BK$, so $N=A'$ and $AN$ is the line $AO$. Finally $AO\perp EF$: by (a) $EF$ makes the angle $\angle ABC$ with $AC$, as does the tangent at $A$ (tangent-chord), so $EF$ is parallel to that tangent, which is perpendicular to $OA$.

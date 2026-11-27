@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3640644_5th_cabri_clubs_1997_round_1_level_2_5_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3640644-q07
+Let $R$ be the circumradius. The octagon consists of $8$ triangles with two sides $R$ and angle $45^\circ$, so its area is $8\cdot\dfrac{1}{2}R^2\sin45^\circ=2\sqrt2R^2=38$.
+
+The four lines are the tangents to the circumcircle at $A,B,E,F$. $E$ and $F$ are diametrically opposite $A$ and $B$, so the tangents at $A$ and $E$ are parallel at distance $2R$, and so are those at $B$ and $F$. Hence $IJKL$ is a parallelogram with both heights equal to $2R$, i.e. a rhombus, and the angle between the two directions is $\angle AOB=45^\circ$. Its side is $\dfrac{2R}{\sin45^\circ}=2\sqrt2R$ and its area is
+\[2\sqrt2R\cdot2R=4\sqrt2R^2=2\cdot38=\boxed{76}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real R=1;
+string[] nm={"A","B","C","D","E","F","G","H"};
+pair[] V; for(int k=0;k<8;++k) V.push(R*dir(112.5-45*k));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--cycle);
+for(int k=0;k<8;++k){dot(V[k]); label("$"+nm[k]+"$",V[k],dir(112.5-45*k)*0.6);}
+pair I=(R/Cos(22.5))*dir(90), J=(R/Cos(67.5))*dir(0), K=(R/Cos(22.5))*dir(270), L=(R/Cos(67.5))*dir(180);
+draw(I--J--K--L--cycle,blue);
+label("$I$",I,N,blue);label("$J$",J,E,blue);label("$K$",K,S,blue);label("$L$",L,W,blue);
+dot((0,0)); label("$O$",(0,0),SE);
+draw((0,0)--V[0],dashed); draw((0,0)--V[1],dashed);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

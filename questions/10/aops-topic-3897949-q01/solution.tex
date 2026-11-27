@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h3897949_a_very_hard_problem_involving_quite_a_bit_of_circles_and_sums
+% Stable identity: aops-topic-3897949-q01
+\textbf{Key fact.} If two circles of radii $p,q$ tangent to a line are externally tangent to each other, their points of tangency are $2\sqrt{pq}$ apart (the centres are $p+q$ apart and differ in height by $|p-q|$). If a third circle of radius $t$ tangent to the line sits in the gap, touching both, then
+\[2\sqrt{pt}+2\sqrt{qt}=2\sqrt{pq}\quad\Longrightarrow\quad\dfrac{1}{\sqrt t}=\dfrac{1}{\sqrt p}+\dfrac{1}{\sqrt q}.\]
+So with $u(C)=\dfrac{1}{\sqrt{r(C)}}$, every new circle has $u$ equal to the sum of the $u$-values of its two neighbours.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real k=1000;
+real[] r={3600/k,3721/k};
+real[] x={0,2*sqrt(3600*3721)/k};
+draw((-5,0)--(x[1]+5,0));
+// layer 1
+real u1=1/60+1/61; real r1=1/(u1*u1)/k; real x1=2*sqrt(3600*1/(u1*u1))/k;
+// layer 2: between L0[0] and L1, and between L1 and L0[1]
+real u2=1/60+u1; real r2=1/(u2*u2)/k; real x2=2*sqrt(3600/(u2*u2))/k;
+real u3=1/61+u1; real r3=1/(u3*u3)/k; real x3=x[1]-2*sqrt(3721/(u3*u3))/k;
+draw(circle((x[0],r[0]),r[0]),linewidth(0.9)); draw(circle((x[1],r[1]),r[1]),linewidth(0.9));
+draw(circle((x1,r1),r1),blue+linewidth(0.9));
+draw(circle((x2,r2),r2),red); draw(circle((x3,r3),r3),red);
+label("$L_0$",(x[0],2*r[0]),N); label("$L_0$",(x[1],2*r[1]),N);
+label("$L_1$",(x1,0),2*S,blue); label("$L_2$",(x2,0),2*S,red); label("$L_2$",(x3,0),2*S,red);
+label("$x$-axis",(x[1]+5,0),E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Summing a layer.} Let $T_k$ be the sum of $u$ over $L_0\cup\dots\cup L_k$, and let $e=\dfrac{1}{60}+\dfrac{1}{61}$ be the sum for $L_0$, so $T_0=e$. The new circles of $L_k$ sit between consecutive circles of the current list, so their total is the sum over consecutive pairs of $(u_i+u_{i+1})$. Every circle is counted twice except the two end circles, which are always the two circles of $L_0$. Hence
+\[\text{sum over }L_k=2T_{k-1}-e,\qquad T_k=3T_{k-1}-e.\]
+This gives $T_1=2e$, $T_2=5e$, $T_3=14e$, $T_4=41e$, $T_5=122e$. (Check: $L_1$ is the single circle with $u=e$.)
+
+Therefore
+\[\sum_{C\in S}\dfrac{1}{\sqrt{r(C)}}=122\left(\dfrac{1}{60}+\dfrac{1}{61}\right)=122\cdot\dfrac{121}{3660}=\boxed{\dfrac{121}{30}}.\]

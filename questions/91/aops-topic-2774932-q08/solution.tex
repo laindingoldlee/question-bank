@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h2774932_2019_smt_team_round__stanford_math_tournament
+% Stable identity: aops-topic-2774932-q08
+We have $z=u+v+w$ with $u,v,w$ independent uniform unit vectors. Then
+\[\|z\|^2=\|u\|^2+\|v\|^2+\|w\|^2+2(u\cdot v+v\cdot w+w\cdot u)=3+2(u\cdot v+v\cdot w+w\cdot u).\]
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),X=(1,0.15),Y=X+dir(70),Z=Y+dir(-20);
+draw(O--X,blue,Arrow);draw(X--Y,red,Arrow);draw(Y--Z,heavygreen,Arrow);draw(O--Z,dashed,Arrow);
+dot(O);label("$0$",O,SW);label("$x$",X,SE);label("$y$",Y,N);label("$z$",Z,E);
+label("$u$",(O+X)/2,S,blue);label("$v$",(X+Y)/2,W,red);label("$w$",(Y+Z)/2,NE,heavygreen);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For independent $u,v$ with $v$ uniform on the sphere, $E[u\cdot v]=0$: for each fixed $u$, the distribution of $v$ is symmetric under $v\mapsto-v$, so $E[u\cdot v\mid u]=0$. Hence $E\left[\|z\|^2\right]=\boxed{3}$.

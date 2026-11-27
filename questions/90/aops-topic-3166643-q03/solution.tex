@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3166643_2016_mmaths_individual_round__math_majors_of_america_tournament_for_high_school
+% Stable identity: aops-topic-3166643-q03
+Choosing a random unit cube and then a random one of its six faces is the same as choosing one of the $125\cdot6=750$ unit-cube faces uniformly at random.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real k=0.45; pair dx=(1,0),dy=(0,1),dz=k*dir(40);
+for(int i=0;i<=5;++i){draw(i*dx--i*dx+5*dy,gray);draw(i*dy--i*dy+5*dx,gray);
+ draw(i*dx+5*dy--i*dx+5*dy+5*dz,gray);draw(5*dy+i*dz--5*dy+5*dx+i*dz,gray);
+ draw(5*dx+i*dy--5*dx+i*dy+5*dz,gray);draw(5*dx+i*dz--5*dx+5*dy+i*dz,gray);}
+draw((0,0)--5*dx--5*dx+5*dy--5*dy--cycle,linewidth(1));
+draw(5*dy--5*dy+5*dz--5*dx+5*dy+5*dz--5*dx+5*dz--5*dx,linewidth(1)); draw(5*dx+5*dy--5*dx+5*dy+5*dz,linewidth(1));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The blue faces are the unit squares on the surface of the big cube: $6\cdot25=150$ of them. So the probability is $\dfrac{150}{750}=\boxed{\dfrac{1}{5}}$.

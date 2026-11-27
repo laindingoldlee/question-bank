@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3740803_2008_omk_sulong_part_a_malaysia_seniors
+% Stable identity: aops-topic-3740803-q03
+Each small triangle has its sides parallel to the sides of $ABC$, so it is similar to $ABC$. For example the small triangle on side $AB$ has vertex $O$ opposite $AB$; its height is the distance $d_C$ from $O$ to $AB$, while the corresponding height of $ABC$ is the distance $h_C$ from $C$ to $AB$, so its ratio of similarity is $\dfrac{d_C}{h_C}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(12,0),C=(4,9);
+real al=2/12,be=3/12,ga=7/12;
+pair O=al*A+be*B+ga*C;
+pair P1=(al+ga)*A+be*B, P2=al*A+(be+ga)*B;
+pair Q1=(al+be)*B+ga*C, Q2=be*B+(al+ga)*C;
+pair R1=(be+al)*A+ga*C, R2=al*A+(be+ga)*C;
+fill(O--P1--P2--cycle,rgb(1,0.85,0.8)); fill(O--Q1--Q2--cycle,rgb(0.8,0.88,1)); fill(O--R1--R2--cycle,rgb(0.85,1,0.85));
+draw(A--B--C--cycle,linewidth(1));
+draw(R1--Q2); draw(P1--Q1); draw(P2--R2);
+dot(O); label("$O$",O,N);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("$49$",(O+P1+P2)/3); label("$4$",(O+Q1+Q2)/3); label("$9$",(O+R1+R2)/3);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The three ratios add up to $1$: splitting $ABC$ into the triangles $OBC$, $OCA$, $OAB$ gives
+\[\dfrac{d_A}{h_A}+\dfrac{d_B}{h_B}+\dfrac{d_C}{h_C}=\dfrac{[OBC]+[OCA]+[OAB]}{[ABC]}=1 .\]
+If $[ABC]=K$, the areas of the small triangles are $K$ times the squares of the ratios, so the ratios are $\sqrt{\dfrac{4}{K}}$, $\sqrt{\dfrac{9}{K}}$ and $\sqrt{\dfrac{49}{K}}$. Hence
+\[\dfrac{2+3+7}{\sqrt K}=1,\qquad K=12^2=\boxed{144} .\]

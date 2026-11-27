@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3735162_pmo28_areas_i5_chael_is_riding_a_bike
+% Stable identity: aops-topic-3735162-q05
+The diagonals of a rhombus are perpendicular bisectors of each other, so every side is $\sqrt{10^2+24^2}=26$, $EC=10$ and $ED=24$. The route is a path through all five points using $4$ paths.
+
+If $E$ is an end of the route, the route uses one segment from $E$ (at least $10$) and three sides, at least $10+78=88$ miles. If $E$ is in the middle, the route uses two segments at $E$ and two sides. The two segments are cheapest when they are $EA$ and $EC$ ($20$ miles); then $B$ and $D$ are attached by sides, e.g. $B\to A\to E\to C\to D$, total $26+10+10+26=72$. Any other pair of segments at $E$ costs at least $10+24=34$, and the total is at least $34+52=86$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(-10,0),C=(10,0),B=(0,24),D=(0,-24),Ep=(0,0);
+draw(A--B--C--D--cycle,linewidth(0.8)); draw(A--C,gray); draw(B--D,gray);
+draw(B--A--Ep--C--D,red+linewidth(1.6));
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,E); label("$D$",D,S); label("$E$",Ep,NE);
+label("$10$",(-5,0),S); label("$24$",(0,7),E); label("$26$",(-5,12),NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the shortest route is $72$ miles, which takes at least $\dfrac{72}{9}=8$ hours. The answer is $\boxed{8}$.

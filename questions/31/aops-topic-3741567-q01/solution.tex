@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3741567_2013_omk_muda_part_a_malaysia_intermediate
+% Stable identity: aops-topic-3741567-q01
+The diagonal $d$ splits the quadrilateral into two triangles with sides $(d,a,b)$ and $(d,c,e)$, where $\{a,b,c,e\}$ are the four sides. The number $299$ belongs to one of the two triangles (as a side or as the diagonal), and the other two numbers in that triangle must sum to more than $299$. Among $39,79,109,199$ the only pair with sum greater than $299$ is $\{109,199\}$. So the triangle containing $299$ is $\{299,109,199\}$, and one of $109$, $199$ is the diagonal.
+\begin{itemize}
+\item If $199$ is the diagonal, the other triangle is $\{199,39,79\}$, but $39+79<199$.
+\item If $109$ is the diagonal, the other triangle is $\{109,39,79\}$, valid since $39+79=118>109$.
+\end{itemize}
+So the diagonal is $\boxed{109}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),D=(109,0); real x1=(109^2+39^2-79^2)/218; pair A=(x1,-sqrt(39^2-x1^2));
+real x2=(109^2+199^2-299^2)/218; pair C=(x2,sqrt(199^2-x2^2));
+draw(B--A--D--C--cycle); draw(B--D,red+linewidth(1));
+label("$39$",(A+B)/2,SW);label("$79$",(A+D)/2,SE);label("$199$",(B+C)/2,W);label("$299$",(C+D)/2,NE);label("$109$",(B+D)/2,N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3501213_pmo25_area_stage_i10_largest_perimeter_of_triangle_in_quadrilateral
+% Stable identity: aops-topic-3501213-q01
+Since the angles at $P$ and $Q$ are $120^\circ$, lines $SP$ and $QR$ meet at $T$ on the other side of $PQ$, with $\angle TPQ=\angle TQP=60^\circ$: triangle $PQT$ is equilateral with side $x=PQ$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real x=50; pair P=(0,0), Q=(x,0), T=(x/2,-x*sqrt(3)/2);
+pair Sp=P+46*unit(P-T), R=Q+10*unit(Q-T);
+draw(P--Q--R--Sp--cycle,linewidth(1)); draw(P--T--Q,blue);
+label("$P$",P,W); label("$Q$",Q,E); label("$R$",R,E); label("$S$",Sp,NW); label("$T$",T,S);
+label("$84$",(R+Sp)/2,N); label("$x$",(P+Q)/2,N,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let $QR=q$, so $SP=q+36$. In triangle $TSR$, $\angle T=60^\circ$, $TR=x+q$ and $TS=x+q+36$. With $m=x+q$, the law of cosines gives
+\[84^2=(m+36)^2+m^2-m(m+36)=m^2+36m+1296,\]
+so $m^2+36m-5760=0$, $(m-60)(m+96)=0$, and $m=60$. Hence $x=60-q$ and the perimeter of $\triangle PQT$ is $3(60-q)$, largest for the smallest allowed $q=2$: $3\cdot58=\boxed{174}$. (Then $PQ=58$, $QR=2$, $SP=38$, and the quadrilateral is convex. The figure shows the shape for $QR=10$.)

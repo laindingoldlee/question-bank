@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3701379_famous_octagon_area_in_a_square__2025_germany_r4_82
+% Stable identity: aops-topic-3701379-q01
+Take $A=(0,0)$, $B=(12,0)$, $C=(12,12)$, $D=(0,12)$, with midpoints $(6,0)$, $(12,6)$, $(6,12)$, $(0,6)$. The figure is symmetric under the symmetries of the square, with centre $O=(6,6)$.
+
+The segment from $A$ to $(12,6)$ is $y=\dfrac {x}{2}$, and the segment from $B$ to $(0,6)$ is $y=\dfrac{12-x}{2}$; they meet at $(6,3)$, a vertex of the octagon on the vertical axis of symmetry. The segment from $B$ to $(0,6)$ and the segment from $D$ to $(6,0)$, which is $y=12-2x$, meet at $(4,4)$, a vertex on the diagonal $AC$. By symmetry the octagon has vertices
+\[(6,3),(8,4),(9,6),(8,8),(6,9),(4,8),(3,6),(4,4).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(12,0),C=(12,12),D=(0,12);
+draw(A--B--C--D--cycle);
+pair[] V={A,B,C,D}; pair[] Mi={(6,0),(12,6),(6,12),(0,6)};
+for(int i=0;i<4;++i){ draw(V[i]--Mi[(i+1)%4],gray); draw(V[i]--Mi[(i+2)%4],gray);}
+pair[] O={(4,4),(6,3),(8,4),(9,6),(8,8),(6,9),(4,8),(3,6)};
+filldraw(O[0]--O[1]--O[2]--O[3]--O[4]--O[5]--O[6]--O[7]--cycle,lightblue,blue);
+dot((6,3));dot((4,4));
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,NW);
+label("$(6,3)$",(6,3),S,fontsize(7pt));label("$(4,4)$",(4,4),W,fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Split it into eight congruent triangles from $O$; for instance $O=(6,6)$, $(4,4)$, $(6,3)$ has area $\dfrac{1}{2}\left|(-2)(-3)-(-2)(0)\right|=3$. The octagon's area is $8\cdot3=24$ and the square's is $144$, so the ratio is $\boxed{6:1}$.

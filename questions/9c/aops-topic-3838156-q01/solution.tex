@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3838156_a_self_made_nt_problem
+% Stable identity: aops-topic-3838156-q01
+Let $f(x)=x^3-x^2-1$, so $243=3^5$ and $f'(x)=3x^2-2x$.
+
+\emph{Mod $3$.} $f(0)=-1$, $f(1)=-1$, $f(2)=3$, so $x\equiv2\pmod3$.
+
+\emph{Lifting.} If $f(x_0)\equiv0\pmod{3^j}$ and $h$ is a multiple of $3^j$, then
+\[f(x_0+h)=f(x_0)+hf'(x_0)+h^2(3x_0-1)+h^3\equiv f(x_0)+hf'(x_0)\pmod{3^{j+1}} .\]
+For $x_0\equiv2\pmod3$, $f'(x_0)\equiv-2x_0\equiv2\pmod3$ is not divisible by $3$, so each solution mod $3^j$ lifts to exactly one solution mod $3^{j+1}$. Carrying this out:
+\begin{itemize}
+\item mod $9$: $x=2+3k$, $f\equiv3+3k\cdot8\equiv3(1+2k)$, so $k\equiv1$ and $x\equiv5$ (indeed $f(5)=99=9\cdot11$);
+\item mod $27$: $x=5+9k$, $f(5)=99\equiv18$, $f'(5)=65\equiv2\pmod3$, so $18+18k\equiv0\pmod{27}$, $k\equiv2$, $x\equiv23$ ($f(23)=11637=27\cdot431$);
+\item mod $81$: $x=23+27k$, $f(23)\equiv54\pmod{81}$, $f'(23)=1541\equiv2\pmod3$, so $54+54k\equiv0\pmod{81}$, $k\equiv2$, $x\equiv77$ ($f(77)=450603=81\cdot5563$);
+\item mod $243$: $x=77+81k$, $f(77)\equiv81\pmod{243}$, $f'(77)=17633\equiv2\pmod3$, so $81+162k\equiv0\pmod{243}$, $k\equiv1$, $x\equiv158$.
+\end{itemize}
+The unique solution is $\boxed{x\equiv158\pmod{243}}$. (Check: $158^3-158^2-1=3919347=243\cdot16129$.)

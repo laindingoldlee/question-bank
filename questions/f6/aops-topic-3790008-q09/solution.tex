@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3790008_some_problems_i_created
+% Stable identity: aops-topic-3790008-q09
+The homothety with centre $T$ taking $\omega_1$ to $\omega$ takes $K$ to $P$ and the tangent line $AB$ of $\omega_1$ at $K$ to the tangent of $\omega$ at $P$, which is therefore parallel to $AB$. So $P$ is the midpoint of the arc $AB$ not containing $T$: $PA=PB$ and $PM\perp AB$, where $M$ is the midpoint of $AB$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real R=49*sqrt(13)/52, h=sqrt(13)/2, r1=8*sqrt(13)/13;
+pair A=(-3,0), B=(3,0), P=(0,-h), O=(0,R-h), K=(1,0), Q=(1,r1);
+pair T=O+R*unit(Q-O);
+draw(circle(O,R),linewidth(0.8)); draw(circle(Q,r1),blue);
+draw(A--B); draw(T--P,red); draw(P--A,dashed); draw(P--B,dashed); draw(P--(0,0),gray+dashed);
+dot(A);dot(B);dot(P);dot(K);dot(T);dot(O);dot(Q);dot((0,0));
+label("$A$",A,W); label("$B$",B,E); label("$P$",P,S); label("$K$",K,SE); label("$T$",T,N); label("$O$",O,W); label("$M$",(0,0),SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Radius of $\omega$.} $AB=6$, $AM=3$, so $PM=\sqrt{\dfrac{49}{4}-9}=\dfrac{\sqrt{13}}{2}$. Line $PM$ passes through the centre; if $PP'$ is the diameter through $P$, the right triangle $PAP'$ with altitude $AM$ gives $PA^2=PM\cdot PP'=PM\cdot2R$. Hence
+\[R=\dfrac{PA^2}{2PM}=\dfrac{\dfrac{49}{4}}{\sqrt{13}}=\boxed{\dfrac{49\sqrt{13}}{52}}.\]
+
+\emph{Radius of $\omega_1$.} Since arcs $PA$ and $PB$ are equal, $\angle PAK=\angle PAB=\angle PTA$, so triangles $PAK$ and $PTA$ are similar and $PK\cdot PT=PA^2=\dfrac{49}{4}$. With $MK=AK-AM=1$, $PK=\sqrt{\dfrac{13}{4}+1}=\dfrac{\sqrt{17}}{2}$, so $PT=\dfrac{49}{2\sqrt{17}}$ and $TK=PT-PK=\dfrac{49-17}{2\sqrt{17}}=\dfrac{16}{\sqrt{17}}$. The homothety ratio is
+\[\dfrac{r_1}{R}=\dfrac{TK}{TP}=\dfrac{32}{49},\qquad r_1=\dfrac{32}{49}\cdot\dfrac{49\sqrt{13}}{52}=\boxed{\dfrac{8\sqrt{13}}{13}}.\]

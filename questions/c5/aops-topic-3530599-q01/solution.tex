@@ -1,0 +1,7 @@
+% Source: https://artofproblemsolving.com/community/c4h3530599_proof_question
+% Stable identity: aops-topic-3530599-q01
+Carry out long division of $1$ by $n$. Put $r_0=1$, and at step $k\ge1$ write $10r_{k-1}=n d_k+r_k$ with $0\le r_k<n$; then $d_k$ is the $k$-th decimal digit of $\dfrac{1}{n}$, and $r_k$ is the remainder after $k$ steps, i.e.
+\[r_k=10^k \bmod n,\qquad \dfrac{1}{n}=0.d_1d_2\ldots d_k+\dfrac{r_k}{10^k n}.\]
+If some $r_k=0$, every later digit is $0$ and the expansion terminates. Otherwise every $r_k$ lies in $\{1,2,\dots,n-1\}$, so among $r_0,r_1,\dots,r_{n-1}$ (which are $n$ numbers) two are equal by the pigeonhole principle, say $r_i=r_j$ with $i<j$. Each step depends only on the previous remainder, so from then on the digits and remainders repeat: $d_{k+(j-i)}=d_k$ and $r_{k+(j-i)}=r_k$ for all $k>i$. Thus the expansion is eventually periodic (with period dividing $j-i$). The assertion is true.
+
+\textbf{When does it terminate?} It terminates iff $r_k=0$ for some $k$, i.e. iff $n\mid10^k$ for some $k$. If $n=2^a5^b$, take $k=\max(a,b)$. Conversely if $n\mid 10^k=2^k5^k$, then $n$ has no other prime factors. So $\dfrac{1}{n}$ terminates exactly when $n=2^a5^b$; for instance $\dfrac{1}{8}=0.125$, while $\dfrac{1}{7}=0.\overline{142857}$. $\blacksquare$

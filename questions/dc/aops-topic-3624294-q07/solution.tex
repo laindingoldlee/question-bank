@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3624294_1000th_post_problems
+% Stable identity: aops-topic-3624294-q07
+The tangents at $X$ and $Y$ are concurrent with $AB$, so they meet at a point $T$ (in particular $XY$ is not a diameter), and line $TAB$ is a secant from $T$.
+
+\textbf{A ratio.} By the tangent-secant angle, $\angle TXA=\angle TBX$, so $\triangle TXA\sim\triangle TBX$ and $\dfrac{XA}{BX}=\dfrac{TX}{TB}$. Likewise $\dfrac{YA}{BY}=\dfrac{TY}{TB}$. As $TX=TY$, we get $\dfrac{AX}{AY}=\dfrac{BX}{BY}$.
+
+\textbf{Angles.} Put the centre at the origin and $N=(0,1)$; let $X$ and $Y$ be at angle $2v$ on either side of $N$ (so $0<v<45^\circ$), and $A$ at angle $2u$ from $N$ towards $X$. Chords: $AN=2\sin u$, $MN=1-\cos2v=2\sin^2v$, $AX=2\sin(v-u)$, $AY=2\sin(v+u)$. Since $BY$ is a diameter, $\angle BXY=90^\circ$, so $BX=\sqrt{BY^2-XY^2}=\sqrt{4-4\sin^22v}=2\cos2v$ and $\dfrac{BX}{BY}=\cos2v$. (From $AN=MN$ we get $\sin u=\sin^2v<\sin v$, so $u<v$ and $A$ is indeed between $N$ and $X$.)
+
+The two conditions become
+\[\sin u=\sin^2v,\qquad\dfrac{\sin(v-u)}{\sin(v+u)}=\cos2v .\]
+The second gives $\dfrac{\tan v-\tan u}{\tan v+\tan u}=\dfrac{1-\tan^2v}{1+\tan^2v}$, i.e. $\tan u=\tan^3v$. Squaring and using the first,
+\[\dfrac{\sin^4v}{1-\sin^4v}=\tan^2u=\dfrac{\sin^6v}{\cos^6v}\implies\cos^4v=\sin^2v\left(1+\sin^2v\right).\]
+With $w=\sin^2v$: $(1-w)^2=w+w^2$, so $w=\dfrac{1}{3}$. Therefore
+\[MN=2\sin^2v=\boxed{\dfrac{2}{3}}.\]
+Check: then $\cos2v=\dfrac{1}{3}$, $X=\left(-\dfrac{2\sqrt2}{3},\dfrac{1}{3}\right)$, $T=(0,3)$, $B=\left(-\dfrac{2\sqrt2}{3},-\dfrac{1}{3}\right)$, and $A=\left(-\dfrac{4\sqrt2}{9},\dfrac{7}{9}\right)$ (with $AN=\dfrac{2}{3}$); the lines $BA$ and $BT$ both have slope $\dfrac{5}{\sqrt2}$, and $A$ lies on the arc between $N$ and $X$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real c=1/3, s=2*sqrt(2)/3;
+pair O=(0,0),X=(-s,c),Y=(s,c),M=(0,c),Nn=(0,1),A=(-4*sqrt(2)/9,7/9),B=(-s,-c),T=(0,3);
+draw(unitcircle); draw(X--Y); draw(B--Y,dashed); draw(X--T--Y,gray); draw(B--T,blue);
+draw(A--Nn,red); draw(M--Nn,red);
+dot(O);dot(X);dot(Y);dot(M);dot(Nn);dot(A);dot(B);dot(T);
+label("$O$",O,S); label("$X$",X,W); label("$Y$",Y,E); label("$M$",M,NE); label("$N$",Nn,NE); label("$A$",A,W);
+label("$B$",B,SW); label("$T$",T,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

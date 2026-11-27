@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3485226_amazing_geo_otis_mock_aime_shortlist
+% Stable identity: aops-topic-3485226-q01
+If $C$ were on the arc $AB$ not containing $D$, Ptolemy's theorem for $ACBD$ would give $CD\cdot AB=CA\cdot BD+CB\cdot AD$, i.e. $CA+CB=CD=20<42=AB$, contradicting the triangle inequality. So $C$ lies on arc $AD$ or arc $DB$ (not containing the third vertex); by symmetry say the points are in the order $A,D,C,B$ on $\omega$. Ptolemy for $ADCB$:
+\[AC\cdot DB=AD\cdot CB+DC\cdot AB\ \Longrightarrow\ AC=BC+20.\]
+$C$ and $D$ are on the same side of $AB$, so $\angle ACB=\angle ADB=60^\circ$. By the law of cosines,
+\[42^2=AC^2+BC^2-AC\cdot BC=(AC-BC)^2+AC\cdot BC=400+AC\cdot BC,\]
+so $AC\cdot BC=1764-400=1364$. (Then $BC\approx28.3$, $AC\approx48.3$, and $AC^2<AB^2+BC^2$, so the triangle is indeed acute.) The remainder is $\boxed{364}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=42/sqrt(3); pair O=(0,0);
+pair A=R*dir(210),B=R*dir(330),D=R*dir(90);
+real th=aSin(10/R); pair C=R*dir(90-2*th);
+draw(circle(O,R),gray); draw(A--B--D--cycle,blue); draw(A--C--B,linewidth(0.9)); draw(C--D,red);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,N);label("$20$",(C+D)/2,NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

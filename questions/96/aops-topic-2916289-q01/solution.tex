@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h2916289_area_of_right_triangle_at__e2i_1__chile_2002_l2_p5
+% Stable identity: aops-topic-2916289-q01
+For a lattice polygon $P$ let $f(P)=\dfrac{E(P)}{2}+I(P)-1$. We show $f(T)=A(T)$ in four steps (the argument works for every lattice triangle).
+
+\textbf{1. Rectangles.} An $a\times b$ lattice rectangle with sides parallel to the axes has $E=2(a+b)$ and $I=(a-1)(b-1)$, so $f=a+b+ab-a-b+1-1=ab$, its area.
+
+\textbf{2. Right triangles with legs on grid lines.} Such a triangle $T_0$ with legs $a,b$ is half of an $a\times b$ rectangle $R_0$, cut along a diagonal containing $c$ lattice points strictly between its endpoints. Then $E(T_0)=a+b+1+c$, and the half-turn about the centre of $R_0$ swaps the two halves, so $I(R_0)=2I(T_0)+c$. Hence
+\[f(T_0)=\dfrac{a+b+1+c}{2}+\dfrac{(a-1)(b-1)-c}{2}-1=\dfrac{ab}{2}=A(T_0).\]
+
+\textbf{3. Additivity.} If a lattice polygon $P$ is cut by a lattice segment with $k$ lattice points strictly inside it into polygons $P_1,P_2$, then $E(P)=E(P_1)+E(P_2)-2k-2$ and $I(P)=I(P_1)+I(P_2)+k$, so $f(P)=f(P_1)+f(P_2)$. Area is additive too. Hence if Pick's formula holds for two of $P,P_1,P_2$ it holds for the third.
+
+\textbf{4. The triangle $T$.} Let $R$ be the smallest rectangle with sides on grid lines containing $T$; each side of $R$ contains a vertex of $T$.
+\begin{itemize}
+\item If a side of $T$ is parallel to an axis: when the legs are, $T$ is as in step 2; when the hypotenuse is, the third vertex is on the opposite side of $R$, and $R$ minus $T$ consists of two triangles as in step 2.
+\item Otherwise the three vertices have distinct $x$- and distinct $y$-coordinates, so some vertex is extreme in both directions: it is a corner $P$ of $R$. If the other two vertices lie on the two remaining sides of $R$ (not at corners), then $R$ minus $T$ consists of three triangles as in step 2 (figure). If one of them is the opposite corner $Q$, the third vertex $V$ is inside $R$; the half of $R$ cut off by $PQ$ that contains $V$ is a step-2 triangle, and it consists of $T$ and a quadrilateral $PXQV$ ($X$ a corner of $R$), which the horizontal and vertical segments from $V$ to the sides $PX$, $XQ$ cut into two step-2 triangles and a rectangle, all with lattice vertices.
+\end{itemize}
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair P=(0,0), U=(4,2), V=(3,4);
+fill(P--(4,0)--U--cycle,palegray); fill(U--(4,4)--V--cycle,palegray); fill(P--V--(0,4)--cycle,palegray);
+fill(P--U--V--cycle,paleblue);
+draw((0,0)--(4,0)--(4,4)--(0,4)--cycle,dashed);
+draw(P--U--V--cycle,blue+linewidth(1));
+for(int i=0;i<=4;++i) for(int j=0;j<=4;++j) dot((i,j),linewidth(2.5));
+label("$P$",P,SW); label("$U$",U,E); label("$V$",V,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In every case $T$ is obtained from rectangles and step-2 triangles by adding and removing lattice polygons along lattice segments, so by steps 1--3, $A(T)=f(T)=\dfrac {E}{2}+I-1$. $\blacksquare$
+
+(Example from the figure: $P(0,0)$, $U(4,2)$, $V(3,4)$, right angle at $U$; $E=4$, $I=4$, and $A=\dfrac{4}{2}+4-1=5=\dfrac{1}{2}\cdot\sqrt{20}\cdot\sqrt5$.)

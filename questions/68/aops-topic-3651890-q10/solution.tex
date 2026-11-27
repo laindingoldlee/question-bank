@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3651890_2024_smmt_guts_rounds_p10p18__summer_mission_math_tournament
+% Stable identity: aops-topic-3651890-q10
+Let $\angle C=\gamma$, so $\angle BAE=\angle EAC=\gamma$. Triangles $ABE$ and $CBA$ share the angle at $B$ and have $\angle BAE=\angle BCA=\gamma$, so they are similar with $A\leftrightarrow C$, $B\leftrightarrow B$, $E\leftrightarrow A$. The ratio is $\dfrac{AE}{CA}=\dfrac{AE}{98}$.
+
+Under this similarity the bisector of angle $E$ in triangle $ABE$ (the segment $EF$) corresponds to the bisector of angle $A$ in triangle $CBA$ (the segment $AE$). Hence
+\[EF=\dfrac{AE}{98}\cdot AE\quad\Longrightarrow\quad AE^2=98\cdot50=4900,\qquad AE=\boxed{70}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real g=aCos(0.7); real A0=2*g, B0=180-3*g;
+pair C=(0,0), A=(98,0);
+real bc=98*Sin(A0)/Sin(B0);
+pair B=bc*dir(g);
+pair Ep=extension(A,A+dir(180-g),C,B);
+pair F=extension(Ep,Ep+unit(B-Ep)+unit(A-Ep),A,B);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--Ep,blue); draw(Ep--F,red);
+dot(Ep);dot(F);
+label("$A$",A,SE);label("$B$",B,N);label("$C$",C,SW);label("$E$",Ep,NW);label("$F$",F,NE);
+label("$98$",(A+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

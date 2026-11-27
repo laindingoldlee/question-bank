@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3321438_isosceles_wanted__related__portugal_juniors_opm_20132
+% Stable identity: aops-topic-3321438-q01
+Use vectors from $B$: let $\vec u=\vec{BA}$, $\vec v=\vec{BC}$, $k=\vec u\cdot\vec v$; then $\vec{BD}=\vec u+\vec v$.
+
+$G$ is on line $AB$: $\vec{BG}=t\vec u$, and $CG=CB$ gives $|t\vec u-\vec v|^2=|\vec v|^2$, i.e.\ $t^2|\vec u|^2=2tk$; since $G\ne B$, $t|\vec u|^2=2k$. Then
+\[DG^2=|(t-1)\vec u-\vec v|^2=(t-1)^2|\vec u|^2-2(t-1)k+|\vec v|^2 .\]
+Using $t|\vec u|^2=2k$: $(t-1)^2|\vec u|^2=t\cdot2k-4k+|\vec u|^2$, so
+\[DG^2=2kt-4k+|\vec u|^2-2kt+2k+|\vec v|^2=|\vec u|^2+|\vec v|^2-2k=|\vec u-\vec v|^2=AC^2 .\]
+The same computation with the roles of $\vec u$ and $\vec v$ exchanged ($\vec{BH}=s\vec v$ with $s|\vec v|^2=2k$, from $AH=AB$) gives $DH^2=AC^2$. Hence $DG=DH\,(=AC)$ and triangle $GDH$ is isosceles. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(4,0), C=(5.2,2.5), D=(1.2,2.5);
+pair G=(6.4,0); pair H=B+(-1.248)*(C-B);
+draw(A--B--C--D--cycle); draw(B--G,dashed); draw(B--H,dashed); draw(C--G,gray); draw(A--H,gray);
+draw(D--G,blue); draw(D--H,blue); draw(G--H,blue);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,NE); label("$D$",D,NW); label("$G$",G,E); label("$H$",H,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

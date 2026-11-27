@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3519436_equation_of_line_intersecting_circle_given_distance_ab
+% Stable identity: aops-topic-3519436-q01
+The circle is $(x-2)^2+y^2=4$: centre $O=(2,0)$, radius $2$. A chord of length $2\sqrt3$ lies at distance $d$ from the centre with $d^2+3=4$, so $d=1$.
+
+\emph{Vertical line} $x=3$: its distance from $O$ is $1$, so it works (it meets $C$ at $(3,\pm\sqrt3)$).
+
+\emph{Other lines}: $y-4=k(x-3)$, i.e. $kx-y+4-3k=0$. The distance from $O$ is
+\[\dfrac{|2k+4-3k|}{\sqrt{k^2+1}}=\dfrac{|4-k|}{\sqrt{k^2+1}}=1\iff 16-8k+k^2=k^2+1\iff k=\dfrac{15}{8}.\]
+This gives $15x-8y-13=0$ (check: distance $\dfrac{|30-13|}{17}=1$).
+
+So $\ell$ is $\boxed{x=3}$ or $\boxed{15x-8y-13=0}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(2,0), P=(3,4);
+draw(circle(O,2));
+draw((-0.8,0)--(5,0),Arrow); draw((0,-2.5)--(0,5),Arrow);
+draw((3,-2.3)--(3,4.6),blue);
+real f(real x){return (15*x-13)/8;}
+draw((0.4,f(0.4))--(3.3,f(3.3)),red);
+dot(O); dot(P);
+label("$O(2,0)$",O,SW); label("$P(3,4)$",P,E);
+label("$x=3$",(3,-2.3),SE,blue); label("$15x-8y-13=0$",(3.3,f(3.3)),N,red);
+label("$x$",(5,0),E); label("$y$",(0,5),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

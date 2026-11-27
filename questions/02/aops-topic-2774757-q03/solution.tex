@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h2774757_2018_smt_team_round__short_answers___stanford_math_tournament
+% Stable identity: aops-topic-2774757-q03
+Use Pick's theorem, $\text{Area}=I+\dfrac {B}{2}-1$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<=18;++i) draw((i,0)--(i,20),gray(0.85));
+for(int j=0;j<=20;++j) draw((0,j)--(18,j),gray(0.85));
+draw((0,0)--(18,0)--(0,20)--cycle,blue+linewidth(1));
+dot((0,0));dot((18,0));dot((0,20));dot((9,10),red);
+label("$(0,0)$",(0,0),SW); label("$(18,0)$",(18,0),SE); label("$(0,20)$",(0,20),N); label("$(9,10)$",(9,10),NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The area is $\dfrac{18\cdot20}{2}=180$. The boundary lattice points: the legs contribute $20$ and $18$ unit steps, and the hypotenuse from $(18,0)$ to $(0,20)$ has $\gcd(18,20)=2$ steps (its only interior lattice point is $(9,10)$). So $B=20+18+2=40$ and $I=180-20+1=161$. The total is $I+B=\boxed{201}$.

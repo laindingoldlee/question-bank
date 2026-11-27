@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3596467_nice_geo_problem_that_i_need_help_with
+% Stable identity: aops-topic-3596467-q01
+In triangle $EBC$, $BD$ is the internal bisector of angle $EBC$, and $BA\perp BD$, so $BA$ is the external bisector of the same angle. Its foot $A$ on line $EC$ lies outside segment $EC$ (beyond $E$), and the external angle bisector theorem gives
+\[\dfrac{AE}{AC}=\dfrac{BE}{BC}=\dfrac{5}{7} .\]
+With $AC=35$ this gives $AE=25$, so $CE=AC-AE=\boxed{10}$.
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+pair Ep=(0,0), C=(10,0), A=(-25,0), B=(3.8,sqrt(25-3.8^2)), D=(25/6,0);
+draw(A--B--C--cycle); draw(B--Ep,blue); draw(B--D,red);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$E$",Ep,S); label("$D$",D,S);
+label("$5$",(B+Ep)/2,W,blue); label("$7$",(B+C)/2,NE); label("$25$",(A+Ep)/2,S); label("$CE=10$",(5,-3.6));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Check that such a triangle exists: triangle $EBC$ with sides $5,7,10$ exists, the bisector foot $D$ has $ED=\dfrac{5}{12}\cdot10=\dfrac{25}{6}$, and with $E=(0,0)$, $C=(10,0)$, $B=\left(\dfrac{19}{5},\dfrac{\sqrt{264}}{5}\right)$, $A=(-25,0)$ one checks $\overrightarrow{BA}\cdot\overrightarrow{BD}=0$ and $\overrightarrow{BA}\cdot\overrightarrow{BC}<0$ (so $\angle ABC$ is obtuse).

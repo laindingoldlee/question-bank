@@ -1,0 +1,13 @@
+% Source: https://artofproblemsolving.com/community/c4h3483865_a_number_theory_problem
+% Stable identity: aops-topic-3483865-q01
+Let $m=2^n$. Then $2^{4n+2}+1=4m^4+1=(2m^2+2m+1)(2m^2-2m+1)$ (Sophie Germain).
+
+Small cases: $n=0$: $5$; $n=1$: $65=5\cdot13$; $n=2$: $1025=5^2\cdot41$. All have at most two prime divisors.
+
+Now let $n\ge3$. Since $4^{2n+1}\equiv(-1)^{2n+1}=-1\pmod5$, $5$ divides the number, hence one of the factors $u=2m^2\pm2m+1$. The two factors are odd and coprime: a common prime divisor would divide their difference $4m=2^{n+2}$. The other factor is at least $2m^2-2m+1\ge113>1$, so it has a prime divisor different from $5$ and from all prime divisors of $u$. Therefore it suffices to show that $u$ is not a power of $5$; then $u$ has a prime divisor other than $5$ and there are at least three primes.
+
+Suppose $u=5^k$. As $8\mid m$, $u=2m^2\pm2m+1\equiv1\pmod{2^{n+1}}$, so $2^{n+1}\mid5^k-1$. For odd $k$, $5^k-1\equiv4\pmod8$, impossible as $n+1\ge4$; for even $k$, the lifting-the-exponent lemma gives $v_2(5^k-1)=v_2(5-1)+v_2(5+1)+v_2(k)-1=2+v_2(k)$. Hence $v_2(k)\ge n-1$ and $k\ge2^{n-1}$. But then
+\[5^{2^{n-1}}\le u<4m^2=2^{2n+2},\]
+which is false for $n=3$ ($625>256$) and stays false for larger $n$ (increasing $n$ by $1$ squares the left side but multiplies the right side only by $4$). Contradiction.
+
+So the answer is $\boxed{n=0,1,2}$.

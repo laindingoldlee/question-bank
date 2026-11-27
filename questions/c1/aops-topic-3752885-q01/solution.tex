@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3752885_area_chasing_rioplatense_2025_la_p6
+% Stable identity: aops-topic-3752885-q01
+If a red point $R$ has $CR=\dfrac {r}{5}CA$ and a green point $V$ has $CV=\dfrac {v}{8}CB$ ($1\le r\le4$, $1\le v\le7$), then
+\[[RVC]=\dfrac {r}{5}\cdot\dfrac {v}{8}\cdot[ABC]=5rv .\]
+So $r_1v_1=14$ and $r_2v_2=15$. With $r\le4$ and $v\le7$ the only options are $(r_1,v_1)=(2,7)$ and $(r_2,v_2)=(3,5)$. Thus $R_1$ is closer to $C$ than $R_2$, while $V_2$ is closer to $C$ than $V_1$:
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(8,0),A=(2.2,5);
+pair R1=C+2/5*(A-C),R2=C+3/5*(A-C),V1=C+7/8*(B-C),V2=C+5/8*(B-C);
+fill(R1--R2--V1--V2--cycle,rgb(0.8,0.88,1)); draw(A--B--C--cycle,linewidth(1)); draw(R1--R2--V1--V2--cycle,blue);
+for(int i=1;i<5;++i) dot(C+i/5*(A-C),red); for(int j=1;j<8;++j) dot(C+j/8*(B-C),heavygreen);
+label("$A$",A,N); label("$B$",B,SE); label("$C$",C,SW); label("$R_1$",R1,W); label("$R_2$",R2,W); label("$V_1$",V1,S); label("$V_2$",V2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The quadrilateral $R_1R_2V_1V_2$ is triangle $CR_2V_1$ with triangle $CR_1V_2$ removed, so its area is
+\[5\cdot3\cdot7-5\cdot2\cdot5=105-50=\boxed{55}.\]

@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h2207689_2020_sime__14_famous_familiar_functions_funny_finale
+% Stable identity: aops-topic-2207689-q01
+Write $P^k$ for the $k$-th iterate. Substitute $x=1+t$: $P(1+t)=(1+t)^3-3(1+t)^2+3=1+t^3-3t$. So with $Q(t)=t^3-3t$ we have $P^k(1+t)=1+Q^k(t)$, and the equation becomes $Q^a(t)=Q^b(t)$.
+
+If $a=b$ every real $t$ is a solution, so we need $a\ne b$; say $a>b\ge1$.
+
+\emph{No solutions with $|t|>2$.} If $|s|>2$ then $|Q(s)|=|s|\,|s^2-3|>|s|>2$. So for $|t|>2$ the numbers $|Q^k(t)|$ strictly increase with $k$, and $Q^a(t)\ne Q^b(t)$.
+
+\emph{Solutions with $|t|\le2$.} Write $t=2\cos\theta$ with $\theta\in[0,\pi]$; this is a bijection onto $[-2,2]$. Since $Q(2\cos\theta)=8\cos^3\theta-6\cos\theta=2\cos3\theta$, we get $Q^k(t)=2\cos(3^k\theta)$. With $A=3^a$, $B=3^b$ the equation is $\cos A\theta=\cos B\theta$, i.e.
+\[(A-B)\theta\in2\pi\mathbb Z\quad\text{or}\quad(A+B)\theta\in2\pi\mathbb Z .\]
+In $[0,\pi]$ the first gives $\theta=\dfrac{2\pi k}{A-B}$ for $k=0,1,\ldots,\dfrac{A-B}{2}$, which is $\dfrac{A-B}{2}+1$ values; the second gives $\dfrac{A+B}{2}+1$ values. A value lies in both lists iff $\dfrac{\theta}{\pi}$ is a multiple of $\dfrac{2}{\gcd(A-B,A+B)}$. Now $A-B=3^b(3^{a-b}-1)$ and $A+B=3^b(3^{a-b}+1)$, and $\gcd(3^{c}-1,3^{c}+1)=2$, so the gcd is $2\cdot3^b$ and the common values are $\theta=\dfrac{j\pi}{3^b}$, $j=0,\ldots,3^b$: that is $B+1$ values. Hence the number of distinct real solutions is
+\[\left(\dfrac{A-B}{2}+1\right)+\left(\dfrac{A+B}{2}+1\right)-(B+1)=3^a-3^b+1 .\]
+(For example $a=2$, $b=1$ gives $7$ solutions of $P(P(x))=P(x)$.)
+
+\emph{Counting.} The attainable values are $n=3^a-3^b+1$ with $a>b\ge1$. For $n<1000$ we need $3^a-3^b<999$; since $3^7-3^6=1458$, this forces $a\le6$, and every pair $1\le b<a\le6$ works ($3^6-3=726<999$). These $\binom62=15$ pairs give distinct values (the base-$3$ representation of $3^a-3^b$ determines $a,b$):
+\[7,19,25,55,73,79,163,217,235,241,487,649,703,721,727 .\]
+Hence $999-15=\boxed{984}$ positive integers $n<1000$ are not attainable.

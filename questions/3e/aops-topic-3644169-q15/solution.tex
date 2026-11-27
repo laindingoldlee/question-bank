@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3644169_2025_tmt_team_round_tennessee_math_tournament
+% Stable identity: aops-topic-3644169-q15
+On the bisector, $\angle BPC=120^\circ=90^\circ+\dfrac{\angle A}{2}$ characterises the incentre $I$ among interior points (the circle through $B$, $I$, $C$ meets the bisector only at $I$ and the excentre), so $P=I$. Since $\angle AQI=90^\circ$, line $QI$ passes through the antipode $A'$ of $A$ on the circumcircle; by the power of the point $I$, $QI\cdot IA'=R^2-OI^2=2Rr$.
+
+Here $BC^2=25+64-40=49$, $BC=7$, the area is $10\sqrt3$, $s=10$, $r=\sqrt3$, $R=\dfrac{7}{\sqrt3}$, so $2Rr=14$. Also $AI=\dfrac {r}{\sin30^\circ}=2\sqrt3$, $AA'=2R$, and $\angle IAA'=\dfrac{|B-C|}{2}$ with $\cos\dfrac{B-C}{2}=\dfrac{13}{14}$ (from $\cos B=\dfrac{1}{7}$, $\cos C=\dfrac{11}{14}$, $\cos(B-C)=\dfrac{71}{98}$). By the law of cosines
+\[IA'^2=12+\dfrac{196}{3}-2\cdot2\sqrt3\cdot\dfrac{14}{\sqrt3}\cdot\dfrac{13}{14}=\dfrac{76}{3} .\]
+Hence $PQ^2=QI^2=\dfrac{196}{\dfrac{76}{3}}=\boxed{\dfrac{147}{19}}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(5,0),C=8*dir(60);
+real a=7,b=8,c=5; pair I=(a*A+b*B+c*C)/(a+b+c);
+pair cc(pair p,pair q,pair r){ pair m1=(p+q)/2, m2=(p+r)/2; return extension(m1,m1+rotate(90)*(q-p),m2,m2+rotate(90)*(r-p)); }
+pair O=cc(A,B,C); real R=abs(O-A); pair Ap=2*O-A;
+pair K=(A+I)/2; pair d=unit(K-O); pair Q=O+2*dot(A-O,d)*d-(A-O);
+draw(A--B--C--cycle); draw(circle(O,R),gray); draw(circle(K,abs(I-A)/2),blue);
+draw(Q--Ap,dashed); draw(A--I); dot(I); dot(Q); dot(Ap);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$P=I$",I,SE); label("$Q$",Q,W); label("$A'$",Ap,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

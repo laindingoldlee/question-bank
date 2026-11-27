@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c3h3799844_perpendicularity_in_right_triangle_onmas_2009
+% Stable identity: aops-topic-3799844-q01
+Use coordinates $A=(0,0)$, $B=(b,0)$, $C=(0,c)$ with $0<c<b$. Then $D=(c,0)$ and $M=\left(\dfrac {b}{2},\dfrac {c}{2}\right)$:
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real bb=5,c=3; pair A=(0,0),B=(bb,0),C=(0,c),D=(c,0),M=(B+C)/2; pair Ep=(bb*c/(bb+c),c*c/(bb+c)),F=(bb*c/(bb+c),bb*c/(bb+c));
+draw(A--B--C--cycle,linewidth(1)); draw(A--M); draw(C--D); draw(Ep--F,blue); draw(F--D,red);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NW); label("$D$",D,S); label("$M$",M,NE); label("$E$",Ep,W); label("$F$",F,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Line $AM$ is $\{t(b,c)\}$ and line $CD$ is $x+y=c$, so $E=\left(\dfrac{bc}{b+c},\dfrac{c^2}{b+c}\right)$. $EF\parallel AC$ is vertical, so $F$ has $x=\dfrac{bc}{b+c}$ and lies on $BC$: $\dfrac {x}{b}+\dfrac {y}{c}=1$ gives $y=\dfrac{bc}{b+c}$. Then
+\[\vec{FD}=\left(c-\dfrac{bc}{b+c},\,-\dfrac{bc}{b+c}\right)=\dfrac{c}{b+c}(c,-b),\]
+and $(c,-b)\cdot(b,c)=0$. Hence $FD\perp AM$.

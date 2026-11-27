@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3528353_fsjm_semi_final_2025_problem_12_square_and_trapezoids
+% Stable identity: aops-topic-3528353-q01
+Put $A=(0,0)$, $B=(74,0)$, $C=(74,74)$, $D=(0,74)$, so $M=(87,0)$. The line through $M$ meets $BC$ at $E=(74,e)$ and $AD$ at $F=(0,f)$; the two pieces $ABEF$ and $FECD$ are trapezoids with parallel sides on $AD$ and $BC$. Equal areas mean
+\[\dfrac{(AF+BE)\cdot74}{2}=\dfrac{74^2}{2}\iff e+f=74 .\]
+Since $M$, $E$, $F$ are collinear, similar triangles $MBE$ and $MAF$ give $\dfrac{f}{e}=\dfrac{MA}{MB}=\dfrac{87}{13}$. Hence $e\left(1+\dfrac{87}{13}\right)=74$, i.e. $e=\dfrac{74\cdot13}{100}=9.62$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(74,0),C=(74,74),D=(0,74),M=(87,0),Ep=(74,9.62),F=(0,64.38);
+draw(A--B--C--D--cycle); draw(B--M,dashed);
+fill(A--B--Ep--F--cycle,lightblue+opacity(0.4));
+draw(M--F,red); dot((37,37)); label("$O$",(37,37),NE);
+label("$A$",A,SW);label("$B$",B,S);label("$C$",C,NE);label("$D$",D,NW);label("$M$",M,S);
+label("$E$",Ep,NE);label("$F$",F,W);label("$13$",(B+M)/2,N);label("$74$",(A+B)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $BE=\boxed{9.62}$ cm exactly (equivalently $\dfrac{481}{50}$ cm). The line passes through the centre $O$ of the square, as every area-bisecting line of a square that cuts two opposite sides must.

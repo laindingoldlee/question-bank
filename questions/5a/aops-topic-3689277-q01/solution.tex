@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3689277_abc_bk__km__mn__nc_an__2ak_bac__60o_2025_armenia_nmo_82
+% Stable identity: aops-topic-3689277-q01
+Let $\angle ABC=\beta$ and $\angle ACB=\gamma$, so $\beta+\gamma=120^\circ$, and let $AK=k$, $AN=2k$.
+
+\textbf{Triangle $AKN$.} By the law of cosines, $KN^2=k^2+4k^2-2\cdot k\cdot2k\cdot\dfrac{1}{2}=3k^2$, so $AK^2+KN^2=AN^2$ and $\angle AKN=90^\circ$; thus $KN\perp AB$.
+
+\textbf{Triangle $KMN$ is equilateral.} Triangles $KBM$ and $NMC$ are isosceles with $KB=KM$ and $NM=NC$, so $\angle KMB=\beta$ and $\angle NMC=\gamma$. Hence
+\[\angle KMN=180^\circ-\beta-\gamma=60^\circ,\]
+and since $KM=MN$, triangle $KMN$ is equilateral, $\angle MKN=60^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real b=75*pi/180; pair A=(0,0),B=(1+sqrt(3),0),C=(2+sqrt(3))*dir(60);
+pair K=(1,0),N=2*dir(60),M=K+sqrt(3)*dir(30);
+draw(A--B--C--cycle); draw(K--M--N--cycle,blue);
+dot(A);dot(B);dot(C);dot(K);dot(M);dot(N);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$K$",K,S);label("$M$",M,NE);label("$N$",N,NW);
+label("$60^\circ$",A,(2,0.9));
+draw(K+(0,0.18)--K+(0.18,0.18)--K+(0.18,0),gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The angle at $B$.} Since $\angle BKN=90^\circ$, either $M$ lies inside angle $BKN$ and $\angle BKM=90^\circ-60^\circ=30^\circ$, or $\angle BKM=90^\circ+60^\circ=150^\circ$. In the isosceles triangle $KBM$, $\angle BKM=180^\circ-2\beta$, giving $\beta=75^\circ$ or $\beta=15^\circ$.
+
+The second case is impossible: with $s=BK=KN=k\sqrt3$ we have $AB=k+s=(1+\sqrt3)k<(2+\sqrt3)k=2k+s=AC$, so the angle opposite $AC$ is larger, $\beta>\gamma$; but $\beta=15^\circ$ gives $\gamma=105^\circ$. Hence $\angle ABC=\boxed{75^\circ}$.
+
+(Check: $\dfrac{AB}{AC}=\dfrac{1+\sqrt3}{2+\sqrt3}=\sqrt3-1=\dfrac{\sin45^\circ}{\sin75^\circ}$, consistent with $\beta=75^\circ$, $\gamma=45^\circ$.)

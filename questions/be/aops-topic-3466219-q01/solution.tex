@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3466219_mmaths_2024_individual_problem_8_tangent_circles
+% Stable identity: aops-topic-3466219-q01
+Let $O=(0,0)$ be the centre of circle $A$ and $O_B=(4,0)$ that of circle $B$ (internal tangency: $OO_B=9-5=4$). The centres $P,Q$ of the two small circles satisfy $O_BP=O_BQ=5+r$, $PQ=2r$, and each lies within $9-r$ of $O$.
+
+\textbf{The best position is symmetric.} Put $R=5+r$; a point $O_B+R(\cos\varphi,\sin\varphi)$ has squared distance $16+R^2+8R\cos\varphi$ from $O$, which increases with $|\varphi-\pi|$. The chord $PQ=2r$ subtends a fixed angle $2\alpha$ at $O_B$ (with $\sin\alpha=\dfrac{r}{R}$), so $\max(|\varphi_P-\pi|,|\varphi_Q-\pi|)\ge\alpha$, with equality when $P,Q$ are symmetric about the line $OO_B$ on the far side. So such circles exist iff the symmetric position works: $P=(x,r)$, $Q=(x,-r)$ with $(x-4)^2+r^2=(5+r)^2$, i.e. $x=4-\sqrt{25+10r}$, and $x^2+r^2\le(9-r)^2$.
+
+\textbf{Solve.} The condition is
+\[16-8\sqrt{25+10r}+25+10r\le81-18r\iff7r-10\le2\sqrt{25+10r}.\]
+For $r>\dfrac{10}{7}$ square: $49r^2-140r+100\le100+40r\iff49r^2\le180r\iff r\le\dfrac{180}{49}$. So the largest radius is $r=\dfrac{180}{49}$ (then both small circles are also tangent to circle $A$), and $m+n=180+49=\boxed{229}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real r=180/49;
+pair O=(0,0), Bc=(4,0);
+real x=4-sqrt(25+10*r);
+pair P=(x,r), Q=(x,-r);
+draw(circle(O,9),black+1); draw(circle(Bc,5),blue); draw(circle(P,r),red); draw(circle(Q,r),red);
+draw(Bc--P,gray+dashed); draw(O--P,gray+dashed); draw(P--Q,gray);
+dot(O);dot(Bc);dot(P);dot(Q);
+label("$O$",O,SE); label("$O_B$",Bc,E); label("$P$",P,NW); label("$Q$",Q,SW);
+label("$A$",9*dir(45),NE); label("$B$",Bc+5*dir(60),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

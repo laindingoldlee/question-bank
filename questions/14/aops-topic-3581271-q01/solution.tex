@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3581271_how_can_i_prove_this
+% Stable identity: aops-topic-3581271-q01
+Let $u=\dfrac{\cos x}{\cos y}$ and $v=\dfrac{\sin x}{\sin y}$, so $u+v=-1$, and let $C=\cos^2y$, $S=\sin^2y$, $C+S=1$.
+
+First $u,v\ne0$: if, say, $u=0$, then $\cos x=0$ and $v=-1$, so $\sin y=-\sin x=\mp1$ and $\cos y=0$, and the hypothesis is undefined. Similarly $v\ne0$. So the expression to evaluate is defined; it equals
+\[\dfrac{C}{u}+\dfrac{S}{v}.\]
+From $\cos^2x+\sin^2x=1$ we get $u^2C+v^2S=1=C+S$, i.e. $C(u^2-1)+S(v^2-1)=0$. With $v=-1-u$, $v^2-1=u(u+2)$, so
+\[C(u^2-1)+(1-C)(u^2+2u)=0\iff C(1+2u)=u^2+2u .\]
+If $u=-\dfrac{1}{2}$, this says $0=-\dfrac{3}{4}$, impossible; so $1+2u\ne0$ and $C=\dfrac{u^2+2u}{1+2u}$.
+
+Now $\dfrac {C}{u}+\dfrac {S}{v}=1$ is equivalent (multiply by $uv\ne0$) to $Cv+Su=uv$, i.e.
+\[-C(1+u)+(1-C)u=-u(1+u)\iff C(1+2u)=u^2+2u,\]
+which is exactly what we found. Hence $\dfrac{\cos^3y}{\cos x}+\dfrac{\sin^3y}{\sin x}=1$.
+
+For example $\cos y=\sqrt{\dfrac{5}{8}}$, $\sin y=\sqrt{\dfrac{3}{8}}$, $\cos x=\dfrac{1}{2}\cos y$, $\sin x=-\dfrac{3}{2}\sin y$ satisfies the hypothesis ($u=\dfrac{1}{2}$, $v=-\dfrac{3}{2}$, and $\dfrac{1}{4}\cdot\dfrac{5}{8}+\dfrac{9}{4}\cdot\dfrac{3}{8}=1$):
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.2,0)--(1.2,0),gray); draw((0,-1.2)--(0,1.2),gray);
+real cy=sqrt(5/8), sy=sqrt(3/8);
+pair Y=(cy,sy), X=(cy/2,-1.5*sy);
+draw((0,0)--Y,blue); draw((0,0)--X,red);
+dot(Y,blue); dot(X,red);
+label("$(\cos y,\sin y)$",Y,NE,blue); label("$(\cos x,\sin x)$",X,SE,red);
+draw(arc((0,0),0.25,0,degrees(Y)),blue); label("$y$",0.3*dir(degrees(Y)/2),E,blue);
+draw(arc((0,0),0.4,degrees(X)-360,0),red); label("$x$",0.45*dir((degrees(X)-360)/2),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h1907433_locus_related_to_a_parabola
+% Stable identity: aops-topic-1907433-q01
+The tangent to $y^2=4ax$ at $\left(at^2,2at\right)$ is $ty=x+at^2$. The tangents with parameters $t_i$, $t_j$ meet at $V_{ij}=\left(at_it_j,\ a(t_i+t_j)\right)$. Let the sides have parameters $t_1,t_2,t_3$; any two vertices share a side, so we may assume $V_{12}$ and $V_{13}$ lie on $y^2=4b(x+c)$:
+\[a^2(t_1+t)^2=4b\left(at_1t+c\right)\quad\text{for }t=t_2,t_3,\]
+i.e. $t_2,t_3$ are the two roots of
+\[a^2t^2+\left(2a^2-4ab\right)t_1\,t+\left(a^2t_1^2-4bc\right)=0 .\]
+By Vieta, $t_2+t_3=\dfrac{(4b-2a)t_1}{a}$ and $t_2t_3=t_1^2-\dfrac{4bc}{a^2}$. The third vertex $V_{23}=(h,k)$ is
+\[h=at_2t_3=at_1^2-\dfrac{4bc}{a},\qquad k=a(t_2+t_3)=(4b-2a)t_1 .\]
+Eliminating $t_1=\dfrac{k}{4b-2a}$:
+\[h+\dfrac{4bc}{a}=\dfrac{ak^2}{4(2b-a)^2}\iff\boxed{a^2y^2=4(2b-a)^2\,(ax+4bc)} .\]
+So the third vertex lies on this parabola (on the part of it where the two roots $t_2\ne t_3$ are real). For example, for $a=1$, $b=2$, $c=1$ it is $y^2=36(x+8)$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=1,bb=2,c=1,t1=0.5;
+real D=sqrt(9*t1^2*4-4*(t1^2-8));
+real t2=(6*t1+D)/2, t3=(6*t1-D)/2;
+pair V(real s,real t){return (a*s*t,a*(s+t));}
+path par(real k,real x0,real y1,real y2){ path p; for(real y=y1;y<=y2+1e-9;y+=0.05) p=p--(y^2/(4k)-x0,y); return subpath(p,1,length(p)); }
+draw(par(1,0,-5.5,5.5),blue); draw(par(2,1,-6,6),heavygreen); draw(par(9,8,-6,6),red+dashed);
+pair A=V(t1,t2), B=V(t1,t3), C=V(t2,t3);
+draw(A--B--C--cycle,black+linewidth(0.8));
+dot(A); dot(B); dot(C,red);
+label("$y^2=4x$",(7.56,5.5),E,blue); label("$y^2=8(x+1)$",(3.5,-6),SE,heavygreen); label("$y^2=36(x+8)$",(-7.6,-5.8),S,red);
+label("$V_{23}$",C,W,red); label("$V_{12}$",A,NE); label("$V_{13}$",B,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3765023_parallel_proof
+% Stable identity: aops-topic-3765023-q01
+Write $x=AB$, $y=AC$ and $k=BC=FB=CG$, so $AF=x+k$ and $AG=y+k$. By the angle bisector theorem in $\triangle ABC$:
+\[\dfrac{AD}{DC}=\dfrac{AB}{BC}\implies AD=\dfrac{xy}{x+k},\qquad \dfrac{AE}{EB}=\dfrac{AC}{CB}\implies AE=\dfrac{xy}{y+k}.\]
+Hence
+\[\dfrac{AE}{AF}=\dfrac{xy}{(y+k)(x+k)}=\dfrac{AD}{AG}.\]
+Since $E$ lies on $AF$ and $D$ on $AG$, the converse of the basic proportionality theorem (or the similarity of $\triangle AED$ and $\triangle AFG$ by SAS) gives $DE\parallel FG$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(3,0), C=4*dir(60); real k=length(B-C);
+pair F=B+(k,0), G=C+k*dir(60);
+pair D=A+(C-A)*length(A-B)/(length(A-B)+k);   // bisector from B meets AC
+pair Ep=A+(B-A)*length(A-C)/(length(A-C)+k);  // bisector from C meets AB
+draw(A--F--G--cycle,linewidth(0.9)); draw(B--C,linewidth(0.9));
+draw(B--D,gray); draw(C--Ep,gray); draw(D--Ep,red+linewidth(1)); draw(F--G,red+linewidth(1));
+dot(B); dot(C); dot(D); dot(Ep);
+label("$A$",A,SW); label("$F$",F,SE); label("$G$",G,N); label("$B$",B,S); label("$C$",C,W); label("$D$",D,W); label("$E$",Ep,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

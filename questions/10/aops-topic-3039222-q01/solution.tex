@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3039222_how_do_you_call_this_theorem_in_english
+% Stable identity: aops-topic-3039222-q01
+Let the line $AP$ meet $BC$ at $D$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3.4),B=(0,0),C=(5,0),P=(2.1,1.2);
+pair D=extension(A,P,B,C);
+fill(P--B--C--cycle,rgb(0.85,0.9,1)); fill(P--C--A--cycle,rgb(1,0.9,0.85)); fill(P--A--B--cycle,rgb(0.88,1,0.88));
+draw(A--B--C--cycle,linewidth(1)); draw(P--A); draw(P--B); draw(P--C); draw(P--D,dashed);
+dot(P); dot(D);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$P$",P,NE); label("$D$",D,S);
+label("$\alpha$",(P+B+C)/3+(0.3,0)); label("$\beta$",(P+C+A)/3+(0.2,0.1)); label("$\gamma$",(P+A+B)/3);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangles $ABD$ and $ACD$ have the same height from $A$, as do $PBD$ and $PCD$ from $P$, so
+\[\dfrac{BD}{DC}=\dfrac{[ABD]-[PBD]}{[ACD]-[PCD]}=\dfrac{[ABP]}{[ACP]}=\dfrac{\gamma}{\beta}.\]
+Hence, with position vectors, $D=\dfrac{\beta B+\gamma C}{\beta+\gamma}$. Similarly, triangles $ABP$ and $DBP$ (and $ACP$, $DCP$) share heights from $B$ and $C$ onto line $AD$, so
+\[\dfrac{AP}{PD}=\dfrac{[ABP]+[ACP]}{[DBP]+[DCP]}=\dfrac{\beta+\gamma}{\alpha}.\]
+Therefore
+\[P=\dfrac{\alpha A+(\beta+\gamma)D}{\alpha+\beta+\gamma}=\dfrac{\alpha A+\beta B+\gamma C}{\alpha+\beta+\gamma}.\]
+This means $\alpha(A-P)+\beta(B-P)+\gamma(C-P)=\vec0$, i.e. $\alpha\overrightarrow{PA}+\beta\overrightarrow{PB}+\gamma\overrightarrow{PC}=\vec0$. $\blacksquare$
+
+\emph{Remark.} The statement says that $(\alpha:\beta:\gamma)$ are the barycentric coordinates of $P$; in Chinese texts it is often called the "Mercedes-Benz theorem" because of the shape of the figure.

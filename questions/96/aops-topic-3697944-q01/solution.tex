@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3697944_pmo28_qualis_i8_tspmo
+% Stable identity: aops-topic-3697944-q01
+The chords $TS$ and $PM$ do not cross (their endpoints are not interleaved on the circle), so $N$ lies outside the circle, and since $PN<PM$, $P$ lies between $N$ and $M$: $NM=20$.
+
+Let line $MO$ meet line $NT$ at $Q$. Since $TP\parallel OQ$ and $PO\parallel TQ$, $TPOQ$ is a parallelogram, so $OQ=TP$. In triangle $NMQ$, the segment $PT$ joins points of sides $NM$ and $NQ$ and is parallel to $MQ$, so
+\[\dfrac{TP}{MQ}=\dfrac{NP}{NM}=\dfrac{8}{20}=\dfrac{2}{5} .\]
+In the configuration (see the figure; it was checked with coordinates, the circle having radius about $15.0025$) $O$ lies between $M$ and $Q$, so $MQ=MO+OQ=30+TP$. Hence $5\,TP=2(30+TP)$ and $TP=\boxed{20}$, answer (c). (If $Q$ were between $M$ and $O$ we would get $5\,TP=2(30-TP)$, $TP=\dfrac{60}{7}$, which is not an option and does not fit the circle.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real R=15.0025; pair T=(15.003,0),Sp=(12.067,-8.914),P=(1.671,-14.909),M=(-9.793,-11.365),O=(10.203,10.999);
+pair N=extension(T,Sp,P,M); pair Q=T+O-P;
+draw(circle((0,0),R),gray);
+draw(N--Q,gray); draw(N--M); draw(T--P,blue); draw(M--Q,blue); draw(P--O,gray);
+dot(T);dot(Sp);dot(P);dot(M);dot(O);dot(N);dot(Q);
+label("$T$",T,E);label("$S$",Sp,E);label("$P$",P,S);label("$M$",M,W);label("$O$",O,NW);label("$N$",N,SE);label("$Q$",Q,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

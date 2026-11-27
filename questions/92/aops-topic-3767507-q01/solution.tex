@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3767507_rmo_2013_q4_paper_1
+% Stable identity: aops-topic-3767507-q01
+Scale so that $BD=1$, $DE=2$, $EC=\sqrt3$. Rotate the plane by $90^\circ$ about $A$ so that $B$ goes to $C$ (possible since $AB=AC$ and $\angle BAC=90^\circ$), and let $D'$ be the image of $D$.
+
+Then $AD'=AD$, $\angle DAD'=90^\circ$, $CD'=BD=1$ and $\angle ACD'=\angle ABD=45^\circ$. Hence $\angle ECD'=\angle ECA+\angle ACD'=45^\circ+45^\circ=90^\circ$, and by Pythagoras
+\[ED'=\sqrt{EC^2+CD'^2}=\sqrt{3+1}=2=DE .\]
+Triangles $ADE$ and $AD'E$ have $AD=AD'$, $DE=D'E$ and the common side $AE$, so they are congruent and $\angle DAE=\angle D'AE$. These two angles together make up $\angle DAD'=90^\circ$ (as $\angle BAD+\angle DAE+\angle EAC=90^\circ$ and $\angle EAD'=\angle EAC+\angle CAD'=\angle EAC+\angle BAD$). So $\angle DAE=45^\circ$. $\blacksquare$
+
+The same proof works whenever $DE^2=BD^2+EC^2$, e.g.\ for the ratio $3:5:4$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(-1,-1), C=(1,-1); real k=2/(3+sqrt(3));
+pair D=B+(C-B)*k/2, Ep=B+(C-B)*(3*k/2);
+pair Dp=(rotate(90,A))*D;   // rotation about A taking B to C
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D,blue); draw(A--Ep,blue);
+draw(A--Dp,red); draw(C--Dp,red); draw(Ep--Dp,red+dashed);
+dot(D); dot(Ep); dot(Dp);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,S); label("$D$",D,S); label("$E$",Ep,S); label("$D'$",Dp,E);
+label("$1$",(B+D)/2,S); label("$2$",(D+Ep)/2,S); label("$\sqrt3$",(Ep+C)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2535529_triangle_of_area_18_when_9_points_in_unit_square_1973_brmo_p2
+% Stable identity: aops-topic-2535529-q01
+Divide the unit square into four closed squares of side $\dfrac{1}{2}$. Each of the nine points lies in at least one of them; since $9>2\cdot4$, by the pigeonhole principle some small square $Q$ contains at least three of the points, say $X,Y,Z$.
+
+Claim: a triangle contained in a square of side $\dfrac{1}{2}$ (sides horizontal and vertical) has area at most half the square, i.e.\ at most $\dfrac{1}{8}$. Let $Y$ be the vertex whose height is between the other two, and draw the horizontal segment from $Y$ to the point $W$ on the opposite side $XZ$. It splits the triangle into triangles $XYW$ and $ZYW$ with common base $YW$, whose heights sum to the vertical extent of the triangle. Both $YW\le\dfrac{1}{2}$ (it is a horizontal segment inside $Q$) and the vertical extent is at most $\dfrac{1}{2}$, so
+\[[XYZ]=\dfrac{1}{2}\cdot YW\cdot(h_1+h_2)\le\dfrac{1}{2}\cdot\dfrac{1}{2}\cdot\dfrac{1}{2}=\dfrac{1}{8} .\]
+(If $X,Y,Z$ are collinear the area is $0$.) So triangle $XYZ$ has area at most $\dfrac{1}{8}$.$\qquad\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(2,0)--(2,2)--(0,2)--cycle,linewidth(0.9)); draw((1,0)--(1,2)); draw((0,1)--(2,1));
+pair X=(1.15,1.2),Y=(1.85,1.55),Z=(1.4,1.9); pair W=extension(X,Z,Y,Y+(1,0));
+fill(X--Y--Z--cycle,lightblue); draw(X--Y--Z--cycle,blue); draw(Y--W,red+dashed);
+dot(X);dot(Y);dot(Z);label("$X$",X,SW,fontsize(8pt));label("$Y$",Y,E,fontsize(8pt));label("$Z$",Z,N,fontsize(8pt));label("$W$",W,W,fontsize(8pt));
+pair[] q={(0.3,0.4),(0.7,0.2),(0.5,1.5),(0.2,1.8),(1.6,0.3),(1.3,0.7)}; for(pair z:q) dot(z,gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

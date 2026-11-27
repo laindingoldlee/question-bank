@@ -1,0 +1,39 @@
+% Source: https://artofproblemsolving.com/community/c4h3636045_geometry
+% Stable identity: aops-topic-3636045-q01
+\textbf{Lemma.} Let $UAB$ be a triangle with feet of altitudes $R$ on $UA$, $T$ on $UB$ and $F$ on $AB$. If the line $RT$ meets the line $AB$ at $G$, then $\dfrac{GA}{GB}=\dfrac{FA}{FB}$ (with $G$ outside and $F$ inside the segment $AB$), i.e. $G$ and $F$ are harmonic conjugates with respect to $A$, $B$.
+
+\emph{Proof.} The altitudes $AT$, $BR$, $UF$ are concurrent, so Ceva gives $\dfrac{AF}{FB}\cdot\dfrac{BT}{TU}\cdot\dfrac{UR}{RA}=1$, and Menelaus for the transversal $RTG$ gives $\dfrac{AG}{GB}\cdot\dfrac{BT}{TU}\cdot\dfrac{UR}{RA}=1$ (unsigned). Comparing, $\dfrac{AF}{FB}=\dfrac{AG}{GB}$. $\square$
+
+Also, for a point $W$ on the circle other than $A,B$, $\angle AWB=90^\circ$ (Thales). So if two lines through $A$ and $B$ meet the circle again at $R$ and $T$ and meet each other at $U$, then $BR\perp UA$ and $AT\perp UB$: $R$, $T$ are feet of altitudes of triangle $UAB$, and $V=AT\cap BR$ is its orthocentre, so $UV\perp AB$.
+
+\textbf{Construction.}
+\begin{enumerate}
+\item Draw a chord $PQ$ through $C$ (not the diameter). Let $X=AP\cap BQ$ and $Y=AQ\cap BP$. Draw $XY$ and let it meet the line $AB$ at $C^*$.
+\item Draw a line through $C^*$ meeting the circle at two points $R$, $T$. Let $U=AR\cap BT$ and $V=AT\cap BR$. The line $UV$ is the required perpendicular.
+\end{enumerate}
+
+\textbf{Proof.} In step 1, $P$ and $Q$ are feet of altitudes of triangle $XAB$ (or of triangle $YAB$, depending on the position), $Y$ (resp. $X$) is its orthocentre, so $XY\perp AB$ and $C^*$ is the foot of the third altitude. The line $PQ$ through two feet meets $AB$ at $C$, so by the lemma $C^*$ is the harmonic conjugate of $C$ with respect to $A,B$; it exists (is a finite point) because $C$ is not the midpoint of $AB$.
+
+In step 2, $R$ and $T$ are feet of altitudes of triangle $UAB$, so $UV\perp AB$; let $F$ be its foot. The line $RT$ meets $AB$ at $C^*$, so by the lemma $F$ is the harmonic conjugate of $C^*$, which is $C$. Hence $UV$ is the line through $C$ perpendicular to $AB$. $\blacksquare$
+
+(For instance, with $A=(-1,0)$, $B=(1,0)$ and $C=\left(\dfrac{2}{5},0\right)$ one gets $C^*=\left(\dfrac{5}{2},0\right)$, and the line $UV$ is $x=\dfrac{2}{5}$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(-1,0),B=(1,0),C=(0.4,0),Cs=(2.5,0);
+draw(unitcircle,linewidth(1)); draw((-1.2,0)--(2.8,0));
+pair P=dir(-40); pair Q=P+(-2*dot(P,(0.4,0)-P)/dot((0.4,0)-P,(0.4,0)-P))*((0.4,0)-P);
+pair X=extension(A,P,B,Q), Y=extension(A,Q,B,P);
+draw(P--Q,gray); draw(A--X,gray); draw(B--X,gray); draw(A--Y,gray); draw(B--Y,gray); draw(X--Y,gray+dashed);
+pair R=dir(140); pair T=R+(-2*dot(R,Cs-R)/dot(Cs-R,Cs-R))*(Cs-R);
+pair U=extension(A,R,B,T), V=extension(A,T,B,R);
+draw(Cs--T,blue); draw(A--R,blue); draw(B--T,blue); draw(A--T,blue); draw(B--R,blue);
+draw((0.4,-1.2)--(0.4,4.2),red+linewidth(1));
+dot(A); dot(B); dot(C); dot(Cs); dot(P); dot(Q); dot(X); dot(Y); dot(R); dot(T); dot(U); dot(V);
+label("$A$",A,W); label("$B$",B,SE); label("$C$",C,SW); label("$C^*$",Cs,S);
+label("$P$",P,SE); label("$Q$",Q,N); label("$X$",X,E); label("$Y$",Y,E);
+label("$R$",R,NW); label("$T$",T,E); label("$U$",U,W); label("$V$",V,NW,fontsize(8pt)); draw(R--U,blue+dotted); draw(T--U,blue+dotted);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

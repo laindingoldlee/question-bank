@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3765597_2023_kazakhstan_junior_district_olympiad_7_grade_q115
+% Stable identity: aops-topic-3765597-q10
+Since $AD\parallel BC$, $\angle DAH=\angle AKB$, and $AD=BC=AK$. So the right triangles $DHA$ and $ABK$ (right angles at $H$ and $B$) have equal hypotenuses and an equal acute angle; they are congruent and $DH=AB=DC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=5; pair A=(0,0),D=(a,0),B=(0,a*sin(radians(38))),K=(a*cos(radians(38)),a*sin(radians(38))),C=(a,B.y);
+pair H=A+dot(D-A,unit(K-A))*unit(K-A);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--K,linewidth(1)); draw(D--H,blue); draw(D--K,red);
+pair u=unit(K-A),v=unit(D-H); draw(H-0.25*u--H-0.25*u+0.25*v--H+0.25*v);
+label("$A$",A,SW); label("$B$",B,NW); label("$C$",C,NE); label("$D$",D,SE); label("$K$",K,N); label("$H$",H,NW);
+label("$71^\circ$",K,(1.6,-1.2),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Now the right triangles $DHK$ and $DCK$ share the hypotenuse $DK$ and have $DH=DC$, so they are congruent and $\angle HKD=\angle CKD=71^\circ$. Hence $\angle AKB=180^\circ-2\cdot71^\circ=38^\circ$, so $\angle DAH=38^\circ$ and $\angle ADH=90^\circ-38^\circ=52^\circ$, answer $\textbf{(D)}$.

@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3483185_2024_castle_mock_aime_10__no_of_ways_to_color_a_10web_with_13_colors
+% Stable identity: aops-topic-3483185-q01
+Colour pentagon by pentagon, from the innermost outwards. A proper colouring of one pentagon (a $5$-cycle) is a colouring $c_1,\dots,c_5$ with $c_i\ne c_{i+1}$; there are $(3-1)^5-2=30$ of them. Write $e_i=c_{i+1}-c_i\in\{+1,-1\}\pmod3$; since $\sum e_i\equiv0\pmod3$, the sum of five $\pm1$'s is $\pm3$, so the $e_i$ are four equal signs and one opposite sign (the "odd edge").
+
+Given a proper colouring $c$ of one pentagon, count the colourings $c'$ of the next one with $c'_i\ne c_i$ for all $i$. Write $c'_i=c_i+d_i$ with $d_i\in\{+1,-1\}$. The condition $c'_i\ne c'_{i+1}$ reads $e_i+d_{i+1}-d_i\not\equiv0$. If $d_i=d_{i+1}$ this always holds. If $d_i=+1$, $d_{i+1}=-1$, then $d_{i+1}-d_i\equiv1$, and we need $e_i=+1$; if $d_i=-1$, $d_{i+1}=+1$, we need $e_i=-1$. Around the cycle, changes $+\to-$ and $-\to+$ of $d$ alternate, so they are equally many. Say the odd edge has sign $-1$ (the other case is symmetric). There is only one edge with $e_i=-1$, so there is at most one change of each kind:
+\begin{itemize}
+\item no change: $d$ constant, $2$ choices;
+\item one change of each kind: the $-\to+$ change is at the odd edge and the $+\to-$ change at one of the other $4$ edges: $4$ choices.
+\end{itemize}
+In every case $c'$ is a proper colouring, so each colouring of a pentagon has exactly $6$ compatible colourings of the next pentagon. Hence
+\[N=30\cdot6^9=302330880,\]
+and the remainder is $\boxed{880}$.

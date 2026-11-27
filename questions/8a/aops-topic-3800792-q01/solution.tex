@@ -1,0 +1,35 @@
+% Source: https://artofproblemsolving.com/community/c4h3800792_onmaps_2010_p12
+% Stable identity: aops-topic-3800792-q01
+$ADEF$ is a right trapezoid with parallel sides $DE$ and $FA$ and height $EF=4$. Draw the perpendicular from $D$ to line $FA$; it has length $EF=4$ and the hypotenuse is $AD=5$, so the other leg is $3$. Hence $FA=DE\pm3$, i.e. $FA=7$ or $FA=1$.
+
+Place $A=(0,0)$, $B=(5,0)$, $C=(5,5)$, $D=(0,5)$. The direction of $\overrightarrow{DE}$ is a unit vector $u$ with $u\cdot\overrightarrow{AD}=\pm3$, pointing away from $B$:
+\begin{itemize}
+\item $u=\left(-\dfrac{4}{5},\dfrac{3}{5}\right)$: $E=(-3.2,7.4)$, $FA=7$, $F=(-5.6,4.2)$;
+\item $u=\left(-\dfrac{4}{5},-\dfrac{3}{5}\right)$: $E=(-3.2,2.6)$, $FA=1$, $F=(-0.8,-0.6)$; then $ABCEF$ has a reflex angle at $A$ and is not convex.
+\end{itemize}
+So $E=(-3.2,7.4)$ and $F=(-5.6,4.2)$, and $D$ lies inside the pentagon.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+path ra(pair Q, pair u, pair v, real s){ return Q+s*unit(u)--Q+s*unit(u)+s*unit(v)--Q+s*unit(v); }
+
+pair A=(0,0), B=(5,0), C=(5,5), D=(0,5), Ep=(-3.2,7.4), F=(-5.6,4.2);
+fill(A--B--C--Ep--F--cycle,paleyellow);
+draw(A--B--C--D--cycle,linewidth(0.8));
+draw(D--Ep--F--A,linewidth(0.8)); draw(C--Ep,red+linewidth(0.9));
+draw(ra(Ep,D-Ep,F-Ep,0.4)); draw(ra(F,Ep-F,A-F,0.4));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);
+label("$A$",A,S); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,SE); label("$E$",Ep,N); label("$F$",F,W);
+label("$4$",(D+Ep)/2,NE); label("$4$",(Ep+F)/2,NW); label("$7$",(F+A)/2,SW); label("$5$",(A+B)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The pentagon splits into the square, the trapezoid $ADEF$ and triangle $CDE$:
+\begin{itemize}
+\item square: $25$;
+\item trapezoid: $\dfrac{(4+7)\cdot4}{2}=22$;
+\item triangle $CDE$: base $CD=5$, height $7.4-5=2.4$ (the distance from $E$ to line $CD$), area $\dfrac{5\cdot2.4}{2}=6$.
+\end{itemize}
+Total area $25+22+6=\boxed{53}$. (Shoelace on $A,B,C,E,F$ gives the same value.)

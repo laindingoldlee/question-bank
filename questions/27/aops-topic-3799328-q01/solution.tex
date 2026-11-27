@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3799328_mtrp_2026_junior_subjective_2
+% Stable identity: aops-topic-3799328-q01
+An integer root $n$ of $P(x)^2-1=(P(x)-1)(P(x)+1)$ satisfies $P(n)=1$ or $P(n)=-1$. Let
+\[A=\{n\in\mathbb Z: P(n)=1\},\qquad B=\{n\in\mathbb Z:P(n)=-1\}.\]
+Since $P-1$ and $P+1$ are nonzero polynomials of degree $d$, $|A|\le d$ and $|B|\le d$.
+
+\textbf{Key fact.} For integers $u\ne v$, $u-v$ divides $P(u)-P(v)$ (because $u-v\mid u^k-v^k$ for every $k$). So if $a\in A$ and $b\in B$, then $a-b\mid 2$, i.e. $|a-b|\in\{1,2\}$.
+
+If $A$ or $B$ is empty, there are at most $d$ roots. Suppose both are non-empty, and let $m=\min(A\cup B)$, $M=\max(A\cup B)$.
+\begin{itemize}
+\item If $m$ and $M$ lie in different sets, then $M-m\le2$, so $A\cup B$ has at most $3$ elements.
+\item Otherwise, replacing $P$ by $-P$ if necessary (this swaps $A$ and $B$), we may assume $m,M\in A$. Every $b\in B$ satisfies $m<b<M$, $b-m\le2$ and $M-b\le2$, so $M-m\le4$.
+\begin{itemize}
+\item If $M-m\le3$, then $A\cup B\subseteq\{m,m+1,m+2,m+3\}$ has at most $4$ elements.
+\item If $M-m=4$, the only integer within distance $2$ of both $m$ and $m+4$ is $m+2$, so $B=\{m+2\}$ and $A\subseteq\{m,m+1,m+3,m+4\}$. If $A$ contained all four, then, dividing by monic factors, $P(x)-1=(x-m)(x-m-1)(x-m-3)(x-m-4)R(x)$ with $R$ having integer coefficients; at $x=m+2$ this gives $-2=2\cdot1\cdot(-1)\cdot(-2)\,R(m+2)=4R(m+2)$, impossible. So $|A|\le3$ and $|A\cup B|\le4$.
+\end{itemize}
+\end{itemize}
+Hence, when both sets are non-empty, there are at most $4$ integer roots.
+
+Finally, if $d\ge2$ then $\max(d,4)\le d+2$; if $d=1$ then $|A|,|B|\le1$ and there are at most $2\le d+2$ roots. In all cases $P(x)^2-1$ has at most $d+2$ distinct integer roots. $\blacksquare$

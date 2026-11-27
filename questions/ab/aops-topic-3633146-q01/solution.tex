@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3633146_vimc_2025_a12_americans_are_way_too_brainrotted
+% Stable identity: aops-topic-3633146-q01
+A sum of two squares of real numbers is $0$ only if both are $0$:
+\[(x+2)^2+(y-2)^2=9\qquad\text{and}\qquad (x-6)^2+(y-8)^2=k+100 .\]
+So $(x,y)$ lies on the circle with centre $(-2,2)$ and radius $3$, and $k+100$ is the squared distance from $(6,8)$ to that point. The centres are $\sqrt{8^2+6^2}=10$ apart, so the distance from $(6,8)$ to a point of the circle is at most $10+3=13$, attained at $T=(-2,2)+\dfrac{3}{10}(-8,-6)=\left(-\dfrac{22}{5},\dfrac{1}{5}\right)$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O1=(-2,2),O2=(6,8); real r=3;
+draw((-6,0)--(9,0),gray); draw((0,-1.5)--(0,10),gray);
+draw(circle(O1,r),blue+linewidth(1));
+pair T=O1+r*unit(O1-O2);
+draw(O2--T,dashed);
+dot(O1,blue); dot(O2,red); dot(T);
+label("$(-2,2)$",O1,NW,blue); label("$(6,8)$",O2,E,red); label("$T$",T,SW);
+label("$13$",(O2+T)/2,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $k+100\le169$, and the largest $k$ is $\boxed{69}$.

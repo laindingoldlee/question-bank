@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c3h3890496_i_need_help_with_a_bunch_of_these_probs_if_anyone_can_help_me_that_will_be_great
+% Stable identity: aops-topic-3890496-q01
+Let $\theta=\angle BAF=\angle FAC$, so $\angle BAC=2\theta$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),A=(0,8*sqrt(5)),C=(8*sqrt(5)*4/3,0),F=(4*sqrt(5),0);
+pair D=A+dot(B-A,unit(C-A))*unit(C-A); pair P=extension(A,F,B,D);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--F,blue); draw(B--D,red);
+draw(B+(0.9,0)--B+(0.9,0.9)--B+(0,0.9)); pair u=unit(A-D), v=unit(B-D); draw(D+0.9*u--D+0.9*(u+v)--D+0.9*v);
+dot(P); label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$F$",F,S);label("$D$",D,NE);label("$P$",P,E);
+label("$12$",(A+P)/2,E); label("$8$",(P+F)/2,E); label("$\theta$",A+(0.8,-2.6)); label("$\theta$",A+(1.9,-2.0));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In right triangle $ABF$ (right angle at $B$), $AB=AF\cos\theta=20\cos\theta$. In right triangle $ABD$ (right angle at $D$), $AD=AB\cos2\theta=20\cos\theta\cos2\theta$. In right triangle $APD$, $\angle PAD=\theta$, so $AD=AP\cos\theta=12\cos\theta$. Comparing, $\cos2\theta=\dfrac{12}{20}=\dfrac{3}{5}$. With $t=\tan\theta$,
+\[\dfrac{1-t^2}{1+t^2}=\dfrac{3}{5}\ \Longrightarrow\ 5-5t^2=3+3t^2\ \Longrightarrow\ t^2=\dfrac{1}{4},\]
+so $\tan\angle BAF=\boxed{\dfrac{1}{2}}$. Then $\sin\theta=\dfrac{1}{\sqrt5}$ and
+\[PD=AP\sin\theta=\dfrac{12}{\sqrt5}=\boxed{\dfrac{12\sqrt5}{5}}.\]
+(Here $AB=8\sqrt5$, $BF=4\sqrt5$ and $AF=\sqrt{320+80}=20$, consistent with the data.)

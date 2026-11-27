@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h2696630_2018_el_salvador_correspondence__qualifying_nmo_xviii
+% Stable identity: aops-topic-2696630-q04
+Let $\angle A=\alpha$, $\angle B=\beta$, $\alpha+\beta=90^\circ$.
+
+Since $P$ lies on the bisector of $\angle A$, triangles $APC$ and $APM$ are congruent (common hypotenuse $AP$, equal angles at $A$, right angles at $C$ and $M$). So $AM=AC$, triangle $ACM$ is isosceles, and $\angle ACM=\dfrac{180^\circ-\alpha}{2}=90^\circ-\dfrac{\alpha}{2}$. Likewise $BN=BC$ and $\angle BCN=90^\circ-\dfrac{\beta}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(4,0),A=(0,3),P=(1.5,0),Q=(0,4/3);
+pair Mp=A+dot(P-A,B-A)/dot(B-A,B-A)*(B-A); pair Np=A+dot(Q-A,B-A)/dot(B-A,B-A)*(B-A);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--P,blue); draw(B--Q,blue);
+draw(P--Mp,dashed); draw(Q--Np,dashed); draw(C--Mp,red); draw(C--Np,red);
+dot(A);dot(B);dot(C);dot(P);dot(Q);dot(Mp);dot(Np);
+label("$A$",A,N); label("$B$",B,E); label("$C$",C,SW); label("$P$",P,S); label("$Q$",Q,W); label("$M$",Mp,NE); label("$N$",Np,NE);
+label("$45^\circ$",C+0.8*dir(48),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The rays $CM$ and $CN$ lie inside $\angle ACB$, and $\angle ACM+\angle BCN=180^\circ-\dfrac{\alpha+\beta}{2}=135^\circ>90^\circ$, so the two angles overlap in $\angle MCN$:
+\[\angle MCN=\angle ACM+\angle BCN-\angle ACB=135^\circ-90^\circ=\boxed{45^\circ}.\]

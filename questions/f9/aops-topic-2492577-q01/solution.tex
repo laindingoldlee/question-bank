@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2492577_isosceles_criterion_equal_perpendiculars_2020_moldova_nmo_83
+% Stable identity: aops-topic-2492577-q01
+Let $a=BC$, $c=AB$ and let $\alpha,\gamma$ be the angles at $A$ and $C$. Line $AA_1$ makes the angle $\dfrac{\alpha}{2}$ with $AB$, so the distance from $B$ to it is $c\sin\dfrac{\alpha}{2}$; similarly the distance from $B$ to $CC_1$ is $a\sin\dfrac{\gamma}{2}$. By the law of sines $a=2R\sin\alpha$, $c=2R\sin\gamma$, so the condition becomes
+\[\sin\gamma\sin\dfrac{\alpha}{2}=\sin\alpha\sin\dfrac{\gamma}{2}\iff2\sin\dfrac{\gamma}{2}\cos\dfrac{\gamma}{2}\sin\dfrac{\alpha}{2}=2\sin\dfrac{\alpha}{2}\cos\dfrac{\alpha}{2}\sin\dfrac{\gamma}{2}\iff\cos\dfrac{\gamma}{2}=\cos\dfrac{\alpha}{2},\]
+after dividing by $2\sin\dfrac{\alpha}{2}\sin\dfrac{\gamma}{2}>0$. As $\dfrac{\alpha}{2},\dfrac{\gamma}{2}\in(0^\circ,90^\circ)$, this gives $\alpha=\gamma$, so $BA=BC$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), C=(5,0), B=(1.8,3.2);
+real aA=degrees(B-A), aC=degrees(B-C);
+pair A1=extension(A,A+dir(aA/2),B,C), C1=extension(C,C+dir((aC+180)/2),A,B);
+pair HA=A+dot(B-A,unit(A1-A))*unit(A1-A), HC=C+dot(B-C,unit(C1-C))*unit(C1-C);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--A1); draw(C--C1);
+draw(B--HA,blue); draw(B--HC,red);
+dot(A1);dot(C1);dot(HA);dot(HC);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$A_1$",A1,NE); label("$C_1$",C1,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

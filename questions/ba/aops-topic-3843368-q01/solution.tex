@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3843368_something_something_lychrel_numbers
+% Stable identity: aops-topic-3843368-q01
+Write $n=\sum_{l=1}^{k}d_l10^{k-l}$, so $\operatorname{rev}(n)=\sum_{i=1}^{k}d_i10^{i-1}$ and
+\[n\cdot\operatorname{rev}(n)=\sum_{i,l}d_id_l\,10^{k-1+i-l}=\sum_{m}c_m10^{k-1+m},\qquad c_m=\sum_{i-l=m}d_id_l .\]
+Swapping the roles of $i$ and $l$ shows $c_{-m}=c_m$, so the column sums form a palindrome. If every $c_m\le9$, no carries occur and the product is a palindrome.
+
+\begin{itemize}
+\item $k=1$: $n\in\{1,2\}$, products $1,4$.
+\item $k=2$, $n=\overline{ab}$: the coefficients are $ab,\ a^2+b^2,\ ab$, all at most $8$.
+\item $k=3$, $n=\overline{abc}$: the coefficients are $ac,\ ab+bc,\ a^2+b^2+c^2,\ ab+bc,\ ac$. With digits at most $2$, $ab+bc\le8$ and $a^2+b^2+c^2\le9$ unless all three digits are $2$.
+\end{itemize}
+So every admissible $n<222$ gives a palindrome, while for $n=222$ the middle coefficient is $12$ and indeed
+\[222\cdot222=49284,\]
+which is not a palindrome. The smallest counterexample is $\boxed{222}$. (If trailing zeros were allowed, $10\cdot01=10$ would already be a counterexample.)

@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3273719_2012_spring_chmmc_individual__caltech_harvey_mudd_mathematics_competition
+% Stable identity: aops-topic-3273719-q14
+The radii equal the heights: $4$, $4$, $5$. A plane $ux+vy+wz=k$ with $u^2+v^2+w^2=1$ is tangent to all three spheres with all three spheres on the same side of it (as for the $xy$-plane) when the signed distances equal the radii:
+\[-2u+5v+4w-k=4,\qquad 2u+v+4w-k=4,\qquad 4u+7v+5w-k=5 .\]
+Subtracting the first two equations: $4u-4v=0$, so $v=u$. Subtracting the second from the third: $2u+6v+w=1$, so $w=1-8u$. Normalising: $2u^2+(1-8u)^2=1$, i.e. $66u^2-16u=0$. The root $u=0$ gives the $xy$-plane; the other is $u=\dfrac{8}{33}$, $w=-\dfrac{31}{33}$. Hence
+\[\dfrac {c}{a}=\dfrac {w}{u}=\boxed{-\dfrac{31}{8}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+draw((-0.5,0)--(6,0)); label("$xy$-plane",(6,0),E);
+pair P=(1.2,1.3),Q=(4,1.6);
+draw(circle(P,1.3),blue); draw(circle(Q,1.6),blue); dot(P); dot(Q);
+pair u=unit((0.25,1)); // schematic second tangent plane
+real k1=dot(P,u)+1.3; draw((-0.5,(k1+0.5*u.x)/u.y)--(6,(k1-6*u.x)/u.y),red);
+label("second tangent plane",(6,(k1-6*u.x)/u.y),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

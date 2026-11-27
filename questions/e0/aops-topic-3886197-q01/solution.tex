@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3886197_2026_discus_mock_aime_12__sum_of_digits_fe
+% Stable identity: aops-topic-3886197-q01
+Let $h(x)=s(x+87)$. Every positive integer $m$ is a value of $h$ (for instance $h(13)=s(100)=1$, and in general take $x+87$ to be a large number with digit sum $m$). So the equation shows $f(m)\ge88$ for every $m$; write $f(m)=87+c(m)$ with $c(m)\ge1$. The equation becomes
+\[87+c(h(n))=s(87+c(n))+87\iff c\circ h=h\circ c .\]
+Conversely every $c:\mathbb Z^+\to\mathbb Z^+$ commuting with $h$ gives a valid $f=87+c$.
+
+\textbf{Dynamics of $h$.} For $x\ge28$ we have $h(x)<x$ (if $x+87$ has $3$ digits, $h(x)\le27$; if it has $d\ge4$ digits, $h(x)\le9d<x$). For $1\le x\le27$:
+\[1\to16,\ 2\to17,\ 3\to9,\ 4\to10,\ 5\to11,\ 6\to12,\ 7\to13,\ 8\to14,\ 9\to15,\ 10\to16,\ 11\to17,\ 12\to18,\ 13\to1,\ 14\to2,\]
+\[15\to3,\ 16\to4,\ 17\to5,\ 18\to6,\ 19\to7,\ 20\to8,\ 21\to9,\ 22\to10,\ 23\to2,\ \dots,\ 27\to6.\]
+So every orbit ends in one of the $3$-cycles $(4,10,16)$, $(5,11,17)$, $(3,9,15)$, $(6,12,18)$; let $P=\{3,4,5,6,9,10,11,12,15,16,17,18\}$ be the set of periodic points.
+
+\textbf{Which $c(1)$ are possible.} Since $h(1)=16$ lies on a cycle, $h(c(1))=c(16)$ and $c(16)=c(h^3(16))=h^3(c(16))$, so $c(16)$ is periodic and $h(c(1))\in P$.
+
+Conversely, suppose $h(y)\in P$. Put $c(1)=y$, $c(16)=h(y)$, $c(4)=h^2(y)$, $c(10)=h^3(y)$ (consistent because $h^4(y)=h(y)$). Map the other cycles onto any $3$-cycle the same way. Every remaining number $x$ lies on a chain $x\to h(x)\to\cdots$ that reaches a point where $c$ is already defined, and since $h$ is onto we can define $c$ backwards along the chains, choosing $c(x)$ as any preimage under $h$ of $c(h(x))$. This gives a valid $c$, so the possible values of $c(1)$ are exactly the $y$ with $h(y)=s(y+87)\in P$.
+
+\textbf{Counting.} We need $f(1)=87+y\le1000$, i.e. $N=y+87\in[88,1000]$ with $s(N)\in P$. Among $0,\dots,999$, the numbers with digit sum $3,4,5,6,9,10,11,12,15,16,17,18$ number
+\[10+15+21+28+55+63+69+73+73+69+63+55=594 .\]
+Of these, $56$ are below $88$ (and $1000$ has digit sum $1\notin P$). Hence the answer is $594-56=\boxed{538}$.

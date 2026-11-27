@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3792379_1st_pomo_1_ii13_angle_pmo
+% Stable identity: aops-topic-3792379-q13
+Write $\beta=\angle B$, $\gamma=\angle C$, $a=BC$. Let $D$ be the foot of the altitude from $A$. Since $AB=AM$, $D$ is the midpoint of $BM$, so $BD=\dfrac {a}{4}$ and $DC=\dfrac{3a}{4}$. From $AD=BD\tan\beta=DC\tan\gamma$ we get $\tan\beta=3\tan\gamma$, so $\gamma<\beta$; numerically $\gamma\approx10.05^\circ$ and $\angle A\approx141.95^\circ$ is obtuse, so $O$ lies on the opposite side of $BC$ from $A$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(5,0), M=(2.5,0), A=(1.25,0.6646), O=(2.5,-3.194), P=(-1.398,-2.0726);
+draw(circle(O,4.0561),gray);
+draw(A--B--C--cycle); draw(A--M,gray); draw(A--P,blue); draw(B--P,blue);
+draw(M--P,red); draw(M--O,red); dot(O); dot(P); dot(M);
+label("$A$",A,N); label("$B$",B,NW); label("$C$",C,E); label("$M$",M,NE); label("$O$",O,S); label("$P$",P,W);
+label("$28^\circ$",B,(2.6,0.5));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The chords $AP$ and $AC$ are equal, so their arcs (not containing the other points) both measure $2\beta$; the arc $AB$ not containing $C$ measures $2\gamma<2\beta$. Hence $P$ lies on the arc $BC$ not containing $A$, with arc $BP=2\beta-2\gamma$. Therefore $\angle PCB=\beta-\gamma$ and $\angle BPC=180^\circ-\angle A=\beta+\gamma$, so $\angle PBC=180^\circ-2\beta$. By the law of sines in triangle $PBC$,
+\[BP=\dfrac{a\sin(\beta-\gamma)}{\sin(\beta+\gamma)}.\]
+Now $\tan\beta=3\tan\gamma$ means $\sin\beta\cos\gamma=3\cos\beta\sin\gamma$, which is equivalent to $2\sin(\beta-\gamma)=\sin(\beta+\gamma)$. Hence $BP=\dfrac {a}{2}=BM$.
+
+Triangle $PBM$ is isosceles with apex angle $\angle PBM=180^\circ-2\beta$, so $\angle BMP=\beta=28^\circ$ (in fact $MP\parallel AB$). Both $P$ and $O$ lie below $BC$, and $OM\perp BC$, so
+\[\angle PMO=90^\circ-\angle BMP=90^\circ-28^\circ=\boxed{62^\circ},\]
+answer $\textbf{(a)}$.

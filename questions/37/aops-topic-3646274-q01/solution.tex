@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3646274_sum_of_slopes_is_1
+% Stable identity: aops-topic-3646274-q01
+Let $\ell$ be $y=kx-1$. The intersections satisfy $-\dfrac{x^2}{2}=kx-1$, i.e. $x^2+2kx-2=0$, which always has two distinct real roots $x_1,x_2$ with $x_1+x_2=-2k$ and $x_1x_2=-2\ne0$ (so $A,B\ne O$). The slope of $OA$ is $\dfrac{-x_1^2}{2x_1}=-\dfrac{x_1}{2}$, and similarly for $OB$, so the sum of the slopes is
+\[-\dfrac{x_1+x_2}{2}=k .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real x){return -x^2/2;}
+draw(graph(f,-3.2,1.6),linewidth(1));
+real xa=-1-sqrt(3), xb=-1+sqrt(3);
+pair A=(xa,f(xa)),B=(xb,f(xb)),M=(0,-1);
+draw((-3.3,-4.3)--(1.6,0.6),red); draw((0,0)--A,blue+dashed); draw((0,0)--B,blue+dashed);
+draw((-3.4,0)--(1.8,0),gray,Arrow); draw((0,-5)--(0,1),gray,Arrow);
+dot(A); dot(B); dot(M); dot((0,0));
+label("$A$",A,W); label("$B$",B,SE); label("$M$",M,E); label("$O$",(0,0),NE); label("$\ell$",(1.6,0.6),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence $k=\boxed{1}$. (A vertical line through $M$ meets the parabola only once.)

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h1240390_circle_geometry
+% Stable identity: aops-topic-1240390-q01
+Two externally tangent circles of radius $15$ have centres $15+15=30$ apart, so the three centres $O_1,O_2,O_3$ form an equilateral triangle of side $30$ (not $15$). By symmetry the centre $O$ of the fourth circle is the centre of this triangle, at distance
+\[OO_1=\dfrac{30}{\sqrt3}=10\sqrt3\]
+from each vertex (two thirds of the height $15\sqrt3$). The point of internal tangency lies on the ray $OO_1$ beyond $O_1$, so the big radius is
+\[R=10\sqrt3+15,\qquad R^2=300+300\sqrt3+225=525+300\sqrt3 .\]
+The area is $(525+300\sqrt3)\pi$, so $a=\boxed{525}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real r=15, d=10*sqrt(3);
+pair O=(0,0);
+pair P1=d*dir(90), P2=d*dir(210), P3=d*dir(330);
+draw(circle(O,r+d));
+draw(circle(P1,r)); draw(circle(P2,r)); draw(circle(P3,r));
+draw(P1--P2--P3--cycle,dashed);
+draw(O--P1,blue); draw(P1--(P1+r*dir(90)),red);
+dot(O); dot(P1); dot(P2); dot(P3);
+label("$O$",O,S); label("$O_1$",P1,E); label("$O_2$",P2,W); label("$O_3$",P3,E);
+label("$10\sqrt3$",(O+P1)/2,W,blue); label("$15$",P1+0.5*r*dir(90),E,red); label("$30$",(P2+P3)/2+(6,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The student's error is the height: $\dfrac{15\sqrt3}{2}$ is the height of an equilateral triangle of side $15$, but the side is the distance between centres, $30$, whose height is $15\sqrt3$. With the correct height the same method gives $R=\dfrac{2}{3}\cdot15\sqrt3+15=10\sqrt3+15$ and $a=525$.

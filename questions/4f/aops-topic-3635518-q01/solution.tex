@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3635518_mi__ai_in_906030_triangle_2024_germany_r3_95
+% Stable identity: aops-topic-3635518-q01
+Since $M$ is the midpoint of the hypotenuse, $MA=MB=MC$ (it is the circumcentre). In triangle $AMC$ we have $MA=MC$ and $\angle ACM=\angle ACB=60^\circ$, so triangle $AMC$ is equilateral.
+
+The incentre $I$ lies on the bisector of $\angle ACB=\angle ACM$. In the equilateral triangle $AMC$ the bisector of the angle at $C$ is the perpendicular bisector of the opposite side $AM$. Hence $I$ lies on the perpendicular bisector of $AM$, so $IA=IM$.
+
+(Check with coordinates: $A=(0,0)$, $B=\left(\sqrt3,0\right)$, $C=(0,1)$, $r=\dfrac{\sqrt3-1}{2}$, $I=(r,r)$, $M=\left(\dfrac{\sqrt3}{2},\dfrac{1}{2}\right)$; then $AI^2=MI^2=2-\sqrt3$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(sqrt(3),0),C=(0,1); pair M=(B+C)/2; real r=(sqrt(3)-1)/2; pair I=(r,r);
+draw(A--B--C--cycle); draw(circle(I,r),gray); draw(A--M,blue); draw(C--I,dashed); draw(A--I--M,red);
+draw((0.08,0)--(0.08,0.08)--(0,0.08));
+dot(I);dot(M);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$M$",M,NE);label("$I$",I,S);
+label("$30^\circ$",B,6*dir(170));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

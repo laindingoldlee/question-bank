@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3646792_pmo22_areas_i19_triangle_pmo
+% Stable identity: aops-topic-3646792-q01
+Let $\angle MPO=2\theta$, so $\angle MPS=\theta$. The reflection in $PM$ puts $T$ on the other side of $PM$ from $O$ and gives $\angle PMT=\angle PMS=\angle PMO$ and $MT=MS$.
+
+Since $MT\parallel PO$ and $T$, $O$ are on opposite sides of $PM$, the alternate angles are equal: $\angle PMT=\angle MPO=2\theta$. Hence $\angle PMO=2\theta=\angle MPO$, so $\triangle PMO$ is isosceles with $OM=OP=12\sqrt3$. Dropping the perpendicular from $O$ to $PM$,
+\[\cos2\theta=\dfrac{3\sqrt3}{12\sqrt3}=\dfrac{1}{4} .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real s=sqrt(3); pair Pp=(0,0), M=(6s,0), O=(3s,sqrt(405)); pair Sp=M+(O-M)/3; pair T=reflect(Pp,M)*Sp;
+draw(Pp--M--O--cycle,linewidth(1)); draw(Pp--Sp,blue); draw(Pp--T--M,red); draw(Sp--T,dashed); draw(O--T,heavygreen+linewidth(0.9));
+dot(Sp); dot(T);
+label("$P$",Pp,W); label("$M$",M,E); label("$O$",O,N); label("$S$",Sp,E); label("$T$",T,S);
+label("$6\sqrt3$",(Pp+M)/2,S); label("$12\sqrt3$",(Pp+O)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the angle bisector theorem $\dfrac{MS}{SO}=\dfrac{PM}{PO}=\dfrac{1}{2}$, so $MS=\dfrac{12\sqrt3}{3}=4\sqrt3$ and $MT=4\sqrt3$. The angle between $MO$ and $MT$ is $\angle OMP+\angle PMT=4\theta$, with $\cos4\theta=2\cos^22\theta-1=-\dfrac{7}{8}$. By the law of cosines in $\triangle OMT$,
+\[OT^2=(12\sqrt3)^2+(4\sqrt3)^2-2\cdot12\sqrt3\cdot4\sqrt3\cdot\left(-\dfrac{7}{8}\right)=432+48+252=732,\]
+so $OT=\boxed{2\sqrt{183}}$.

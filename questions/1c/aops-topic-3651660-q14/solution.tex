@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3651660_2025_gmc__gunn_math_competition_guts_rounds_15_a_adv_b_starters
+% Stable identity: aops-topic-3651660-q14
+\textbf{The angle at $D$.} Since $\angle B=180^\circ-\angle D$, the law of cosines for $AC$ in triangles $ABC$ and $ADC$ gives
+\[1+4+4\cos D=9+16-24\cos D,\]
+so $\cos D=\dfrac{5}{7}$ and $\sin D=\dfrac{2\sqrt6}{7}$. Hence $[ACD]=\dfrac{1}{2}\cdot3\cdot4\cdot\dfrac{2\sqrt6}{7}=\dfrac{12\sqrt6}{7}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real cD=5/7; pair D=(0,0),C=(3,0),A=4*dir(degrees(acos(cD)));
+pair[] X=intersectionpoints(circle(A,1),circle(C,2)); pair B=(abs(X[0])>abs(X[1]))?X[0]:X[1];
+pair P=extension(A,C,B,D);
+fill(A--P--D--cycle,lightblue); draw(A--B--C--D--cycle,linewidth(1)); draw(A--C); draw(B--D);
+dot(P); label("$A$",A,N); label("$B$",B,NE); label("$C$",C,SE); label("$D$",D,SW); label("$P$",P,dir(-60));
+label("$1$",(A+B)/2,N); label("$2$",(B+C)/2,E); label("$3$",(C+D)/2,S); label("$4$",(D+A)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The ratio $AP:PC$.} Triangles $ABD$ and $CBD$ share the base $BD$, so $\dfrac{AP}{PC}=\dfrac{[ABD]}{[CBD]}=\dfrac{\dfrac{1}{2}\cdot AB\cdot AD\sin A}{\dfrac{1}{2}\cdot CB\cdot CD\sin C}=\dfrac{1\cdot4}{2\cdot3}=\dfrac{2}{3}$, using $\sin A=\sin C$ (opposite angles are supplementary). So $\dfrac{AP}{AC}=\dfrac{2}{5}$.
+
+Therefore $[APD]=\dfrac{2}{5}[ACD]=\dfrac{2}{5}\cdot\dfrac{12\sqrt6}{7}=\boxed{\dfrac{24\sqrt6}{35}}$. (Check: $[ABC]=\dfrac{1}{2}\cdot1\cdot2\cdot\dfrac{2\sqrt6}{7}=\dfrac{2\sqrt6}{7}$, and $[ABCD]=2\sqrt6$, agreeing with Brahmagupta's formula $\sqrt{4\cdot3\cdot2\cdot1}$.)

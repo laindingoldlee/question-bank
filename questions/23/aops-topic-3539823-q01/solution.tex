@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3539823_geometry_incentre_config
+% Stable identity: aops-topic-3539823-q01
+Let $M$ be the second intersection of line $AI$ with the circumcircle of $ABC$ (the midpoint of arc $BC$ not containing $A$). By the incentre--excentre lemma, $MB=MI=MC$, so $M$ is the centre of the circle $\omega$ through $B$, $I$, $C$. In particular the centre of $\omega$ lies on line $AI$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(6,0),A=(1.5,4);
+real a=length(C-B),bb=length(A-C),c=length(B-A);
+pair I=(a*A+bb*B+c*C)/(a+bb+c);
+real t=(3-A.x)/(I.x-A.x); pair M=A+t*(I-A); real r=length(M-B);
+pair F=A+(c/bb)*(C-A);
+draw(A--B--C--cycle,linewidth(1)); draw(circle(M,r),gray);
+draw(A--(A+1.15*(M-A)),blue); draw(B--F,red+dashed);
+pair K=(B+F)/2; dot(I); dot(M); dot(F); dot(K);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,NE); label("$M$",M,SE); label("$F$",F,NE); label("$K$",K,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(Lemma: $\angle MBI=\angle MBC+\angle CBI=\dfrac{A}{2}+\dfrac{B}{2}$, since $\angle MBC=\angle MAC=\dfrac {A}{2}$; and $\angle MIB$, an exterior angle of triangle $ABI$, equals $\dfrac {A}{2}+\dfrac {B}{2}$. So $MB=MI$, and similarly $MC=MI$.)
+
+Let $\sigma$ be the reflection in line $AI$. Since $AI$ bisects angle $A$, $\sigma$ swaps the lines $AB$ and $AC$. Since the centre $M$ of $\omega$ lies on $AI$, $\sigma$ maps $\omega$ to itself. Hence $B'=\sigma(B)$ lies on $\omega$ and on line $AC$ (on ray $AC$, with $AB'=AB$). The line $AC$ meets $\omega$ in at most two points, $C$ and $F$. If $B'=C$, then $AC=AB'=AB$, contrary to $AB\ne AC$. So $B'=F$.
+
+Therefore $F$ is the mirror image of $B$ in line $AI$, which means exactly that $AI$ is the perpendicular bisector of $BF$ (it meets $BF$ at its midpoint $K$ at a right angle). $\blacksquare$

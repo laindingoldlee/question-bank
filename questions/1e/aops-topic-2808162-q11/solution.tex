@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h2808162_2002_tamu__best_student_exam__texas_am_university_hs_mathematics_contest
+% Stable identity: aops-topic-2808162-q11
+Since $E$ is the centre of $ABCD$, we have $EB=EC$ and $\angle BEC=90^\circ$; also $\angle JEK=90^\circ$. Rotating by $90^\circ$ about $E$ takes $B$ to $C$ and ray $EJ$ to ray $EK$; since $\angle EBJ=\angle ECK=45^\circ$, it takes triangle $EBJ$ onto triangle $ECK$. In particular $CK=BJ=4$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,12),B=(12,12),C=(12,0),D=(0,0),Ep=(6,6);
+pair u=12*unit((6,2)),v=12*unit((2,-6));
+pair F=Ep+u,G=Ep+u+v,H=Ep+v,J=(12,8),K=(8,0);
+fill(Ep--J--C--K--cycle,palegray);
+draw(A--B--C--D--cycle); draw(Ep--F--G--H--cycle,blue);
+draw(Ep--B,dashed); draw(Ep--C,dashed);
+dot(Ep);dot(J);dot(K);
+label("$A$",A,NW);label("$B$",B,N);label("$C$",C,SW);label("$D$",D,SW);label("$E$",Ep,W);
+label("$J$",J,SE);label("$K$",K,SW);label("$F$",F,NE,blue);label("$G$",G,SE,blue);label("$H$",H,S,blue);
+label("$4$",(12,10.4),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Therefore
+\[[EJCK]=[EJC]+[ECK]=[EJC]+[EBJ]=[EBC]=\dfrac{1}{4}\cdot12^2=\boxed{36}.\]
+(The area does not depend on $BJ$. With $D=(0,0)$, $C=(12,0)$, $B=(12,12)$ one has $E=(6,6)$, $J=(12,8)$, $K=(8,0)$, and the shoelace formula also gives $36$.)

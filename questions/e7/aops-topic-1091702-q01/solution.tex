@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h1091702_conic_sections
+% Stable identity: aops-topic-1091702-q01
+Complete the squares: $144(x+3)^2-25(y+2)^2=2404+1296-100=3600$, i.e.
+\[\dfrac{(x+3)^2}{25}-\dfrac{(y+2)^2}{144}=1 .\]
+The centre is $(-3,-2)$, $a=5$, $b=12$, $c=\sqrt{25+144}=13$, so the foci are $(10,-2)$ and $(-16,-2)$, and the conjugate axis lies on the line $x=-3$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph;
+unitsize(0.13cm);
+real ch(real t){return (exp(t)+exp(-t))/2;} real sh(real t){return (exp(t)-exp(-t))/2;}
+pair hr(real t){return (-3+5*ch(t),-2+12*sh(t));}
+pair hl(real t){return (-3-5*ch(t),-2+12*sh(t));}
+draw(graph(hr,-1.4,1.4),black+linewidth(0.8)); draw(graph(hl,-1.4,1.4),black+linewidth(0.8));
+pair p1(real y){return (3.5+(y+2)^2/26,y);} pair p2(real y){return (-9.5-(y+2)^2/26,y);}
+draw(graph(p1,-24,20),blue); draw(graph(p2,-24,20),red);
+draw((-3,-27)--(-3,23),dashed); label("$x=-3$",(-3,23),N,fontsize(8pt));
+draw((-38,-2)--(28,-2),gray);
+dot((10,-2),blue); dot((-16,-2),red); dot((-3,-2));
+label("$F_1(10,-2)$",(10,-2),S,blue+fontsize(8pt)); label("$F_2(-16,-2)$",(-16,-2),S,red+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+A point $(x,y)$ is on the parabola with focus $(10,-2)$ and directrix $x=-3$ iff $(x-10)^2+(y+2)^2=(x+3)^2$, i.e. $(y+2)^2=26x-91$. For the focus $(-16,-2)$: $(x+16)^2+(y+2)^2=(x+3)^2$, i.e. $(y+2)^2=-26x-247$. So there are two parabolas:
+\[\boxed{(y+2)^2=26\left(x-\dfrac{7}{2}\right)\quad\text{and}\quad(y+2)^2=-26\left(x+\dfrac{19}{2}\right)}.\]

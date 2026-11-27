@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3779023_algebra__trig
+% Stable identity: aops-topic-3779023-q03
+Write the equation as $\cos\left(\dfrac{\pi}{2}-\pi\cos\theta\right)=\cos(\pi\sin\theta)$. Equal cosines mean
+\[\dfrac{\pi}{2}-\pi\cos\theta=\pm\pi\sin\theta+2\pi k\qquad(k\in\mathbb Z),\]
+i.e.\ $\cos\theta\pm\sin\theta=\dfrac{1}{2}-2k$. Since $|\cos\theta\pm\sin\theta|\le\sqrt2<\dfrac{3}{2}$, only $k=0$ is possible, so
+\[\cos\theta+\sin\theta=\dfrac{1}{2}\qquad\text{or}\qquad\cos\theta-\sin\theta=\dfrac{1}{2} .\]
+Geometrically, the point $(\cos\theta,\sin\theta)$ of the unit circle lies on one of the lines $x+y=\dfrac{1}{2}$, $x-y=\dfrac{1}{2}$:
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,linewidth(0.9)); draw((-1.4,0)--(1.4,0),gray); draw((0,-1.4)--(0,1.4),gray);
+draw((-0.9,1.4)--(1.4,-0.9),blue); draw((-0.9,-1.4)--(1.4,0.9),red);
+real s=sqrt(7)/4; pair P1=(0.25+s,0.25-s),P2=(0.25-s,0.25+s),P3=(0.25+s,-0.25+s),P4=(0.25-s,-0.25-s);
+dot(P1);dot(P2);dot(P3);dot(P4);
+label("$x+y=\dfrac{1}{2}$",(-0.9,1.4),N,blue); label("$x-y=\dfrac{1}{2}$",(1.4,0.9),E,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $\cos\theta\mp\sin\theta=\sqrt2\cos\left(\theta\pm\dfrac{\pi}{4}\right)$, the two cases are
+\[\cos\left(\theta+\dfrac{\pi}{4}\right)=\dfrac{1}{2\sqrt2}\qquad\text{or}\qquad\cos\left(\theta-\dfrac{\pi}{4}\right)=\dfrac{1}{2\sqrt2},\]
+as claimed.

@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3767073_switching_the_lights_on
+% Stable identity: aops-topic-3767073-q01
+Lights that are on stay on. We claim: \emph{a light stays off forever exactly when it belongs to an initial block $1,0,0,1$} (an off pair whose outer neighbours are both on).
+
+If the pattern $1,0,0,1$ occurs at positions $i-2,i-1,i,i+1$, then at every moment light $i$ has neighbours ($i-1$ off, $i+1$ on) in different states and light $i-1$ has neighbours ($i-2$ on, $i$ off) in different states, so neither ever switches on.
+
+Conversely, let light $i$ stay off forever. At time $0$ its neighbours differ, say $i+1$ on and $i-1$ off. Light $i+1$ stays on, so light $i-1$ must also stay off forever (otherwise both neighbours of $i$ are on at some moment and $i$ switches on). Applying the same reasoning to $i-1$, whose neighbour $i$ is off, light $i-2$ was on at time $0$. So $i-2,\dots,i+1$ started as $1,0,0,1$.
+
+Thus all lights end up on iff the initial cyclic string has no maximal block of exactly two $0$s between $1$s. Count such strings. The all-off string is fine. If there are $k\ge1$ ones, the gaps of zeros after each $1$ form a sequence $(g_1,\dots,g_k)$ with $g_i\in\{0,1,3,4,\dots\}$ and sum $10-k$, and each string corresponds to $\dfrac{10}{k}$ times the number $c_k$ of such sequences (choose which $1$ is first and where it sits). The counts are
+\[\begin{array}{c|cccccccccc} k&1&2&3&4&5&6&7&8&9&10\\\hline c_k&1&7&21&38&56&51&42&28&9&1\\ \dfrac{10}{k}c_k&10&35&70&95&112&85&60&35&10&1\end{array}\]
+giving $1+513=514$ good strings. The probability is $\dfrac{514}{1024}=\boxed{\dfrac{257}{512}}$.

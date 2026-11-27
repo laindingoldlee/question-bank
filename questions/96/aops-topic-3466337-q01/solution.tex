@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3466337_mmaths_2024_team_problem_11_recursive_bivariate_piecewise_sequence
+% Stable identity: aops-topic-3466337-q01
+Fix $m$ and split the non-negative integers into blocks of length $m$: write $n=(k-1)m+j$ with $k\ge1$ and $0\le j\le m-1$, and put $b_{k,j}=a_{m,(k-1)m+j}$.
+\begin{itemize}
+\item $b_{k,0}=1$ (as $m\mid(k-1)m$).
+\item For $k=1$ and $1\le j\le m-1$: $b_{1,j}=b_{1,j-1}+a_{m,j-m}=b_{1,j-1}+0$, so $b_{1,j}=1$.
+\item For $k\ge2$, $j\ge1$: $b_{k,j}=a_{m,n-1}+a_{m,n-m}=b_{k,j-1}+b_{k-1,j}$.
+\end{itemize}
+This is Pascal's rule with the boundary values $1$, so $b_{k,j}=\dbinom{k-1+j}{j}$ (induction on $k+j$, using $\dbinom{k-1+j}{j}=\dbinom{k-2+j}{j-1}+\dbinom{k-2+j}{j}$).
+
+\textbf{Numerator.} $2025^2-1=(2025-1)\cdot2025+2024$, i.e. $k=2025$, $j=2024$, so $a_{2025,2025^2-1}=\dbinom{4048}{2024}$.
+
+\textbf{Denominator.} $2024^2-1=2023\cdot2025$ is a positive multiple of $2025$, so $a_{2025,2024^2-1}=1$.
+
+Therefore the ratio is $\boxed{\dbinom{4048}{2024}}$.

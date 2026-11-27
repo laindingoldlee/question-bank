@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3645883_2022_ramc_hs_individual_round__rochester_area_math_competition
+% Stable identity: aops-topic-3645883-q10
+A circle through $B$ tangent to line $BC$ is tangent at $B$; similarly the second circle is tangent to $BC$ at $C$. Let $M$ be the midpoint of $BC$. Its powers with respect to the two circles are $MB^2$ and $MC^2$, which are equal, so $M$ lies on the radical axis $AP$. Hence $P$ lies on the median $AM$ and $MP\cdot MA=MB^2=49$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(14,0),A=(5,12); real k1=169/24,k2=225/24;
+pair O1=(0,k1),O2=(14,k2); pair M=(7,0),G=(A+B+C)/3;
+real mp=49/(2*sqrt(37)); pair P=M+mp*unit(A-M);
+draw(circle(O1,k1),blue); draw(circle(O2,k2),red);
+draw(A--B--C--cycle,linewidth(1)); draw(A--M,dashed);
+dot(P); dot(G); dot(M);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$M$",M,S); label("$P$",P,W); label("$G$",G,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The median length is $AM=\sqrt{\dfrac{2\cdot13^2+2\cdot15^2-14^2}{4}}=\sqrt{148}=2\sqrt{37}$, so $MP=\dfrac{49}{2\sqrt{37}}$ (on segment $MA$), and $MG=\dfrac{AM}{3}=\dfrac{2\sqrt{37}}{3}$. Therefore
+\[PG=\left|\dfrac{49}{2\sqrt{37}}-\dfrac{2\sqrt{37}}{3}\right|=\dfrac{|147-148|}{6\sqrt{37}}=\dfrac{1}{6\sqrt{37}}=\boxed{\dfrac{\sqrt{37}}{222}}.\]

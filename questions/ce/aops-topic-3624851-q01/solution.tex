@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3624851_summer_mission_math_tournament_champion_round_p14
+% Stable identity: aops-topic-3624851-q01
+Whichever way $G$ lies on line $AE$, the angle $BEG$ equals $\angle BEA$ or its supplement, and $\angle BEA$ is an inscribed angle on chord $AB$, equal to $\angle ACB$ or its supplement. So $\sin C=\dfrac{4}{5}$, and $\cos C=\dfrac{3}{5}$ since the triangle is acute.
+
+In right triangle $BDC$, $BD=CD\tan C=18\cdot\dfrac{4}{3}=24$, so $HD=24-15=9$. Since $\angle HAD=90^\circ-C$, in right triangle $ADH$ we get $AD=HD\tan C=12$. Also $DF=HD=9$ (the reflection of $H$ in $AC$ lies on the circumcircle).
+
+Coordinates: $D=(0,0)$, $A=(-12,0)$, $C=(18,0)$, $B=(0,24)$, $F=(0,-9)$. The circumcircle has centre $(3,\dfrac{15}{2})$ and passes through $F$, as $15^2+\dfrac{15^2}{4}=9^2+\left(\dfrac{33}{2}\right)^2$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(-12,0),C=(18,0),B=(0,24),Dp=(0,0),H=(0,9),F=(0,-9),Ep=(-8.4,-4.8),G=(0,-16);
+pair O=(3,7.5); real R=abs(A-O);
+draw(circle(O,R),gray); draw(A--B--C--cycle,linewidth(0.9));
+draw(B--G,blue); draw(A--G,red); draw(B--Ep,deepgreen);
+dot(A);dot(B);dot(C);dot(Dp);dot(H);dot(F);dot(Ep);dot(G);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,E); label("$D$",Dp,NE); label("$H$",H,E); label("$F$",F,E); label("$E$",Ep,SW); label("$G$",G,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The points at distance $6$ from $A$ on the circle are $\left(-\dfrac{342}{25},\dfrac{144}{25}\right)$ and $\left(-\dfrac{42}{5},-\dfrac{24}{5}\right)$. Line $BE$ meets $AC$ at $x=-18$ for the first, outside segment $AD$, and at $x=-7$ for the second, between $A$ and $D$. So $E=\left(-\dfrac{42}{5},-\dfrac{24}{5}\right)$.
+
+Line $AE$ has slope $\dfrac{-24}{18}=-\dfrac{4}{3}$, so it meets the line $BD$ ($x=0$) at $G=(0,-16)$. Hence $GF=16-9=\boxed{7}$.
+
+Check by power of a point: $GA=20$, $GE=14$, $GF=7$, $GB=40$, and indeed $GA\cdot GE=280=GF\cdot GB$.

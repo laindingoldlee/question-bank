@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3270423_2021_hmnt__hmmt_november_general_9_cyclic_convex_pentagon
+% Stable identity: aops-topic-3270423-q01
+Equal chords $AC=BD$ subtend equal arcs, so arc $AB=$ arc $CD$; then $ABCD$ is an isosceles trapezoid ($BC\parallel AD$), and its diagonals give $XA=XD$, $XB=XC$. Similarly $BD=CE$ makes $BCDE$ an isosceles trapezoid with $YB=YE$, $YC=YD$.
+
+From $AC=AX+XC$ and $BD=BX+XY+YD$: $YB=YE=7$, so $BX=7-4=3$, $XC=XB=3$, $AC=9$, hence $BD=9$, $YD=9-7=2=YC$, and $XD=6=XA$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=3*sqrt(6), a=0.50536051, c=0.81275556;
+real[] t={0,a,a+c,2a+c,2a+2c};
+pair[] P; for(int i=0;i<5;++i) P.push(R*(cos(t[i]),sin(t[i])));
+pair A=P[0],B=P[1],C=P[2],D=P[3],Ep=P[4];
+draw(circle((0,0),R),gray);
+draw(A--B--C--D--Ep--cycle,linewidth(0.9)); draw(A--C,blue); draw(B--D,red); draw(C--Ep,blue);
+pair X=extension(A,C,B,D), Y=extension(B,D,C,Ep);
+dot(X);dot(Y);
+label("$A$",A,E);label("$B$",B,NE);label("$C$",C,N);label("$D$",D,NW);label("$E$",Ep,SW);label("$X$",X,S);label("$Y$",Y,S);
+label("$6$",(A+X)/2,S,fontsize(8pt)); label("$4$",(X+Y)/2,S,fontsize(8pt)); label("$7$",(Y+Ep)/2,SE,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $CXY$ has sides $CX=3$, $XY=4$, $CY=2$. By the law of cosines
+\[\cos\angle CXY=\dfrac{9+16-4}{24}=\dfrac{7}{8},\quad\cos\angle CYX=\dfrac{16+4-9}{16}=\dfrac{11}{16},\quad\cos\angle XCY=\dfrac{9+4-16}{12}=-\dfrac{1}{4},\]
+so the sines are $\dfrac{\sqrt{15}}{8}$, $\dfrac{3\sqrt{15}}{16}$ and $\dfrac{\sqrt{15}}{4}$. Decompose the pentagon (vertical angles at $X$ and $Y$ are equal, supplementary ones have equal sines):
+\begin{itemize}
+\item $[ABX]=\dfrac{1}{2}\cdot6\cdot3\cdot\dfrac{\sqrt{15}}{8}=\dfrac{18\sqrt{15}}{16}$, $[BXC]=\dfrac{1}{2}\cdot3\cdot3\cdot\dfrac{\sqrt{15}}{8}=\dfrac{9\sqrt{15}}{16}$, $[CXY]=\dfrac{1}{2}\cdot3\cdot4\cdot\dfrac{\sqrt{15}}{8}=\dfrac{12\sqrt{15}}{16}$;
+\item $[CYD]=\dfrac{1}{2}\cdot2\cdot2\cdot\dfrac{3\sqrt{15}}{16}=\dfrac{6\sqrt{15}}{16}$, $[DYE]=\dfrac{1}{2}\cdot2\cdot7\cdot\dfrac{3\sqrt{15}}{16}=\dfrac{21\sqrt{15}}{16}$;
+\item quadrilateral $AXYE=[ACE]-[CXY]=\dfrac{1}{2}\cdot9\cdot9\cdot\dfrac{\sqrt{15}}{4}-\dfrac{12\sqrt{15}}{16}=\dfrac{150\sqrt{15}}{16}$.
+\end{itemize}
+The total is $\dfrac{216\sqrt{15}}{16}=\dfrac{27\sqrt{15}}{2}$, so $100a+10b+c=2700+150+2=\boxed{2852}$.

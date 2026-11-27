@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3556681_angle_chasing_2024_tmc_aime_mock_8
+% Stable identity: aops-topic-3556681-q01
+Triangle $ABD$ is isosceles with apex angle $20^\circ$, so $\angle BAD=80^\circ$. Since $\angle ABE=30^\circ>\angle ABD=20^\circ$, the point $E$ lies on line $AD$ beyond $D$ (the other point of line $AD$ with $\angle ABE=30^\circ$ is beyond $A$ and has $ED>EA$).
+
+In triangle $ABE$: $\angle BAE=80^\circ$, $\angle ABE=30^\circ$, so $\angle AEB=70^\circ$. By the law of sines, with $AB=1$,
+\[AE=\dfrac{\sin30^\circ}{\sin70^\circ}=\dfrac{1}{2\cos20^\circ}.\]
+On the other hand $BC=\dfrac{AB}{\cos20^\circ}=\dfrac{1}{\cos20^\circ}$, so $AF=\dfrac{BC}{2}=\dfrac{1}{2\cos20^\circ}=AE$.
+
+Thus triangle $AFE$ is isosceles with $AF=AE$ and apex angle $\angle FAE=\angle BAD=80^\circ$, so
+\[\angle AFE=\dfrac{180^\circ-80^\circ}{2}=\boxed{50^\circ}.\]
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(10,0),C=(0,10*Tan(20));
+pair D=B+(C-B)/abs(C-B)*10;
+pair Ep=extension(A,D,B,B+dir(150));
+pair F=(5/Cos(20),0);
+draw(A--B--C--cycle);
+draw(A--Ep,blue); draw(B--Ep,red); draw(F--Ep,heavygreen);
+dot(D);dot(Ep);dot(F);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NW);label("$D$",D,NE);label("$E$",Ep,N);label("$F$",F,S);
+draw(arc(B,3.0,150,180),red);draw(arc(B,1.6,160,180));
+label("$30^\circ$",B+3.0*dir(150),NW,red);label("$20^\circ$",B+1.6*dir(170),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

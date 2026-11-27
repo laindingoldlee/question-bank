@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3744568_knmt_upper_combo_p6
+% Stable identity: aops-topic-3744568-q01
+Encode $K$ as a graph $H$ on the vertices $1,\ldots,7$: join $a$ and $b$ whenever $(a,b)\in K$ (then also $(b,a)\in K$). Since $K$ has no diagonal points, $H$ has no loops, and $K\mapsto H$ is a bijection between symmetric diagonal-free sets and simple graphs. ``A point on $y=k$'' means vertex $k$ has degree at least $1$.
+
+\emph{Claim: $K$ contains a knotty subset iff $H$ has a cycle.}
+
+If $H$ has a cycle $v_0v_1\cdots v_{L-1}v_0$ ($L\ge3$), take $A_1=(v_0,v_1)$, $A_2=(v_2,v_1)$, $A_3=(v_2,v_3)$, $A_4=(v_4,v_3)$, and so on: $A_i$ is the point of the edge $v_{i-1}v_i$ (indices mod $L$) sharing the $y$-coordinate with $A_{i-1}$ when $i$ is even and the $x$-coordinate when $i$ is odd. The steps alternate horizontal and vertical, the $L$ points are distinct (distinct edges), $A_1A_2$ is horizontal, and the next point $A_{L+1}$ on edge $v_0v_1$ is $A_1$ or its reflection. So $\{A_1,\ldots,A_L\}$ is knotty.
+
+Conversely, for a knotty labelling, consecutive points share a coordinate, so the edges $e_i$ of $H$ given by $A_i$ form a walk; consecutive edges are different, because two distinct points sharing a coordinate are not reflections of each other (that would force a diagonal point). The closing point $A_{|T|+1}$ gives the edge $e_1$ again. So $H$ has a closed walk $e_1,e_2,\ldots,e_{|T|},e_1$ with $|T|\ge2$ that never immediately reverses an edge; in a forest such a walk is a path and cannot repeat an edge. So $H$ has a cycle. (For $|T|=1$ the conditions force a degenerate or diagonal segment, so there are no knotty singletons.)
+
+Hence we count forests on $7$ labelled vertices without isolated vertices. A tree on $s$ labelled vertices can be chosen in $s^{s-2}$ ways (Cayley). The component sizes form a partition of $7$ into parts $\ge2$:
+\begin{itemize}
+\item $7$: $7^5=16807$;
+\item $5+2$: $\dbinom75\cdot5^3=2625$;
+\item $4+3$: $\dbinom74\cdot4^2\cdot3=1680$;
+\item $3+2+2$: $\dbinom73\cdot3\cdot3=315$ (the last factor $3$ splits the other four vertices into two pairs).
+\end{itemize}
+The total is $16807+2625+1680+315=\boxed{21427}$.

@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3148075_incenter_of_bcd_lies_on_circumcenter_of_abd_2022_novosibirsk_oral_geo_oly_94
+% Stable identity: aops-topic-3148075-q01
+Let $I$ be the incentre of triangle $BCD$ and write $\angle A=\angle BAC$, $\angle C=\angle ACB$. In triangle $BCD$,
+\[\angle BID=180^\circ-\dfrac{\angle DBC+\angle BDC}{2}=180^\circ-\dfrac{180^\circ-\angle C}{2}=90^\circ+\dfrac{\angle C}{2}.\]
+Since $D$ lies between $A$ and $C$, the points $A$ and $C$ are on opposite sides of line $BD$, and $I$ (inside triangle $BCD$) is on the side of $C$. So $ABID$ is a cyclic quadrilateral with $A$ and $I$ opposite, and
+\[\angle BAD+\angle BID=180^\circ\quad\Longrightarrow\quad\angle A+90^\circ+\dfrac{\angle C}{2}=180^\circ\quad\Longrightarrow\quad\angle A+\dfrac{\angle C}{2}=90^\circ.\]
+Together with $\angle A+\angle C=180^\circ-40^\circ=140^\circ$ this gives $\dfrac{\angle C}{2}=50^\circ$, so $\angle ACB=\boxed{100^\circ}$ (and $\angle A=40^\circ$).
+
+Conversely, if $\angle A=40^\circ$ and $\angle C=100^\circ$, the computation shows $\angle BAD+\angle BID=180^\circ$ for every $D$ on side $AC$, so the configuration exists.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(3,3*Tan(40));
+pair D=A+0.55*(C-A);
+real a=abs(C-D), bb=abs(B-D), c=abs(B-C);
+pair I=(a*B+bb*C+c*D)/(a+bb+c);
+pair O=extension((A+B)/2,(A+B)/2+rotate(90)*(B-A),(A+D)/2,(A+D)/2+rotate(90)*(D-A));
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--D);
+draw(circle(O,abs(O-A)),gray);
+draw(B--I,dashed); draw(D--I,dashed);
+dot(D);dot(I);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$D$",D,NW);label("$I$",I,NE);
+label("$40^\circ$",B+(-1.25,0.3));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

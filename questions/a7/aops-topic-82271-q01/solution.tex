@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h82271_find_the_angle_measure
+% Stable identity: aops-topic-82271-q01
+Let $O$ be the centre. Since the triangle is acute, $O$ lies inside it and $\angle BOC=2x$ (central angle on the arc $BC$ not containing $A$). The radii $OB$, $OC$ are perpendicular to the tangents, so in quadrilateral $OBDC$
+\[\angle D=\pi-\angle BOC=\pi-2x .\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real Aa=540/7;
+pair O=(0,0), A=dir(90), B=dir(270-Aa), C=dir(270+Aa);
+pair D=(0,-1/Cos(Aa));
+draw(unitcircle);
+draw(A--B--C--cycle,blue);
+draw(B--D--C,red);
+draw(O--B,gray+dashed); draw(O--C,gray+dashed);
+dot(O); label("$O$",O,(0,1.4),fontsize(9pt));
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$D$",D,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The base angles are $\angle B=\angle C=\dfrac{\pi-x}{2}$. The condition $\angle B=2\angle D$ gives
+\[\dfrac{\pi-x}{2}=2(\pi-2x)\iff\pi-x=4\pi-8x\iff7x=3\pi,\]
+so $x=\dfrac{3\pi}{7}$. (The angles are about $77^\circ$, $51^\circ$, $51^\circ$, so the triangle is indeed acute.) The answer is $\boxed{\text{(A) }\dfrac{3}{7}\pi}$.

@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c3h3861133_spring_2025_lmt_guts_rounds_712
+% Stable identity: aops-topic-3861133-q28
+In right triangle $AFD$, $DF=\sqrt{25^2-15^2}=20$. Let $AE=e$ and $S=[ABCD]$; then $[ADE]=\dfrac {S}{2}=\dfrac{1}{2}e\cdot20=10e$. With $\vec u=\overrightarrow{AB}$, $\vec v=\overrightarrow{AD}$ and $t=\vec u\cdot\vec v$: $\overrightarrow{AE}=\vec u+\dfrac{1}{2}\vec v$, so $15e=\vec v\cdot\overrightarrow{AE}=t+312.5$ and $e^2=400+156.25+t$. Eliminating $t$, $e^2-15e-243.75=0$ and $e=7.5+10\sqrt3$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0); real e=7.5+10*sqrt(3); pair E=(e,0); pair F=(15,0),D=(15,-20); pair B=2*E-(A+D)/1-E+ (0,0);
+pair B=E-(D-A)/2, C=B+(D-A); draw(A--B--C--D--cycle,linewidth(0.9)); draw(A--E,blue); draw(D--F,red); draw(C--F--D,gray); dot(E);dot(F);
+label("$A$",A,W);label("$B$",B,N);label("$C$",C,E);label("$D$",D,SW);label("$E$",E,NE);label("$F$",F,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $F$ divides $AE$ with $AF=\dfrac{15}{e}AE$ and the area of $CDX$ is linear in $X$ along $AE$, with $[CDA]=\dfrac {S}{2}=10e$ and $[CDE]=\dfrac {S}{4}=5e$:
+\[[CDF]=10e-\dfrac{15}{e}(10e-5e)=10e-75=\boxed{100\sqrt3}.\]

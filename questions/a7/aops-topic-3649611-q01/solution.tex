@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3649611_three_segments_form_a_triangle
+% Stable identity: aops-topic-3649611-q01
+Take the segment to be $[0,1]$ and let the break points be $X$ and $Y$, so $(X,Y)$ is uniform on the unit square. Suppose first $X<Y$. The pieces are $X$, $Y-X$ and $1-Y$; they form a triangle exactly when each piece is less than half the total length $1$ (the triangle inequality $a<b+c$ is equivalent to $a<\dfrac{1}{2}$ when $a+b+c=1$):
+\[X<\dfrac{1}{2},\qquad Y-X<\dfrac{1}{2},\qquad Y>\dfrac{1}{2} .\]
+This is the triangle with vertices $\left(0,\dfrac{1}{2}\right)$, $\left(\dfrac{1}{2},\dfrac{1}{2}\right)$, $\left(\dfrac{1}{2},1\right)$, of area $\dfrac{1}{8}$. By symmetry the case $X>Y$ gives another region of area $\dfrac{1}{8}$. The probability is
+\[\dfrac{1}{8}+\dfrac{1}{8}=\boxed{\dfrac{1}{4}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(1,0)--(1,1)--(0,1)--cycle);
+fill((0,0.5)--(0.5,0.5)--(0.5,1)--cycle,lightgray); fill((0.5,0)--(0.5,0.5)--(1,0.5)--cycle,lightgray);
+draw((0,0)--(1,1),dashed);
+label("$X$",(0.5,0),S); label("$Y$",(0,0.5),W);
+label("$0$",(0,0),SW); label("$1$",(1,0),S); label("$1$",(0,1),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

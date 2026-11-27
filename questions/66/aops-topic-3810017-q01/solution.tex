@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3810017_geometry_question
+% Stable identity: aops-topic-3810017-q01
+Let $F$ be the foot of the perpendicular from $A$ to $\ell$, and let $G$ be the point obtained from $F$ in the same way (so $AG=AF$, $\angle FAG=\alpha$, same sense).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real al=70;
+pair A=(0,2), F=(0,0), P=(-2.4,0);
+pair G=rotate(al,A)*F, Q=rotate(al,A)*P;
+pair l1=(-2.5,0), l2=(3.5,0);
+draw(l1--l2,linewidth(0.8));
+pair m1=rotate(al,A)*(-3.6,0), m2=rotate(al,A)*l2;
+draw(m1--m2,blue+linewidth(0.8));
+draw(A--F,dashed); draw(A--G,dashed+blue);
+draw(A--P); draw(A--Q,blue);
+dot(A);dot(F);dot(P);dot(G);dot(Q);
+label("$A$",A,N); label("$F$",F,S); label("$P$",P,S); label("$G$",G,dir(G-A)); label("$Q$",Q,SW);
+label("$\ell$",l2,E); label("$\ell'$",m2,NE,blue);
+label("$\alpha$",A+0.75*dir(-122),fontsize(8pt)); draw(arc(A,0.4,degrees(P-A),degrees(Q-A)),gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Every $Q$ lies on a fixed line.} For $P\ne F$, turning both rays $AF$ and $AP$ through $\alpha$ in the same sense keeps the angle between them, so $\angle GAQ=\angle FAP$. With $AG=AF$ and $AQ=AP$, triangles $AGQ$ and $AFP$ are congruent (SAS), hence $\angle AGQ=\angle AFP=90^\circ$. So $Q$ lies on the line $\ell'$ through $G$ perpendicular to $AG$ (and $P=F$ gives $Q=G\in\ell'$).
+
+\textbf{Every point of $\ell'$ occurs.} Given $X\in\ell'$, turn it back: let $P$ be the point with $AP=AX$ and $\angle PAX=\alpha$, $X$ obtained from $P$ in the chosen sense. The same SAS argument (triangles $AGX$ and $AFP$) gives $\angle AFP=90^\circ$, so $P\in\ell$ and $X$ is the $Q$ of this $P$.
+
+Hence the locus is $\boxed{\text{the line }\ell'\text{ through }G\text{ perpendicular to }AG}$, i.e. the image of $\ell$ under the rotation about $A$ through $\alpha$. (If both senses of turning are allowed, the locus is the union of two such lines, the images of $\ell$ under the rotations through $\alpha$ and $-\alpha$.)

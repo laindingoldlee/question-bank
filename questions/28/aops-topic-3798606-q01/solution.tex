@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c3h3798606_the_7x7_grid_coloring_puzzle
+% Stable identity: aops-topic-3798606-q01
+Number the rows and columns $0,\dots,6$ and shade, in row $i$, the cells in columns $i$, $i+1$, $i+2$ taken mod $7$:
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+for(int i=0;i<7;++i) for(int k=0;k<3;++k) fill(shift(((i+k)%7,6-i))*unitsquare,lightblue);
+for(int i=0;i<=7;++i){draw((i,0)--(i,7)); draw((0,i)--(7,i));}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Each row has three shaded cells. Column $j$ is shaded in rows $j$, $j-1$, $j-2$ (mod $7$) and in no others, so each column also has exactly three shaded cells.

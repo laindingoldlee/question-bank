@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3744592_knmt_upper_geo_p4__lower_geo_p6
+% Stable identity: aops-topic-3744592-q01
+Put $B=(0,0)$, $C=(9,0)$. From $AB=10$, $AC=17$: $A=(-6,8)$. The circumcentre is on $x=\dfrac{9}{2}$; equating distances to $B$ and $A$ gives $O=\left(\dfrac{9}{2},\dfrac{77}{8}\right)$ and $R=\sqrt{\dfrac{81}{4}+\dfrac{5929}{64}}=\dfrac{85}{8}$.
+
+The centre of $\omega$ is at distance $4$ from line $BC$. If it lay below $BC$, $\omega$ would be externally tangent to the circumcircle: $(u-\dfrac{9}{2})^2+(\dfrac{109}{8})^2=(\dfrac{117}{8})^2$ gives $u=\dfrac{9}{2}\pm\sqrt{28.25}$, whose tangency points $(u,0)$ are not on segment $BC$. So the centre is $(u,4)$ above $BC$ with $\omega$ internally tangent: $(u-\dfrac{9}{2})^2+(4-\dfrac{77}{8})^2=(\dfrac{85}{8}-4)^2$, i.e. $(u-\dfrac{9}{2})^2=\dfrac{53^2-45^2}{64}=\dfrac{49}{4}$, so $u=8$ or $u=1$.
+
+\begin{itemize}
+\item $u=1$: a line $y=mx$ through $B$ is tangent when $\dfrac{|m-4|}{\sqrt{m^2+1}}=4$, i.e. $15m^2+8m=0$; the second tangent has slope $-\dfrac{8}{15}$, parallel to $AC$, so it never meets line $AC$.
+\item $u=8$: tangency needs $\dfrac{|8m-4|}{\sqrt{m^2+1}}=4$, i.e. $48m^2-64m=0$, so the second tangent is $y=\dfrac{4}{3}x$.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(9,0),A=(-6,8),O=(4.5,77/8),Q=(8,4),X=(18/7,24/7);
+draw(circle(O,85/8),gray(0.6));
+draw(A--B--C--cycle,linewidth(1));
+draw(circle(Q,4),blue+linewidth(1));
+draw(B--(1.6*X),red); dot(X); dot(Q); dot((8,0));
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$X$",X,N); label("$\omega$",Q+4*dir(60),NE,blue);
+label("$T$",(8,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Line $AC$ is $y=-\dfrac{8}{15}(x-9)$. Intersecting with $y=\dfrac{4}{3}x$: $\dfrac{28}{15}x=\dfrac{72}{15}$, so $X=\left(\dfrac{18}{7},\dfrac{24}{7}\right)$, on segment $AC$. Then
+\[AX=\sqrt{\left(\dfrac{60}{7}\right)^2+\left(\dfrac{32}{7}\right)^2}=\dfrac{68}{7} .\]
+So $AX=\boxed{\dfrac{68}{7}}$.

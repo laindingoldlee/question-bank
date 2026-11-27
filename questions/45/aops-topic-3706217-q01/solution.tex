@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3706217_open_combi_problem
+% Stable identity: aops-topic-3706217-q01
+(a) If no three consecutive entries are monotone, consecutive comparisons alternate: after a rise comes a fall and vice versa. So a zigzag permutation is determined to be either up-down ($w_1<w_2>w_3<\cdots$) or down-up ($w_1>w_2<w_3>\cdots$), and conversely both kinds are zigzag. For $n\ge2$ the two kinds are disjoint, and the complement map $w_i\mapsto n+1-w_i$ swaps them, so there are $E_n$ of each and $2E_n$ in total.
+
+(b) Count the alternating permutations (of either kind) of $1,\ldots,m+1$, of which there are $2E_{m+1}$ by (a). In such a permutation the largest entry $m+1$ is a local maximum. Say it is in position $k+1$, with a left part $L$ of $k$ entries and a right part $R$ of $m-k$ entries. Then $R$ must start with a rise and alternate (it is up-down), and $L$ must end with a fall and alternate, i.e. $L$ read backwards is up-down. Conversely, choosing which $k$ of the numbers $1,\ldots,m$ go to the left, an up-down arrangement of them read backwards, and an up-down arrangement of the other $m-k$ numbers, always gives an alternating permutation of $1,\ldots,m+1$. Hence
+\[2E_{m+1}=\sum_{k=0}^m\dbinom mkE_kE_{m-k}.\]
+
+(c) From $E_0=E_1=1$:
+\begin{align*}
+2E_2&=1+1=2, & E_2&=1,\\
+2E_3&=1+2+1=4, & E_3&=2,\\
+2E_4&=2+3+3+2=10, & E_4&=5,\\
+2E_5&=5+8+6+8+5=32, & E_5&=16,\\
+2E_6&=16+25+20+20+25+16=122, & E_6&=61,\\
+2E_7&=61+96+75+80+75+96+61=544, & E_7&=272.
+\end{align*}
+So for $n=7$ there are $2E_7=\boxed{544}$ zigzag permutations. (The $E_n$ are the Euler zigzag numbers; $\sum E_n\dfrac{x^n}{n!}=\sec x+\tan x$. There is no simpler closed form, which is why the open question in the post is answered by a recurrence.)

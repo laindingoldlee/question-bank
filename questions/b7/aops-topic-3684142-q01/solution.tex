@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3684142_bk2dc_if_abckadakd_acb90o__2025_kazakstan_juniors_regionals_7th_p4
+% Stable identity: aops-topic-3684142-q01
+Let $\beta=\angle ABC$. In triangle $AKD$ the angles at $A$ and $K$ are both $\beta$, so $DK=DA$, and the exterior angle at $D$ is $\angle BDC=2\beta$ (so $2\beta<90^\circ$).
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real be=36; pair C=(0,0),B=(1,0),A=(0,Tan(be)); pair D=(0,1/Tan(2*be));
+pair K=D+abs(A-D)*unit(B-D);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--D); draw(A--K,blue);
+draw((0,0.06)--(0.06,0.06)--(0.06,0));
+dot(A);dot(B);dot(C);dot(D);dot(K);
+label("$A$",A,N);label("$B$",B,SE);label("$C$",C,SW);label("$D$",D,W);label("$K$",K,NE);
+label("$2\beta$",D+(0.07,-0.06),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Take $BC=1$. In right triangle $ABC$, $AC=\tan\beta$; in right triangle $BCD$, $DC=\cot2\beta$ and $BD=\dfrac{1}{\sin2\beta}$. Hence $DK=DA=AC-DC=\tan\beta-\cot2\beta$ and
+\[BK=BD-DK=\dfrac{1}{\sin2\beta}+\cot2\beta-\tan\beta=\dfrac{1+\cos2\beta}{\sin2\beta}-\tan\beta=\cot\beta-\tan\beta .\]
+Since $\cot\beta-\tan\beta=\dfrac{\cos^2\beta-\sin^2\beta}{\sin\beta\cos\beta}=2\cot2\beta$, we get $BK=2\cot2\beta=2DC$.

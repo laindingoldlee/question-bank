@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3699310_question_on_oldddd_aime_problem
+% Stable identity: aops-topic-3699310-q01
+\textbf{Correct answer.} Only the set of $5$ birch positions among the $12$ matters, and all $\dbinom{12}5=792$ sets are equally likely. Sets with no two adjacent positions correspond to placing the $5$ birches into the $8$ gaps around the $7$ other trees, one per gap: $\dbinom85=56$. So the probability is $\dfrac{56}{792}=\dfrac{7}{99}$ and $m+n=\boxed{106}$.
+
+\textbf{What is wrong.}
+\begin{enumerate}
+\item ``Fix one birch tree'' really fixes its \emph{position}. The probability that the other four avoid adjacency, given a birch in a particular spot, depends on the spot: a birch at an end blocks only one neighbouring spot (leaving $10$ spots, not $9$), while one in the middle blocks two and splits the row into two pieces. The argument uses a single count for all positions, and conditioning on ``some birch is at a given spot'' is not the same as the unconditional event anyway, so the ratio is not the answer.
+\item The count is also wrong: even when the $9$ remaining spots form one row (a birch in spot $2$), choosing $4$ pairwise non-adjacent spots out of $9$ in a row gives $\dbinom{6}{4}=15$ ways, not $21$; and for a middle birch the $9$ spots form two separate rows, which a single count of $9$ spots ignores.
+\item Even with the right counts, averaging conditional probabilities over the position of the fixed birch would need weights; and dividing by $\dbinom{11}4$ treats ``the fixed birch'' as a specific tree in a specific spot, while the event concerns all five birches symmetrically.
+\end{enumerate}
+Counting the gaps directly, as above, avoids all of these problems.

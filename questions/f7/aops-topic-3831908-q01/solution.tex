@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3831908_given_a_pyramid_sabcd_with_a_volume_of_56_and_a_parallelogram_base_abcd_le
+% Stable identity: aops-topic-3831908-q01
+Let the base have area $B$ and the pyramid have height $h$, so $\dfrac{1}{3}Bh=56$.
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4.4,0),C=(6.6,1.6),D=(2.2,1.6),S=(3.2,4.8);
+pair A1=(S+A)/2,B1=(S+B)/2,C1=(S+C)/2,D1=(S+D)/2,S1=(A+C)/2;
+draw(A--B--C,linewidth(0.9)); draw(C--D--A,dashed);
+draw(S--A,linewidth(0.9)); draw(S--B,linewidth(0.9)); draw(S--C,linewidth(0.9)); draw(S--D,dashed);
+draw(A1--B1--C1,blue); draw(C1--D1--A1,blue+dashed);
+draw(S1--A1,blue); draw(S1--B1,blue); draw(S1--C1,blue); draw(S1--D1,blue+dashed);
+draw(A--C,gray+dotted); draw(B--D,gray+dotted);
+dot(S1,blue);
+label("$S$",S,N); label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,E); label("$D$",D,(-1.2,0.4));
+label("$A_1$",A1,W); label("$B_1$",B1,E); label("$C_1$",C1,E); label("$D_1$",D1,NW); label("$S_1$",S1,(1.5,-1.2),blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The homothety with centre $S$ and ratio $\dfrac{1}{2}$ maps $ABCD$ to $A_1B_1C_1D_1$. So $A_1B_1C_1D_1$ is a parallelogram of area $\dfrac{B}{4}$ lying in the plane parallel to the base at height $\dfrac{h}{2}$. The apex $S_1$ lies in the base plane, so the height of $S_1.A_1B_1C_1D_1$ is $\dfrac{h}{2}$ and
+\[V_1=\dfrac{1}{3}\cdot\dfrac{B}{4}\cdot\dfrac{h}{2}=\dfrac{1}{8}\cdot56=7 .\]
+The pyramid $S_1.A_1B_1C_1D_1$ again has a parallelogram base, and the next pyramid is built from it in exactly the same way, so $V_2=\dfrac{V_1}{8}$, and in general $V_{n+1}=\dfrac{V_n}{8}$. Hence
+\[\lim_{n\to\infty}(V_1+\cdots+V_n)=\dfrac{7}{1-\dfrac{1}{8}}=\boxed{8}.\]

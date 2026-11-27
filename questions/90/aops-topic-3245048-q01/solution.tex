@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3245048_2004_mildorf_mock_aime_35_9_isosceles_triangle
+% Stable identity: aops-topic-3245048-q01
+Put $A=(-a,0)$, $B=(a,0)$, $C=(0,c)$ with $a^2+c^2=16^2$. Since $\angle BAE=90^\circ$, $E$ lies on the vertical line $x=-a$. On segment $BE$ (length $17$), $D$ is $\dfrac{15}{17}$ of the way from $B$, so its $x$-coordinate is
+\[a-\dfrac{15}{17}\cdot2a=-\dfrac{13a}{17}.\]
+On $AC$ the $x$-coordinate grows linearly from $-a$ at $A$ to $0$ at $C$, so $\dfrac{AD}{AC}=\dfrac{a-\dfrac{13a}{17}}{a}=\dfrac{4}{17}$ and
+\[CD=\dfrac{13}{17}\cdot16=\dfrac{208}{17}.\]
+(Such a triangle exists: $D=\left(-\dfrac{13a}{17},\dfrac{4c}{17}\right)$ and $BD=15$ give $a^2=\dfrac{13465309}{195364}$, about $8.30^2$, which is less than $256$.) Hence $m+n=208+17=\boxed{225}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=8.302, c=13.68;
+pair A=(-a,0), B=(a,0), C=(0,c), D=(-13a/17,4c/17), Ep=(-a,3.647);
+draw(A--B--C--cycle); draw(B--Ep); draw(A--Ep);
+draw(A+(0,0.6)--A+(0.6,0.6)--A+(0.6,0));
+dot(D); dot(Ep);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,NE); label("$E$",Ep,W);
+label("$15$",(B+D)/2,N); label("$2$",(D+Ep)/2,N,fontsize(8pt)); label("$16$",(B+C)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

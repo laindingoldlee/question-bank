@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c4h3248194_2024_sime_seattle_infinity_15_two_intersecting_circles
+% Stable identity: aops-topic-3248194-q01
+Line $XY$ is the radical axis of $\omega_1,\omega_2$, so it meets $AB$ at the point $K$ with $KA^2=KX\cdot KY=KB^2$: $K$ is the midpoint of $AB$.
+
+$K$ is inside the circle $(ABX)$ (it lies on chord $AB$), so by the power of the point, $KX\cdot KP=KA\cdot KB=KA^2=KX\cdot KY$, with $P$ on the other side of $K$: $KP=KY$, i.e. $P$ is the reflection of $Y$ in $K$. Likewise $KY\cdot KM=KA^2$ gives $KM=KX$: $M$ is the reflection of $X$ in $K$.
+
+Coordinatise line $XY$ with $K=0$, $X=x$, $Y=y$ ($0<x<y$). Then $P=-y$, $M=-x$, and $M$ is the midpoint of $XP$: $-x=\dfrac{x-y}{2}$, so $y=3x$ and $KA^2=xy=3x^2$.
+
+Now place $A=(-h,0)$, $B=(h,0)$, $K$ at the origin, $O_1=(-h,6)$, $O_2=(h,3)$, with $h^2=KA^2=3x^2$. The common chord $XY$ is perpendicular to $O_1O_2$ and its midpoint (at distance $\dfrac{x+3x}{2}=2x$ from $K$) is where it meets line $O_1O_2$; so the distance from $K$ to line $O_1O_2$ is $2x=\dfrac{2h}{\sqrt3}$. Line $O_1O_2$ is $3X+2hY-9h=0$, at distance $\dfrac{9h}{\sqrt{9+4h^2}}$ from the origin. Hence
+\[\dfrac{9}{\sqrt{9+4h^2}}=\dfrac{2}{\sqrt3}\iff243=36+16h^2\iff h^2=\dfrac{207}{16}.\]
+(Then $KX\cdot KY=(2x)^2-x^2=3x^2=h^2$ is automatically the power of $K$, so $X,Y$ do lie on the circles.) The squared distance between the centres is
+\[O_1O_2^2=(2h)^2+3^2=\dfrac{207}{4}+9=\dfrac{243}{4},\]
+so $a+b=243+4=\boxed{247}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+real h=sqrt(207)/4;
+pair O1=(-h,6),O2=(h,3),A=(-h,0),B=(h,0),K=(0,0);
+pair[] I=intersectionpoints(circle(O1,6),circle(O2,3));
+pair X=(I[0].y<I[1].y)?I[0]:I[1]; pair Y=(I[0].y<I[1].y)?I[1]:I[0];
+pair P=-Y, M=-X;
+draw(circle(O1,6),blue);draw(circle(O2,3),red);
+draw((-h-1.5,0)--(h+1.5,0));
+draw(P--Y,gray);
+dot(A);dot(B);dot(X);dot(Y);dot(P);dot(M);dot(K);dot(O1);dot(O2);draw(O1--O2,dashed);
+label("$A$",A,S);label("$B$",B,S);label("$X$",X,E);label("$Y$",Y,NE);label("$P$",P,W);label("$M$",M,E);label("$K$",K,SE);
+label("$O_1$",O1,W);label("$O_2$",O2,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

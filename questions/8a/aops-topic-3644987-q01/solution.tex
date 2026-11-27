@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3644987_2024_gim_tiebreaker_round_girls_in_math_at_yale
+% Stable identity: aops-topic-3644987-q01
+Use coordinates with $M=(0,0)$, $B=(-k,0)$, $C=(k,0)$, $A=(p,q)$, so $A'=(-p,-q)$. Projecting $A'$ onto line $AB$ gives
+\[D=\left(-\dfrac{k^2p+2kp^2+2kq^2+p^3+pq^2}{(k+p)^2+q^2},\ \dfrac{q\left(k^2-p^2-q^2\right)}{(k+p)^2+q^2}\right),\]
+and $E$ is obtained by replacing $k$ with $-k$ (this swaps $B$ and $C$). A circle through $M$ has equation $x^2+y^2+ux+vy=0$. A direct computation gives, for $D$,
+\[\dfrac{x^2+y^2+px}{y}=\dfrac{-q\left(k^2+p^2+q^2\right)}{k^2-p^2-q^2},\]
+which is unchanged when $k\to-k$, so it has the same value at $E$. Hence the circle $x^2+y^2+px+vy=0$ (with $v$ minus this value) passes through $M$, $D$, $E$, and it meets the $x$-axis again at $X=(-p,0)$: $X$ is the reflection over $M$ of the foot $H=(p,0)$ of the altitude from $A$.
+
+So $MX=MH=|p|$. Since $AB^2-AC^2=(p+k)^2-(p-k)^2=4pk=2p\cdot BC$, we get $3=\dfrac{23^2-20^2}{2\,BC}=\dfrac{129}{2\,BC}$, so $BC=\dfrac{43}{2}$ and $m+n=\boxed{45}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=21.5;
+pair B=(-a/2,0),C=(a/2,0); real p=(400-529)/(2*a); pair A=(p,sqrt(400-(p+a/2)^2));
+pair Ap=-A;
+pair ft(pair P,pair U,pair V){ return U+dot(P-U,V-U)/dot(V-U,V-U)*(V-U); }
+pair D=ft(Ap,A,B), Ep=ft(Ap,A,C);
+draw(A--B--C--cycle); draw(B--Ap--C,gray); draw(A--Ap,dashed);
+draw(Ap--D,gray); draw(Ap--Ep,gray); draw(A--D,gray);
+pair cc(pair a,pair b,pair c){ pair m1=(a+b)/2, m2=(a+c)/2; return extension(m1,m1+rotate(90)*(b-a),m2,m2+rotate(90)*(c-a)); }
+pair Oc=cc((0,0),D,Ep); draw(circle(Oc,abs(Oc)),blue);
+pair X=(-p,0); dot(X); dot((0,0)); dot(D); dot(Ep);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$M$",(0,0),S); label("$A'$",Ap,S); label("$D$",D,W); label("$E$",Ep,E); label("$X$",X,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

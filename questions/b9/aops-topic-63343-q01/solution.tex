@@ -1,0 +1,34 @@
+% Source: https://artofproblemsolving.com/community/c4h63343_similar_figures
+% Stable identity: aops-topic-63343-q01
+\emph{The pieces of the rectangle.} A segment cutting a rectangle into a triangle and a trapezoid joins a vertex to a point of a side not through that vertex. So $U_2$ is a right triangle whose legs are a full side $M$ of the rectangle and a part $k$ of an adjacent side, and $V_2$ is a right trapezoid with parallel sides $L$ and $L-k$ and height $M$, where $\{L,M\}=\{6,7\}$ and $0<k<L$.
+
+\emph{The pieces of the triangle.} A segment cutting a triangle into a triangle and a trapezoid must be parallel to a side, so $U_1$ is similar to $ABC$, a $3$-$4$-$5$ right triangle. As $V_1\sim V_2$ has two right angles, the cut is parallel to a leg and $V_1$ contains the right angle. Put the right angle at $C=(0,0)$ with $A=(4,0)$, $B=(0,3)$.
+\begin{itemize}
+\item Cut $x=s$ ($0<s<4$), parallel to $CB$: $V_1$ has parallel sides $3$ and $\dfrac{3(4-s)}{4}$ and height $s$; its slanted side drops $\dfrac{3}{4}$ per unit of height.
+\item Cut $y=t$ ($0<t<3$), parallel to $CA$: $V_1$ has parallel sides $4$ and $\dfrac{4(3-t)}{3}$ and height $t$; slope ratio $\dfrac{4}{3}$.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), A=(4,0), B=(0,3); pair P=(3.5,0), Q=(3.5,0.375);
+fill(P--A--Q--cycle,palered); fill(C--P--Q--B--cycle,paleblue);
+draw(A--B--C--cycle,black+1); draw(P--Q,red+1);
+label("$U_1$",(3.85,-0.05),S,fontsize(8pt)); label("$V_1$",(1.5,1),fontsize(9pt));
+label("$4$",(2,0),S); label("$3$",(0,1.5),W); label("$x=\dfrac{7}{2}$",(3.5,0.375),N,red+fontsize(7pt));
+pair o=(5.5,0); real k=0.5;
+pair R0=o, R1=o+k*(7,0), R2=o+k*(7,6), R3=o+k*(0,6), T=o+k*(7,0.75);
+fill(R3--R2--T--cycle,palered); fill(R0--R1--T--R3--cycle,paleblue);
+draw(R0--R1--R2--R3--cycle,black+1); draw(R3--T,red+1);
+label("$U_2$",o+k*(5,4.9)); label("$V_2$",o+k*(3,2));
+label("$7$",(R0+R1)/2,S); label("$6$",(R0+R3)/2,W); label("$\dfrac{3}{4}$",(R1+T)/2,E,fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+For $V_2$ the ratio is $\dfrac {k}{M}$. Matching the trapezoids (the longer parallel sides correspond, and so do the heights):
+\begin{itemize}
+\item First type: $k=\dfrac{3}{4}M$ and $\dfrac {s}{3}=\dfrac {M}{L}$, so $s=\dfrac{3M}{L}$. With $(L,M)=(7,6)$: $k=\dfrac{9}{2}<7$, $s=\dfrac{18}{7}$. With $(L,M)=(6,7)$: $k=\dfrac{21}{4}<6$, $s=\dfrac{7}{2}$. Both valid.
+\item Second type: $k=\dfrac{4}{3}M\in\left\{8,\dfrac{28}{3}\right\}$, which is never less than $L$. Impossible.
+\end{itemize}
+In the first type $U_1$ has legs $4-s$ and $\dfrac{3}{4}(4-s)$, so area $\dfrac{3}{8}(4-s)^2$; the corresponding $U_2$ (legs $M$ and $\dfrac{3}{4}M$) is automatically similar. The areas are $\dfrac{3}{8}\cdot\dfrac{100}{49}=\dfrac{75}{98}$ for $s=\dfrac{18}{7}$ and $\dfrac{3}{8}\cdot\dfrac{1}{4}=\dfrac{3}{32}$ for $s=\dfrac{7}{2}$. The minimum is $\dfrac{3}{32}$, so $m+n=\boxed{35}$.

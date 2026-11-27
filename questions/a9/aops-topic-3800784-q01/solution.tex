@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3800784_triangle_1004040_onmaps_2015_p10
+% Stable identity: aops-topic-3800784-q01
+Take $AB=AC=1$. The base angles are $40^\circ$, and $BC=2\sin50^\circ$, so $AD=2\sin50^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,Cos(50)),B=(-Sin(50),0),C=(Sin(50),0); pair D=A+(B-A)*2*Sin(50);
+draw(A--B--C--cycle,linewidth(1)); draw(B--D,gray); draw(C--D,blue);
+label("$A$",A,N); label("$B$",B,NW); label("$C$",C,E); label("$D$",D,SW); label("$100^\circ$",A,3*S,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+In triangle $ACD$ we know $AC=1$, $AD=2\sin50^\circ$ and the included angle $\angle CAD=100^\circ$. Now take a triangle $A'C'D'$ with angles $100^\circ$ at $A'$, $50^\circ$ at $C'$, $30^\circ$ at $D'$ and $A'C'=1$. By the law of sines
+\[A'D'=\dfrac{\sin50^\circ}{\sin30^\circ}\cdot A'C'=2\sin50^\circ,\]
+so triangles $ACD$ and $A'C'D'$ are congruent by SAS. Hence $\angle ACD=50^\circ$ and
+\[\angle BCD=\angle ACD-\angle ACB=50^\circ-40^\circ=\boxed{10^\circ}.\]

@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3731056_6th_cabri_clubs_1997_round_2_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731056-q01
+Join the midpoints of the three sides. This cuts the triangle into four equilateral triangles (each has sides equal to half the original side), and equilateral triangles are isosceles.
+
+Now take the top corner triangle and join its centre $G$ to its three vertices. This cuts it into three congruent triangles with angles $30^\circ,30^\circ,120^\circ$; each has two equal sides (the segments from $G$ to the vertices are equal), so each is isosceles.
+
+Altogether we have $3+3=6$ isosceles triangles: three equilateral triangles (1, 2, 3 in the figure) and three $30$-$30$-$120$ triangles (4, 5, 6).
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=4*dir(60); pair Ma=(B+C)/2,Mb=(A+C)/2,Mc=(A+B)/2; pair G=(Mb+Ma+C)/3;
+draw(A--B--C--cycle,linewidth(0.9)); draw(Ma--Mb--Mc--cycle);
+draw(G--C);draw(G--Ma);draw(G--Mb);
+label("$1$",(A+Mc+Mb)/3);label("$2$",(Mc+B+Ma)/3);label("$3$",(Ma+Mb+Mc)/3);
+label("$4$",(G+Mb+Ma)/3+(0,-0.12),fontsize(8pt));label("$5$",(G+C+Mb)/3,fontsize(8pt));label("$6$",(G+C+Ma)/3,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

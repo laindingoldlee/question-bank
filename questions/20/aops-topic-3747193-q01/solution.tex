@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3747193_enumeration_prelims_2025_integer_answer_question_1
+% Stable identity: aops-topic-3747193-q01
+Let $r$ be the inradius, $s$ the semiperimeter, and $A,B,C$ the angles. The tangent at $D$ is perpendicular to $AI$, so triangle $ADX$ is right-angled at $D$ and $\tan\angle XAI=\dfrac{XD}{AD}$.
+
+\emph{Length $XD$.} $\angle AIB=90^\circ+\dfrac {C}{2}$ is obtuse, so the perpendicular to $IA$ at $D$ (with $D$ between $A$ and $I$) meets line $BI$ on the extension beyond $I$, and in the right triangle $XDI$ the angle at $I$ is $180^\circ-\angle AIB=90^\circ-\dfrac {C}{2}$. As $ID=r$,
+\[XD=r\tan\left(90^\circ-\dfrac {C}{2}\right)=r\cot\dfrac {C}{2} .\]
+
+\emph{Using $AD=r_a$.} Then
+\[\tan\angle XAI=\dfrac{r\cot\dfrac {C}{2}}{r_a}=\dfrac{s-a}{s}\cot\dfrac {C}{2},\]
+since $r=\dfrac{\Delta}{s}$ and $r_a=\dfrac{\Delta}{s-a}$. Finally $\tan\dfrac {B}{2}\tan\dfrac {C}{2}=\dfrac {r}{s-b}\cdot\dfrac {r}{s-c}=\dfrac{s-a}{s}$ (using $r^2=\dfrac{(s-a)(s-b)(s-c)}{s}$), so
+\[\tan\angle XAI=\tan\dfrac {B}{2}\implies\angle XAI=\dfrac {B}{2}=\boxed{30}.\]
+(A triangle with $\angle B=60^\circ$ and $AD=r_a$ exists: it has $\angle A\approx38.7^\circ$; this is the one drawn.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real Bg=60, Ag=38.70736; real Cg=180-Ag-Bg;
+pair B=(0,0), C=(sin(Ag*pi/180),0), A=sin(Cg*pi/180)*dir(Bg);
+real a=length(B-C), bb=length(C-A), c=length(A-B), s=(a+bb+c)/2;
+pair I=(a*A+bb*B+c*C)/(a+bb+c); real r=I.y;
+pair D=A+(length(I-A)-r)*unit(I-A); pair t=rotate(90)*unit(I-D);
+pair X=extension(D,D+t,B,I);
+draw(A--B--C--cycle,linewidth(0.9)); draw(circle(I,r),blue);
+draw(A--I,gray); draw(B--X,gray); draw(D--X,red); draw(A--X,deepgreen);
+dot(I); dot(D); dot(X);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$I$",I,S); label("$D$",D,W); label("$X$",X,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

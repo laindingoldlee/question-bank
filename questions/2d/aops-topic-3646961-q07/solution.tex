@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3646961_2024_smt_guts_round_3_9__stanford_math_tournament
+% Stable identity: aops-topic-3646961-q07
+Let $\angle DAB=\theta$, so $\angle EBC=2\theta$ and $\angle FCA=4\theta$, with $4\theta<60^\circ$. Then $\angle ABE=60^\circ-2\theta$, and in triangle $ABY$
+\[\angle AYB=180^\circ-\theta-(60^\circ-2\theta)=120^\circ+\theta .\]
+On line $AD$ the points occur in the order $A,X,Y,D$, and on line $BE$ in the order $B,Y,E$ (in the figure below, for the solution value). Hence $\angle XYE=180^\circ-\angle AYB=60^\circ-\theta$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real t=12; pair A=(0,0),B=(6,0),C=(3,3*sqrt(3));
+pair D=extension(A,A+dir(t),B,C), Ep=extension(B,B+dir(120+2t),A,C), F=extension(C,C+dir(240+4t),A,B);
+pair X=extension(A,D,C,F), Y=extension(A,D,B,Ep);
+draw(A--B--C--cycle,linewidth(1)); draw(A--D); draw(B--Ep); draw(C--F);
+pair o=(0,0);
+// circle through C,Ep,X
+pair cc(pair a,pair b,pair c){ pair m1=(a+b)/2,m2=(a+c)/2; return extension(m1,m1+rotate(90)*(b-a),m2,m2+rotate(90)*(c-a)); }
+pair Oc=cc(C,Ep,X); draw(circle(Oc,abs(C-Oc)),gray+dashed);
+dot(X); dot(Y); dot(D); dot(Ep); dot(F);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,E); label("$E$",Ep,W); label("$F$",F,S);
+label("$X$",X,NW); label("$Y$",Y,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The points $C$ and $Y$ lie on the same side of line $EX$, so in the circle through $C,E,X,Y$ the inscribed angles on chord $EX$ are equal:
+\[\angle ECX=\angle EYX\quad\Longrightarrow\quad4\theta=60^\circ-\theta\quad\Longrightarrow\quad\theta=12^\circ .\]
+(Conversely, for $\theta=12^\circ$ the equality of these angles shows the four points are concyclic.) So $\angle FCA=4\theta=\boxed{48^\circ}$.
+
+\emph{Remark.} The condition $X\ne Y$ excludes the value $\theta\approx12.57^\circ$ at which $AD$, $BE$, $CF$ are concurrent (by trigonometric Ceva), where only three distinct points remain.

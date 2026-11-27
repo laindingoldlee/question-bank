@@ -1,0 +1,7 @@
+% Source: https://artofproblemsolving.com/community/c4h3701025_nmtc_inter_final_p8_2024
+% Stable identity: aops-topic-3701025-q08
+Number the seats $0,1,\dots,n-1$ clockwise, starting at the first child. The children served are at positions $0,2,5,9,\dots$: the $k$-th served child ($k=0,1,2,\dots$) is at $p_k=2+3+\dots+(k+1)=T_{k+1}-1$, where $T_m=\dfrac{m(m+1)}{2}$, taken modulo $n$. So a child at seat $r$ is served if and only if $r+1\equiv T_m\pmod n$ for some $m\ge1$; since $T_{m+2n}\equiv T_m\pmod n$, every residue $T_m$ with $m\ge0$ also occurs with $m\ge1$, so the served seats correspond exactly to the residues of triangular numbers mod $n$.
+
+\textbf{(a)} $n=128=2^7$. Suppose $0\le a<b\le127$ and $T_a\equiv T_b\pmod{128}$. Then $128\mid\dfrac{(b-a)(a+b+1)}{2}$, so $2^8\mid(b-a)(a+b+1)$. The two factors have opposite parity (their sum $2b+1$ is odd), so $2^8$ divides one of them. But $0<b-a<128$ and $0<a+b+1<256$, a contradiction. Hence $T_0,\dots,T_{127}$ are $128$ different residues mod $128$, i.e. all of them, and every child is served.
+
+\textbf{(b)} No. Modulo $3$ the triangular numbers are $0,1,0,0,1,0,\dots$ (period $3$ in $m$: $T_m\equiv0$ if $m\equiv0,2$ and $T_m\equiv1$ if $m\equiv1\pmod3$), so $T_m\not\equiv2\pmod3$ for every $m$. Since $3\mid129$, no served seat $r$ satisfies $r+1\equiv2\pmod3$; the $43$ children in seats $r\equiv1\pmod3$ never receive a chocolate.

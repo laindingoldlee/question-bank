@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3642304_2024_pvmt_team_round__poolesville_math_tournament
+% Stable identity: aops-topic-3642304-q08
+A closed regular hexagonal path with reflections at the wall is a regular hexagon inscribed in the circle: side $1$, each side at distance $\dfrac{\sqrt3}{2}$ from the centre. The person stands on one side; if $M$ is the midpoint of that side, the person is at distance $\sqrt{\left(\dfrac{9}{10}\right)^2-\dfrac{3}{4}}=\sqrt{0.06}=\dfrac{\sqrt6}{10}$ from $M$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair[] H; for(int k=0;k<6;++k) H.push(dir(60*k));
+draw(unitcircle,gray+linewidth(1)); draw(H[0]--H[1]--H[2]--H[3]--H[4]--H[5]--cycle,red);
+pair M=(H[1]+H[2])/2; real s=sqrt(0.06); pair Pp=M+(s,0);
+dot((0,0)); dot(Pp,blue); draw((0,0)--Pp,dashed); label("$\dfrac{9}{10}$",Pp/2,E);
+label("person",Pp,S,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The beam first hits the wall at one of the two ends of this side, so $d=\dfrac{1}{2}\pm\dfrac{\sqrt6}{10}$ (depending on the direction). The difference is $\dfrac{2\sqrt6}{10}=\dfrac{\sqrt6}{5}$, so $ab=6\cdot5=\boxed{30}$.

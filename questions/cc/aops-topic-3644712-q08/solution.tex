@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3644712_2024_scmc_spring_team_round_a__southern_california_math_competition
+% Stable identity: aops-topic-3644712-q08
+$P'=(-y,x)$, $P''=(-y,-x)$, and dilating about $P$ by $2$ gives $T(P)=P+2\left(P''-P\right)=2P''-P=(-x-2y,\,-2x-y)$. So $T$ is linear with matrix $\begin{pmatrix}-1&-2\\-2&-1\end{pmatrix}$, which sends $(1,1)\mapsto-3(1,1)$ and $(1,-1)\mapsto(1,-1)$.
+
+Now $(3,5)=4(1,1)-(1,-1)$, so
+\[T^{1000}(3,5)=4\cdot(-3)^{1000}(1,1)-(1,-1)=\left(4\cdot3^{1000}-1,\ 4\cdot3^{1000}+1\right),\]
+with coordinate sum $8\cdot3^{1000}=2^3\cdot3^{1000}$. Hence $m+n+p+q=3+1000+2+3=\boxed{1008}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair P=(3,5), P1=(-5,3), P2=(-5,-3), T=2*P2-P;
+draw((-14,0)--(5,0),Arrow); draw((0,-12)--(0,7),Arrow);
+dot(P); dot(P1); dot(P2); dot(T);
+draw(P--T,dashed);
+label("$P$",P,NE); label("$P'$",P1,NW); label("$P''$",P2,SE); label("$T(P)$",T,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

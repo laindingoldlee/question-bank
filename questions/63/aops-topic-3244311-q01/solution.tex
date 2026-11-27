@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3244311_2004_mildorf_mock_aime_25_6_area_chasing_cevians
+% Stable identity: aops-topic-3244311-q01
+Let $[AEP]=x$, $[BDP]=y$, $[DCP]=z$. Two triangles with a common vertex and bases on the same line have areas in the ratio of the bases. In particular, for the cevian $CF$, $\dfrac{[APC]}{[BPC]}=\dfrac{AF}{FB}=\dfrac{[AFP]}{[FBP]}=2$, and for $BE$, $\dfrac{[BPC]}{[BPA]}=\dfrac{CE}{EA}=\dfrac{24}{x}$:
+\[x+24=2(y+z),\qquad\dfrac{y+z}{189}=\dfrac{24}{x}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(10,0), C=(3,7);
+pair P=(54*A+108*B+189*C)/351;
+pair D=extension(A,P,B,C), Ep=extension(B,P,C,A), F=extension(C,P,A,B);
+draw(A--B--C--cycle,black+1); draw(A--D,gray); draw(B--Ep,gray); draw(C--F,gray);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N); label("$D$",D,NE); label("$E$",Ep,NW); label("$F$",F,S); label("$P$",P,(1.2,1.6));
+label("$126$",(A+F+P)/3,fontsize(8pt)); label("$63$",(F+B+P)/3,fontsize(8pt)); label("$24$",(C+Ep+P)/3,fontsize(8pt));
+label("$84$",(A+Ep+P)/3,blue+fontsize(8pt)); label("$y$",(B+D+P)/3,blue+fontsize(8pt)); label("$z$",(D+C+P)/3,blue+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Substituting $y+z=\dfrac{x+24}{2}$ into the second equation: $x(x+24)=2\cdot189\cdot24=9072$, i.e.\ $x^2+24x-9072=0=(x-84)(x+108)$, so $x=84$ and $y+z=54$. Therefore
+\[[ABC]=126+63+24+84+54=\boxed{351}.\]
+(Check with the third cevian: $\dfrac {y}{z}=\dfrac{BD}{DC}=\dfrac{[ABP]}{[ACP]}=\dfrac{189}{108}=\dfrac{7}{4}$, so $y=\dfrac{378}{11}$, $z=\dfrac{216}{11}$, consistent with Ceva: $\dfrac{AF}{FB}\cdot\dfrac{BD}{DC}\cdot\dfrac{CE}{EA}=2\cdot\dfrac{7}{4}\cdot\dfrac{2}{7}=1$.)

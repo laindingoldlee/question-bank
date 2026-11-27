@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h60022_integer_points_on_the_line
+% Stable identity: aops-topic-60022-q01
+$\overrightarrow{AB}=(99,999)$ and $\gcd(99,999)=9$, so the smallest lattice step along the line is $(11,111)$, and the lattice points on segment $AB$ are $(1+11k,\ 1+111k)$ for $k=0,1,\dots,9$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+transform s=scale(0.1,0.01);
+draw(s*((0,0)--(110,0)),Arrow); draw(s*((0,0)--(0,1100)),Arrow);
+draw(s*((1,1)--(100,1000)),blue);
+for(int k=1;k<=8;++k) dot(s*(1+11k,1+111k),red);
+dot(s*(1,1)); dot(s*(100,1000));
+label("$A(1,1)$",s*(1,1),E); label("$B(100,1000)$",s*(100,1000),W); label("$(12,112)$",s*(12,112),E,fontsize(8pt));
+label("$x$",s*(110,0),S); label("$y$",s*(0,1100),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Excluding the endpoints $k=0$ and $k=9$ leaves $\boxed{8}$ points, $\textbf{(D)}$.

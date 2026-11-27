@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3681867_perpendicular_medians_2022_uqqamt_ps_competition_93
+% Stable identity: aops-topic-3681867-q01
+Let $a=BC$, $b=CA=15$, $c=AB=10$, and let $G$ be the centroid, which divides each median in the ratio $2:1$ from the vertex.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(sqrt(65),0);
+// A with AB=10, AC=15
+real x=(100-225+65)/(2*sqrt(65)); pair A=(x,sqrt(100-x*x));
+pair Mb=(A+C)/2,Mc=(A+B)/2; pair G=(A+B+C)/3;
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--Mb,blue); draw(C--Mc,blue);
+pair u=unit(Mb-G)*0.5,v=unit(Mc-G)*0.5; draw(G+u--G+u+v--G+v);
+dot(G);dot(Mb);dot(Mc);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$G$",G,S);
+label("$10$",(A+B)/2,W);label("$15$",(A+C)/2,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the median length formula, $m_b^2=\dfrac{2a^2+2c^2-b^2}{4}$ and $m_c^2=\dfrac{2a^2+2b^2-c^2}{4}$. Since $\angle BGC=90^\circ$,
+\[a^2=BG^2+CG^2=\dfrac{4}{9}\left(m_b^2+m_c^2\right)=\dfrac{4}{9}\cdot\dfrac{4a^2+b^2+c^2}{4}=\dfrac{4a^2+b^2+c^2}{9},\]
+so $5a^2=b^2+c^2=225+100=325$, $a^2=65$ and $BC=\boxed{\sqrt{65}}$.

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3703706_3_isosceles_form_isosc_trapezoid_2008_czech_and_slovak_juniors_p2_iii_z9
+% Stable identity: aops-topic-3703706-q01
+Let the base angles at $A$ and $B$ be $\alpha<90^\circ$ (as $AB>CD$), so the angles at $C$ and $D$ are $180^\circ-\alpha$. For the three pieces to be triangles, one of the lines must be the diagonal $AC$ (otherwise the middle piece would contain the vertex $C$ in its boundary as a fourth vertex). The other line meets side $BC$ or side $CD$ at a point $P$. Let $x=\angle BAC$; then $\angle ACD=x$ (alternate angles) and $\angle CAD=\alpha-x$.
+
+\textbf{$P$ on $CD$.} Triangle $APD$ has the obtuse angle $180^\circ-\alpha$ at $D$, so it is isosceles only with $DA=DP$; its angles at $A$ and $P$ are $\dfrac{\alpha}{2}$. Triangle $ACP$ then has angle $180^\circ-\dfrac{\alpha}{2}$ (obtuse) at $P$, so $PA=PC$ and $\angle PAC=\angle PCA=x$; also $\angle PAC=\alpha-x-\dfrac{\alpha}{2}$, so $x=\dfrac{\alpha}{4}$. Triangle $ABC$ has angles $\alpha$, $\dfrac{\alpha}{4}$, $180^\circ-\dfrac{5\alpha}{4}$, and it is isosceles: $\alpha=\dfrac{\alpha}{4}$ is impossible, $\dfrac{\alpha}{4}=180^\circ-\dfrac{5\alpha}{4}$ gives $\alpha=120^\circ>90^\circ$, and $\alpha=180^\circ-\dfrac{5\alpha}{4}$ gives $\alpha=80^\circ$.
+
+\textbf{$P$ on $BC$.} Triangle $ACD$ has the obtuse angle at $D$, so $DA=DC$ and $x=\alpha-x$, $x=\dfrac{\alpha}{2}$. Let $y=\angle BAP$. The triangles $ABP$, $APC$ have angles $(y,\ \alpha,\ 180^\circ-\alpha-y)$ and $(\dfrac{\alpha}{2}-y,\ 180^\circ-\dfrac{3\alpha}{2},\ \alpha+y)$. Going through the three choices of equal angles in each, every solution has $y=0$, $y=\dfrac{\alpha}{2}$ or $\alpha\ge90^\circ$, or (for $y=\alpha$, which forces $\dfrac{\alpha}{2}-y>0$) contradicts $\alpha<90^\circ$; so no trapezoid arises in this case.
+
+Hence $\alpha=80^\circ$; then $x=20^\circ$ and the pieces are $ABC$ (angles $80^\circ,20^\circ,80^\circ$), $ACP$ ($20^\circ,20^\circ,140^\circ$) and $APD$ ($40^\circ,40^\circ,100^\circ$).
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+real L=2*sin(radians(10));
+pair A=(0,0),B=(1,0),C=dir(20),D=L*dir(80),P=D+(L,0);
+draw(A--B--C--D--cycle,linewidth(1)); draw(A--C); draw(A--P);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,N);
+label("$80^\circ$",B,(-2.2,1.2),fontsize(8pt)); label("$20^\circ$",A,(4.5,0.9),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The angles of the trapezoid are $\boxed{\angle A=\angle B=80^\circ,\ \angle C=\angle D=100^\circ}$.

@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3731183_straight_lines
+% Stable identity: aops-topic-3731183-q01
+Let $\theta_1,\theta_2,\theta_3\in(-90^\circ,90^\circ)$ be the inclinations of $BC,CA,AB$, so $m_i=\tan\theta_i$ and $\theta_1>\theta_3>\theta_2$. Put $d_A=\theta_3-\theta_2$ (between the sides at $A$), $d_B=\theta_1-\theta_3$ (sides at $B$), $d_C=\theta_1-\theta_2=d_A+d_B$ (sides at $C$); all lie in $(0^\circ,180^\circ)$.
+
+The angle between two lines at a vertex is either $d$ or $180^\circ-d$. Check the eight combinations against $A+B+C=180^\circ$:
+\begin{itemize}
+\item $(d_A,d_B,180^\circ-d_C)$: sum $180^\circ$ always;
+\item $(d_A,d_B,d_C)$: sum $2d_C$, needs $d_C=90^\circ$, i.e.\ $C=90^\circ$;
+\item $(180^\circ-d_A,d_B,180^\circ-d_C)$: needs $d_A=90^\circ$; $(d_A,180^\circ-d_B,180^\circ-d_C)$: needs $d_B=90^\circ$ (right triangles);
+\item the remaining four give sums $180^\circ+2d_A$, $180^\circ+2d_B$, $360^\circ$, $540^\circ-2d_C$, never $180^\circ$.
+\end{itemize}
+Since the triangle is not right-angled, $A=d_A$, $B=d_B$, $C=180^\circ-d_C$. Hence
+\[\tan A=\tan(\theta_3-\theta_2)=\dfrac{m_3-m_2}{1+m_2m_3},\quad\tan B=\dfrac{m_1-m_3}{1+m_1m_3},\quad\tan C=-\tan(\theta_1-\theta_2)=\dfrac{m_2-m_1}{1+m_1m_2}.\]
+(A) and (D) are the negatives of the true values (which are non-zero), so they are false. The correct options are $\boxed{\textbf{(B)}\text{ and }\textbf{(C)}}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(3,1.2),C=(1.2,2.6);
+draw(A--B--C--cycle,linewidth(0.9));
+label("$A$",A,SW);label("$B$",B,E);label("$C$",C,N);
+label("$m_3$",(A+B)/2,SE,fontsize(8pt));label("$m_1$",(B+C)/2,NE,fontsize(8pt));label("$m_2$",(C+A)/2,W,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

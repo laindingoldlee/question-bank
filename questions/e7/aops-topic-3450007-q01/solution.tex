@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3450007_pmo27_qualis_iii5_acute_triangle_not_angle
+% Stable identity: aops-topic-3450007-q01
+The vertices lie on a circle. A triangle inscribed in a circle is acute exactly when each of the three arcs between consecutive vertices (not containing the third vertex) is less than a semicircle. Since $27$ is odd, no triangle has a diameter as a side, so every triangle is either acute or obtuse.
+
+\textbf{Count obtuse triangles.} A triangle is obtuse iff all three vertices lie in an open semicircle; then exactly one vertex is the "first" one going counterclockwise, and the other two lie among the next $13$ vertices (the vertices strictly within a half-turn counterclockwise). So each obtuse triangle is counted once by choosing its first vertex ($27$ ways) and two of the next $13$ vertices ($\binom{13}{2}=78$ ways): $27\cdot78=2106$ obtuse triangles.
+
+Hence the number of acute triangles is
+\[\binom{27}{3}-2106=2925-2106=\boxed{819}.\]
+(In general, for odd $n$ the count is $\dfrac{n\left(n^2-1\right)}{24}$; here $\dfrac{27\cdot728}{24}=819$.)
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair P(int k){return dir(90-360*(k-1)/27);}
+for(int k=1;k<=27;++k){dot(P(k),gray);}
+draw(circle((0,0),1),gray);
+draw(P(1)--P(10)--P(20)--cycle,blue);
+draw(P(3)--P(6)--P(11)--cycle,red+dashed);
+label("$P_1$",P(1),N); label("$P_{10}$",P(10),SE); label("$P_{20}$",P(20),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

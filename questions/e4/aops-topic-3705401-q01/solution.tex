@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3705401_angle_bisector_intersects_median_2002_spain_local_m_p2
+% Stable identity: aops-topic-3705401-q01
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=2574,c=905.86,b=3.5c; real k=1/400;
+pair B=(0,0),C=(a*k,0); real x=(a^2+c^2-b^2)/(2a); pair A=(x*k,sqrt(c^2-x^2)*k);
+pair M=(A+C)/2,T=(572*k,0); pair D=extension(A,T,B,M);
+draw(A--B--C--cycle,linewidth(1)); draw(A--T,blue); draw(B--M,red); dot(D); dot(T); dot(M);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$T$",T,S); label("$M$",M,NE); label("$D$",D,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Side $a$.} In triangle $ABM$ the segment $AD$ bisects the angle at $A$ (as $M$ lies on $AC$), so by the angle bisector theorem
+\[\dfrac{BD}{DM}=\dfrac{AB}{AM}=\dfrac{c}{\dfrac {b}{2}}=\dfrac{2c}{b}=\dfrac{400}{700}=\dfrac{4}{7},\qquad b=\dfrac{7c}{2}.\]
+In triangle $ABC$, again by the angle bisector theorem, $\dfrac{BT}{TC}=\dfrac {c}{b}=\dfrac{2}{7}$, so $TC=\dfrac{7}{2}\cdot572=2002$ and
+\[a=572+2002=\boxed{2574\text{ m}}.\]
+
+\textbf{Side $c$.} The median $BM=1100$ satisfies $4BM^2=2a^2+2c^2-b^2$. With $b=\dfrac{7c}{2}$:
+\[4\cdot1100^2=2\cdot2574^2+2c^2-\dfrac{49c^2}{4}\iff\dfrac{41}{4}c^2=2\cdot2574^2-4\cdot1100^2=8410952,\]
+so $c^2=\dfrac{33643808}{41}$ and $c\approx905.9$ m (then $b=\dfrac{7c}{2}\approx3170.5$ m, and $a,b,c$ satisfy the triangle inequality).

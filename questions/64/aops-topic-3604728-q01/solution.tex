@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3604728_4_secants_forming_a_quadrilateral
+% Stable identity: aops-topic-3604728-q01
+Write $\overset{\frown}{AB}$, $\overset{\frown}{BC}$, $\overset{\frown}{CD}$, $\overset{\frown}{DA}$ for the four arcs cut off by the points, with $\overset{\frown}{BC}=2t$ and $\overset{\frown}{DA}=5t$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); draw(unitcircle);
+pair A=dir(144), B=dir(-72), C=dir(-24), D=dir(24);
+pair X=extension(B,C,A,D);
+draw(B--X--A); draw(C--D,blue);
+dot(A);dot(B);dot(C);dot(D);dot(X);
+label("$A$",A,NW); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,NE); label("$E$",X,E);
+label("$48^\circ$",X+0.3*dir(197),fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The angle between two secants from an outside point is half the difference of the intercepted arcs:
+\[48^\circ=\angle AEB=\dfrac{\overset{\frown}{AB}-\overset{\frown}{CD}}{2},\quad\text{so}\quad \overset{\frown}{AB}=\overset{\frown}{CD}+96^\circ.\]
+Since $CD=DE$, triangle $CDE$ is isosceles and $\angle DCE=\angle DEC=48^\circ$. Because $ABCD$ is cyclic, the exterior angle $\angle DCE$ equals the opposite interior angle $\angle DAB$, an inscribed angle on the arc $BCD$:
+\[48^\circ=\angle DAB=\dfrac{\overset{\frown}{BC}+\overset{\frown}{CD}}{2},\quad\text{so}\quad \overset{\frown}{CD}=96^\circ-2t.\]
+The four arcs add up to $360^\circ$:
+\[(192^\circ-2t)+2t+(96^\circ-2t)+5t=288^\circ+3t=360^\circ,\]
+so $t=24^\circ$ and $\overset{\frown}{BC}=\boxed{48^\circ}$. (The arcs are $\overset{\frown}{AB}=144^\circ$, $\overset{\frown}{BC}=\overset{\frown}{CD}=48^\circ$, $\overset{\frown}{DA}=120^\circ$; indeed $\angle EDC=\angle ABC=\dfrac{168^\circ}{2}=84^\circ$ and $48+48+84=180$.)

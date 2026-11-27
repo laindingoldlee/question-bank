@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3240099_15_dropped_aime_problems_from_198388_11_fortunate_positive_integers
+% Stable identity: aops-topic-3240099-q01
+Let $s(n)$ be the digit sum. Going from $m$ to $m+1$, $s$ increases by $1$ if $m$ does not end in $9$, and changes by $1-9j$ if $m$ ends in exactly $j$ nines. Modulo $7$, $1-9j\equiv1-2j$, so the possible changes are $+1$ (no carry), and $-1,-3,2,0,\dots$ for $j=1,2,3,4,\dots$
+
+Let $n$ be superfortunate, $s(n)\equiv0\pmod7$, and let $u$ be its last digit.
+\begin{itemize}
+\item The numbers $n+1,\dots,n+(9-u)$ have $s\equiv1,2,\dots,9-u$; avoiding $0$ needs $9-u\le6$, so $u\ge3$.
+\item If $u\in\{8,9\}$, then after the first carry (at $n+1$ or $n+2$) there are at least $10$ consecutive integers $\le n+12$ with no further carry, whose digit sums are $10$ consecutive integers, one of which is a multiple of $7$. So $3\le u\le7$.
+\item Then exactly one carry occurs, at $n+(10-u)$, where $n+(9-u)$ ends in exactly $j\ge1$ nines, and the $u+3$ numbers $n+(10-u),\dots,n+12$ have consecutive digit sums starting at $s\equiv(9-u)+1-2j$. Avoiding $0$ in $u+3$ consecutive residues needs $u+3\le6$, so $u=3$, and the six residues must be $1,\dots,6$: $10-3-2j\equiv1$, i.e.\ $2j\equiv6$, $j\equiv3\pmod7$.
+\end{itemize}
+So $n$ ends in $3$ and $n+6$ ends in exactly $j\ge3$ nines; in particular $n\equiv993\pmod{1000}$ and $n\ge993$. And $993$ works: $s(993)=21$, while $s(994),\dots,s(999)=22,\dots,27$ and $s(1000),\dots,s(1005)=1,\dots,6$, none divisible by $7$. The smallest superfortunate number is $\boxed{993}$.

@@ -1,0 +1,37 @@
+% Source: https://artofproblemsolving.com/community/c4h3718170_sum_of_six_arcs_2022_german_lwm_22
+% Stable identity: aops-topic-3718170-q01
+Let $AS=x$ and let $r_1,\ldots,r_6$ be the radii of the six arcs. An arc centred at a vertex keeps the distance to that vertex, and the next arc is centred at the other end of the side it lands on, so
+\[r_1=x,\quad r_2=b-r_1=b-x,\quad r_3=a-r_2=a-b+x,\quad r_4=c-r_3=c-a+b-x,\]
+\[r_5=b-r_4=a-c+x,\quad r_6=a-r_5=c-x .\]
+(a) The sixth arc is centred at $B$ with radius $c-x$ and ends on $BA$, so its end point is at distance $c-(c-x)=x$ from $A$: it is $S$ itself. The path closes after six arcs.
+
+(b) An arc of radius $r$ centred at a vertex of angle $\theta$ and joining the two sides at that vertex has length $\theta r$. The arcs centred at $A$ have radii $r_1,r_4$, those centred at $C$ have radii $r_2,r_5$, those centred at $B$ have $r_3,r_6$. Hence the total length is
+\[\alpha(r_1+r_4)+\gamma(r_2+r_5)+\beta(r_3+r_6)=\alpha(b+c-a)+\gamma(a+b-c)+\beta(a+c-b),\]
+and since $b+c-a=2(s-a)$ and so on, this equals
+\[2\left(\alpha(s-a)+\beta(s-b)+\gamma(s-c)\right),\]
+independent of $x$.
+
+If $S$ is the touch point $F$ of the incircle on $AB$, then $x=AF=s-a$ and $r_4=c-a+b-x=s-a=r_1$: the path already closes after three arcs, with radii $s-a$, $s-c$, $s-b$ (the tangent lengths from $A$, $C$, $B$), and these arcs pass through the three touch points. That closed path has length $\alpha(s-a)+\gamma(s-c)+\beta(s-b)$, so the six arcs from any admissible $S$ are exactly twice as long. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(7,0),C=(2.2,5);
+real a=length(C-B), b=length(C-A), c=length(B-A);
+path sarc(pair O, pair P, pair Q){ real t1=degrees(P-O), t2=degrees(Q-O); real dd=t2-t1; while(dd>180) dd-=360; while(dd<-180) dd+=360; return arc(O,length(P-O),t1,t1+dd); }
+real x=2.3;
+pair[] V={A,C,B}; pair[] T={C,B,A};
+pair P=A+x*unit(B-A); pair Sp=P;
+pen[] pp={blue,red,deepgreen};
+for(int i=0;i<6;++i){ pair O=V[i%3]; pair Q=O+length(P-O)*unit(T[i%3]-O); draw(sarc(O,P,Q),pp[i%3]); P=Q; }
+real s=(a+b+c)/2;
+pair F=A+(s-a)*unit(B-A), Ep=A+(s-a)*unit(C-A), D=B+(s-b)*unit(C-B);
+draw(sarc(A,F,Ep),gray+dashed); draw(sarc(C,Ep,D),gray+dashed); draw(sarc(B,D,F),gray+dashed);
+draw(A--B--C--cycle,linewidth(0.9));
+dot(Sp); label("$S$",Sp,S);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The coloured arcs are the six arcs from $S$; the dashed path is the closed three-arc path through the incircle's touch points.

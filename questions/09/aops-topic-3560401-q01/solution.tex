@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3560401_if_it_is_an_integer_then_perfect_square
+% Stable identity: aops-topic-3560401-q01
+Let $k=\dfrac{\overline{abcd}}{\overline{dcba}}$. If $k=1$ we are done ($1=1^2$), so assume $k\ge2$.
+
+\textbf{Two constraints.} Since $k\cdot1000d\le k\cdot\overline{dcba}=\overline{abcd}<1000(a+1)$, we get $kd<a+1$, i.e. $kd\le a\le9$. Comparing last digits in $\overline{abcd}=k\cdot\overline{dcba}$ gives $ka\equiv d\pmod{10}$.
+
+So $d\le\dfrac{9}{k}$, and we check each $k$ from $2$ to $9$:
+\begin{itemize}
+\item $k=2$: $2a\equiv d$ forces $d$ even, $d\in\{2,4\}$. For $d=2$, $a\in\{1,6\}$ and $a\ge4$ gives $a=6$; then $6002+100b+10c=2(2006+100c+10b)$, i.e. $199+8b=19c$, impossible as $19c\le171$. For $d=4$, $a\in\{2,7\}$ but $a\ge8$: impossible.
+\item $k=3$: $d\le3$. $d=1$ gives $a=7$, and $7001+100b+10c=3(1007+100c+10b)$, i.e. $398+7b=29c\le261$: impossible. $d=2$ gives $a=4<6$, $d=3$ gives $a=1<9$: impossible.
+\item $k=4$: $d\le2$ and $d$ even, so $d=2$, $4a\equiv2$, $a\in\{3,8\}$, $a\ge8$, so $a=8$. Then $8002+100b+10c=4(2008+100c+10b)$ gives $2b=1+13c$, so $c=1$, $b=7$: $\overline{abcd}=8712=4\cdot2178$.
+\item $k=5,6,8$: $d=1$ and $ka\equiv1\pmod{10}$ is impossible since $k$ shares a factor with $10$.
+\item $k=7$: $d=1$, $7a\equiv1$ gives $a=3<7$: impossible.
+\item $k=9$: $d=1$, $9a\equiv1$ gives $a=9$, and $9001+100b+10c=9(1009+100c+10b)$ gives $b=8+89c$, so $c=0$, which is not allowed (it would give $9801=9\cdot1089$).
+\end{itemize}
+Hence the only possible integer values are $k=1$ and $k=4$ (from $8712=4\cdot2178$), both perfect squares. $\blacksquare$
+
+(If zero digits were allowed for $b,c$, the extra case $9801=9\cdot1089$ would appear, and $9$ is also a square.)

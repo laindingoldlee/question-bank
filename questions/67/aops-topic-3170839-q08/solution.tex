@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3170839_2022_dmm_individual_round__duke_math_meet
+% Stable identity: aops-topic-3170839-q08
+Number the middle columns $1$ to $4$. If some row has no firebreak, the fire runs straight along that row to the trees. So each row has at least one, hence exactly one, firebreak; let it be in column $c_i$ in row $i$.
+
+If $c_{i+1}\ge c_i+2$ for some $i$, the fire runs along row $i+1$ up to column $c_{i+1}-1\ge c_i+1$, steps into row $i$ to the right of its firebreak, and continues to the trees; the case $c_i\ge c_{i+1}+2$ is symmetric. So we need $|c_{i+1}-c_i|\le1$ for all $i$.
+
+Conversely, if $|c_{i+1}-c_i|\le1$ for all $i$, let $F$ be the left column together with the plots of row $i$ in columns less than $c_i$. A plot of $F$ in row $i$, column $j<c_i$, has neighbours in row $i\pm1$ at column $j\le c_{i\pm1}$, which are in $F$ or are firebreaks. So $F$ is closed under spreading and the fire stays in $F$.
+
+Count sequences $c_1,\dots,c_5\in\{1,2,3,4\}$ with $|c_{i+1}-c_i|\le1$. Let $v_i$ be the vector of the numbers of valid sequences ending in each column after $i$ rows:
+\[v_1=(1,1,1,1),\ v_2=(2,3,3,2),\ v_3=(5,8,8,5),\ v_4=(13,21,21,13),\ v_5=(34,55,55,34).\]
+The total is $34+55+55+34=\boxed{178}$.

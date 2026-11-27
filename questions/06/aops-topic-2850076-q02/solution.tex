@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h2850076_a_trig_problem_and_a_complex_number_problem
+% Stable identity: aops-topic-2850076-q02
+Since $A+B+C=180^\circ$ and no angle is right, $\tan(A+B)=-\tan C$ gives $\tan A+\tan B=-\tan C(1-\tan A\tan B)$, i.e.
+\[\tan A+\tan B+\tan C=\tan A\tan B\tan C .\]
+Hence the right side equals
+\[(\tan A+\tan B+\tan C)\cdot\dfrac{\tan A\tan B+\tan B\tan C+\tan C\tan A}{\tan A\tan B\tan C}=\tan A\tan B+\tan B\tan C+\tan C\tan A .\]
+Over the common denominator $\cos A\cos B\cos C$ this is
+\[\dfrac{\sin A\sin B\cos C+\sin B\sin C\cos A+\sin C\sin A\cos B}{\cos A\cos B\cos C}.\]
+Expanding $\cos(A+B+C)=\cos A\cos B\cos C-\left(\sin A\sin B\cos C+\sin B\sin C\cos A+\sin C\sin A\cos B\right)$ and using $\cos180^\circ=-1$, the numerator is $1+\cos A\cos B\cos C$. So the right side is $\dfrac{1+\cos A\cos B\cos C}{\cos A\cos B\cos C}=1+\dfrac{1}{\cos A\cos B\cos C}$, as required. (The identity holds in every triangle without a right angle.)
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(5,0), C=(1.8,3.2);
+draw(A--B--C--cycle);
+draw(arc(A,0.5,0,degrees(C-A)),red); draw(arc(B,0.5,degrees(C-B),180),red); draw(arc(C,0.5,degrees(A-C),degrees(B-C)),red);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

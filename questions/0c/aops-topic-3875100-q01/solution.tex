@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3875100_solvefire_silver_round_24_problem_7
+% Stable identity: aops-topic-3875100-q01
+Write a $2$-move as the letter $a$ and a $3$-move as $b$. After $k$ moves the number is $2^i3^{k-i}$, so $2^43^4$ appears iff the first $8$ letters contain exactly four $a$'s. Admissible words are those in which every run has length $1$ or $2$.
+
+\textbf{Total.} The number of compositions of $8$ into $k$ parts equal to $1$ or $2$ is $c_k=\binom{k}{8-k}$: $c_4=1$, $c_5=10$, $c_6=15$, $c_7=7$, $c_8=1$. Runs of $a$ and $b$ alternate, so their numbers differ by at most $1$; if they are equal ($k$ each) the word can start with either letter. Hence the number of admissible words is
+\[2\sum_kc_k^2+2\sum_kc_kc_{k+1}=2(1+100+225+49+1)+2(10+150+105+7)=752+544=1296 .\]
+
+\textbf{Favourable.} Split such a word into its first and last $8$ letters; each half has four $a$'s and four $b$'s and runs of length $\le2$. Counting halves the same way ($c'_2=1$, $c'_3=3$, $c'_4=1$ compositions of $4$): $2(1+9+1)+2(3+3)=34$ halves. For a fixed letter, say $a$, let $A_1$ ($A_2$) be the number of halves ending in a run of exactly one (two) $a$'s; then $A_1+A_2=17$, and listing the run patterns of the $a$'s that end the word gives $A_2=5$ (pattern $(2,2)$ with $b$-runs $(2,2)$: $1$; pattern $(1,1,2)$ with $b$-runs of $3$ or $2$ parts: $3+1=4$) and $A_1=12$. By reversal symmetry, the same numbers count halves \emph{starting} with a run of one or two $a$'s. Gluing two halves is bad exactly when the same letter meets with run lengths $(1,2)$, $(2,1)$ or $(2,2)$, so the number of favourable words is
+\[34^2-2(2A_1A_2+A_2^2)=1156-2(120+25)=866 .\]
+
+So the probability is $\dfrac{866}{1296}=\dfrac{433}{648}$ and $m+n=\boxed{1081}$.

@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3729018_2025_stanford_math_tournament_general_round
+% Stable identity: aops-topic-3729018-q21
+$PD=PB=4$, so $BQ=7$ and $BP=4$. Let $AP=x$, so $AC=2x$. The power of $D$ with respect to $\omega$ is $DQ\cdot DP=1\cdot4=4=AD^2-x^2$, and the power of $B$ is $BP\cdot BQ=4\cdot7=28=AB^2-x^2$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(7,0); real x=sqrt(21); pair D=intersectionpoints(circle(A,5),circle(B,8))[0]; pair C=B+D-A; pair P=(A+C)/2;
+pair Q=P+(D-P)*3/4; draw(A--B--C--D--cycle,linewidth(1)); draw(A--C); draw(B--D); draw(circle(A,x),blue);
+dot(P); dot(Q); label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$P$",P,S); label("$Q$",Q,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $AB^2-AD^2=24$ with integer sides: $(AB-AD)(AB+AD)=24$ with factors of equal parity, i.e. $2\cdot12$ or $4\cdot6$, giving $(AB,AD)=(7,5)$ or $(5,1)$. The second gives $x^2=1-4<0$, so $AB=7$, $AD=5$, $x^2=21$, and $AC=\boxed{2\sqrt{21}}$. (Check: the triangle $ABD$ with sides $7,5,8$ exists.)

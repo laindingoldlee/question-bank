@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3698973_2026_german_mo_r1_g1112_p3
+% Stable identity: aops-topic-3698973-q01
+Place $C=(0,0)$, $A=(12,0)$, $B=(0,12)$. Then $M=(6,6)$, $D=(4,0)$, and line $CM$ is $y=x$. Line $BD$ is $\dfrac{x}{4}+\dfrac{y}{12}=1$; with $y=x$ this gives $x\left(\dfrac{1}{4}+\dfrac{1}{12}\right)=1$, so $x=3$ and $E=(3,3)$.
+
+By the shoelace formula for $D(4,0)$, $A(12,0)$, $M(6,6)$, $E(3,3)$:
+\[[DAME]=\dfrac{1}{2}\left|(4\cdot0-12\cdot0)+(12\cdot6-6\cdot0)+(6\cdot3-3\cdot6)+(3\cdot0-4\cdot3)\right|=\dfrac{1}{2}\,|0+72+0-12|=\boxed{30}.\]
+(Check: $[CAM]=\dfrac{1}{2}\cdot12\cdot6=36$ and $[CDE]=\dfrac{1}{2}\cdot4\cdot3=6$, and $36-6=30$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),A=(12,0),B=(0,12),M=(6,6),D=(4,0),Ep=(3,3);
+fill(D--A--M--Ep--cycle,rgb(0.85,0.9,1));
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--M); draw(B--D);
+dot(Ep);dot(D);dot(M);
+label("$C$",C,SW);label("$A$",A,SE);label("$B$",B,N);label("$M$",M,NE);label("$D$",D,S);label("$E$",Ep,NW);
+label("$4$",(2,0),S);label("$8$",(8,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

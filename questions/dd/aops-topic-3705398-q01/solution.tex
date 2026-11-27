@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3705398_ratio_of_triangle_areas_2000_spain_local_p1
+% Stable identity: aops-topic-3705398-q01
+Let $t=\dfrac{BP}{BC}$. Since $RP\parallel AC$, triangle $RBP$ is similar to $ABC$ with ratio $t$; since $PQ\parallel AB$, triangle $QPC$ is similar to $ABC$ with ratio $1-t$. Writing $S=[ABC]$,
+\[[RBP]=t^2S,\qquad[QPC]=(1-t)^2S,\qquad\dfrac{t^2}{(1-t)^2}=k^2\ \Longrightarrow\ \dfrac{t}{1-t}=k,\ t=\dfrac{k}{1+k}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(6,0),A=(1.8,4),P=(2.4,0); real t=abs(P-B)/abs(C-B);
+pair R=B+t*(A-B),Q=C+(1-t)*(A-C);
+fill(A--R--Q--cycle,rgb(1,0.88,0.8));
+draw(A--B--C--cycle,linewidth(1)); draw(P--Q,blue); draw(P--R,blue); draw(R--Q,dashed);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$P$",P,S); label("$Q$",Q,NE); label("$R$",R,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$ARPQ$ is a parallelogram of area $S-t^2S-(1-t)^2S=2t(1-t)S$, and its diagonal $RQ$ halves it, so $[ARQ]=t(1-t)S$. Therefore
+\[\dfrac{[ARQ]}{[ABC]}=t(1-t)=\dfrac{k}{1+k}\cdot\dfrac{1}{1+k}=\boxed{\dfrac{k}{(1+k)^2}}.\]

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3766653_point_in_hexagon_2026_gpime_p13
+% Stable identity: aops-topic-3766653-q01
+Let the hexagon have centre $O=(0,0)$ and side $1$, with $A=(1,0)$, $B=\left(\dfrac{1}{2},\dfrac{\sqrt3}{2}\right)$, $C=\left(-\dfrac{1}{2},\dfrac{\sqrt3}{2}\right)$, $E=\left(-\dfrac{1}{2},-\dfrac{\sqrt3}{2}\right)$, $F=\left(\dfrac{1}{2},-\dfrac{\sqrt3}{2}\right)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int i=0;i<6;++i) V.push(dir(60*i));
+pair A=V[0],B=V[1],C=V[2],D=V[3],Ep=V[4],F=V[5]; pair O=(0,0);
+pair P=(5/14,-sqrt(3)/14);
+draw(A--B--C--D--Ep--F--cycle,linewidth(0.8));
+draw(circle(B,1),gray+dashed); draw(circle((C+Ep)/2,sqrt(3)/2),gray+dashed);
+draw(A--P--C,blue); draw(P--Ep,red); draw(F--P,heavygreen); draw(F--Ep,heavygreen);
+dot(P); dot(O);
+label("$A$",A,E); label("$B$",B,NE); label("$C$",C,NW); label("$D$",D,W); label("$E$",Ep,SW); label("$F$",F,SE); label("$P$",P,S); label("$O$",O,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since $BA=BC=BO=1$, the circle centred at $B$ with radius $1$ passes through $A$, $O$, $C$; the central angle $\angle ABC$ is $120^\circ$, so points of the arc $AOC$ (inside the hexagon) see $AC$ at $180^\circ-60^\circ=120^\circ$. Hence $P$ lies on $(x-\dfrac{1}{2})^2+(y-\dfrac{\sqrt3}{2})^2=1$, i.e. $x^2-x+y^2-\sqrt3y=0$. The condition $\angle CPE=90^\circ$ puts $P$ on the circle with diameter $CE$: $(x+\dfrac{1}{2})^2+y^2=\dfrac{3}{4}$, i.e. $x^2+x+y^2-\dfrac{1}{2}=0$.
+
+Subtracting, $y=\dfrac{\dfrac{1}{2}-2x}{\sqrt3}$; substituting gives $28x^2+4x-5=0$, so $x=-\dfrac{1}{2}$ (the point $C$) or $x=\dfrac{5}{14}$. Thus $P=\left(\dfrac{5}{14},-\dfrac{\sqrt3}{14}\right)$, which is inside the hexagon.
+
+Now $\overrightarrow{FE}=(-1,0)$ and $\overrightarrow{FP}=\left(-\dfrac{1}{7},\dfrac{3\sqrt3}{7}\right)$ with $|\overrightarrow{FP}|=\dfrac{\sqrt{28}}{7}$, so
+\[\cos\angle EFP=\dfrac{\dfrac{1}{7}}{\dfrac{\sqrt{28}}{7}}=\dfrac{1}{\sqrt{28}},\qquad \cos^2\angle EFP=\dfrac{1}{28}.\]
+The answer is $1+28=\boxed{29}$.

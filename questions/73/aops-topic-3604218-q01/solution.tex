@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3604218_if_atheta2cos2_theta_sin_thetale_2_and_bthetafracpi2
+% Stable identity: aops-topic-3604218-q01
+Using $\cos^2\theta=1-\sin^2\theta$, the inequality becomes $2-2\sin^2\theta+\sin\theta\le2$, i.e.
+\[\sin\theta\,(2\sin\theta-1)\ge0\iff \sin\theta\le0\ \text{ or }\ \sin\theta\ge\dfrac{1}{2}.\]
+On $\left[\dfrac{\pi}{2},\dfrac{3\pi}{2}\right]$ the sine decreases from $1$ to $-1$; it is at least $\dfrac{1}{2}$ on $\left[\dfrac{\pi}{2},\dfrac{5\pi}{6}\right]$ and at most $0$ on $\left[\pi,\dfrac{3\pi}{2}\right]$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm,3cm,IgnoreAspect);
+defaultpen(fontsize(10pt));
+import graph;
+real f(real t){return sin(t);}
+draw((pi/2-0.2,0)--(3pi/2+0.3,0),gray,Arrow(5));
+draw(graph(f,pi/2,3pi/2),blue+linewidth(0.9));
+draw((pi/2,0.5)--(3pi/2,0.5),dashed+gray); label("$\dfrac{1}{2}$",(pi/2-0.2,0.5),W,fontsize(8pt));
+draw(graph(f,pi/2,5pi/6),red+linewidth(2)); draw(graph(f,pi,3pi/2),red+linewidth(2));
+label("$\dfrac{\pi}{2}$",(pi/2,0),S,fontsize(8pt)); label("$\dfrac{5\pi}{6}$",(5pi/6,0),S,fontsize(8pt)); label("$\pi$",(pi,0),N,fontsize(8pt)); label("$\dfrac{3\pi}{2}$",(3pi/2,0),N,fontsize(8pt));
+label("$y=\sin\theta$",(2.1,0.85),NE,blue+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence
+\[A\cap B=\boxed{\left[\dfrac{\pi}{2},\dfrac{5\pi}{6}\right]\cup\left[\pi,\dfrac{3\pi}{2}\right]}.\]

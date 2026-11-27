@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3632521_2025_indonesia_regional_short_answer_section
+% Stable identity: aops-topic-3632521-q07
+Put the diagonals on the axes: $A=(-a,0)$, $C=(c,0)$, $B=(0,b)$, $D=(0,-d)$ with $a,b,c,d>0$, so $\dfrac{(a+c)(b+d)}{2}=288$. Let $P=(p,q)$; then $Q=(p,0)$ and $R=(0,q)$, and
+\[p+a=\dfrac{5}{8}(a+c)\Rightarrow p=\dfrac{5c-3a}{8},\qquad b-q=\dfrac{7}{9}(b+d)\Rightarrow q=\dfrac{2b-7d}{9}.\]
+Since $P$ is on the same side of $AB$ as the origin, the shoelace formula gives $2[ABP]=ab+bp-aq$; similarly $2[CDP]=cd-dp+cq$. Hence
+\[2\left([ABP]-[CDP]\right)=ab-cd+p(b+d)-q(a+c)=ab-cd+\dfrac{(5c-3a)(b+d)}{8}-\dfrac{(2b-7d)(a+c)}{9}.\]
+Expanding, each of $ab,ad,bc,cd$ gets coefficient $\dfrac{29}{72}$ (for instance $ab$: $1-\dfrac{3}{8}-\dfrac{2}{9}=\dfrac{29}{72}$), so this equals $\dfrac{29}{72}(a+c)(b+d)=\dfrac{29}{72}\cdot576=232$. The required difference is $\boxed{116}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(-12,0),B=(0,14),C=(12,0),D=(0,-10);
+pair P=(3,14-56/3);
+pair Q=(P.x,0),R=(0,P.y);
+fill(A--B--P--cycle,lightblue+opacity(0.6));fill(C--D--P--cycle,pink+opacity(0.6));
+draw(A--B--C--D--cycle);draw(A--C,gray);draw(B--D,gray);
+draw(P--Q,dashed);draw(P--R,dashed);
+draw(A--P--B,blue);draw(C--P--D,red);
+dot(P);dot(Q);dot(R);
+label("$A$",A,W);label("$B$",B,N);label("$C$",C,E);label("$D$",D,S);label("$P$",P,SE);label("$Q$",Q,N);label("$R$",R,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

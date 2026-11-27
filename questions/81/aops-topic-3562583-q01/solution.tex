@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3562583_simple_trapezoid
+% Stable identity: aops-topic-3562583-q01
+We use directed angles between lines, modulo $180^\circ$, and measure directions from line $AB$.
+
+Since $AB\parallel CD$, $\angle A+\angle D=180^\circ$, so the bisectors $a$ and $d$ are perpendicular; likewise $b\perp c$. Let $X=a\cap d$ and $Y=b\cap c$.
+
+\emph{$X$ and $Y$ lie on the midline.} A point of $a$ is equidistant from $AB$ and $AD$, a point of $d$ from $AD$ and $DC$; so $X$ is equidistant from $AB$ and $CD$, i.e. lies on the midline $\ell$ of the trapezoid (parallel to $AB$). The same holds for $Y$.
+
+\emph{$P,Q,X,Y$ are concyclic.} $X$ lies on $a\ni P$ and on $d\ni Q$, and $a\perp d$, so $\angle PXQ=90^\circ$; similarly $\angle PYQ=90^\circ$ ($Y\in c\ni P$, $Y\in b\ni Q$, $b\perp c$). So $X$ and $Y$ lie on the circle with diameter $PQ$.
+
+\emph{Angle chase.} In that circle, $\measuredangle(XY,XP)=\measuredangle(QY,QP)$. Here $XY=\ell\parallel AB$, $XP=a$ and $QY=b$, so
+\[\measuredangle(AB,a)=\measuredangle(b,QP),\qquad\text{i.e.}\qquad\measuredangle(QB,QP)=\measuredangle(AB,AP).\]
+This is exactly the condition for $A,B,P,Q$ to be concyclic (the chord $BP$ is seen under equal directed angles from $A$ and $Q$). Hence $ABPQ$ is cyclic.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0.0000,0.0000), B=(8.0000,0.0000), C=(6.0000,4.0000), D=(1.0000,4.0000), P=(6.8177,5.3231), Q=(0.5077,4.6305), X=(2.5616,2.0000), Y=(4.7639,2.0000), K=(4.0000,1.9045); real r=4.4302;
+draw(A--B--C--D--cycle,black+linewidth(0.8));
+draw(A--P,blue); draw(C--P,blue); draw(B--Q,red); draw(D--Q,red);
+draw(X--Y,dashed+gray);
+draw(circle(K,r),deepgreen);
+dot(P); dot(Q); dot(X,gray); dot(Y,gray);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$P$",P,NE); label("$Q$",Q,NE); label("$X$",X,S,gray); label("$Y$",Y,S,gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

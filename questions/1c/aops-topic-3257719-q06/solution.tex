@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3257719_2003_dmm_individual_round__duke_math_meet
+% Stable identity: aops-topic-3257719-q06
+Let $x=[DPE]$ and $y=[BPC]$. Triangles with the same apex and bases on one line have areas in the ratio of the bases:
+\[\dfrac{BP}{PE}=\dfrac{[BPD]}{[DPE]}=\dfrac{8}{x},\qquad \dfrac{BP}{PE}=\dfrac{[BPC]}{[CPE]}=\dfrac{y}{3},\]
+so $xy=24$. Similarly
+\[\dfrac{AD}{DB}=\dfrac{[ADE]}{[BDE]}=\dfrac{5}{8+x},\qquad \dfrac{AD}{DB}=\dfrac{[ADC]}{[BDC]}=\dfrac{5+x+3}{8+y},\]
+so $(8+x)^2=5(8+y)=40+\dfrac{120}{x}$. The left side increases and the right side decreases in $x>0$, so there is at most one solution, and $x=2$ works ($100=40+60$). Then $y=12$ and
+\[[ABC]=5+2+8+3+12=\boxed{30}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(6,0),C=(2,4.5); pair D=A+(B-A)/3, Ep=A+(C-A)/2;
+pair P=extension(B,Ep,C,D);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--Ep); draw(C--D); draw(D--Ep,dashed);
+dot(D);dot(Ep);dot(P);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$D$",D,S);label("$E$",Ep,W);label("$P$",P,NE);
+label("$5$",(A+D+Ep)/3); label("$x$",(D+P+Ep)/3); label("$8$",(B+P+D)/3); label("$3$",(C+Ep+P)/3); label("$y$",(B+C+P)/3);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c3h3802427_onmaps_2019_p1315
+% Stable identity: aops-topic-3802427-q14
+Put the centre at the origin with $A=(3,0)$ and the vertices in counterclockwise order:
+\[B=\left(\dfrac{3}{2},\dfrac{3\sqrt3}{2}\right),\ D=(-3,0),\ E=\left(-\dfrac{3}{2},-\dfrac{3\sqrt3}{2}\right),\ F=\left(\dfrac{3}{2},-\dfrac{3\sqrt3}{2}\right).\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=3*dir(0),B=3*dir(60),C=3*dir(120),D=3*dir(180),Ep=3*dir(240),F=3*dir(300);
+pair M=F+(A-F)*2/3, Nn=Ep+(D-Ep)*2/3; pair P=extension(B,Ep,M,Nn);
+draw(A--B--C--D--Ep--F--cycle,linewidth(1));
+draw(B--Ep,gray); draw(M--Nn,blue); draw(P--D,red+linewidth(1));
+dot(M); dot(Nn); dot(P);
+label("$A$",A,E); label("$B$",B,NE); label("$C$",C,NW); label("$D$",D,W); label("$E$",Ep,SW); label("$F$",F,SE);
+label("$M$",M,E); label("$N$",Nn,W); label("$P$",P,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $M=F+\dfrac{2}{3}(A-F)=\left(\dfrac{5}{2},-\dfrac{\sqrt3}{2}\right)$ and $N=E+\dfrac{2}{3}(D-E)=\left(-\dfrac{5}{2},-\dfrac{\sqrt3}{2}\right)$, so $MN$ is the horizontal line $y=-\dfrac{\sqrt3}{2}$. Line $BE$ is $y=\sqrt3\,x$, so $P=\left(-\dfrac{1}{2},-\dfrac{\sqrt3}{2}\right)$ and
+\[PD^2=\left(-\dfrac{1}{2}+3\right)^2+\left(\dfrac{\sqrt3}{2}\right)^2=\dfrac{25}{4}+\dfrac{3}{4}=7,\qquad PD=\boxed{\sqrt7}.\]

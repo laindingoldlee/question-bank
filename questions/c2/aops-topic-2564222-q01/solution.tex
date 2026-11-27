@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h2564222_number_of__points_st_d_p_is_the_least_among_all_elements_in_the_set_s
+% Stable identity: aops-topic-2564222-q01
+By the triangle inequality, $d_P\ge$ the distance between $(8,0)$ and $(0,12)$, which is $\sqrt{64+144}=4\sqrt{13}$, with equality exactly when $P$ lies on the segment joining them. That segment is $3x+2y=24$, $0\le x\le8$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+unitsize(0.33cm);
+for(int i=1;i<=9;++i) for(int j=1;j<=13;++j) dot((i,j),gray+1.5);
+draw((0,0)--(10,0),Arrow); draw((0,0)--(0,14),Arrow);
+pair F1=(8,0), F2=(0,12);
+draw(F1--F2,blue+linewidth(0.9));
+dot(F1,red+4); dot(F2,red+4);
+dot((2,9),blue+5); dot((4,6),blue+5); dot((6,3),blue+5);
+label("$(8,0)$",F1,S); label("$(0,12)$",F2,W);
+label("$(2,9)$",(2,9),NE,fontsize(8pt)); label("$(4,6)$",(4,6),NE,fontsize(8pt)); label("$(6,3)$",(6,3),NE,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Points of $S$ on it: $x$ must be even, $x=2,4,6$ gives $y=9,6,3$ (and $x=0$ or $8$ gives a zero coordinate). So the minimum $4\sqrt{13}$ is attained in $S$, at exactly $3$ points. The answer is $\boxed{\text{(B) } 3}$.

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3686566_segment_connecting_int_of_angle_bisectors__lithuania_mo_2005_ixx_p3
+% Stable identity: aops-topic-3686566-q01
+Note $\angle ACD=90^\circ-\angle A=\angle B$ and $\angle BCD=\angle A$.
+
+Let the bisector of $\angle ACD$ meet $AB$ at $P$. Then
+\[\angle BCP=\angle BCD+\dfrac{\angle ACD}{2}=\angle A+\dfrac{\angle B}{2}=90^\circ-\dfrac{\angle B}{2},\]
+and $\angle BPC=180^\circ-\angle B-\left(90^\circ-\dfrac{\angle B}{2}\right)=90^\circ-\dfrac{\angle B}{2}$. So triangle $BCP$ is isosceles with $BP=BC=4$, and the bisector of angle $B$ is the perpendicular bisector of $CP$: $M$ is the midpoint of $CP$.
+
+In the same way, if the bisector of $\angle BCD$ meets $AB$ at $Q$, then $AQ=AC=3$ and $N$ is the midpoint of $CQ$.
+
+So $MN$ is a midline of triangle $CPQ$ and $MN=\dfrac{1}{2}PQ$. With $AB=5$, $P$ is $4$ from $B$ and $Q$ is $3$ from $A$, so $PQ=4+3-5=2$ and $MN=\boxed{1}$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0), A=(0,3), B=(4,0);
+pair D=A+(9/25)*(B-A);
+pair P=B+4*unit(A-B), Q=A+3*unit(B-A);
+pair M=(C+P)/2, Nn=(C+Q)/2;
+draw(A--B--C--cycle,linewidth(0.9)); draw(C--D,dashed);
+draw(C--P,blue); draw(C--Q,red); draw(B--M,blue+dashed); draw(A--Nn,red+dashed);
+draw(M--Nn,linewidth(1.1));
+dot(D);dot(P);dot(Q);dot(M);dot(Nn);
+label("$A$",A,N);label("$B$",B,SE);label("$C$",C,SW);label("$D$",D,NE);label("$P$",P,NE);label("$Q$",Q,NE);label("$M$",M,S);label("$N$",Nn,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

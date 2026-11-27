@@ -1,0 +1,50 @@
+% Source: https://artofproblemsolving.com/community/c4h2030863_ac__pq_intersecting_circumcircles_kharkiv_city_x_2015__ukr
+% Stable identity: aops-topic-2030863-q01
+We use directed angles between lines modulo $180^\circ$.
+
+\emph{Step 1: $S$ lies on the circle $BMK$.} Since $S$ is on the circles $AMN$ and $ABC$,
+\[\angle(SM,SB)=\angle(SM,SA)+\angle(SA,SB)=\angle(NM,NA)+\angle(CA,CB)=\angle(NM,CA)+\angle(CA,CB)=\angle(NM,CB).\]
+As $K$ lies on both lines $NM$ and $CB$, this reads $\angle(SM,SB)=\angle(KM,KB)$, so $S,M,B,K$ are concyclic. (This is the Miquel point of the four lines $AB$, $AC$, $BC$, $MN$.)
+
+\emph{Step 2.} Since $P$ lies on $SM$ and $Q$ on $SK$, and by Step 1,
+\[\angle(SP,SQ)=\angle(SM,SK)=\angle(BM,BK)=\angle(BA,BC).\]
+So the chords $PQ$ and $AC$ of $\omega$ subtend equal inscribed angles (modulo $180^\circ$), at $S$ and at $B$. A chord of a circle of radius $R$ that subtends the inscribed angle $\theta$ has length $2R|\sin\theta|$, and $|\sin\theta|$ depends only on $\theta$ modulo $180^\circ$. Hence $PQ=AC$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(0.8000,4.0000);
+pair B=(0.0000,0.0000);
+pair C=(6.0000,0.0000);
+pair M=(0.3600,1.8000);
+pair Np=(2.3600,2.8000);
+pair K=(-3.2400,-0.0000);
+pair Sp=(-0.1271,2.6682);
+pair Pp=(2.3840,-1.8080);
+pair Q=(2.3040,4.7520);
+draw(circle((3.0000,1.4800),3.3452)); draw(circle((1.1133,2.7933),1.2467),blue+dashed);
+draw(A--B--C--cycle); draw(K--B,gray); draw(K--Np,gray);
+draw(Sp--Pp,gray); draw(Sp--K,gray);
+draw(A--C,red+linewidth(1)); draw(Pp--Q,red+linewidth(1));
+draw(circle((-1.6200,1.2600),2.0523),heavygreen+dotted);
+dot(A);
+label("$A$",A,N);
+dot(B);
+label("$B$",B,S);
+dot(C);
+label("$C$",C,SE);
+dot(M);
+label("$M$",M,E);
+dot(Np);
+label("$N$",Np,NE);
+dot(K);
+label("$K$",K,S);
+dot(Sp);
+label("$S$",Sp,W);
+dot(Pp);
+label("$P$",Pp,S);
+dot(Q);
+label("$Q$",Q,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

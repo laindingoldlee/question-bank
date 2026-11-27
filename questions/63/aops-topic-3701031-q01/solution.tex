@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3701031_cef_in_rectangle_abcd_cf__cgde__dg_2023_estonia_juniors_83
+% Stable identity: aops-topic-3701031-q01
+By symmetry of the rectangle about the perpendicular bisector of $AB$, $DE=CE$; let $\beta=\angle EDC=\angle ECD$, so $\angle DEC=180^\circ-2\beta$.
+
+\textbf{Finding $\beta$.} In triangle $DEG$, $DG=DE$, so $\angle DGE=\angle DEG=180^\circ-2\beta$. The angle $\angle CGF$ is vertical to $\angle DGE$, so $\angle CGF=180^\circ-2\beta$, and since $CF=CG$, also $\angle CFG=180^\circ-2\beta$. Then in triangle $CGF$,
+\[\angle GCF=180^\circ-2(180^\circ-2\beta)=4\beta-180^\circ .\]
+But $\angle GCF=\angle ECB=90^\circ-\beta$. Hence $4\beta-180^\circ=90^\circ-\beta$ and $\beta=54^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real h=Tan(54); pair A=(0,0),B=(2,0),C=(2,h),D=(0,h),Ep=(1,0); pair F=(2,h-2*Tan(18)); pair G=extension(C,Ep,D,F);
+draw(A--B--C--D--cycle,linewidth(1)); draw(D--Ep,gray); draw(C--Ep,blue); draw(D--F,blue); draw(Ep--F,red);
+dot(G); label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$E$",Ep,S); label("$F$",F,E); label("$G$",G,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Finding $\angle CEF$.} Let $AB=2$, so $EB=1$ and $BC=\tan54^\circ$ (from the right triangle $EBC$ with $\angle BEC=\angle ECD=54^\circ$). In the right triangle $DCF$, $\angle CFD=\angle CFG=72^\circ$, so $\angle CDF=18^\circ$ and $CF=2\tan18^\circ$. Thus
+\[\tan\angle BEF=\dfrac{BF}{EB}=\tan54^\circ-2\tan18^\circ .\]
+Now $\tan54^\circ-\tan36^\circ=\dfrac{\sin18^\circ}{\cos54^\circ\cos36^\circ}=\dfrac{2\sin18^\circ}{\cos90^\circ+\cos18^\circ}=2\tan18^\circ$, so $\tan\angle BEF=\tan36^\circ$ and $\angle BEF=36^\circ$. Therefore
+\[\angle CEF=\angle BEC-\angle BEF=54^\circ-36^\circ=\boxed{18^\circ}.\]

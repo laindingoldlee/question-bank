@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3551757_geometry
+% Stable identity: aops-topic-3551757-q01
+Put the centre of $ST$ at the origin, $ST$ on the $x$-axis, and $D=(d,0)$ with $-r<d<r$. Let the squares have sides $a$ and $b$. Then $C=(d-a,0)$, $B=(d-a,a)$, $E=(d+b,0)$, $F=(d+b,b)$. Since $B$ and $F$ are on $k$,
+\[(d-a)^2+a^2=r^2,\qquad (d+b)^2+b^2=r^2.\]
+Subtracting: $-2ad+2a^2=2bd+2b^2$, i.e. $2(a-b)(a+b)=2d(a+b)$, so $a-b=d$. Then $d-a=-b$, and the first equation becomes
+\[b^2+a^2=r^2.\]
+So the total area $a^2+b^2$ is always $\boxed{r^2}$, independent of $D$. (Geometrically: $C=(-b,0)$ and $B=(-b,a)$, so the right triangle with legs $a$, $b$ and hypotenuse from the centre to $B$ shows $a^2+b^2=r^2$.)
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real d=0.3; real b=(-d+sqrt(2-d*d))/2; real a=b+d;
+draw(arc((0,0),1,0,180)); draw((-1,0)--(1,0));
+pair D=(d,0), C=(d-a,0), B=(d-a,a), A=(d,a), Ep=(d+b,0), F=(d+b,b), G=(d,b);
+draw(A--B--C--D--cycle,blue); draw(D--Ep--F--G--cycle,red);
+draw((0,0)--B,dashed); dot((0,0));
+label("$S$",(-1,0),S); label("$T$",(1,0),S); label("$C$",C,S); label("$D$",D,S); label("$E$",Ep,S);
+label("$B$",B,NW); label("$A$",A,NE); label("$F$",F,NE); label("$G$",G,W);
+label("$a$",(d-a/2,a),N,blue); label("$b$",(d+b/2,b),N,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

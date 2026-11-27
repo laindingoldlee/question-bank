@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h1646252_interesting_geometry
+% Stable identity: aops-topic-1646252-q01
+\textbf{Equilateral.} The rotation $\rho$ by $120^\circ$ about the centre of the triangle with $\rho(A)=B$, $\rho(B)=C$, $\rho(C)=A$ maps side $BC$ to side $CA$ and the point $A'$ (at distance $k$ from $B$) to the point of $CA$ at distance $k$ from $C$, which is $B'$. Likewise $\rho(B')=C'$ and $\rho(C')=A'$. So $\rho$ maps the lines $AA'\to BB'\to CC'\to AA'$, hence $P\to Q\to R\to P$, and triangle $PQR$ is equilateral.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real k=0.55;
+pair B=(0,0),C=(2,0),A=(1,sqrt(3));
+pair Ap=(k,0),Bp=C+k*unit(A-C),Cp=A+k*unit(B-A);
+pair P=extension(A,Ap,B,Bp),Q=extension(B,Bp,C,Cp),R=extension(C,Cp,A,Ap);
+fill(P--Q--R--cycle,paleblue);
+draw(A--B--C--cycle);
+draw(A--Ap);draw(B--Bp);draw(C--Cp);
+draw(P--Q--R--cycle,blue);
+dot(A);dot(B);dot(C);dot(Ap);dot(Bp);dot(Cp);dot(P);dot(Q);dot(R);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);
+label("$A'$",Ap,S);label("$B'$",Bp,NE);label("$C'$",Cp,NW);
+label("$P$",P,NE);label("$Q$",Q,SE);label("$R$",R,W);
+label("$k$",(k/2,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Side length.} Let $\alpha=\angle BAA'$. By the rotation, $\angle CBB'=\angle ACC'=\alpha$. By the law of cosines in triangle $ABA'$,
+\[AA'^2=4+k^2-2\cdot2k\cos60^\circ=k^2-2k+4 .\]
+In triangle $BPA'$: $\angle PBA'=\angle CBB'=\alpha$ and $\angle BA'P=\angle BA'A$, so triangle $BPA'$ is similar to triangle $ABA'$ (angles $\alpha$ at $B\leftrightarrow A$, and the common angle at $A'$). Hence
+\[\dfrac{PA'}{BA'}=\dfrac{BA'}{AA'},\qquad PA'=\dfrac{k^2}{AA'},\qquad \dfrac{BP}{AB}=\dfrac{BA'}{AA'},\qquad BP=\dfrac{2k}{AA'} .\]
+The rotation $\rho^{-1}$ maps $B\to A$, $A'\to C'$, $P\to R$, so triangle $ARC'$ is congruent to triangle $BPA'$ and $AR=BP=\dfrac{2k}{AA'}$.
+
+For $k<1$ the points lie on $AA'$ in the order $A,R,P,A'$, so
+\[PR=AA'-AR-PA'=\dfrac{AA'^2-2k-k^2}{AA'}=\dfrac{4-4k}{\sqrt{k^2-2k+4}}. \qquad\blacksquare\]
+(For $k=1$ the three segments are medians and $P=Q=R$.)

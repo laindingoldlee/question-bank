@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3647997_2025_cmm__chmmc_individual_round__caltech_math_meet
+% Stable identity: aops-topic-3647997-q08
+Let $x=\angle DBE$. By the tangent-chord angle, $x=\angle BAD$.
+
+Since $B$ is between $A$ and $C$, $\angle ADC=\angle ADB+\angle BDC$, so $2\angle ADB+\angle BDC=150^\circ$. In triangle $ABD$, $\angle ABD=120^\circ$, so $\angle ADB=60^\circ-x$. Hence $\angle BDC=30^\circ+2x$ and, in triangle $BCD$, $\angle BCD=120^\circ-\angle BDC=90^\circ-2x$.
+
+$E$ lies on the arc $DC$ not containing $B$ (it is on the other side of $BD$ from $A$, inside $\angle DBC$, since $\angle DBE=x<60^\circ$), so $\angle EBC=60^\circ-x$, $\angle DCE=\angle DBE=x$ and $\angle BCE=\angle BCD+\angle DCE=90^\circ-x$.
+
+Let $\rho$ be the radius of circle $BCDE$. By the extended law of sines,
+\[BE=2\rho\sin\angle BCE=2\rho\cos x,\qquad CE=2\rho\sin\angle CBE=2\rho\sin(60^\circ-x),\qquad DE=2\rho\sin\angle DBE=2\rho\sin x .\]
+Then
+\[2CE+DE=2\rho\left(2\sin(60^\circ-x)+\sin x\right)=2\rho\left(\sqrt3\cos x-\sin x+\sin x\right)=\sqrt3\,BE .\]
+So $BE=\dfrac{2\cdot3+4}{\sqrt3}=\boxed{\dfrac{10\sqrt3}{3}}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(-1,0), B=(0,0), C=(5.0454545,0), D=1.5*dir(60), Ep=(3.8181818,1.6533212);
+draw(A--C);
+pair cc(pair a, pair b, pair c){ real d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y)); real ux=((a.x^2+a.y^2)*(b.y-c.y)+(b.x^2+b.y^2)*(c.y-a.y)+(c.x^2+c.y^2)*(a.y-b.y))/d; real uy=((a.x^2+a.y^2)*(c.x-b.x)+(b.x^2+b.y^2)*(a.x-c.x)+(c.x^2+c.y^2)*(b.x-a.x))/d; return (ux,uy); }
+pair O1=cc(B,C,D), O2=cc(A,B,D);
+draw(circle(O1,abs(B-O1)),gray); draw(circle(O2,abs(B-O2)),gray+dashed);
+draw(B--D--C); draw(A--D); draw(B--Ep,blue); draw(D--Ep--C,blue);
+dot(A); dot(B); dot(C); dot(D); dot(Ep);
+label("$A$",A,SW); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,N); label("$E$",Ep,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

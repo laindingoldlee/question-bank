@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3616227_find_the_secret_document
+% Stable identity: aops-topic-3616227-q01
+(a) Let $g(q)$ be the largest number of drawers (consecutive candidates) for which $q$ openings always suffice to determine the drawer.
+
+\emph{Upper bound.} With $0$ openings Dudu must already know the drawer, so $g(0)=1$. Suppose a strategy works for a set of $N$ candidates with $q\ge1$ openings, and its first opening is drawer $m$. If the document is not in $m$, the hint leaves the candidates below $m$ or those above $m$, and each of these groups must then be handled with $q-1$ openings, so each has at most $g(q-1)$ elements. Together with $m$ itself, $N\le1+2g(q-1)$. By induction $g(q)\le2^{q+1}-1$.
+
+\emph{Achievability.} Binary search: with $2^{q+1}-1$ candidates open the middle one; each side has $2^q-1$ candidates, handled by induction with $q-1$ openings (for $q=0$ there is $1$ candidate, known without opening). So $g(q)=2^{q+1}-1$.
+
+(b) With $6$ openings and truthful hints, at most $g(6)=2^7-1=127$ drawers can be handled, and $729>127$. Hints that may lie give Dudu less information, and they might happen to be all true, so the task is impossible in that case too. $\blacksquare$
+
+\emph{Remark.} The intended ``ternary search'' does not work: an opening has three outcomes, but the outcome ``found'' applies to a single drawer, so the count is $1+2+4+\cdots$ rather than $3^6=729$.

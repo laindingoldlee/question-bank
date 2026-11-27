@@ -1,0 +1,41 @@
+% Source: https://artofproblemsolving.com/community/c4h3710490_sofi_mock
+% Stable identity: aops-topic-3710490-q01
+Write $A,B,C$ also for the angles of the triangle and let $R=AO$ be the circumradius. By symmetry we may assume $B\ge C$; put $\delta=\dfrac{B-C}{2}\ge0$. All of $A,B,C$ are acute.
+
+\textbf{The condition.} $AD=AB\sin B=2R\sin C\sin B$, so $AO=AD$ means $2\sin B\sin C=1$, that is $\cos(B-C)-\cos(B+C)=1$, or
+\[\cos2\delta+\cos A=1.\qquad(1)\]
+
+\textbf{The point $M$.} We have $\angle OAC=90^\circ-B$ and $\angle DAC=90^\circ-C$, so ray $AO$ lies between rays $AC$ and $AD$, and $\angle OAD=B-C=2\delta$. Triangle $AOD$ is isosceles with $AO=AD=R$, so its median $AM$ is also its altitude and angle bisector: $\angle OAM=\delta$ and $AM=R\cos\delta$, with $M$ on the same side of line $AO$ as $D$, i.e.\ as $B$.
+
+\textbf{The points $O_b,O_c$.} In the isosceles triangle $AOC$ the angle $\angle ACO=90^\circ-B$ is acute, so its circumcentre $O_b$ lies on the same side of $AO$ as $C$ and the central angle is $\angle AO_bO=2(90^\circ-B)=180^\circ-2B$. Triangle $AO_bO$ is isosceles ($O_bA=O_bO$), so $\angle OAO_b=B$ and $AO_b=\dfrac{R}{2\cos B}$. In the same way $O_c$ lies on the side of $B$, $\angle OAO_c=C$ and $AO_c=\dfrac{R}{2\cos C}$.
+
+\textbf{Polar coordinates.} Use polar coordinates $(r,\theta)$ centred at $A$, with $\theta=0$ along ray $AO$ and positive angles towards $C$. Then
+\[O_b=\left(\dfrac{R}{2\cos B},\,B\right),\qquad O_c=\left(\dfrac{R}{2\cos C},\,-C\right),\qquad M=\left(R\cos\delta,\,-\delta\right).\]
+A circle through the pole $A$ has the equation $x^2+y^2=2ux+2vy$, i.e.\ $r=2(u\cos\theta+v\sin\theta)$. It passes through $O_b$ and $O_c$ exactly when
+\[\dfrac {R}{4}=u\cos^2B+v\sin B\cos B=u\cos^2C-v\sin C\cos C .\]
+Subtracting and using $\cos^2B-\cos^2C=-\sin(B+C)\sin(B-C)$ and $\sin B\cos B+\sin C\cos C=\sin(B+C)\cos(B-C)$ gives $u\sin2\delta=v\cos2\delta$, so $(u,v)=\lambda(\cos2\delta,\sin2\delta)$. Then
+\[\dfrac {R}{4}=\lambda\cos B\left(\cos2\delta\cos B+\sin2\delta\sin B\right)=\lambda\cos B\cos(B-2\delta)=\lambda\cos B\cos C,\]
+so the circle through $A,O_b,O_c$ is
+\[r=\dfrac{R\cos(\theta-2\delta)}{2\cos B\cos C}.\]
+At $\theta=-\delta$ this circle has $r=\dfrac{R\cos3\delta}{2\cos B\cos C}$. Now $2\cos B\cos C=\cos(B-C)+\cos(B+C)=\cos2\delta-\cos A=2\cos2\delta-1$ by (1), and
+\[\cos3\delta=4\cos^3\delta-3\cos\delta=\cos\delta\,(2\cos2\delta-1).\]
+Hence $r=R\cos\delta$, which is exactly the point $M$. Therefore $M$ lies on the circle through $A$, $O_b$, $O_c$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair cc(pair P,pair Q,pair T){pair m1=(P+Q)/2,m2=(P+T)/2; return extension(m1,m1+rotate(90)*(Q-P),m2,m2+rotate(90)*(T-P));}
+real Bg=60, Cg=degrees(asin(0.5/Sin(60))), Ag=180-Bg-Cg;
+pair B=(0,0), C=(2*Sin(Ag),0), A=2*Sin(Cg)*dir(Bg);
+pair O=cc(A,B,C), D=(A.x,0), M=(O+D)/2, Ob=cc(A,O,C), Oc=cc(A,O,B);
+pair Z=cc(A,Ob,Oc);
+draw(A--B--C--cycle,linewidth(0.9));
+draw(A--D,dashed); draw(O--D); draw(A--O);
+draw(circle(Z,abs(Z-A)),blue);
+draw(Ob--Oc,gray+dashed);
+dot(A);dot(B);dot(C);dot(O);dot(D);dot(M,red);dot(Ob,blue);dot(Oc,blue);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S);
+label("$O$",O,(1.2,0.6)); label("$M$",M,N,red); label("$O_b$",Ob,E,blue); label("$O_c$",Oc,W,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

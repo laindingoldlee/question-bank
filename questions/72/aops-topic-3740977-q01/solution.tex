@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c3h3740977_geometry
+% Stable identity: aops-topic-3740977-q01
+For a point $P$ inside the triangle, $\dfrac{PD}{AD}+\dfrac{PE}{BE}+\dfrac{PF}{CF}=\dfrac{[PBC]+[PCA]+[PAB]}{[ABC]}=1$. Here $\dfrac{PD}{AD}=\dfrac{1}{2}$, $\dfrac{PE}{BE}=\dfrac{1}{4}$, so $\dfrac{PF}{CF}=\dfrac{1}{4}$, $PF=5$ and $CP=15$. These ratios are the barycentric coordinates of $P$, so with vectors from $P$: $\dfrac{1}{2}\vec{PA}+\dfrac{1}{4}\vec{PB}+\dfrac{1}{4}\vec{PC}=\vec0$, i.e.\ $\vec{PC}=-2\vec{PA}-\vec{PB}$. Taking squared lengths, $225=4\cdot36+81+4\,\vec{PA}\cdot\vec{PB}$, so $\vec{PA}\perp\vec{PB}$ and $[APB]=\dfrac{1}{2}\cdot6\cdot9=27$. Since $\dfrac{[APB]}{[ABC]}=\dfrac{PF}{CF}=\dfrac{1}{4}$, the area is $\boxed{108}$, choice (D).
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair P=(0,0), A=(0,6), B=(9,0), C=(-9,-12), D=(0,-6), Ep=(-3,0), F=(3,4);
+draw(A--B--C--cycle); draw(A--D,blue); draw(B--Ep,red); draw(C--F,deepgreen);
+dot(P); dot(D); dot(Ep); dot(F);
+label("$A$",A,N); label("$B$",B,E); label("$C$",C,SW); label("$P$",P,SE); label("$D$",D,SE); label("$E$",Ep,W); label("$F$",F,NE);
+label("$6$",(A+P)/2,W,blue); label("$6$",(P+D)/2,W,blue); label("$9$",(P+B)/2,S,red); label("$3$",(P+Ep)/2,S,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

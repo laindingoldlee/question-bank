@@ -1,0 +1,14 @@
+% Source: https://artofproblemsolving.com/community/c4h3469036_prime_number
+% Stable identity: aops-topic-3469036-q01
+For a positive integer $k$ let $f(k)$ be the number of primes among the $2025$ consecutive integers $k,k+1,\dots,k+2024$.
+
+\textbf{Step 1: $f$ changes by at most $1$ at each step.} Passing from the block starting at $k$ to the block starting at $k+1$ removes the number $k$ and adds the number $k+2025$. Each of these is either prime or not, so
+\[f(k+1)-f(k)\in\{-1,0,1\}.\]
+
+\textbf{Step 2: a block with many primes.} The block $1,2,\dots,2025$ contains every prime up to $2025$, in particular the first $30$ primes $2,3,5,7,\dots,113$ (the $30$th prime is $113$). So $f(1)\ge30>29$.
+
+\textbf{Step 3: a block with no primes.} Let $M=2026!$. For $j=2,3,\dots,2026$ the number $M+j$ is divisible by $j$ and larger than $j$, so it is composite. Hence the block starting at $k_0=M+2$, namely $M+2,\dots,M+2026$, contains no prime: $f(k_0)=0<29$.
+
+\textbf{Step 4: discrete intermediate value argument.} The values $f(1),f(2),\dots,f(k_0)$ start at least $30$, end at $0$, and change by at most $1$ at each step. So they cannot jump over $29$: the first index $k$ with $f(k)\le29$ satisfies $f(k-1)\ge30$ and $f(k)\ge f(k-1)-1\ge29$, hence $f(k)=29$.
+
+Therefore the $2025$ consecutive integers $k,k+1,\dots,k+2024$ contain exactly $29$ primes. $\blacksquare$

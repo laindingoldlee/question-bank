@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h2207694_2020_sime__15_another_131415
+% Stable identity: aops-topic-2207694-q01
+Use coordinates $B=(0,0)$, $C=(14,0)$, $A=(5,12)$. Then $M=\left(\dfrac{5}{2},6\right)$, $N=\left(\dfrac{19}{2},6\right)$, and $P=(p,6)$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(14,0), A=(5,12), M=(2.5,6), Nn=(9.5,6), P=(6.5,6), Q=(2.81657,-2.84024);
+pair O1=(4.5,19.75/12), O2=(8,0.1875);
+draw(circle(O1,abs(B-O1)),blue+linewidth(0.7)); draw(circle(O2,abs(C-O2)),deepgreen+linewidth(0.7));
+draw(A--B--C--cycle,linewidth(0.9)); draw(M--Nn); draw(P--Q,red+linewidth(0.8)); draw(A--P,dashed);
+dot(A);dot(B);dot(C);dot(M);dot(Nn);dot(P,red);dot(Q,red);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$M$",M,W); label("$N$",Nn,NE); label("$P$",P,N); label("$Q$",Q,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Circle $BMP$:} $x^2+y^2+D_1x+E_1y=0$ (it passes through $B$). The chord $MP$ is horizontal, so the centre has $x$-coordinate $\dfrac{p+\dfrac{5}{2}}{2}$, i.e. $D_1=-\left(p+\dfrac{5}{2}\right)$; then $M$ gives $6E_1=\dfrac{5}{2}p-36$.
+
+\textbf{Circle $CNP$:} $x^2+y^2+D_2x+E_2y+F_2=0$. As before $D_2=-\left(p+\dfrac{19}{2}\right)$; $C$ gives $F_2=14p-63$, and $P$ gives $6E_2=27-\dfrac{9}{2}p$.
+
+\textbf{Radical axis.} Subtracting the equations, the line $PQ$ is
+\[(D_1-D_2)x+(E_1-E_2)y-F_2=0,\qquad\text{i.e.}\qquad 7x+\dfrac{7p-63}{6}\,y-(14p-63)=0 .\]
+Its normal vector $\left(7,\dfrac{7p-63}{6}\right)$ must be perpendicular to $\overrightarrow{BA}=(5,12)$:
+\[35+2(7p-63)=0\iff p=\dfrac{13}{2} .\]
+This $P$ lies on segment $MN$. Then
+\[AP^2=\left(\dfrac{13}{2}-5\right)^2+6^2=\dfrac{9}{4}+36=\dfrac{153}{4},\]
+and $m+n=\boxed{157}$.

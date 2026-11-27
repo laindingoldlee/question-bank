@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h3882154_9999_of_math_geniuses_cant_solve_this_are_you_part_of_the_001
+% Stable identity: aops-topic-3882154-q01
+We show that $X$ is the circumcentre $O$ of $ABC$; then $AX=XC$ is the circumradius. Write $A,B,C$ also for the angles. The side condition gives $C<A<B$, so $\angle DBC=C<B$ and $\angle EBA=A<B$, and $D,E$ are interior points of $AC$. Since the triangle is acute, $O$ is inside it.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair cc(pair a, pair b, pair c){pair m1=(a+b)/2, m2=(b+c)/2; return extension(m1,m1+rotate(90)*(b-a),m2,m2+rotate(90)*(c-b));}
+pair A=(0,0), C=(6,0), B=(2.2,3.2);
+pair D=extension(A,C,(B+C)/2,(B+C)/2+rotate(90)*(C-B));
+pair Ep=extension(A,C,(A+B)/2,(A+B)/2+rotate(90)*(B-A));
+pair O=cc(A,B,C); pair O1=cc(A,D,B), O2=cc(B,C,Ep);
+draw(circle(O1,abs(A-O1)),blue+0.6); draw(circle(O2,abs(B-O2)),red+0.6);
+draw(A--B--C--cycle,black+1); draw(B--D,gray); draw(B--Ep,gray);
+draw(A--O--C,deepgreen+dashed); draw(B--O,deepgreen+dashed);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(O);
+label("$A$",A,SW); label("$B$",B,N); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,S); label("$X=O$",O+(1.15,0.45));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{$O$ lies on the circle $ADB$.} Both $D$ and $O$ lie on the perpendicular bisector $\ell$ of $BC$. Inside the triangle, $\ell$ runs from the midpoint of $BC$ to $D$, so $O$ is on that segment and ray $DO$ is the axis of the isosceles triangle $BDC$, which bisects $\angle BDC=180^\circ-2C$. Hence $\angle CDO=90^\circ-C$. On the other hand, in the isosceles triangle $AOB$ with $\angle AOB=2C$, we have $\angle ABO=90^\circ-C$. So, with directed angles between lines,
+\[\angle(DA,DO)=\angle(DC,DO)=\angle(BA,BO),\]
+which is the condition for $A,B,O,D$ to be concyclic. (In the figure: the angle of quadrilateral $ABOD$ at $D$ is $180^\circ-(90^\circ-C)=90^\circ+C$, and at $B$ it is $90^\circ-C$; they sum to $180^\circ$.)
+
+\emph{$O$ lies on the circle $BCE$.} In the same way $E$ and $O$ lie on the perpendicular bisector of $AB$, ray $EO$ bisects $\angle AEB=180^\circ-2A$, so $\angle AEO=90^\circ-A$, while $\angle CBO=90^\circ-A$ (isosceles triangle $BOC$ with $\angle BOC=2A$). Thus $\angle(EC,EO)=\angle(BC,BO)$ and $B,C,O,E$ are concyclic.
+
+The two circles meet in exactly two points; one is $B$ and $O\ne B$ is common to both, so $X=O$ and $AX=XC$ (both equal the circumradius). Coordinates for several triangles confirm $X=O$.

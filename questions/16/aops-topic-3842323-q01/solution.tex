@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3842323_combinatorics
+% Stable identity: aops-topic-3842323-q01
+Let the committee have $n$ members, and let member $i$ attend $r_i$ meetings, so $\sum r_i=40\cdot10=400$.
+
+\textbf{Two meetings share at most one member}, since two common members would attend two meetings together. Count pairs (member, pair of meetings the member attends):
+\[\sum_i\dbinom{r_i}{2}\le\dbinom{40}{2}=780 .\]
+For every integer $r$, $\dbinom r2-(4r-10)=\dfrac{(r-4)(r-5)}{2}\ge0$. Hence
+\[780\ge\sum_i\dbinom{r_i}2\ge4\cdot400-10n=1600-10n,\]
+so $n\ge82$.
+
+\textbf{Construction with $82$ members.} The sets $\{i,i+1,i+4,i+11,i+29\}$ and $\{i,i+2,i+8,i+17,i+22\}$ ($i\in\mathbb Z_{41}$) are $82$ blocks of a Steiner system $S(2,5,41)$ on $\mathbb Z_{41}$: the differences of the two base blocks run through every nonzero residue exactly once, so every pair of residues lies in exactly one block. Each residue lies in $\dfrac{40}{4}=10$ blocks. Now let the meetings be the $40$ nonzero residues and the members be the $82$ blocks, a member attending meeting $x$ iff $x$ belongs to the block. Each meeting has exactly $10$ members, and two blocks share at most one residue, so two members attend at most one meeting together.
+
+The minimum is $\boxed{82}$.
+
+\textbf{Remark.} The two answers in the thread are only lower bounds: $61$ comes from $\dbinom n2\ge40\dbinom{10}2$, and $64$ from adding that each member meets $9r_i\le n-1$ others; neither number of members can actually be achieved.

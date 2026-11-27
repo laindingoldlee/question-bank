@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3634350_geometry_proof
+% Stable identity: aops-topic-3634350-q01
+Let $\mathcal R$ have sides $p\ne q$, and suppose a square $\mathcal S$ contains $\mathcal R$ with a vertex of $\mathcal R$ on each side of $\mathcal S$. Since $\mathcal R$ lies inside $\mathcal S$ and touches all four sides, the sides of $\mathcal S$ are the four supporting lines of $\mathcal R$ in the two directions of the sides of $\mathcal S$; so $\mathcal S$ is the bounding box of $\mathcal R$ in those directions.
+
+Let $\theta\in\left[0^\circ,90^\circ\right)$ be the angle between a side of $\mathcal S$ and the side of length $p$ of $\mathcal R$. The widths of $\mathcal R$ in the two directions of the sides of $\mathcal S$ are
+\[p\cos\theta+q\sin\theta\qquad\text{and}\qquad p\sin\theta+q\cos\theta .\]
+These must be equal, so $(p-q)(\cos\theta-\sin\theta)=0$, and since $p\ne q$, $\theta=45^\circ$. (If $\theta=0^\circ$ the bounding box is $p\times q$, not a square.) So the directions of the sides of $\mathcal S$ are forced (at $45^\circ$ to the sides of $\mathcal R$), and then $\mathcal S$, being the bounding box in these directions, is unique. It does exist: the bounding box at $45^\circ$ is a square of side $\dfrac{p+q}{\sqrt2}$, and each of its sides contains a vertex of $\mathcal R$.
+
+If $\mathcal R$ is a square ($p=q$), the two widths are equal for every $\theta$, so every rotated bounding box works and there are infinitely many such squares.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real p=3,q=1.4; pair c=(0,0);
+pair[] V={rotate(45)*(p/2,q/2),rotate(45)*(-p/2,q/2),rotate(45)*(-p/2,-q/2),rotate(45)*(p/2,-q/2)};
+real s=(p+q)/sqrt(2);
+draw(box((-s/2,-s/2),(s/2,s/2)),blue);
+fill(V[0]--V[1]--V[2]--V[3]--cycle,lightgray); draw(V[0]--V[1]--V[2]--V[3]--cycle);
+for(int i=0;i<4;++i) dot(V[i]);
+label("$p$",(V[1]+V[2])/2+(0.25,-0.15),SW); label("$q$",(V[0]+V[1])/2,NW);
+label("$45^\circ$",V[2],3.5*dir(70),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

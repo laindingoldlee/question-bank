@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3562140_name_of_a_point_on_a_circle
+% Stable identity: aops-topic-3562140-q01
+Reflection in $\ell$ fixes $O$, so it maps $\Gamma$ to itself; hence $P'\in\Gamma$.
+
+Let $m$ be the diameter perpendicular to $\ell$. The point reflection in $O$ (which sends $P$ to $P^*$) equals the composition of the reflections in the two perpendicular lines $\ell$ and $m$ through $O$ (a rotation by $180^\circ$). So
+\[P'=\sigma_\ell(P^*)=\sigma_\ell\big(\sigma_\ell\sigma_m(P)\big)=\sigma_m(P),\]
+i.e. $P'$ is the reflection of $P$ in $m$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),P=dir(130),Pa=dir(310),Pp=dir(50);
+draw(unitcircle);
+draw((-1.25,0)--(1.25,0),blue); label("$\ell$",(1.25,0),E,blue);
+draw((0,-1.2)--(0,1.2),gray+dashed); label("$m$",(0,1.2),N,gray);
+draw(P--Pa,gray);
+draw(Pa--Pp,red+dashed);
+draw(P--Pp,red+linewidth(1));
+dot(O);dot(P);dot(Pa);dot(Pp);
+label("$O$",O,SW);label("$P$",P,NW);label("$P^*$",Pa,SE);label("$P'$",Pp,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Therefore $PP'$ is perpendicular to $m$ (or $P'=P$ if $P\in m$), so $PP'\parallel\ell$. Since a line meets $\Gamma$ in at most two points, $P'$ is the second intersection of $\Gamma$ with the line through $P$ parallel to $\ell$; when $P\in m$ that line is tangent to $\Gamma$ at $P$ and $P'=P$. $\blacksquare$
+
+(Equivalently, if $\ell$ is the $x$-axis and $P=(\cos\theta,\sin\theta)$, then $P^*=(-\cos\theta,-\sin\theta)$ and $P'=(-\cos\theta,\sin\theta)$, at the same height as $P$.)

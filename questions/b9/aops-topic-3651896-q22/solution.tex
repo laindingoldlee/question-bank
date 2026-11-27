@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3651896_2024_smmt_guts_rounds_p19p27__summer_mission_math_tournament
+% Stable identity: aops-topic-3651896-q22
+The vertices lie on a circle about the centre at angles $\pm\varphi$ and $180^\circ\pm\varphi$, where $\tan\varphi=\dfrac {b}{a}$ and $0<\varphi<45^\circ$. A clockwise rotation by $t$ first makes two vertices land on vertices at $t=2\varphi$ (the vertex at $\varphi$ goes to $-\varphi$ and the one at $180^\circ+\varphi$ to $180^\circ-\varphi$); exactly two coincide since $\varphi\ne45^\circ$. So each step is a rotation by $2\varphi$.
+
+The rectangle is unchanged by a rotation exactly when the angle is a multiple of $180^\circ$. We need $12\cdot2\varphi$ to be a multiple of $180^\circ$ but $k\cdot2\varphi$ not, for $1\le k<12$. Writing $2\varphi=\dfrac{m}{12}\cdot180^\circ$, i.e. $\varphi=7.5^\circ m$, this means $\gcd(m,12)=1$, and $0<\varphi<45^\circ$ gives $m\in\{1,5\}$. So $\dfrac {a}{b}=\cot7.5^\circ$ or $\cot37.5^\circ$. Their sum is
+\[\cot A+\cot B=\dfrac{\sin(A+B)}{\sin A\sin B}=\dfrac{\sin45^\circ}{\dfrac{1}{2}\left(\cos30^\circ-\cos45^\circ\right)}=\dfrac{\sqrt2}{\dfrac{\sqrt3-\sqrt2}{2}}=2\sqrt2\left(\sqrt3+\sqrt2\right)=\boxed{4+2\sqrt6}\approx8.90 .\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real a=3, bb=1.4;
+pair[] V={(a/2,bb/2),(-a/2,bb/2),(-a/2,-bb/2),(a/2,-bb/2)};
+real ph=aTan(bb/a);
+draw(V[0]--V[1]--V[2]--V[3]--cycle,linewidth(0.9));
+transform T=rotate(-2*ph);
+draw(T*(V[0]--V[1]--V[2]--V[3]--cycle),blue);
+draw(circle((0,0),abs(V[0])),gray+dashed);
+dot(V[3]); dot(V[1]);
+label("$\varphi$",(0,0),dir(ph/2)*3);
+draw((0,0)--V[0],gray); draw((0,0)--(abs(V[0]),0),gray);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

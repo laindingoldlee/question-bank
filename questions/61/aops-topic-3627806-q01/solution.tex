@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3627806_saimc_2019_ks3_b3
+% Stable identity: aops-topic-3627806-q01
+Let $P$ and $Q$ be the midpoints of the legs $AB$ and $CD$; the midline $PQ$ is parallel to the bases and has length $\dfrac{26+5}{2}=\dfrac{31}{2}$.
+
+Since $AD\parallel BC$, $\angle A+\angle B=180^\circ$, so in triangle $AMB$ the angle at $M$ is $90^\circ$ and $PM=PA=PB=5$ (median to the hypotenuse). Then $\angle PMA=\angle PAM=\angle MAD$, so $PM\parallel AD$: $M$ lies on the midline, at distance $5$ from $P$. In the same way $N$ lies on the midline at distance $\dfrac{17}{2}$ from $Q$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real k=0.22;
+pair B=(0,0), C=(26*k,0), A=(6*k,8*k), D=(11*k,8*k);
+pair P=(A+B)/2, Q=(C+D)/2, M=(8*k,4*k), Nn=(10*k,4*k);
+draw(A--B--C--D--cycle,linewidth(0.9));
+draw(P--Q,gray+dashed);
+draw(A--M,blue); draw(B--M,blue); draw(C--Nn,red); draw(D--Nn,red);
+dot(P);dot(Q);dot(M);dot(Nn);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,NE);
+label("$P$",P,W); label("$Q$",Q,SE); label("$M$",M,S); label("$N$",Nn,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Both points lie inside the trapezoid, so $M$ is $5$ to the right of $P$ and $N$ is $\dfrac{17}{2}$ to the left of $Q$ along the midline. As $5+\dfrac{17}{2}=\dfrac{27}{2}<\dfrac{31}{2}$,
+\[MN=\dfrac{31}{2}-5-\dfrac{17}{2}=\boxed{2}.\]
+(With $B=(0,0)$, $C=(26,0)$, $A=(6,8)$, $D=(11,8)$ one finds $M=(8,4)$ and $N=(10,4)$.)

@@ -1,0 +1,15 @@
+% Source: https://artofproblemsolving.com/community/c4h3645900_2024_ramc_hs_invitational_round__rochester_area_math_competition
+% Stable identity: aops-topic-3645900-q04
+We need $x^2+y^2\le80$. For each $x$ with $|x|\le8$, $y$ ranges over $|y|\le\left\lfloor\sqrt{80-x^2}\right\rfloor$:
+\[\begin{array}{c|ccccccccc}|x|&0&1&2&3&4&5&6&7&8\\ \hline \left\lfloor\sqrt{80-x^2}\right\rfloor&8&8&8&8&8&7&6&5&4\\ \text{values of }y&17&17&17&17&17&15&13&11&9\end{array}\]
+The total is $17+2(17\cdot4+15+13+11+9)=17+2\cdot116=\boxed{249}$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+for(int x=-9;x<=9;++x) for(int y=-9;y<=9;++y){
+  if(x^2+y^2<81) dot((x,y),blue+2.5); else dot((x,y),gray(0.8)+1.5);
+}
+draw(circle((0,0),9),red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,12 @@
+% Source: https://artofproblemsolving.com/community/c4h3839477_minimum_number_of_line_segments_to_divide_rectangle_into_n_subrectangles
+% Stable identity: aops-topic-3839477-q01
+\textbf{Answer:} $\boxed{\lceil2\sqrt n\,\rceil-2}$, i.e.\ the least $k$ with $\left\lfloor\dfrac{(k+2)^2}{4}\right\rfloor\ge n$.
+
+\emph{Upper bound for the number of rectangles.} Take a division by $k$ segments. Merging collinear segments that overlap or touch does not change the division and does not increase the number of segments, so assume no two segments are collinear and touching. In a division into rectangles every endpoint of a segment lies on the boundary or in the interior of a perpendicular segment (a free end, or an end at the end of another segment, would create a non-rectangular region). Count rectangle corners: each corner of the big rectangle is a corner of $1$ small rectangle; each of the $2k$ segment endpoints (a ``T'' junction) is a corner of exactly $2$ small rectangles; each crossing point of a horizontal and a vertical segment is a corner of $4$. If there are $c$ crossings, then
+\[4n=4+2\cdot2k+4c\qquad\Longrightarrow\qquad n=1+k+c .\]
+With $h$ horizontal and $v$ vertical segments, $c\le hv\le\left\lfloor\dfrac{k^2}{4}\right\rfloor$, so
+\[n\le1+k+\left\lfloor\dfrac{k^2}{4}\right\rfloor=\left\lfloor\dfrac{(k+2)^2}{4}\right\rfloor .\]
+
+\emph{Construction.} Let $k$ be the least integer with $\left\lfloor\dfrac{(k+2)^2}{4}\right\rfloor\ge n$, and put $a=\left\lfloor\dfrac {k}{2}\right\rfloor$, $b=\left\lceil\dfrac {k}{2}\right\rceil$, so $(a+1)(b+1)=\left\lfloor\dfrac{(k+2)^2}{4}\right\rfloor$. Draw $a$ full vertical segments, making $a+1$ columns, and $b$ horizontal segments at different heights, the $i$-th running from the left edge across the first $j_i$ columns ($1\le j_i\le a+1$). A segment across $j_i$ columns adds $j_i$ rectangles, so the total is $(a+1)+j_1+\cdots+j_b$, which takes every value from $a+1+b=k+1$ to $(a+1)(b+1)$. By minimality, $n>\left\lfloor\dfrac{(k+1)^2}{4}\right\rfloor\ge k$ (as $(k+1)^2\ge4k$), so $k+1\le n\le(a+1)(b+1)$ and $n$ rectangles are achieved with $k$ segments.
+
+Finally $\left\lfloor\dfrac{m^2}{4}\right\rfloor\ge n\iff\dfrac{m^2}{4}\ge n\iff m\ge2\sqrt n$ for integers $m,n$, so with $m=k+2$ the least $k$ is $\lceil2\sqrt n\,\rceil-2$. For $n=5$: $\lceil2\sqrt5\,\rceil-2=5-2=3$, as in the example.

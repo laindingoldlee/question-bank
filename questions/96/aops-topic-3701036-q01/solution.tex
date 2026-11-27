@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3701036_eaek_in_regular_pentagon_abcde_if_acce25_2024_estonia_juniors_73
+% Stable identity: aops-topic-3701036-q01
+Let $s$ be the side and $d$ the diagonal; all diagonals are equal, so $2d=25$ and $d=12.5$. Angles of the regular pentagon: each interior angle is $108^\circ$ and $\angle BAC=\angle BCA=36^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<5;++k) V.push(dir(90+72*k));
+pair A=V[0],B=V[1],C=V[2],D=V[3],Ep=V[4];
+pair K=extension(C,C+rotate(90)*(Ep-B),A,B); pair P=extension(A,C,B,Ep);
+draw(A--B--C--D--Ep--cycle,linewidth(1)); draw(A--C); draw(C--Ep); draw(B--Ep,gray(0.6)); draw(C--K,blue); draw(K--P,dashed);
+dot(K); dot(P);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,SW); label("$D$",D,SE); label("$E$",Ep,E); label("$K$",K,W); label("$P$",P,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Let $P$ be the point on diagonal $AC$ with $CP=CB=s$ (it is the intersection of $AC$ and $BE$, but we do not need this). Triangle $CBP$ is isosceles, so the perpendicular from $C$ to $BP$ is its axis of symmetry. Since $BE\parallel CD$ and $\angle BCD=108^\circ$, the line $CK\perp BE$ makes $\angle BCK=108^\circ-90^\circ=18^\circ=\dfrac{1}{2}\angle BCA$; so $CK$ is exactly the bisector of $\angle BCP$, i.e. the axis of triangle $CBP$. Reflection in $CK$ swaps $B$ and $P$, hence $\angle KPC=\angle KBC=108^\circ$ and $\angle KPA=72^\circ$.
+
+In triangle $AKP$: $\angle KAP=36^\circ$ and $\angle KPA=72^\circ$, so $\angle AKP=72^\circ$ and $AK=AP=d-s$. Therefore
+\[EA+AK=s+(d-s)=d=\boxed{12.5}\ \text{cm}.\]

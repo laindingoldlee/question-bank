@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3557436_brumo_2025_team_round_problem_2
+% Stable identity: aops-topic-3557436-q01
+The reflection in the line $AO$ swaps the two squares (it fixes $A$ and $O$, and a square with vertex $A$ whose boundary passes through $O$ at distance $AO$ is determined up to this reflection), so $O$ is the point where a side of $ABCD$ not through $A$ meets a side of $AEFG$; say $O$ lies on side $CD$ (the case of side $BC$ is symmetric).
+
+Place $A=(0,0)$, $B=(x,0)$, $C=(x,x)$, $D=(0,x)$. Then $O=(x-2,x)$ since $CO=2$, and
+\[OA^2=(x-2)^2+x^2=8\iff2x^2-4x-4=0\iff x^2-2x-2=0,\]
+so $x=1+\sqrt3$ (the other root is negative). Then $DO=x-2=\sqrt3-1>0$, so $O$ is indeed on side $CD$, and reflecting $ABCD$ in line $AO$ produces the second square. Hence $x=\boxed{1+\sqrt3}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real x=1+sqrt(3);
+pair A=(0,0),B=(x,0),C=(x,x),D=(0,x),O=(x-2,x);
+pair refl(pair P){ pair u=unit(O-A); return 2*dot(P,u)*u-P; }
+draw(A--B--C--D--cycle);
+draw(A--refl(D)--refl(C)--refl(B)--cycle,blue);
+draw(A--O,dashed+gray);
+dot(O);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NE);label("$D$",D,W);label("$O$",O,N);
+label("$E$",refl(D),SE,blue);label("$F$",refl(C),NW,blue);label("$G$",refl(B),W,blue);
+label("$2$",(O+C)/2,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

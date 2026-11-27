@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c3h3298266_2021_mathcounts_national_sprint_p27
+% Stable identity: aops-topic-3298266-q01
+The lines $y=m(x-12)$ and $y=10-\dfrac {x}{m}$ have slopes $m$ and $-\dfrac{1}{m}$, so they are perpendicular; they pass through $(12,0)$ and $(0,10)$ respectively. Hence the point $(a,b)$ where they meet sees the segment from $(12,0)$ to $(0,10)$ at a right angle, so it lies on the circle with that segment as diameter:
+\[x(x-12)+y(y-10)=0 .\]
+Likewise the lines $y=n(x-6)$ and $y=-4-\dfrac {x}{n}$ are perpendicular, through $(6,0)$ and $(0,-4)$, so $(a,b)$ lies on
+\[x(x-6)+y(y+4)=0 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(8cm);
+defaultpen(fontsize(10pt));
+pair P=(189/29,-81/29), A1=(12,0), B1=(0,10), A2=(6,0), B2=(0,-4);
+draw((-1.5,0)--(13.5,0),Arrow); draw((0,-6)--(0,11.5),Arrow);
+label("$x$",(13.5,0),SE); label("$y$",(0,11.5),W);
+draw(circle((6,5),sqrt(61)),gray+dashed); draw(circle((3,-2),sqrt(13)),gray+dashed);
+draw(P+1.25*(A1-P)--P-0.25*(A1-P),blue); draw(P+1.15*(B1-P)--P-0.18*(B1-P),blue);
+draw(P+1.6*(A2-P)--P-0.8*(A2-P),red); draw(P+1.6*(B2-P)--P-0.6*(B2-P),red);
+void ra(pair Q,pair u,pair v,real s){draw(Q+s*unit(u)--Q+s*(unit(u)+unit(v))--Q+s*unit(v));}
+ra(P,A1-P,B1-P,0.45); ra(P,A2-P,B2-P,0.45);
+dot(P);dot(A1);dot(B1);dot(A2);dot(B2);
+label("$(a,b)$",P+(-0.9,-1.1),S); label("$(12,0)$",A1,S); label("$(0,10)$",B1,NE); label("$(6,0)$",A2,NE); label("$(0,-4)$",B2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Subtracting the two circle equations gives $-6x-14y=0$, i.e.\ $x=-\dfrac{7y}{3}$. Substituting into the second, where $x^2=\dfrac{49y^2}{9}$ and $-6x=14y$,
+\[\dfrac{49y^2}{9}+14y+y^2+4y=\dfrac{58}{9}y^2+18y=0,\]
+so $y=0$ or $y=-\dfrac{18\cdot9}{58}=-\dfrac{81}{29}$.
+
+The common point $(0,0)$ is impossible: it would need $m(0-12)=0$, i.e.\ $m=0$, but then $\dfrac {x}{m}$ is undefined. So $b=-\dfrac{81}{29}$ and $a=-\dfrac{7}{3}b=\dfrac{189}{29}$. Then $m=\dfrac{b}{a-12}=\dfrac{27}{53}$ and $n=\dfrac {b}{a-6}=-\dfrac{27}{5}$ are nonzero, and one checks $10-\dfrac {a}{m}=10-\dfrac{189}{29}\cdot\dfrac{53}{27}=-\dfrac{81}{29}=b$ and $-4-\dfrac {a}{n}=-4+\dfrac{189}{29}\cdot\dfrac{5}{27}=-\dfrac{81}{29}=b$. Therefore
+\[a+b=\dfrac{189-81}{29}=\boxed{\dfrac{108}{29}}.\]

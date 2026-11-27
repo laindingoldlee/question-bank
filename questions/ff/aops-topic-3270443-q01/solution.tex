@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3270443_2023_hmnt__hmmt_november_general__10_min_cx_xbc__xda_right_trapezoid
+% Stable identity: aops-topic-3270443-q01
+Put $B=(0,0)$, $C=(6,0)$, $A=(0,3)$, $D=(6,12)$. Line $DA$ ($y=3+\dfrac{3}{2}x$) meets line $BC$ at $P=(-2,0)$, with $B$ between $P$ and $C$ and $A$ between $P$ and $D$.
+
+For $X$ inside the trapezoid, $\angle XBP=180^\circ-\angle XBC$ and $\angle XDP=\angle XDA$. So the condition is $\angle XBP+\angle XDP=180^\circ$, i.e.\ $P,B,X,D$ are concyclic ($X$ and $P$ lie on opposite sides of $BD$). The circle through $P$, $B$, $D$ has centre $O'=(-1,8)$ (on $x=-1$, and $1+k^2=49+(12-k)^2$ gives $k=8$) and radius $\sqrt{65}$.
+
+So $X$ ranges over the arc of this circle inside the trapezoid, and
+\[CX\ge CO'-\sqrt{65}=\sqrt{7^2+8^2}-\sqrt{65}=\sqrt{113}-\sqrt{65},\]
+with equality at the point of the circle on segment $CO'$, which is approximately $(4.31,1.93)$ and lies inside the trapezoid on the arc between $B$ and $D$. The minimum is $\boxed{\sqrt{113}-\sqrt{65}}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0), C=(6,0), A=(0,3), D=(6,12), P=(-2,0), O=(-1,8); real R=sqrt(65);
+pair X=O+R*unit(C-O);
+draw(A--B--C--D--cycle,linewidth(0.9)); draw(P--B,dashed); draw(P--A,dashed);
+draw(arc(O,R,-80,10),blue); draw(C--X,red+linewidth(1)); draw(O--X,dashed+gray);
+dot(P); dot(O); dot(X);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,NE); label("$P$",P,S); label("$O'$",O,W); label("$X$",X,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

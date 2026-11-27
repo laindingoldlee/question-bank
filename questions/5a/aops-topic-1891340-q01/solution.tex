@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h1891340_2018_prermo_p8__angle_chasing_with_a_chord
+% Stable identity: aops-topic-1891340-q01
+Since $OB=OC$, $\angle OBC=20^\circ$ and $\angle BOC=140^\circ$, so $\angle BAC=70^\circ$ and $\angle ACB=80^\circ$. Then $\angle DCB=40^\circ$, and $\angle ACD=40^\circ$: $CD$ bisects $\angle ACB$. In triangle $DBC$, $\angle BDC=180^\circ-30^\circ-40^\circ=110^\circ$, so $\angle ADC=70^\circ=\angle CAD$ and $CA=CD$.
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0); draw(unitcircle);
+pair B=dir(0), C=dir(140), A=dir(200);
+pair D=extension(C,C+rotate(-40)*(B-C),A,B);
+draw(A--B--C--cycle); draw(C--D,blue); draw(C--O,red); draw(O--D,heavygreen); draw(O--B,gray); draw(O--A,gray+dashed);
+dot(O); dot(D);
+label("$A$",A,W); label("$B$",B,E); label("$C$",C,NW); label("$D$",D,S); label("$O$",O,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Next, $OA=OC$ and $\angle OCA=\angle ACB-\angle OCB=80^\circ-20^\circ=60^\circ$, so triangle $OCA$ is equilateral and $CO=CA$. Hence $CD=CA=CO$: triangle $OCD$ is isosceles with apex $C$ and apex angle $\angle OCD=20^\circ$, giving
+\[\angle CDO=\dfrac{180^\circ-20^\circ}{2}=\boxed{80^\circ}.\]

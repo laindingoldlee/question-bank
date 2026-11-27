@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3701027_max_triangle_are_in_7x10_with_known_distances_2022_estonia_juniors_73
+% Stable identity: aops-topic-3701027-q01
+Put the rectangle at $[0,10]\times[0,7]$. A point $(x,y)$ inside has distances $x$, $10-x$ (summing to $10$) and $y$, $7-y$ (summing to $7$) to the sides.
+
+\emph{Point $A$.} Among $2,3,4$ no two sum to $10$, so the three distances include the pair $y,7-y$: that pair is $\{3,4\}$ and the remaining distance $2$ is $x$ or $10-x$. So $A\in\{2,8\}\times\{3,4\}$.
+
+\emph{Point $B$.} Again no two of $3,4,5$ sum to $10$, the pair $\{3,4\}$ sums to $7$, and the third distance $5$ gives $x=5$. So $B\in\{5\}\times\{3,4\}$.
+
+\emph{Point $C$.} No two of $4,5,6$ sum to $7$, but $4+6=10$; so $x\in\{4,6\}$ and $5$ is $y$ or $7-y$: $C\in\{4,6\}\times\{2,5\}$.
+
+By the symmetry $x\mapsto10-x$ of the rectangle we may take $A=(2,y_A)$. The double area is
+\[2[ABC]=\left|(x_B-x_A)(y_C-y_A)-(x_C-x_A)(y_B-y_A)\right|=\left|3(y_C-y_A)-(x_C-2)(y_B-y_A)\right|,\]
+with $y_B-y_A\in\{-1,0,1\}$, $x_C-2\in\{2,4\}$. To make it large take $x_C=6$ and $y_B\ne y_A$ with the two terms of the same sign:
+\begin{itemize}
+\item $y_A=3$, $y_B=4$: $|3(y_C-3)-4|$, which is $7$ for $y_C=2$ and $2$ for $y_C=5$;
+\item $y_A=4$, $y_B=3$: $|3(y_C-4)+4|$, which is $7$ for $y_C=5$ and $2$ for $y_C=2$.
+\end{itemize}
+With $y_B=y_A$ the double area is $3|y_C-y_A|\le6$, and $x_C=4$ only lowers the values above. So the maximum double area is $7$ (all $2\cdot2\cdot4\cdot2=32$ combinations were also checked directly).
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+draw((0,0)--(10,0)--(10,7)--(0,7)--cycle,linewidth(1));
+for(int i=1;i<10;++i) draw((i,0)--(i,7),gray(0.85)); for(int j=1;j<7;++j) draw((0,j)--(10,j),gray(0.85));
+pair A=(2,3),B=(5,4),C=(6,2);
+draw(A--B--C--cycle,blue+linewidth(1)); dot(A); dot(B); dot(C);
+label("$A$",A,W); label("$B$",B,N); label("$C$",C,S);
+label("$10$",(5,0),S); label("$7$",(0,3.5),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The largest area is $\boxed{\dfrac{7}{2}}$, attained for example by $A=(2,3)$, $B=(5,4)$, $C=(6,2)$.

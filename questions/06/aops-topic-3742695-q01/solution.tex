@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3742695_equal_area_construction_in_2_rectangles_2016_omk_bongsu_b1_malaysia_juniors
+% Stable identity: aops-topic-3742695-q01
+Draw both diagonals of the outer rectangle; they meet at its centre $O_1$. Draw both diagonals of the inner rectangle; they meet at its centre $O_2$. Then draw the line $O_1O_2$ (if $O_1=O_2$, any line through this common centre will do).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+path outer=box((0,0),(8,5));
+pair O1=(4,2.5),O2=(5.3,2.9);
+path inner=shift(O2)*rotate(25)*box((-1.6,-0.9),(1.6,0.9));
+fill(outer^^inner,evenodd+rgb(0.8,0.88,1));
+draw(outer,linewidth(1)); draw(inner,linewidth(1));
+draw(point(outer,0)--point(outer,2),dashed); draw(point(outer,1)--point(outer,3),dashed);
+draw(point(inner,0)--point(inner,2),dashed); draw(point(inner,1)--point(inner,3),dashed);
+pair d=unit(O2-O1); pair[] X=intersectionpoints((O1-20d)--(O1+20d),outer);
+draw(X[0]--X[1],red+linewidth(1));
+dot(O1);dot(O2); label("$O_1$",O1+(-0.3,-0.5)); label("$O_2$",O2+(0.15,0.45));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Why it works: a rectangle is symmetric under the half-turn about its centre. A line $\ell$ through the centre is mapped onto itself by this half-turn, which swaps the two sides of $\ell$; so it maps the part of the rectangle on one side of $\ell$ onto the part on the other side, and the two parts have equal area. Hence the line $O_1O_2$ halves the area of the outer rectangle and also halves the area of the inner rectangle. The shaded region is the outer rectangle minus the inner one, so on each side of the line the shaded area is
+\[\dfrac{1}{2}[\text{outer}]-\dfrac{1}{2}[\text{inner}],\]
+the same on both sides. $\blacksquare$

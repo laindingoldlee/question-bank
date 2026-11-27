@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3588741_computing_sum_of_square_of_lengths
+% Stable identity: aops-topic-3588741-q01
+\emph{$AD$ is the altitude.} In the isosceles triangle $AOC$, $\angle CAO=90^\circ-\dfrac{1}{2}\angle AOC=90^\circ-\angle B$. So $\angle BAD=90^\circ-\angle B$, and then $\angle ADB=180^\circ-\angle B-\left(90^\circ-\angle B\right)=90^\circ$. Hence the chords $AE$ and $BC$ of $\omega$ are perpendicular at $D$.
+
+\emph{$OMDN$ is a parallelogram.} $OM\perp BE$ and $ON\perp AC$ (perpendiculars from the centre to chords). In the right triangle $ADC$, $N$ is the midpoint of the hypotenuse, so $NA=ND$ and $\angle NDA=\angle NAD=\angle CAE=\angle CBE$. Let $DN$ meet $BE$ at $X$. Then $\angle XDE=\angle NDA$ (vertical angles) $=\angle DBE$, and $\angle DBE+\angle DEB=90^\circ$, so $\angle XDE+\angle XED=90^\circ$ and $DN\perp BE$ (Brahmagupta's theorem). Thus $DN\parallel OM$; in the same way, using the right triangle $BDE$, $DM\perp AC$, so $DM\parallel ON$. So $OMDN$ is a parallelogram.
+
+\emph{Lengths.} $DN=\dfrac{AC}{2}=8$ and $DM=\dfrac{BE}{2}=10$ (medians to the hypotenuses of the right triangles $ADC$ and $BDE$). In the parallelogram the opposite sides give $OM=DN=8$ and $ON=DM=10$, and $MN$, $OD$ are its diagonals. By the parallelogram law,
+\[MN^2+OD^2=2\left(OM^2+ON^2\right)=2(64+100)=\boxed{328}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real a=14, c=sqrt(60), bb=17.5; real e=bb*c/a;
+pair A=(0,a),Ep=(0,-e),B=(-bb,0),C=(c,0),D=(0,0);
+pair O=((c-bb)/2,(a-e)/2);
+pair M=(B+Ep)/2, Nn=(A+C)/2;
+draw(circle(O,abs(A-O)),gray); draw(A--B--C--cycle); draw(A--Ep,blue); draw(B--Ep,blue);
+draw(O--M--D--Nn--cycle,red+dashed); draw(M--Nn,heavygreen); draw(O--D,heavygreen);
+dot(O);dot(M);dot(Nn);dot(D);dot(Ep);
+label("$A$",A,N);label("$B$",B,W);label("$C$",C,E);label("$D$",D,NE);label("$E$",Ep,S);
+label("$O$",O,NW);label("$M$",M,SW);label("$N$",Nn,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(Check with coordinates $D=(0,0)$, $A=(0,14)$, $C=(\sqrt{60},0)$, $B=(-17.5,0)$, $E=\left(0,-\dfrac{17.5\sqrt{60}}{14}\right)$: then $AC=16$, $BE=20$ and $MN^2+OD^2=328$.)

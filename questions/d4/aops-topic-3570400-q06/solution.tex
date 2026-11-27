@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c3h3570400_2000th_post
+% Stable identity: aops-topic-3570400-q06
+The centre is $C(5,5)$ and $CP=\sqrt{50}>\sqrt{13}$, so $P$ is outside the circle and there are two tangents. The vertical line $x=10$ is at distance $5\ne\sqrt{13}$ from $C$, so it is not a tangent, and each tangent has the form $y-10=m(x-10)$, i.e. $mx-y+10-10m=0$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(5,5), P=(10,10); real r=sqrt(13);
+real d=abs(P-O); real th=degrees(acos(r/d)); pair u=unit(P-O);
+pair T1=O+r*(rotate(th)*u), T2=O+r*(rotate(-th)*u);
+draw(circle(O,r),linewidth(0.8));
+draw(P--(P+1.25*(T1-P)),blue); draw(P--(P+1.25*(T2-P)),red);
+draw(O--T1,dashed); draw(O--T2,dashed); draw(O--P,dotted);
+dot(O);dot(P);dot(T1);dot(T2);
+label("$C(5,5)$",O,SW); label("$P(10,10)$",P,NE); label("$T_1$",T1,W); label("$T_2$",T2,SE);
+label("$\sqrt{13}$",(O+T2)/2,SW,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The line is tangent exactly when its distance from $C$ equals the radius:
+\[\dfrac{|5m-5+10-10m|}{\sqrt{m^2+1}}=\sqrt{13}\iff 25(1-m)^2=13(m^2+1)\iff 6m^2-25m+6=0 .\]
+So $m=\dfrac{25\pm\sqrt{481}}{12}$, and the tangents are
+\[\boxed{y-10=\dfrac{25+\sqrt{481}}{12}(x-10)\quad\text{and}\quad y-10=\dfrac{25-\sqrt{481}}{12}(x-10)}.\]
+(Numerically the slopes are about $3.911$ and $0.256$; their product is $1$, as the symmetry of the picture about the line $y=x$ predicts.)

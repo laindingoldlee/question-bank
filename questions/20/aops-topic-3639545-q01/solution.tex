@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3639545_2022_iwymic_individual_a4
+% Stable identity: aops-topic-3639545-q01
+Since $AP$ crosses the segment $BC$, the point $P$ is on the arc $BC$ not containing $A$. Inscribed angles on the arcs $AB$ and $AC$ give
+\[\angle BPA=\angle BCA=60^\circ,\qquad\angle APC=\angle ABC=60^\circ,\]
+so $PD$ bisects the angle $\angle BPC=120^\circ$. Split triangle $BPC$ along $PD$ and compare areas:
+\[\dfrac{1}{2}\cdot PB\cdot PC\sin120^\circ=\dfrac{1}{2}\cdot PB\cdot PD\sin60^\circ+\dfrac{1}{2}\cdot PC\cdot PD\sin60^\circ .\]
+As $\sin120^\circ=\sin60^\circ$, this gives $PB\cdot PC=PD\,(PB+PC)$, so
+\[PD=\dfrac{24\cdot8}{24+8}=\boxed{6}.\]
+(Also $PA=PB+PC=32$ by Ptolemy's theorem.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=dir(90), B=dir(210), C=dir(330), P=dir(302.204);
+pair D=extension(A,P,B,C);
+draw(unitcircle); draw(A--B--C--cycle); draw(A--P,blue); draw(B--P--C);
+dot(D);
+label("$A$",A,N); label("$B$",B,W); label("$C$",C,E); label("$P$",P,S); label("$D$",D,NE);
+label("$24$",(B+P)/2,SW); label("$8$",(C+P)/2,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

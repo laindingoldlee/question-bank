@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3475524_a_line_passing_through_the_intersection_of_two_circles
+% Stable identity: aops-topic-3475524-q01
+Let $O_A,O_B$ be the centres and let $M_A,M_B$ be the feet of the perpendiculars from $O_A,O_B$ to $l$. A perpendicular from the centre bisects the chord, so $M_A$ is the midpoint of $PA$ and $M_B$ is the midpoint of $PB$. Hence, as vectors, $A=2M_A-P$ and $B=2M_B-P$, so
+\[AB=2\,M_AM_B .\]
+But $M_AM_B$ is the orthogonal projection of the segment $O_AO_B$ onto $l$, so $M_AM_B\le O_AO_B$, with equality exactly when $l\parallel O_AO_B$. Thus $m=2\,O_AO_B$.
+
+\begin{asy}
+usepackage("amsmath");
+size(7.5cm);
+defaultpen(fontsize(10pt));
+real s6=sqrt(6);
+pair P=(0,5), Q=(0,-5), OA=(-4*s6,0), OB=(2*s6,0);
+draw(circle(OA,11)); draw(circle(OB,7));
+draw(P--Q,gray);
+pair A=(-8*s6,5), B=(4*s6,5);
+draw(A--B,blue+1);
+draw(OA--OB,dashed);
+draw(OA--(-4*s6,5),dotted); draw(OB--(2*s6,5),dotted);
+dot(P);dot(Q);dot(A);dot(B);dot(OA);dot(OB);
+label("$P$",P,N); label("$Q$",Q,S); label("$A$",A,NW); label("$B$",B,NE);
+label("$O_A$",OA,S); label("$O_B$",OB,S);
+label("$\Gamma_A$",OA+11*dir(230),SW); label("$\Gamma_B$",OB+7*dir(-40),SE);
+label("$M_A$",(-4*s6,5),N); label("$M_B$",(2*s6,5),N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The line $O_AO_B$ is the perpendicular bisector of $PQ$; the half-chord is $5$, so the distances from the centres to $PQ$ are $\sqrt{121-25}=4\sqrt6$ and $\sqrt{49-25}=2\sqrt6$. With the centres on opposite sides, $O_AO_B=6\sqrt6$, so $m=12\sqrt6$ and $m^2=\boxed{864}$.

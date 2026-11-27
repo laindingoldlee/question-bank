@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3168692_2021_hmi_continuous_round__harvest_math_invitational
+% Stable identity: aops-topic-3168692-q08
+Angle $C$ is opposite the shortest side, so it is acute and $\cos C=\dfrac{4}{5}$. Let $a=BC$, $c=AB$, let $O$ and $R$ be the circumcentre and circumradius, and let $CX=x$, so $XB=a-x$.
+
+The distance from $X$ to line $AC$ is $x\sin C$, so $r=x\sin C$. Internal tangency means $OX=R-r$. Since $X$ lies on the chord $BC$, its power gives
+\[R^2-OX^2=XB\cdot XC,\qquad R^2-(R-r)^2=x(a-x),\qquad 2Rr-r^2=x(a-x).\]
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),B=(25,0),A=(22.4,16.8),X=(12.5,0);
+real d=2*(A.x*B.y-A.y*B.x); pair O=((dot(A,A)*B.y-dot(B,B)*A.y)/d,(dot(B,B)*A.x-dot(A,A)*B.x)/d); real R=abs(O-A);
+draw(circle(O,R),gray); draw(A--B--C--cycle,linewidth(0.9));
+draw(circle(X,7.5),blue);
+pair T=(X.x*0.64,X.x*0.48); draw(X--T,dashed+blue);
+dot(A);dot(B);dot(C);dot(X,blue);dot(O);
+label("$A$",A,N); label("$B$",B,E); label("$C$",C,W); label("$X$",X,S,blue); label("$O$",O,N); label("$r$",(X+T)/2,NE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Substitute $r=x\sin C$ and divide by $x$: $2R\sin C-x\sin^2C=a-x$. By the law of sines $2R\sin C=c$, so
+\[x(1-\sin^2C)=a-c,\qquad x=\dfrac{a-c}{\cos^2C},\qquad r=\dfrac{(a-c)\sin C}{\cos^2C}=\dfrac{8\cdot\dfrac{3}{5}}{\dfrac{16}{25}}=\dfrac{15}{2}.\]
+(The radius does not depend on the rest of the triangle; for instance $BC=25$, $AB=17$, $AC=28$ works, with $CX=\dfrac{25}{2}$.) Hence $m+n=\boxed{17}$.

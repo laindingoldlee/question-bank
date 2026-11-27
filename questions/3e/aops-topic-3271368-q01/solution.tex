@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3271368_2014_hmnt__hmmt_november_theme_7_parabola_abcd
+% Stable identity: aops-topic-3271368-q01
+By the focus-directrix property, $AD=AF$ and $BC=BF$. Since $F$ lies on segment $AB$,
+\[AD+BC=AF+FB=AB=20 .\]
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real p=2.45; real m=sqrt(51)/7;
+real f(real x){return x^2/(4p);}
+real d=sqrt((4p*m)^2+16p^2); real xa=(4p*m+d)/2, xb=(4p*m-d)/2;
+pair Fo=(0,p),A=(xa,f(xa)),B=(xb,f(xb)),Dp=(xa,-p),C=(xb,-p);
+draw(graph(f,-6,13.5),linewidth(0.9)); draw((-7,-p)--(14,-p),blue); label("$\ell$",(14,-p),E,blue);
+fill(A--B--C--Dp--cycle,palered+opacity(0.5)); draw(A--B--C--Dp--cycle,red);
+dot(Fo); dot(A);dot(B);dot(C);dot(Dp);
+label("$F$",Fo,NW); label("$A$",A,E); label("$B$",B,W); label("$C$",C,S); label("$D$",Dp,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The segments $AD$ and $BC$ are both perpendicular to $\ell$, so $ABCD$ is a right trapezoid with parallel sides $AD$, $BC$ and height $CD=14$. Its area is
+\[\dfrac{AD+BC}{2}\cdot CD=\dfrac{20}{2}\cdot14=\boxed{140}.\]

@@ -1,0 +1,23 @@
+% Source: https://artofproblemsolving.com/community/c4h3416863_abcd2e__f_2abcd_convex_abcd__2000_germany_r2_93
+% Stable identity: aops-topic-3416863-q01
+Since $ABCD$ is convex, its diagonals meet at a point $O$ inside both of them, so $AO+OC=e$ and $BO+OD=f$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(5,-0.5), C=(6,3.5), D=(1,4);
+pair O=extension(A,C,B,D);
+draw(A--B--C--D--cycle,linewidth(0.8)); draw(A--C,blue); draw(B--D,blue);
+dot(A);dot(B);dot(C);dot(D);dot(O);
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$O$",O,S);
+label("$a$",(A+B)/2,S); label("$b$",(B+C)/2,E); label("$c$",(C+D)/2,N); label("$d$",(D+A)/2,W);
+label("$e$",A+0.3*(C-A),NW); label("$f$",B+0.3*(D-B),NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Left inequality.} By the triangle inequality in triangles $AOB$, $BOC$, $COD$, $DOA$:
+\[a<AO+OB,\quad b<BO+OC,\quad c<CO+OD,\quad d<DO+OA .\]
+(They are strict because $O$ does not lie on any side.) Adding, $u<2(AO+OC)+2(BO+OD)=2(e+f)$.
+
+\emph{Right inequality.} In triangles $ABC$ and $ACD$: $e<a+b$ and $e<c+d$, so $2e<u$. Similarly, in triangles $ABD$ and $BCD$: $f<a+d$ and $f<b+c$, so $2f<u$. Adding, $2(e+f)<2u$. $\blacksquare$

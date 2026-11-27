@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3688574_altitude_bisector_median_in_right_2025_kazakhstan_nmo__1st__district_x_p2
+% Stable identity: aops-topic-3688574-q01
+Let the legs be $p,q$ and the hypotenuse $c=\sqrt{p^2+q^2}$.
+\begin{itemize}
+\item The altitude: $h=\dfrac{pq}{c}$ (twice the area divided by $c$).
+\item The median to the hypotenuse: $m=\dfrac {c}{2}$.
+\item The bisector of the right angle: the areas of the two parts give $\dfrac{1}{2}p\ell\sin45^\circ+\dfrac{1}{2}q\ell\sin45^\circ=\dfrac{1}{2}pq$, so $\ell=\dfrac{\sqrt2\,pq}{p+q}$.
+\end{itemize}
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real p=3,q=5; pair C=(0,0),A=(0,p),B=(q,0);
+pair Hh=C+dot(-A,B-A)/dot(B-A,B-A)*(B-A); Hh=A+dot(C-A,B-A)/dot(B-A,B-A)*(B-A);
+pair M=(A+B)/2; pair L=extension(C,C+dir(45),A,B);
+draw(A--B--C--cycle); draw(C--Hh,blue); draw(C--L,red); draw(C--M,deepgreen);
+draw((0.2,0)--(0.2,0.2)--(0,0.2));
+dot(Hh);dot(L);dot(M);
+label("$h$",0.6*Hh,NW,blue);label("$\ell$",0.75*L,dir(120),red);label("$m$",0.7*M,SE,deepgreen);label("$H$",Hh,NE);label("$L$",L,NE);label("$M$",M,NE);label("$C$",C,SW);label("$A$",A,N);label("$B$",B,E);
+label("$p$",(C+A)/2,W);label("$q$",(C+B)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+We must show $\ell^2=h\cdot H(h,m)=h\cdot\dfrac{2hm}{h+m}=\dfrac{2h^2m}{h+m}$. Now
+\[\dfrac{2h^2m}{h+m}=\dfrac{2\cdot\dfrac{p^2q^2}{c^2}\cdot\dfrac {c}{2}}{\dfrac{pq}{c}+\dfrac {c}{2}}=\dfrac{\dfrac{p^2q^2}{c}}{\dfrac{2pq+c^2}{2c}}=\dfrac{2p^2q^2}{2pq+p^2+q^2}=\dfrac{2p^2q^2}{(p+q)^2}=\ell^2 .\]
+Since all quantities are positive, $G(h,H(h,m))=\sqrt{hH(h,m)}=\ell$. $\blacksquare$

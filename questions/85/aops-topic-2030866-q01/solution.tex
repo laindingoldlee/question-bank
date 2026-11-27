@@ -1,0 +1,44 @@
+% Source: https://artofproblemsolving.com/community/c4h2030866_midpoint_wanted_right_angles_inside_a_rectagle_kharkiv_city_xi_2015__ukr
+% Stable identity: aops-topic-2030866-q01
+Put $A=(0,0)$, $B=(a,0)$, $C=(a,b)$, $D=(0,b)$, so $M=\left(a,\dfrac {b}{2}\right)$, and write points of $AC$ as $\lambda(a,b)$.
+
+$P$ is the foot of the perpendicular from $D$ to $AC$: $(D-P)\cdot(a,b)=0$ gives $b^2-\lambda(a^2+b^2)=0$, so $P=\lambda_P(a,b)$ with $\lambda_P=\dfrac{b^2}{a^2+b^2}$.
+
+For $Q=\lambda(a,b)$ the condition $\angle DQM=90^\circ$ is $(D-Q)\cdot(M-Q)=0$:
+\[(-\lambda a)(a-\lambda a)+(b-\lambda b)\left(\dfrac {b}{2}-\lambda b\right)=(1-\lambda)\left(-\lambda a^2+\dfrac{b^2}{2}-\lambda b^2\right)=0 .\]
+The root $\lambda=1$ is $Q=C$ (indeed $\angle DCM=90^\circ$), which is excluded, so
+\[\lambda_Q=\dfrac{b^2}{2(a^2+b^2)}=\dfrac{\lambda_P}{2}.\]
+Thus $Q=\dfrac{1}{2}P=\dfrac{A+P}{2}$ is the midpoint of $AP$. $\blacksquare$
+
+(Synthetic view: the circle with diameter $DM$ passes through $C$ and $Q$; the coordinates make the halving explicit.)
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0.0000,0.0000);
+pair B=(6.0000,0.0000);
+pair C=(6.0000,4.0000);
+pair D=(0.0000,4.0000);
+pair M=(6.0000,2.0000);
+pair Pp=(1.8462,1.2308);
+pair Q=(0.9231,0.6154);
+draw(A--B--C--D--cycle); draw(A--C); draw(D--Pp,blue); draw(D--Q,red); draw(Q--M,red);
+pair u=unit(C-A), v=unit(D-Pp); draw(Pp+0.3*v--Pp+0.3*v+0.3*u--Pp+0.3*u);
+pair a=unit(D-Q), c=unit(M-Q); draw(Q+0.3*a--Q+0.3*a+0.3*c--Q+0.3*c);
+dot(A);
+label("$A$",A,SW);
+dot(B);
+label("$B$",B,SE);
+dot(C);
+label("$C$",C,NE);
+dot(D);
+label("$D$",D,NW);
+dot(M);
+label("$M$",M,E);
+dot(Pp);
+label("$P$",Pp,SE);
+dot(Q);
+label("$Q$",Q,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c4h3654203_maximaminima
+% Stable identity: aops-topic-3654203-q01
+For every $C$ on the arc the inscribed angle $\angle ACB=\gamma$ is the same. Let $R$ be the radius and write $\angle CAB=\alpha$, $\angle CBA=\beta$, so $\alpha+\beta=180^\circ-\gamma$ is constant. By the law of sines,
+\[AC+BC=2R(\sin\beta+\sin\alpha)=4R\sin\dfrac{\alpha+\beta}{2}\cos\dfrac{\alpha-\beta}{2} .\]
+The first two factors are constant, and $\cos\dfrac{\alpha-\beta}{2}$ is largest exactly when $\alpha=\beta$. So the maximum is attained at the unique point with $CA=CB$: the \textbf{midpoint of the arc}, where $AC+BC=4R\cos\dfrac{\gamma}{2}$ (using $\sin\dfrac{\alpha+\beta}{2}=\cos\dfrac{\gamma}{2}$).
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw(arc((0,0),1,200,-20)); pair A=dir(200), B=dir(-20), M=dir(90), C=dir(140);
+draw(A--B); draw(A--M--B,blue); draw(A--C--B,gray);
+dot(M); dot(C);
+label("$A$",A,SW); label("$B$",B,SE); label("$M$",M,N); label("$C$",C,NW);
+label("$\gamma$",M+(0,-0.22)); label("$\gamma$",C+0.2*dir(-55));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3490250_2024_mock_aime_1__p3_cheaters_trap__yx2c_is_reflected_across_yxc
+% Stable identity: aops-topic-3490250-q01
+The reflection across $y=x+c$ is $(x,y)\mapsto(y-c,\;x+c)$: translating down by $c$ moves the line to $y=x$, reflecting across $y=x$ swaps coordinates, and translating back adds $c$ to the second coordinate. One checks that it fixes every point $(t,t+c)$ of the line and is an involution.
+
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+import graph;
+real c=1;
+real f(real x){return x^2+c;}
+draw(graph(f,-1.6,1.6),blue+1);
+guide r; for(int i=0;i<=60;++i){real u=-1.6+3.2*i/60; r=r..(u^2,u+c);} draw(r,red+1);
+draw((-1.8,-1.8+c)--(3.2,3.2+c),dashed);
+draw((-2,0)--(3.4,0),Arrow); draw((0,-0.8)--(0,4.4),Arrow);
+label("$y=x^2+c$",(-1.4,f(-1.4)),W,blue);
+label("$x=(y-c)^2$",(2.56,2.6),E,red);
+label("$y=x+c$",(3.2,3.2+c),NE);
+pair P=(-1.2,1.44+c), Q=(1.44,-1.2+c);
+dot(P); dot(Q); draw(P--Q,gray+dotted);
+label("$(u,u^2+c)$",P,NE); label("$(u^2,u+c)$",Q,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Since the reflection is its own inverse, $(2025,2024)$ lies on the reflected parabola exactly when its image $(2024-c,\;2025+c)$ lies on $y=x^2+c$:
+\[2025+c=(2024-c)^2+c\iff(2024-c)^2=2025=45^2\iff c=2024\mp45 .\]
+So $c\in\{1979,2069\}$ and the difference is $2069-1979=\boxed{90}$.

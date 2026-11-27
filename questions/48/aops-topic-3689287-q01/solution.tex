@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3689287_xmb__2mbc_if_axb__hxm__90o_2025_armenia_nmo_102
+% Stable identity: aops-topic-3689287-q01
+Put $H=(0,0)$, $B=(-b,0)$, $C=(c,0)$, $A=(0,h)$ with $b,c,h>0$ ($H$ lies inside $BC$ because the triangle is acute). Then $M=\left(\dfrac {c}{2},\dfrac {h}{2}\right)$. Let $\theta=\angle MBC$ and $k=\dfrac{2b+c}{h}$; since $M-B=\dfrac {h}{2}(k,1)$, we have $\cot\theta=k$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real b=1,c=3,h=2.5; pair H=(0,0),B=(-b,0),C=(c,0),A=(0,h),M=(c/2,h/2);
+real k=(2*b+c)/h; pair X=(b+c)/(1+k*k)*(1,k);
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--H,dashed);
+draw(circle((A+B)/2,abs(A-B)/2),gray); draw(circle((H+M)/2,abs(H-M)/2),gray);
+draw(H--X,blue); draw(M--X,red); draw(M--B,red); draw(A--X,gray); draw(B--X,gray);
+dot(A);dot(B);dot(C);dot(H);dot(M);dot(X);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$H$",H,S);label("$M$",M,E);label("$X$",X,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\emph{Locating $X$.} $\angle AXB=90^\circ$ puts $X$ on the circle with diameter $AB$, which is $x^2+y^2+bx-hy=0$; $\angle HXM=90^\circ$ puts $X$ on the circle with diameter $HM$, which is $x^2+y^2-\dfrac {c}{2}x-\dfrac {h}{2}y=0$. Both circles pass through $H$. Subtracting, the second common point satisfies $\left(b+\dfrac {c}{2}\right)x=\dfrac {h}{2}y$, i.e.\ $y=kx$, and substituting into the second circle,
+\[(1+k^2)x=\dfrac{c+hk}{2}=b+c,\qquad X=\dfrac{b+c}{1+k^2}(1,k).\]
+
+\emph{The angle.} Because $\angle HXM=90^\circ$, the vector $X-M$ is perpendicular to $HX$, whose direction is $(1,k)$; so $X-M=t(k,-1)$ with
+\[t=\dfrac{(X-M)\cdot(k,-1)}{1+k^2}=\dfrac{-M\cdot(k,-1)}{1+k^2}=\dfrac{h-ck}{2(1+k^2)}\]
+(using $X\cdot(k,-1)=0$), and $t\ne0$ because $X\ne M$. With $B-M=-\dfrac {h}{2}(k,1)$,
+\[\cos\angle XMB=\dfrac{t\cdot\left(-\dfrac {h}{2}\right)(k^2-1)}{|t|\,\dfrac {h}{2}(1+k^2)}=-\operatorname{sgn}(t)\,\dfrac{k^2-1}{k^2+1},\qquad\text{while}\qquad \cos2\theta=\dfrac{\cot^2\theta-1}{\cot^2\theta+1}=\dfrac{k^2-1}{k^2+1}.\]
+The vector $n=(h,c)$ is normal to $AC$ (direction $(c,-h)$). We have $(B-M)\cdot n=-\dfrac {h}{2}(kh+c)<0$ and $(X-M)\cdot n=t(kh-c)=2bt$. So $X$ is on the same side of $AC$ as $B$ exactly when $t<0$, and then $\cos\angle XMB=\cos2\theta$, i.e.\ $\angle XMB=2\angle MBC$. This proves (a).
+
+(b) If $t>0$ the same computation gives $\angle XMB=180^\circ-2\angle MBC$. This happens for acute triangles: $t>0$ means $h^2>c(2b+c)$, for example $b=c=1$, $h=2$, i.e.\ $B=(-1,0)$, $C=(1,0)$, $A=(0,2)$, which is acute. There $X=\left(\dfrac{1}{5},\dfrac{3}{5}\right)$ lies beyond $AC$, $\tan\angle MBC=\dfrac{2}{3}$, $2\angle MBC\approx67.4^\circ$ and $\angle XMB\approx112.6^\circ$. So without the side condition the statement is false.

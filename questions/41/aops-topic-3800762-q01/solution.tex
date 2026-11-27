@@ -1,0 +1,31 @@
+% Source: https://artofproblemsolving.com/community/c3h3800762_polygons_and_squares_onmaps_2015_p3
+% Stable identity: aops-topic-3800762-q01
+In a square, side $3$ is opposite side $1$, so a square passes the chain straight on. In an $n$-gon, sides $1$ and $3$ are separated by side $2$; the outward normals of consecutive sides differ by the exterior angle $\dfrac{360^\circ}{n}$, so the outward normals of sides $1$ and $3$ differ by $\dfrac{720^\circ}{n}$.
+
+Follow the direction of travel from the centre of each tile to the centre of the next. The chain enters an $n$-gon against the outward normal of side $1$ and leaves along the outward normal of side $3$, so at every $n$-gon the direction turns by
+\[180^\circ-\dfrac{720^\circ}{n},\]
+always in the same sense, because every tile is numbered clockwise. (For $n=4$ the turn is $0$ and the chain is a straight strip that never closes; for $n=3$ it is $-60^\circ$, a turn of $60^\circ$ the other way.)
+
+Hence the centres of the $n$-gons, taken in order, form a closed path of equal steps (each step goes straight through one square) with the same turn at every vertex: a regular polygon or a regular star polygon. A star polygon crosses itself, and two crossing centre-to-centre segments run through the interiors of different tiles, which would then overlap. So the ring of $k$ $n$-gons (and $k$ squares) turns through exactly one full turn:
+\[k\left|180-\dfrac{720}{n}\right|=360 .\]
+For $n=3$ this gives $k=6$. For $n\ge5$ it gives $k=\dfrac{2n}{n-4}=2+\dfrac{8}{n-4}$, so $n-4$ divides $8$: $n=5,6,8,12$ with $k=10,6,4,3$.
+
+All five rings exist without overlaps. For $n=3,6,8,12$ they appear in the Archimedean tilings: the triangles and squares around a hexagon in the $3.4.6.4$ tiling, the hexagons and squares around a dodecagon and the dodecagons and squares around a hexagon in the $4.6.12$ tiling, and the octagons and squares around an octagon in the $4.8.8$ tiling (shown below; the first square has its sides $1$ and $3$ marked). For $n=5$ the ten pentagons and ten squares form a ring with $10$-fold symmetry around a central hole, and the coordinates show that no two tiles overlap.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+filldraw((0.0000,0.0000)--(1.0000,0.0000)--(1.0000,-1.0000)--(0.0000,-1.0000)--cycle,palegreen,black+linewidth(0.8));
+filldraw((0.0000,-1.0000)--(1.0000,-1.0000)--(1.7071,-1.7071)--(1.7071,-2.7071)--(1.0000,-3.4142)--(0.0000,-3.4142)--(-0.7071,-2.7071)--(-0.7071,-1.7071)--cycle,paleblue,black+linewidth(0.8));
+filldraw((1.7071,-2.7071)--(1.7071,-1.7071)--(2.7071,-1.7071)--(2.7071,-2.7071)--cycle,palegreen,black+linewidth(0.8));
+filldraw((2.7071,-2.7071)--(2.7071,-1.7071)--(3.4142,-1.0000)--(4.4142,-1.0000)--(5.1213,-1.7071)--(5.1213,-2.7071)--(4.4142,-3.4142)--(3.4142,-3.4142)--cycle,paleblue,black+linewidth(0.8));
+filldraw((4.4142,-1.0000)--(3.4142,-1.0000)--(3.4142,0.0000)--(4.4142,0.0000)--cycle,palegreen,black+linewidth(0.8));
+filldraw((4.4142,0.0000)--(3.4142,0.0000)--(2.7071,0.7071)--(2.7071,1.7071)--(3.4142,2.4142)--(4.4142,2.4142)--(5.1213,1.7071)--(5.1213,0.7071)--cycle,paleblue,black+linewidth(0.8));
+filldraw((2.7071,1.7071)--(2.7071,0.7071)--(1.7071,0.7071)--(1.7071,1.7071)--cycle,palegreen,black+linewidth(0.8));
+filldraw((1.7071,1.7071)--(1.7071,0.7071)--(1.0000,0.0000)--(-0.0000,0.0000)--(-0.7071,0.7071)--(-0.7071,1.7071)--(-0.0000,2.4142)--(1.0000,2.4142)--cycle,paleblue,black+linewidth(0.8));
+label("$1$",(0.5000,0.0000),N,fontsize(8pt)); label("$3$",(0.5000,-1.0000),S,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The answer is $n\in\boxed{\{3,5,6,8,12\}}$.

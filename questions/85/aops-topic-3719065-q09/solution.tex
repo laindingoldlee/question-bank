@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3719065_1st_pomo_1_ii9
+% Stable identity: aops-topic-3719065-q09
+Let $s$ be the side of $D$ and $O$ its centre. The circumradius of $D$ is $R=\dfrac{s}{2\sin15^\circ}$ and its apothem is $\dfrac{s}{2\tan15^\circ}=\dfrac{(2+\sqrt3)s}{2}$.
+
+The apex of the triangle on a side lies on the perpendicular bisector of that side, at distance apothem $+$ triangle height from $O$:
+\[R_N=\dfrac{(2+\sqrt3)s}{2}+\dfrac{\sqrt3\,s}{2}=(1+\sqrt3)s .\]
+These apexes are the vertices of $N$, so $R_N$ is its circumradius. Since $\sin15^\circ=\dfrac{\sqrt6-\sqrt2}{4}$, $R=\dfrac{2s}{\sqrt6-\sqrt2}=\dfrac{(\sqrt6+\sqrt2)s}{2}=\dfrac{\sqrt2(1+\sqrt3)s}{2}$. The two dodecagons are similar, so
+\[\dfrac{[N]}{[D]}=\left(\dfrac{R_N}{R}\right)^2=\left(\dfrac{2}{\sqrt2}\right)^2=\boxed{2},\qquad\text{choice (b).}\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+int n=12; real s=1;
+real R=s/(2*Sin(15));
+pair[] V; for(int i=0;i<n;++i) V.push(R*dir(90+30*i));
+pair[] T; for(int i=0;i<n;++i){ pair m=(V[i]+V[(i+1)%n])/2; T.push(m+s*sqrt(3)/2*unit(m)); }
+for(int i=0;i<n;++i){ draw(V[i]--T[i]--V[(i+1)%n],gray); }
+path D,Np; for(int i=0;i<n;++i){ D=D--V[i]; Np=Np--T[i]; }
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--V[8]--V[9]--V[10]--V[11]--cycle,blue+linewidth(1));
+draw(T[0]--T[1]--T[2]--T[3]--T[4]--T[5]--T[6]--T[7]--T[8]--T[9]--T[10]--T[11]--cycle,red+linewidth(1));
+dot((0,0)); label("$D$",(0,0),S,blue); label("$N$",T[2],NW,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

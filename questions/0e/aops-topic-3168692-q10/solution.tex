@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3168692_2021_hmi_continuous_round__harvest_math_invitational
+% Stable identity: aops-topic-3168692-q10
+Let $PQ$ cross $AB$ at $T$. In triangles $TAP$ and $TBQ$ the angles at $T$ are vertical angles and $\angle TPA=\angle APQ=\angle BQP=\angle TQB$, so the triangles are similar with ratio $AP:BQ=3:4$. Hence $TA:TB=3:4$, and since $TA+TB=AB=7$, $TA=3$ and $TB=4$: $T$ is the point of tangency of the circles. Also $AP\parallel BQ$ (alternate angles).
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(7,0),T=(3,0);
+pair Q=B+4*(-7/25,24/25); pair P=T+(3/4)*(T-Q);
+draw(circle(A,3),linewidth(0.9)); draw(circle(B,4),linewidth(0.9));
+draw(A--B,gray); draw(A--P,blue); draw(B--Q,blue); draw(P--Q,red);
+dot(A);dot(B);dot(T);dot(P);dot(Q);
+label("$A$",A,W); label("$B$",B,E); label("$T$",T,NE); label("$P$",P,SW); label("$Q$",Q,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Triangle $BTQ$ is isosceles with $BT=BQ=4$ and apex angle $\angle TBQ=\angle ABQ$, whose cosine is $\dfrac{7}{25}$. So
+\[TQ^2=4^2+4^2-2\cdot16\cdot\dfrac{7}{25}=\dfrac{576}{25},\qquad TQ=\dfrac{24}{5},\]
+and by the similarity $TP=\dfrac{3}{4}\,TQ=\dfrac{18}{5}$. Therefore $PQ=TP+TQ=\dfrac{42}{5}$ and $m+n=\boxed{47}$.

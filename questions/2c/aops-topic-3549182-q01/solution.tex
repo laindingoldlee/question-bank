@@ -1,0 +1,30 @@
+% Source: https://artofproblemsolving.com/community/c4h3549182_angle_oriented_geometry
+% Stable identity: aops-topic-3549182-q01
+Write $\angle(\ell,m)$ for the directed angle from line $\ell$ to line $m$ (mod $180^\circ$); it satisfies $\angle(\ell,m)+\angle(m,n)=\angle(\ell,n)$, and $\angle(\ell,m)=0$ exactly when $\ell\parallel m$. By definition $\measuredangle XYZ=\angle(XY,YZ)$.
+
+\textbf{1. True.} $\measuredangle ABC=\angle(AB,BC)$ and $\measuredangle DCB=\angle(CD,CB)$. Since $AB\parallel CD$, the two lines make the same directed angle with line $BC$.
+
+\textbf{2. False.} Here lines $BA$ and $BC$ are the same line, so $\measuredangle DBA=\measuredangle DBC=\angle(BD,AC)=\theta$ and the sum is $2\theta$, which is $0^\circ\equiv180^\circ$ (mod $180^\circ$) only when $2\theta\equiv0$, i.e. when $BD\perp AC$ or $D$ is on line $AC$. For example $A=(0,0)$, $B=(2,0)$, $C=(4,0)$, $D=(2.9,1.6)$ gives a sum of about $121^\circ$.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(2,0),C=(4,0),D=(2.9,1.6);
+draw(A--C); draw(B--D,blue);
+dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,S);label("$B$",B,S);label("$C$",C,S);label("$D$",D,N);
+draw(arc(B,0.45,0,degrees(D-B)),red,Arrow(TeXHead));
+draw(arc(B,0.7,degrees(D-B),180),deepgreen,Arrow(TeXHead));
+label("$\theta$",B+0.45*dir(degrees(D-B)/2),NE,red);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The true statement in this situation is $\measuredangle ABD+\measuredangle DBC=\measuredangle ABC=0^\circ$.)
+
+\textbf{3. True.} $\measuredangle ABC+\measuredangle BCD=\angle(AB,BC)+\angle(BC,CD)=\angle(AB,CD)$, so the hypothesis says $\angle(AB,CD)=0$, i.e. $AB\parallel CD$.
+
+\textbf{4. True.} Modulo $180^\circ$, $180^\circ\equiv0^\circ$, so this is the same as statement 3.
+
+So statements $\boxed{1,\ 3,\ 4}$ are always true and statement 2 is not.
+
+\emph{Remark.} If instead angles are measured between rays modulo $360^\circ$, statements 3 and 4 remain true (they say that $\overrightarrow{CD}$ is opposite to, respectively equal in direction to, $\overrightarrow{AB}$), statement 2 is still false, but statement 1 fails when $\overrightarrow{AB}$ and $\overrightarrow{CD}$ point the same way.

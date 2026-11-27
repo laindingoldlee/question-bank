@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3814177_500th_post_yay
+% Stable identity: aops-topic-3814177-q05
+Adding the three side sums counts each vertex number twice and each side number once:
+\[3S=(10+11+12+13+14+15)+(\text{sum of the vertex numbers})=75+V .\]
+The vertex sum is at most $13+14+15=42$, so $3S\le117$ and $S\le39$. Equality is possible: put $13,14,15$ at the vertices and $10,11,12$ on the sides as shown, giving side sums $13+12+14=14+10+15=15+11+13=39$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,0),C=(2,3.464); pair[] P={A,B,C,(A+B)/2,(B+C)/2,(C+A)/2};
+string[] v={"$13$","$14$","$15$","$12$","$10$","$11$"};
+draw(A--B--C--cycle,gray);
+for(int i=0;i<6;++i){filldraw(circle(P[i],0.42),white,blue); label(v[i],P[i]);}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So the largest possible value is $S=\boxed{39}$.

@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3757131_trig_problem_i_came_up_with
+% Stable identity: aops-topic-3757131-q01
+Let $n=2026$ and $\alpha=\dfrac{\pi}{n}$. Since $\dfrac{\pi}{2}=1013\alpha$ with $1013$ odd, $(2k+1)\alpha-\dfrac{\pi}{2}=2(k-506)\alpha=\dfrac{2\pi(k-506)}{n}$. As $k$ runs over $0,\dots,n-1$, $j=k-506$ runs over a complete residue system modulo $n$, so with $c_j=\cos\dfrac{2\pi j}{n}$,
+\[\sum_k\dfrac{1}{\cos\alpha+\sin(2k+1)\alpha}=\sum_{j=0}^{n-1}\dfrac{1}{\cos\alpha+c_j}=-\sum_{j=0}^{n-1}\dfrac{1}{x-c_j},\qquad x=-\cos\alpha .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+int n=10; draw(unitcircle,gray); draw((-1.25,0)--(1.25,0),gray);
+for(int j=0;j<n;++j){dot(dir(360*j/n),blue); draw(dir(360*j/n)--(dir(360*j/n).x,0),dotted);}
+pair X=(-cos(pi/n),0); dot(X,red); label("$x$",X,SE,red);
+label("$c_j$",(dir(36).x,0),S,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{A polynomial with roots $c_j$.} Let $T_n$ be the Chebyshev polynomial, $T_n(\cos t)=\cos nt$, of degree $n$ with leading coefficient $2^{n-1}$. The polynomial $T_n(x)-1$ vanishes at every $c_j$; for $0<j<\dfrac {n}{2}$ the value $c_j=c_{n-j}$ is a double root (there $\cos nt$ has a maximum), and $c_0=1$, $c_{\dfrac {n}{2}}=-1$ are roots too ($n$ is even). Counting multiplicities this is $n$ roots, so
+\[T_n(x)-1=2^{n-1}\prod_{j=0}^{n-1}(x-c_j),\qquad\text{hence}\qquad\sum_{j=0}^{n-1}\dfrac{1}{x-c_j}=\dfrac{T_n'(x)}{T_n(x)-1}.\]
+\textbf{Evaluating.} Write $x=-\cos\alpha=\cos\varphi$ with $\varphi=\pi-\alpha$, so $n\varphi=(n-1)\pi$. Then $T_n(x)=\cos(n-1)\pi=-1$ (as $n-1$ is odd), and differentiating $T_n(\cos t)=\cos nt$ gives $T_n'(x)=\dfrac{n\sin n\varphi}{\sin\varphi}=0$. (No term is undefined: $\cos\varphi=c_j$ would need $\dfrac{(n-1)\pi}{n}\equiv\pm\dfrac{2\pi j}{n}\pmod{2\pi}$, i.e. $n-1\equiv\pm2j\pmod{2n}$, impossible as $n-1$ is odd and $2n$ is even.) Therefore the sum is
+\[-\dfrac{0}{-1-1}=\boxed{0}.\]
+(Numerically the terms include very large ones, for example $k=1519$ gives $\dfrac{1}{\cos\alpha-1}\approx-8.3\times10^5$, but they cancel exactly.)

@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3755818_compute_a_trig_expression_otis_mock_aime_20268
+% Stable identity: aops-topic-3755818-q01
+The angles $20^\circ,140^\circ,260^\circ$ are $120^\circ$ apart, and each $\theta$ satisfies $\cos3\theta=\cos60^\circ$ or $\cos780^\circ$, i.e. $\cos3\theta=\dfrac{1}{2}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); pair P1=dir(20),P2=dir(140),P3=dir(260);
+draw(P1--P2--P3--cycle,blue); draw((-1.2,0)--(1.2,0)^^(0,-1.2)--(0,1.2),gray);
+dot(P1); dot(P2); dot(P3);
+label("$20^\circ$",P1,NE); label("$140^\circ$",P2,NW); label("$260^\circ$",P3,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By $\cos3\theta=4\cos^3\theta-3\cos\theta$, the three distinct numbers $x=\cos20^\circ,\cos140^\circ,\cos260^\circ$ are the roots of $4x^3-3x-\dfrac{1}{2}=0$, i.e. of $x^3-\dfrac{3}{4}x-\dfrac{1}{8}=0$. Call them $a,b,c$; by Vieta $a+b+c=0$, $ab+bc+ca=-\dfrac{3}{4}$, $abc=\dfrac{1}{8}$.
+
+Let $u=ab$, $v=bc$, $w=ca$. Then $u+v+w=-\dfrac{3}{4}$, $uv+vw+wu=abc(a+b+c)=0$, $uvw=(abc)^2=\dfrac{1}{64}$. Hence
+\[u^3+v^3+w^3=(u+v+w)^3-3(u+v+w)(uv+vw+wu)+3uvw=-\dfrac{27}{64}+\dfrac{3}{64}=-\dfrac{3}{8} .\]
+So $\dfrac {p}{q}=-\dfrac{3}{8}$, $(p,q)=(-3,8)$ up to sign, and $p^2+q^2=\boxed{73}$.

@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3602108_original_problem
+% Stable identity: aops-topic-3602108-q01
+We use Burnside's lemma with the $24$ rotations of the octahedron, counting for each rotation the colourings it fixes ($2^{\text{number of face cycles}}$).
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+pair T=(0,1.25), Bt=(0,-1.25), P1=(1,0), P2=(-1,0), P3=(0.45,0.3), P4=(-0.45,-0.3);
+draw(T--P3,dashed); draw(Bt--P3,dashed); draw(P2--P3--P1,dashed);
+filldraw(T--P2--P4--cycle,palegray,black); filldraw(T--P4--P1--cycle,lightblue,black);
+draw(Bt--P2); draw(Bt--P4); draw(Bt--P1); draw(P2--P4--P1);
+draw((0,1.6)--T,red+dashed); draw(Bt--(0,-1.6),red+dashed);
+label("axis",(0,1.6),E,red+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\begin{itemize}
+\item Identity: $8$ cycles, $2^8=256$.
+\item $\pm90^\circ$ about an axis through opposite vertices ($6$ rotations): the four faces at each of the two vertices form a $4$-cycle, $2^2=4$ each, total $24$.
+\item $180^\circ$ about such an axis ($3$ rotations): four $2$-cycles, $2^4=16$ each, total $48$.
+\item $180^\circ$ about an axis through midpoints of opposite edges ($6$ rotations): four $2$-cycles, total $6\cdot16=96$.
+\item $\pm120^\circ$ about an axis through centres of opposite faces ($8$ rotations): those two faces are fixed and the other six form two $3$-cycles, $2^4=16$ each, total $128$.
+\end{itemize}
+The number of distinct colourings is
+\[\dfrac{256+24+48+96+128}{24}=\dfrac{552}{24}=\boxed{23}.\]
+(Equivalently, colourings of the $8$ vertices of a cube.)

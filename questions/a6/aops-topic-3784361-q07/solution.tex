@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3784361_2025_elmocounts_team_round
+% Stable identity: aops-topic-3784361-q07
+Build the string from left to right and record the last letter together with whether it still needs its right neighbour: $A^*$ (an $A$ not preceded by $T$, so the next letter must be $T$), $C^*$ (a $C$ not preceded by $G$, next must be $G$), and the satisfied states $A$, $C$, $T$, $G$. The transitions (no repeated letters) are:
+\[A^*\to T;\quad A\to T,C^*,G;\quad C^*\to G;\quad C\to A^*,T,G;\quad T\to A,C^*,G;\quad G\to A^*,T,C .\]
+So, writing new counts in terms of old ones,
+\[A^*{}'=C+G,\ A'=T,\ C^*{}'=A+T,\ C'=G,\ T'=A^*+A+C+G,\ G'=A+C^*+C+T .\]
+Starting from length $1$ with $A^*=1$:
+\[\begin{array}{c|cccccc}
+n&A^*&A&C^*&C&T&G\\\hline
+1&1&0&0&0&0&0\\
+2&0&0&0&0&1&0\\
+3&0&1&1&0&0&1\\
+4&1&0&1&1&2&2\\
+5&3&2&2&2&4&4\\
+6&6&4&6&4&11&10\\
+7&14&11&15&10&24&25\\
+8&35&24&35&25&60&60\\
+9&85&60&84&60&144&144
+\end{array}\]
+A valid string must end in a satisfied state: $60+60+144+144=\boxed{408}$.

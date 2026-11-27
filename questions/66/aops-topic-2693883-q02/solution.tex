@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h2693883_2015_chile_classification__qualifying_nmo_seniors_xxvii
+% Stable identity: aops-topic-2693883-q02
+Let $BC=a$, $CA=b$, $AB=c$ and $BD=x\in[0,a]$. Since $\angle B$ and $\angle C$ are acute, $BE=x\cos B$ and $CF=(a-x)\cos C$ measured along $BA$ and $CA$, so (signed, along rays $AB$ and $AC$) $AE=c-x\cos B$ and $AF=b-(a-x)\cos C$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair cc(pair a,pair b,pair c){ real d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y)); real ux=((a.x^2+a.y^2)*(b.y-c.y)+(b.x^2+b.y^2)*(c.y-a.y)+(c.x^2+c.y^2)*(a.y-b.y))/d; real uy=((a.x^2+a.y^2)*(c.x-b.x)+(b.x^2+b.y^2)*(a.x-c.x)+(c.x^2+c.y^2)*(b.x-a.x))/d; return (ux,uy);}
+pair ft(pair p,pair a,pair b){ return a+dot(p-a,b-a)/dot(b-a,b-a)*(b-a);}
+pair inc(pair A,pair B,pair C){real a=abs(B-C),b=abs(C-A),c=abs(A-B); return (a*A+b*B+c*C)/(a+b+c);}
+pair meet(pair p,pair q,pair r,pair s){ real t=cross(r-p,s-r)/cross(q-p,s-r); return p+t*(q-p);}
+pair A=(1.6,3.6),B=(0,0),C=(5,0);
+real x=5*0.42; real ca=dot(A-B,C-B)/abs(A-B)/abs(C-B), cc2=dot(A-C,B-C)/abs(A-C)/abs(B-C);
+real b0=abs(A-C),c0=abs(A-B); real t=5*c0*cc2/(b0*ca+c0*cc2); pair D=(t,0);
+pair Ep=ft(D,A,B),F=ft(D,A,C);
+draw(A--B--C--cycle,linewidth(1)); draw(D--Ep); draw(D--F); draw(Ep--F,blue+linewidth(1));
+dot(D);dot(Ep);dot(F); label("$A$",A,N); label("$B$",B,SW); label("$C$",C,SE); label("$D$",D,S); label("$E$",Ep,NW); label("$F$",F,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+$EF\parallel BC$ iff $\dfrac{AE}{AB}=\dfrac{AF}{AC}$ (Thales and its converse), i.e.
+\[1-\dfrac{x\cos B}{c}=1-\dfrac{(a-x)\cos C}{b}\iff x\,(b\cos B+c\cos C)=ac\cos C .\]
+As $\cos B,\cos C>0$, this linear equation has the unique solution
+\[x=\dfrac{ac\cos C}{b\cos B+c\cos C},\]
+and $0<x<a$ because $ac\cos C<a(b\cos B+c\cos C)$. So exactly one point $D$ on $BC$ works. $\blacksquare$

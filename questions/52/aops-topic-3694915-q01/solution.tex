@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3694915_1st_pomo_1_i5_area_chua
+% Stable identity: aops-topic-3694915-q01
+Let $O$ be the centre; the radius is $12$. The inscribed angle $\angle HUT=30^\circ$ gives arc $HT=60^\circ$, so arc $HU=120^\circ$, and arc $CA=60^\circ$ lies inside arc $HU$.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=12; pair O=(0,0),T=(-R,0),U=(R,0),H=R*dir(120),C=R*dir(100),A=R*dir(40);
+path reg=H--U--arc(O,R,0,40)--C--arc(O,R,100,120)--cycle;
+fill(reg,rgb(0.8,0.88,1)); draw(circle(O,R)); draw(T--U); draw(H--T); draw(H--U); draw(A--C);
+dot(O); label("$T$",T,W); label("$U$",U,E); label("$H$",H,NW); label("$C$",C,N); label("$A$",A,NE); label("$O$",O,S);
+label(scale(0.8)*"$30^\circ$",U+3*dir(170));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The region is the circular segment cut off by chord $HU$ (arc $120^\circ$) with the circular segment cut off by chord $CA$ (arc $60^\circ$) removed; the second segment lies inside the first because $C$ and $A$ are on arc $HU$. A segment of angle $\theta$ in a circle of radius $R$ has area $\dfrac{R^2}{2}\left(\theta-\sin\theta\right)$. Hence the area is
+\[\dfrac{144}{2}\left[\left(\dfrac{2\pi}{3}-\dfrac{\sqrt3}{2}\right)-\left(\dfrac{\pi}{3}-\dfrac{\sqrt3}{2}\right)\right]=72\cdot\dfrac{\pi}{3}=24\pi\approx75.4,\]
+independent of where the arc $CA$ sits. The nearest integer is $\boxed{75}$, answer (b).

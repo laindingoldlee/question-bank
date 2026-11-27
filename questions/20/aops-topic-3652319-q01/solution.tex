@@ -1,0 +1,41 @@
+% Source: https://artofproblemsolving.com/community/c4h3652319_help_me_pls_problem__c
+% Stable identity: aops-topic-3652319-q01
+We write $\measuredangle(\ell,m)$ for the directed angle between lines $\ell$ and $m$, modulo $180^\circ$. Recall: four points $W,X,Y,Z$ are concyclic iff $\measuredangle(WY,WZ)=\measuredangle(XY,XZ)$, and a line $t$ through a point $U$ of a circle $UVW$ is tangent there iff $\measuredangle(t,UV)=\measuredangle(WU,WV)$.
+
+\emph{(a)} Since $I$ is the midpoint of arc $BC$, $AI$ bisects angle $BAC$ and $IB=IC$. Let $B'$ be the reflection of $B$ in line $AI$. Then $B'$ lies on ray $AC$ with $AB'=AB<AC$, so $B'$ is on side $AC$ and $B'\ne C$; also $IB'=IB=IC$. The circle with centre $I$ and radius $IC$ meets line $AC$ in at most two points, $C$ and $B'$, so $K=B'$. Hence $AK=AB$ and triangle $ABK$ is isosceles.
+
+\emph{(b)} $K$ lies inside $(O)$ on both chords $AC$ and $BD$, so $A,B,C,D$ lie on $(O)$ in this order. Using vertical angles, the isosceles triangle $ABK$, and inscribed angles on arc $AD$,
+\[\angle DKC=\angle AKB=\angle ABK=\angle ABD=\angle ACD=\angle KCD .\]
+So $DK=DC$. Also $IK=IC$, and $D\ne I$ ($D$ lies on arc $CA$ not containing $B$, $I$ on arc $BC$ not containing $A$, and $D\ne C$ since $K\ne C$). Hence both $D$ and $I$ lie on the perpendicular bisector of $KC$, which is therefore the line $DI$.
+
+Let $\sigma$ be the reflection in $DI$. It swaps $K$ and $C$ and fixes $M$, so it maps line $CM$ to line $KM$ and fixes line $KC$. A reflection reverses directed angles, so, using $CM\parallel AD$ and the cyclic quadrilateral $ABCD$,
+\[\measuredangle(KN,KC)=\measuredangle(KM,KC)=-\measuredangle(CM,CK)=-\measuredangle(AD,AC)=\measuredangle(AC,AD)=\measuredangle(BC,BD)=\measuredangle(BN,BK).\]
+Equivalently $\measuredangle(KC,KN)=\measuredangle(BK,BN)$, which says that $KC$ is tangent at $K$ to the circle $BKN$.
+
+\emph{(c)} Let $\omega$ be the circle $BKN$; it passes through $P$, and by (b) line $AC$ touches it at $K$. Let $X$ be the midpoint of $AD$.
+
+\emph{The circle $AKP$ touches $AD$ at $A$.} Using the cyclic quadrilateral $ABDP$, the collinearity of $B,K,D$ and the tangency of $AC$ to $\omega$,
+\[\measuredangle(AD,AP)=\measuredangle(BD,BP)=\measuredangle(BK,BP)=\measuredangle(KC,KP)=\measuredangle(KA,KP).\]
+
+\emph{The circle $DKP$ touches $AD$ at $D$.} We need $\measuredangle(DA,DP)=\measuredangle(KD,KP)$. On the one hand, since $A,C,D,P$ and $A,B,C,P$ are concyclic,
+\[\measuredangle(DA,DP)=\measuredangle(CA,CP)=\measuredangle(BA,BP).\]
+On the other hand, by the tangency again,
+\[\measuredangle(KD,KP)=\measuredangle(KD,KC)+\measuredangle(KC,KP)=\measuredangle(BD,AC)+\measuredangle(BK,BP).\]
+By (a), $AB=AK$, so the base angles give $\measuredangle(BA,BK)=\measuredangle(KB,KA)=\measuredangle(BD,AC)$. Hence
+\[\measuredangle(KD,KP)=\measuredangle(BA,BK)+\measuredangle(BK,BP)=\measuredangle(BA,BP)=\measuredangle(DA,DP).\]
+
+\emph{Conclusion.} The power of $X$ with respect to circle $AKP$ is $XA^2$ and with respect to circle $DKP$ is $XD^2$, and $XA=XD$. The two circles are different (a circle tangent to line $AD$ at $A$ cannot pass through $D$) and meet at $K$ and $P$, which are different since $K$ is inside $(O)$ and $P$ is on it. So their radical axis is the line $PK$, and $X$ lies on it: line $PK$ passes through the midpoint of $AD$. $\blacksquare$
+\begin{asy}
+usepackage("amsmath");
+size(11cm);
+defaultpen(fontsize(10pt));
+pair A=(-0.766,0.6428), B=(-0.766,-0.6428), C=(0.866,-0.5), I=(0.0872,-0.9962), K=(0.287,-0.0946), D=(0.9659,0.2588);
+pair M=(0.4926,-0.4172), Nn=(0.5622,-0.5266), P=(0.5427,-0.8399), X=(A+D)/2, O2=(-0.0968,-0.6428);
+draw(unitcircle); draw(circle(O2,0.66923),blue);
+draw(A--B--C--cycle); draw(B--D); draw(A--D); draw(D--I,dashed); draw(C--M); draw(K--Nn);
+draw(X--P,red);
+dot(A); dot(B); dot(C); dot(I); dot(K); dot(D); dot(M); dot(Nn); dot(P); dot(X);
+label("$A$",A,NW); label("$B$",B,SW); label("$C$",C,E); label("$I$",I,S); label("$K$",K,N);
+label("$D$",D,E); label("$M$",M,NE); label("$N$",Nn,SW); label("$P$",P,S); label("$X$",X,N);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

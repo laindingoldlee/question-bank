@@ -1,0 +1,16 @@
+% Source: https://artofproblemsolving.com/community/c3h3847563_one_thousand_posts_bashogray
+% Stable identity: aops-topic-3847563-q43
+Through each vertex of triangle $ABC$ draw the line parallel to the opposite side; these form a triangle $A'B'C'$ (with $A'$ opposite $A$, etc.). $ABCB'$ and $ACBC'$ are parallelograms, so $AB'=BC=AC'$ and $A$ is the midpoint of $B'C'$; likewise $B$ and $C$ are midpoints of $C'A'$ and $A'B'$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,3),B=(0,0),C=(4,0);pair A2=B+C-A,B2=A+C-B,C2=A+B-C; draw(A2--B2--C2--cycle,gray); draw(A--B--C--cycle,linewidth(1));
+pair Ha=B+dot(A-B,C-B)/dot(C-B,C-B)*(C-B),Hb=A+dot(B-A,C-A)/dot(C-A,C-A)*(C-A),Hc=A+dot(C-A,B-A)/dot(B-A,B-A)*(B-A);
+pair H=extension(A,Ha,B,Hb); draw(A--Ha,blue); draw(B--Hb,blue); draw(C--Hc,blue); dot(H); label("$H$",H,E);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$A'$",A2,S);label("$B'$",B2,NE);label("$C'$",C2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The altitude from $A$ is perpendicular to $BC$, hence to $B'C'$, and passes through the midpoint $A$ of $B'C'$: it is the perpendicular bisector of $B'C'$. Likewise the other altitudes are the perpendicular bisectors of the sides of $A'B'C'$, which are concurrent by the previous result. $\blacksquare$

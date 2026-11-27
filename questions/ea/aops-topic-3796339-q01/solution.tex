@@ -1,0 +1,11 @@
+% Source: https://artofproblemsolving.com/community/c4h3796339_each_term_is_the_average_of_the_last_2025_find_limit
+% Stable identity: aops-topic-3796339-q01
+Write $m=2025$ and, for $k\ge1$, let $I_k=\sum_{j=1}^{m}j\,a_{k+j-1}$ (the window $a_k,\dots,a_{k+m-1}$ weighted $1,2,\dots,m$). Then
+\[I_{k+1}-I_k=\sum_{j=1}^{m}j\,a_{k+j}-\sum_{j=0}^{m-1}(j+1)a_{k+j}=m\,a_{k+m}-\sum_{j=0}^{m-1}a_{k+j}=0\]
+by the recurrence. So $I_k=I_1$ for all $k$.
+
+The sequence converges: its characteristic polynomial is $m x^m-(x^{m-1}+\cdots+x+1)$. If $|x|\ge1$ is a root then $m|x|^m=|x^{m-1}+\cdots+1|\le m|x|^{m-1}\le m|x|^m$, so equality holds throughout, forcing $|x|=1$ and all powers $x^j$ equal, i.e.\ $x=1$; and $x=1$ is a simple root (the derivative there is $m^2-\dfrac{m(m-1)}{2}\ne0$). Hence $a_n$ tends geometrically to a limit $L$, and at $n=10^{21}$ the difference from $L$ is negligible. Letting $k\to\infty$ in $I_k=I_1$ gives $L\cdot\dfrac{m(m+1)}{2}=I_1$, so
+\[L=\dfrac{2}{m(m+1)}\sum_{k=1}^{m}k\cdot10\sqrt k=\dfrac{20}{2025\cdot2026}\sum_{k=1}^{2025}k^{\dfrac{3}{2}}.\]
+To estimate $S=\sum_{k=1}^{n}k^{\dfrac{3}{2}}$ with $n=2025$ (so $\sqrt n=45$, $n^{\dfrac{3}{2}}=91125$, $n^{\dfrac{5}{2}}=184528125$), use convexity of $f(x)=x^{\dfrac{3}{2}}$: the trapezoid rule overestimates $\int_1^n f$, and $f(k)\le\int_{k-\dfrac{1}{2}}^{k+\dfrac{1}{2}}f$. Thus
+\[\dfrac{2}{5}\left(n^{\dfrac{5}{2}}-1\right)+\dfrac{1+n^{\dfrac{3}{2}}}{2}\le S\le\dfrac{2}{5}\left(n+\dfrac{1}{2}\right)^{\dfrac{5}{2}},\]
+i.e.\ $73856812<S<73856822$. Since $2025\cdot2026=4102650$, this gives $360.044<L<360.045$. The nearest integer is $\boxed{360}$.

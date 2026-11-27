@@ -1,0 +1,7 @@
+% Source: https://artofproblemsolving.com/community/c4h3708315_formulacalculator_glitching
+% Stable identity: aops-topic-3708315-q01
+(a) Multiply out:
+\[(a-1)\sum_{n=0}^{b-1}a^n=\sum_{n=0}^{b-1}a^{n+1}-\sum_{n=0}^{b-1}a^n=a^b-1,\]
+because the sum telescopes. Hence $a^b-(a-1)\sum_{n=0}^{b-1}a^n-1=a^b-(a^b-1)-1=0$. (For $a=1$ both sides are trivially $0$.) $\blacksquare$
+
+(b) Here $42^{41}=10^{41\log_{10}42}\approx10^{66.6}$. The calculator subtracts two numbers of size about $4\times10^{66}$ that are equal in exact arithmetic, but each is stored with only about $16$ significant digits, i.e. with a rounding error of order $10^{66-16}=10^{50}$ (more after the $41$ additions in the sum). The computed difference is therefore pure rounding error of size around $10^{50}$ to $10^{52}$, not the true value $0$. The formula is right; the calculator's floating-point arithmetic loses all precision (catastrophic cancellation).

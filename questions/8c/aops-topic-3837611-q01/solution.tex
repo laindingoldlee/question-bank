@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3837611_easy_geometry
+% Stable identity: aops-topic-3837611-q01
+\textbf{Necessity.} Let $X$, $Y$, $Z$ be the tangency points of the pairs $(\omega_2,\omega_3)$, $(\omega_3,\omega_1)$, $(\omega_1,\omega_2)$ and suppose they form a non-degenerate triangle. The common tangent line at $X$ is the radical axis of $\omega_2$ and $\omega_3$, and similarly at $Y$ and $Z$. If the centres were collinear, the three radical axes would all be perpendicular to the line of centres while each tangency point lies on that line, so $X,Y,Z$ would be collinear. Hence the three tangent lines meet at the radical centre $O$. A point on the tangent line at $X$ has power $OX^2$ with respect to $\omega_2$ and $\omega_3$; doing the same at $Y$ and $Z$ gives
+\[OX^2=OY^2=OZ^2 ,\]
+so $O$ is the circumcentre of $XYZ$ and the common tangent at $X$ is the line $OX$ ($O\ne X$, since otherwise $Y=Z=X$). The radius of $\omega_2$ at $X$ is perpendicular to $OX$, so the centre of $\omega_2$ lies on the tangent at $X$ to the circumcircle $\Gamma$ of $XYZ$. As $\omega_2$ also passes through $Z$, its centre lies on the tangent to $\Gamma$ at $Z$ as well. Hence these two tangents meet, so $XZ$ is not a diameter of $\Gamma$ and $\angle XYZ\ne90^\circ$. In the same way the other two angles are not right angles.
+
+\textbf{Sufficiency.} Let $XYZ$ be a triangle with no right angle, with circumcircle $\Gamma$ and centre $O$. Since no side is a diameter, the tangents to $\Gamma$ at any two vertices meet; let $O_1$ be the meeting point of the tangents at $Y$ and $Z$, and define $O_2$ (tangents at $Z$, $X$) and $O_3$ (tangents at $X$, $Y$) similarly. The points $O_1,O_2,O_3$ are distinct, because no point lies on three tangents of a circle.
+
+\begin{asy}
+usepackage("amsmath");
+size(6.5cm);
+defaultpen(fontsize(10pt));
+pair tang(pair u,pair v){return (u+v)/(1+dot(u,v));}
+pair X=dir(100), Y=dir(215), Z=dir(330);
+pair O1=tang(Y,Z), O2=tang(Z,X), O3=tang(X,Y);
+draw(circle(O1,abs(O1-Y)),blue); draw(circle(O2,abs(O2-Z)),blue); draw(circle(O3,abs(O3-X)),blue);
+draw(unitcircle,dashed+gray);
+draw(X--Y--Z--cycle,red+linewidth(0.9));
+dot(X);dot(Y);dot(Z);dot(O1);dot(O2);dot(O3);dot((0,0));
+label("$X$",X,N); label("$Y$",Y,SW); label("$Z$",Z,SE);
+label("$O_1$",O1,S); label("$O_2$",O2,NE); label("$O_3$",O3,NW); label("$O$",(0,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Equal tangent lengths give $O_1Y=O_1Z$, so the circle $\omega_1$ with centre $O_1$ through $Y$ also passes through $Z$; define $\omega_2$ (centre $O_2$, through $Z$ and $X$) and $\omega_3$ (centre $O_3$, through $X$ and $Y$) in the same way. The circles $\omega_2$ and $\omega_3$ both pass through $X$, and their centres both lie on the tangent to $\Gamma$ at $X$. So the line of centres passes through the common point $X$, and the two circles are tangent at $X$. Similarly $\omega_3,\omega_1$ are tangent at $Y$ and $\omega_1,\omega_2$ at $Z$. Hence $XYZ$ is the tangency triangle of $\omega_1,\omega_2,\omega_3$.
+
+(When $XYZ$ is acute the tangents form a triangle with incircle $\Gamma$ and the circles are externally tangent, as in the figure. When $XYZ$ is obtuse, $\Gamma$ is an excircle of $O_1O_2O_3$ and one circle contains the other two.)

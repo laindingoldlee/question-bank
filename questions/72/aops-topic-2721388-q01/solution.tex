@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c4h2721388_dost_concyclic_iff_abac_2009_thailand_shortlist_g8_tmo6
+% Stable identity: aops-topic-2721388-q01
+Take the circumradius to be $1$ and let $d=OD$. As the triangle is acute, $O$ is inside it, $D$ lies on segment $BC$ and $O$ lies between $A$ and $D$, so $d<1$.
+
+\emph{Locating $S$.} The homothety with centre $O$ and ratio $-\dfrac{d}{1}$ maps $A$ to $D$ and the line $AB$ to the parallel line through $D$; it maps $B$ to the point of line $BO$ on that parallel, which is $S$. So $S$ lies on ray $BO$ beyond $O$ with $OS=d$, hence $BS=1+d$.
+
+\emph{Locating $T$.} Apply Menelaus' theorem to triangle $BOD$ and the line $AST$ ($S$ on line $BO$, $A$ on line $OD$, $T$ on line $DB$):
+\[\dfrac{BS}{SO}\cdot\dfrac{OA}{AD}\cdot\dfrac{DT}{TB}=1,\quad\text{i.e.}\quad \dfrac{1+d}{d}\cdot\dfrac{1}{1+d}\cdot\dfrac{DT}{TB}=1,\]
+so $\dfrac{TB}{TD}=\dfrac{1}{d}>1$. The points $S$ and $A$ lie outside the segments $BO$ and $OD$, so by Menelaus $T$ lies outside segment $BD$ too, beyond $D$. Thus $BT=BD+DT$ with $BT=\dfrac{DT}{d}$, giving $BT=\dfrac{BD}{1-d}$.
+
+\emph{The criterion.} The lines $BC$ and $BO$ meet at $B$, with $D,T$ on one ray from $B$ and $O,S$ on one ray from $B$. By the power of a point and its converse, $D,O,S,T$ are concyclic if and only if $BD\cdot BT=BO\cdot BS$, i.e.
+\[\dfrac{BD^2}{1-d}=1+d\iff BD^2+OD^2=1=OB^2 .\]
+By the Pythagorean theorem and its converse, this holds if and only if $\angle BDO=90^\circ$, that is, $AO\perp BC$. Since $O$ lies on the perpendicular bisector of $BC$, $AO\perp BC$ holds exactly when $A$ lies on that perpendicular bisector, i.e.\ when $AB=AC$. $\blacksquare$
+
+The figure shows the isosceles case: the circle through $D,O,S,T$ has diameter $OT$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=(0,1), B=(-0.6,-0.8), C=(0.6,-0.8);
+pair D=extension(A,O,B,C), Sp=extension(D,D+(B-A),B,O), T=extension(A,Sp,B,C);
+draw(unitcircle,gray);
+draw(A--B--C--cycle); draw(C--T,dashed); draw(A--D); draw(B--Sp); draw(D--Sp,blue); draw(A--T);
+pair M=(O+T)/2; draw(circle(M,abs(T-O)/2),red);
+dot(O);dot(D);dot(Sp);dot(T);
+label("$A$",A,N); label("$B$",B,SW); label("$C$",C,S); label("$O$",O,W); label("$D$",D,S); label("$S$",Sp,NE); label("$T$",T,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

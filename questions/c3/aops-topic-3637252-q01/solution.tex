@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3637252_a_rectangle_and_2_circles_2025_ommc_p5_r1
+% Stable identity: aops-topic-3637252-q01
+Use coordinates $A=(0,0)$, $B=(12,0)$, $C=(12,30)$, $D=(0,30)$, so $E=(0,9)$, and let $CF=f$, so $F=(12,30-f)$ with $0<f<30$.
+
+Triangle $ABE$ has a right angle at $A$, so its circumcircle has diameter $BE=\sqrt{144+81}=15$: centre $(6,\dfrac{9}{2})$, radius $\dfrac{15}{2}$. Triangle $CDF$ has a right angle at $C$, so its circumcircle has diameter $DF=\sqrt{144+f^2}$: centre $(6,30-\dfrac {f}{2})$, radius $\dfrac{\sqrt{144+f^2}}{2}$. The distance between the centres is $\dfrac{51-f}{2}$.
+
+External tangency: $\dfrac{51-f}{2}=\dfrac{15}{2}+\dfrac{\sqrt{144+f^2}}{2}$, i.e. $36-f=\sqrt{144+f^2}$. Squaring, $1296-72f=144$, so $f=16$ (and $36-16>0$, so this is valid).
+
+Internal tangency would need $\dfrac{51-f}{2}=\left|\dfrac{\sqrt{144+f^2}-15}{2}\right|$, which gives $f=\dfrac{1056}{33}=32>30$ or requires $\sqrt{144+f^2}=f-36<0$; neither is possible.
+
+Hence $CF=\boxed{16}$. (The circles touch at $(6,12)$.)
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(12,0),C=(12,30),D=(0,30),Ep=(0,9),F=(12,14);
+draw(A--B--C--D--cycle,linewidth(1));
+draw(circle((6,4.5),7.5),blue); draw(circle((6,22),10),red);
+draw(B--Ep,blue+dashed); draw(D--F,red+dashed); dot((6,4.5)); dot((6,22)); dot(Ep); dot(F); dot((6,12));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW); label("$E$",Ep,W); label("$F$",F,E);
+label("$9$",(0,4.5),W); label("$16$",(12,22),E); label("$12$",(6,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

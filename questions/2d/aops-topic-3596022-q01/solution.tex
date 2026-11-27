@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3596022_express_cosnpi3_as_an_infinite_series
+% Stable identity: aops-topic-3596022-q01
+Consider $f(t)=\cos\left(2n\arcsin t\right)$ for $-1<t<1$. Since $\arcsin$ is analytic on the open unit disc and $\cos$ is entire, $f$ is analytic there, so it equals its Maclaurin series $\sum a_jt^j$ for $|t|<1$.
+
+\textbf{A differential equation.} With $\theta=\arcsin t$, $\theta'=\dfrac{1}{\sqrt{1-t^2}}$, we get $f'=-\dfrac{2n\sin(2n\theta)}{\sqrt{1-t^2}}$, i.e. $\sqrt{1-t^2}\,f'=-2n\sin(2n\theta)$. Differentiating again,
+\[\sqrt{1-t^2}\,f''-\dfrac{t}{\sqrt{1-t^2}}f'=-\dfrac{4n^2\cos(2n\theta)}{\sqrt{1-t^2}},\qquad\text{so}\qquad \left(1-t^2\right)f''-tf'+4n^2f=0 .\]
+
+\textbf{The coefficients.} Substituting $f=\sum a_jt^j$ and comparing the coefficients of $t^j$:
+\[(j+2)(j+1)a_{j+2}-j(j-1)a_j-ja_j+4n^2a_j=0\iff a_{j+2}=\dfrac{j^2-4n^2}{(j+1)(j+2)}a_j .\]
+Here $a_0=f(0)=1$ and $a_1=f'(0)=0$, so all odd coefficients vanish, and with $j=2i$,
+\[a_{2i+2}=-\dfrac{4\left(n^2-i^2\right)}{(2i+1)(2i+2)}a_{2i},\qquad a_{2k}=(-1)^k\,4^k\,\dfrac{n^2\left(n^2-1^2\right)\cdots\left(n^2-(k-1)^2\right)}{(2k)!}.\]
+
+\textbf{Evaluate at $t=\dfrac{1}{2}$.} Then $4^kt^{2k}=1$ and $\arcsin\dfrac{1}{2}=\dfrac{\pi}{6}$, so
+\[\cos\dfrac{n\pi}{3}=f\left(\dfrac{1}{2}\right)=\sum_{k\ge0}(-1)^k\dfrac{n^2\left(n^2-1^2\right)\cdots\left(n^2-(k-1)^2\right)}{(2k)!},\]
+which is the stated series (it converges, since $\dfrac{1}{2}$ is inside the radius of convergence; for integer $n$ it terminates). $\blacksquare$
+
+(Check: $n=1$ gives $1-\dfrac{1}{2}=\dfrac{1}{2}=\cos\dfrac{\pi}{3}$; $n=3$ gives $1-\dfrac{9}{2}+\dfrac{9\cdot8}{24}-\dfrac{9\cdot8\cdot5}{720}=1-4.5+3-0.5=-1=\cos\pi$.)

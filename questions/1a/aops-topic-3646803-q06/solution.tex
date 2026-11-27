@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3646803_2024_ramc_hs_individual_round__rochester_area_math_competition
+% Stable identity: aops-topic-3646803-q06
+Measure areas in units of $u=[GAB]=\dfrac{\sqrt3}{4}\cdot2^2=\sqrt3$; the hexagon has area $6u$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.2cm);
+defaultpen(fontsize(10pt));
+pair G=(0,0); pair[] V; string[] nm={"$A$","$B$","$C$","$D$","$E$","$F$"};
+for(int i=0;i<6;++i) V.push(2*dir(60*i));
+fill(V[0]--V[2]--G--cycle,rgb(0.85,0.9,1));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--cycle,linewidth(1));
+for(int i=0;i<6;++i){dot(V[i]); label(nm[i],V[i],dir(60*i)); draw(G--V[i],gray+dashed);}
+dot(G); label("$G$",G,SW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Triangles with vertex $G$.} For two hexagon vertices $X,Y$ at "distance" $d$ around the hexagon ($d=1,2,3$), $[GXY]=\dfrac{1}{2}\cdot2\cdot2\sin(60^\circ d)$: this is $u$ for $d=1$ and $d=2$ (shaded example), and $0$ for $d=3$ (degenerate). There are $6$ pairs with $d=1$ and $6$ with $d=2$: total $12u$.
+
+\textbf{Triangles with three hexagon vertices} ($\dbinom63=20$ of them, none degenerate). Up to rotation and reflection there are three types: three consecutive vertices such as $ABC$ ($6$ triangles, area $u$ each: it is the hexagon minus the other pieces, and $[ABC]=\dfrac{1}{2}\cdot2\cdot2\sin120^\circ=u$); a right triangle such as $ABD$ ($12$ triangles, area $\dfrac{1}{2}\cdot AB\cdot BD=\dfrac{1}{2}\cdot2\cdot2\sqrt3=2u$); and the equilateral triangles $ACE$, $BDF$ ($2$ triangles, area $\dfrac{\sqrt3}{4}(2\sqrt3)^2=3u$). Check: $6+12+2=20$. Total $6u+24u+6u=36u$.
+
+Altogether $48u=48\sqrt3$, so $k=\boxed{48}$.

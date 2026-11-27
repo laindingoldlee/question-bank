@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3861131_spring_2025_lmt_guts_rounds_16
+% Stable identity: aops-topic-3861131-q18
+Place $O$ at the origin with $A$ at $180^\circ$ and $B$ at $0^\circ$ on the circle of radius $6$; then $C$ is at $135^\circ$ and $D$ at $67.5^\circ$. Arc $AC$ is $45^\circ$.
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0),A=(-6,0),B=(6,0),C=6*dir(135),D=6*dir(67.5);
+fill(A--D--C--arc(O,6,135,180)--cycle,paleblue);
+draw(arc(O,6,0,180),linewidth(0.9)); draw(A--B,linewidth(0.9)); draw(A--D--C,blue); draw(O--D,dashed); draw(A--C,dotted);
+dot(O);dot(A);dot(B);dot(C);dot(D);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,NW);label("$D$",D,NE);label("$O$",O,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The region is triangle $ADC$ together with the circular segment cut off by chord $AC$. Since $\angle ACB=90^\circ$ (angle in a semicircle) and $OD\perp BC$ ($D$ is the midpoint of arc $BC$), we get $OD\parallel AC$. Hence $D$ and $O$ are equally far from line $AC$, and $[ADC]=[AOC]$. So the region has the same area as triangle $AOC$ plus the segment, i.e.\ the sector $AOC$:
+\[\dfrac{45}{360}\cdot\pi\cdot6^2=\boxed{\dfrac{9\pi}{2}}.\]

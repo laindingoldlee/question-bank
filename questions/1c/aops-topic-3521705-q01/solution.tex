@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3521705_a_question_about_mass_points
+% Stable identity: aops-topic-3521705-q01
+(a) For $X$ on segment $UV$, $UX:XV=n:m$ means $\vec X=\vec U+\dfrac{n}{m+n}\left(\vec V-\vec U\right)=\dfrac{m\vec U+n\vec V}{m+n}$, and conversely. So ``masses $m$ at $U$ and $n$ at $V$ balance at $X$'' is only a name for this weighted average of position vectors; no lever law is used. The mass at each end is proportional to the length of the \emph{opposite} piece.
+
+(b) Masses $4$ at $B$ and $6$ at $C$ have centre $\dfrac{4\vec B+6\vec C}{10}$, which by (a) divides $BC$ with $BD:DC=6:4=3:2$; this is $D$. Masses $6$ at $C$ and $3$ at $A$ have centre $\dfrac{6\vec C+3\vec A}{9}$, dividing $CA$ with $CE:EA=3:6=1:2$; this is $E$. Now let
+\[\vec Q=\dfrac{3\vec A+4\vec B+6\vec C}{13}=\dfrac{3\vec A+10\vec D}{13}=\dfrac{4\vec B+9\vec E}{13}.\]
+The second form shows $Q$ lies on segment $AD$ with $AQ:QD=10:3$; the third shows $Q$ lies on $BE$ with $BQ:QE=9:4$. Since $AD$ and $BE$ meet in only one point, $Q=P$. Hence
+\[AP:PD=\boxed{10:3},\qquad BP:PE=\boxed{9:4}.\]
+This is exactly the mass-point computation (the mass at $P$ is the total $13$, and each ratio is the mass at the far end over the mass at the near end), now proved by grouping terms in a weighted average.
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(1,4),B=(0,0),C=(5,0);
+pair D=(3,0),Ep=(11/3,4/3),P=(3A+4B+6C)/13;
+draw(A--B--C--cycle,linewidth(0.9));
+draw(A--D,blue);draw(B--Ep,red);
+dot(D);dot(Ep);dot(P);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,S);label("$E$",Ep,NE);label("$P$",P,NW);
+label("$3$",(1.5,0),S);label("$2$",(4,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

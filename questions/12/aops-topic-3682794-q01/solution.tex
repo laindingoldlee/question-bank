@@ -1,0 +1,17 @@
+% Source: https://artofproblemsolving.com/community/c4h3682794_number_theory
+% Stable identity: aops-topic-3682794-q01
+For $p=2$: $8+9=17$; for $p=3$: $81+64=145$; for $p=5$: $15625+7776=23401$, and $152^2<23401<153^2$. None is a square. Now let $p$ be an odd prime and suppose $p^{p+1}+(p+1)^p=B^2$ with $B>0$. Put $x=p^{\dfrac{p+1}{2}}$, an integer. Then
+\[(B-x)(B+x)=(p+1)^p .\]
+\emph{Step 1: the gcd.} $p\nmid B$ (otherwise $p\mid(p+1)^p$), so $\gcd(B,x)=1$, and $\gcd(B-x,B+x)$ divides $2B$ and $2x$, hence divides $2$. The product is even and the two factors have the same parity, so both are even and their gcd is exactly $2$.
+
+\emph{Step 2: the shape of the factors.} Write $p+1=2^s t$ with $t$ odd, $s\ge1$, and $B-x=2\alpha$, $B+x=2\beta$ with $\gcd(\alpha,\beta)=1$ and $\alpha\beta=2^{sp-2}t^p$. Since $sp-2\ge1$, exactly one of $\alpha,\beta$ is even and it contains the whole factor $2^{sp-2}$; the odd parts are coprime with product $t^p$, so each is a $p$-th power. Thus $\{\alpha,\beta\}=\left\{u^p,\ 2^{sp-2}v^p\right\}$ with $uv=t$, $u,v$ odd. With $w=2^s v$ we have $uw=p+1$ and $2^{sp-2}v^p=\dfrac{w^p}{4}$, and $x=\beta-\alpha$ gives
+\[4x=\pm\left(w^p-4u^p\right).\]
+\emph{Step 3: modulo $p$.} Here $x\equiv0$, $w^p\equiv w$ and $u^p\equiv u\pmod p$ (Fermat), so $w\equiv4u$. Multiplying by $u$: $1\equiv p+1=uw\equiv4u^2$, so $p\mid(2u-1)(2u+1)$. As $w\ge2$ we have $u\le\dfrac{p+1}{2}$, so $1\le2u-1<2u+1\le p+2$, and both are odd. Hence either $2u-1=p$ or $2u+1=p$.
+\begin{itemize}
+\item $2u+1=p$: then $u=\dfrac{p-1}{2}$ divides $p+1$, and $\gcd\left(\dfrac{p-1}{2},p+1\right)$ divides $\gcd(p-1,p+1)=2$, so $\dfrac{p-1}{2}\in\{1,2\}$ and $p\in\{3,5\}$, already excluded.
+\item $2u-1=p$: then $u=\dfrac{p+1}{2}$ and $w=2$. As $u$ is odd, $u\ge3$, $p\ge5$, and (since $4u^p>2^p$) $4x=4u^p-2^p$, i.e.
+\[4p^{\dfrac{p+1}{2}}=4u^p-2^p\ge3u^p .\]
+\end{itemize}
+\emph{Step 4: the size estimate.} For $p\ge7$, $u^2=\dfrac{(p+1)^2}{4}\ge\dfrac{3p}{2}$ (as $p^2-4p+1\ge0$), so
+\[3u^p\ge3\left(\dfrac{3}{2}\right)^{\dfrac {p}{2}}p^{\dfrac {p}{2}}>4\sqrt p\,p^{\dfrac {p}{2}}=4p^{\dfrac{p+1}{2}},\]
+because $g(p)=3\left(\dfrac{3}{2}\right)^{\dfrac {p}{2}}-4\sqrt p$ is positive at $p=7$ ($3\cdot1.5^{3.5}>12.4>10.6>4\sqrt7$) and $\dfrac{(1.5)^{\dfrac {p}{2}}}{\sqrt p}$ increases for $p\ge3$. This contradicts the displayed equation. Hence $p^{p+1}+(p+1)^p$ is never a perfect square. $\blacksquare$

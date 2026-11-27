@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3642410_2025_mmm_team_round__michigan_math_meet
+% Stable identity: aops-topic-3642410-q08
+A non-vertical line $y=mx+c$ is tangent to $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ iff substituting gives a double root, which works out to $c^2=a^2m^2+b^2$. A point $(h,k)$ lies on such a tangent iff $(k-mh)^2=a^2m^2+b^2$, i.e.
+\[(h^2-a^2)m^2-2hkm+(k^2-b^2)=0 .\]
+The two tangents from $(h,k)$ are perpendicular iff the product of the roots is $-1$: $\dfrac{k^2-b^2}{h^2-a^2}=-1$, i.e. $h^2+k^2=a^2+b^2$. (If one tangent is vertical, $h=\pm a$, the other is horizontal, $k=\pm b$, and again $h^2+k^2=a^2+b^2$.) Conversely every point of this circle is outside the ellipse and gives perpendicular tangents.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+import graph;
+real a=7,b=11; draw(scale(a,b)*unitcircle,linewidth(1)); draw(circle((0,0),sqrt(170)),blue+dashed);
+real m=0.6; real c=sqrt(a^2*m^2+b^2); real m2=-1/m; real c2=sqrt(a^2*m2^2+b^2);
+pair X=extension((0,c),(1,c+m),(0,c2),(1,c2+m2));
+draw((X-9*dir(degrees((1,m))))--(X+14*dir(degrees((1,m)))),gray); draw((X-14*dir(degrees((1,m2))))--(X+9*dir(degrees((1,m2)))),gray);
+dot(X); label("$X$",X,N);
+draw((-15,0)--(15,0)); draw((0,-15)--(0,15));
+label("$\sqrt{170}$",sqrt(170)*dir(-40),SE,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $P$ is the circle $x^2+y^2=49+121=170$ (the director circle), enclosing area $\boxed{170\pi}$.

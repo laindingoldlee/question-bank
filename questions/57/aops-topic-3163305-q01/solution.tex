@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3163305_pumac_2012_team_round
+% Stable identity: aops-topic-3163305-q01
+There are $10$ possible segments: the $5$ sides and the $5$ diagonals. A side lies on the boundary, so it never meets another segment in the interior; the sides can be chosen freely in $2^5=32$ ways.
+
+Two diagonals of a convex pentagon either share an endpoint (and then do not cross) or have four distinct endpoints, in which case they cross inside. So an allowed set of diagonals is a set in which any two share an endpoint. Three such diagonals would either all leave one vertex (impossible: each vertex has only two diagonals) or form a triangle; but the diagonals form the pentagram $13,35,52,24,41$, a single $5$-cycle with no triangle. So the allowed sets of diagonals are
+\[\underbrace{1}_{\text{none}}+\underbrace{5}_{\text{one}}+\underbrace{5}_{\text{two from a common vertex}}=11.\]
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int i=0;i<5;++i) V.push(dir(90+72*i));
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--cycle,gray+dashed);
+draw(V[0]--V[1]^^V[2]--V[3]^^V[3]--V[4],linewidth(0.9));
+draw(V[0]--V[2],blue+linewidth(0.9)); draw(V[0]--V[3],blue+linewidth(0.9));
+for(int i=0;i<5;++i) dot(V[i]);
+label("$1$",V[0],N); label("$2$",V[1],W); label("$3$",V[2],SW); label("$4$",V[3],SE); label("$5$",V[4],E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+(The figure shows one of the $352$ drawings: diagonals $13$, $14$ and sides $12$, $34$, $45$.) Hence $N=11\cdot32=352$ and $N-64=\boxed{288}$.

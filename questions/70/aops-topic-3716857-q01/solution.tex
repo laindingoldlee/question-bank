@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3716857_angles_around_a_semicircle_2013_german_lwm_22
+% Stable identity: aops-topic-3716857-q01
+By Thales, $\angle AA'B=\angle AB'B=90^\circ$, so $A'$ and $B'$ are the feet of the altitudes from $A$ and $B$.
+
+\emph{Which triangles are allowed.} $A'$ lies between $M_a$ and $C$ iff $BA'=c\cos\beta>\dfrac {a}{2}$. By the law of sines this is $2\sin\gamma\cos\beta>\sin(\beta+\gamma)$, i.e. $\sin(\gamma-\beta)>0$, i.e. $\gamma>\beta$. Likewise $B'$ between $M_b$ and $C$ means $\gamma>\alpha$. Also the feet lie on the sides, so the triangle is acute. Hence $60^\circ<\gamma<90^\circ$.
+
+\emph{Directions.} In the right triangle $AA'C$, the midpoint $M_b$ of the hypotenuse satisfies $M_bA'=M_bC$, so $\angle M_bA'C=\gamma$: line $A'M_b$ is the mirror image of line $CA$ in the perpendicular to $BC$. Similarly $M_aB'=M_aC$, so line $B'M_a$ is the mirror image of line $CB$ in the perpendicular to $CA$.
+
+Measure directions of lines from ray $CB$ counterclockwise (mod $180^\circ$), with $CA$ at direction $\gamma$. Reflecting in the perpendicular to $BC$ (direction $90^\circ$) sends direction $\gamma$ to $180^\circ-\gamma$; reflecting in the perpendicular to $CA$ (direction $\gamma+90^\circ$) sends direction $0$ to $2\gamma+180^\circ\equiv2\gamma$. The two lines differ in direction by
+\[2\gamma-(180^\circ-\gamma)=3\gamma-180^\circ,\]
+which lies strictly between $0^\circ$ and $90^\circ$ because $60^\circ<\gamma<90^\circ$. So the acute angle is
+\[\boxed{3\gamma-180^\circ=2\gamma-\alpha-\beta}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real al=50, be=60, ga=70;
+pair C=(0,0); real a=Sin(al)*6, b=Sin(be)*6;
+pair B=(a,0), A=b*dir(ga);
+pair Ap=dot(A,unit(B))*unit(B), Bp=dot(B,unit(A))*unit(A);
+pair Ma=B/2, Mb=A/2;
+pair O=(A+B)/2; real r=length(A-B)/2;
+real t0=degrees(B-O);
+draw(arc(O,r,t0,t0-180),gray);
+draw(A--B--C--cycle,linewidth(0.9));
+pair X=extension(Mb,Ap,Ma,Bp);
+draw(Ap--X,blue); draw(Bp--X,red); draw(Mb--Ap,blue); draw(Ma--Bp,red);
+dot(Ap); dot(Bp); dot(Ma); dot(Mb); dot(X);
+label("$A$",A,N); label("$B$",B,SE); label("$C$",C,SW);
+label("$A'$",Ap,S); label("$B'$",Bp,NW); label("$M_a$",Ma,S); label("$M_b$",Mb,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

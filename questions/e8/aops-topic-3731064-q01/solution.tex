@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3731064_6th_cabri_clubs_1997_finals_level_1_4_problems_argentinian_geo_contest
+% Stable identity: aops-topic-3731064-q01
+Let $R$ be the circumradius of the octagon ($OB=OD=OF=OH=R$).
+
+The octagon consists of $8$ triangles with apex $O$, two sides $R$ and apex angle $45^\circ$, so $[ABCDEFGH]=8\cdot\dfrac{1}{2}R^2\sin45^\circ=2\sqrt2R^2$.
+
+The square $BDFH$ has diagonal $2R$, so its area is $2R^2$.
+
+The square $IJKL$ has its vertices at distance $r=OI$ from $O$ in the same four directions, so its diagonal is $2r$, its side is $\sqrt2r$ and its area is $2r^2$. The condition $HI=IJ$ reads $R-r=\sqrt2r$, so
+\[r=\dfrac{R}{1+\sqrt2}=(\sqrt2-1)R,\qquad[IJKL]=2(\sqrt2-1)^2R^2=(6-4\sqrt2)R^2 .\]
+Therefore
+\[\dfrac{2\sqrt2R^2-2R^2}{2\sqrt2R^2-(6-4\sqrt2)R^2}=\dfrac{2(\sqrt2-1)}{6\sqrt2-6}=\boxed{\dfrac{1}{3}}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real R=3; pair[] V; for(int k=0;k<8;++k) V.push(R*dir(90+45*k));
+// A=V0 (top), B=V1, ..., H=V7 going counterclockwise
+string[] nm={"A","B","C","D","E","F","G","H"};
+draw(V[0]--V[1]--V[2]--V[3]--V[4]--V[5]--V[6]--V[7]--cycle,linewidth(0.9));
+draw(V[1]--V[3]--V[5]--V[7]--cycle,blue);
+real r=R*(sqrt(2)-1); pair I=r*dir(90+45*7),J=r*dir(90+45),K=r*dir(90+135),L=r*dir(90+225);
+draw(I--J--K--L--cycle,red); draw(V[7]--I,dashed); draw(V[1]--J,dashed); draw(V[3]--K,dashed); draw(V[5]--L,dashed);
+for(int k=0;k<8;++k) label("$"+nm[k]+"$",V[k],dir(90+45*k));
+label("$I$",I,dir(90+45*7)+(0,-0.6),fontsize(8pt));label("$J$",J,dir(90+45)+(0,-0.6),fontsize(8pt));label("$K$",K,dir(90+135)+(0,0.6),fontsize(8pt));label("$L$",L,dir(90+225)+(0,0.6),fontsize(8pt));
+dot((0,0));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

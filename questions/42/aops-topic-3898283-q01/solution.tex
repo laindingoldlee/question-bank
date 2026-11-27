@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3898283_ioqm_2026_p30
+% Stable identity: aops-topic-3898283-q01
+Take $AB=1$. In triangle $ABE$ the angles are $50^\circ,30^\circ,100^\circ$, so by the law of sines $BE=\dfrac{\sin50^\circ}{\sin100^\circ}$. In triangle $ABD$ the angles are $30^\circ,70^\circ,80^\circ$, so $BD=\dfrac{\sin30^\circ}{\sin80^\circ}$. Since $\sin100^\circ=\sin80^\circ$,
+\[\dfrac{BD}{BE}=\dfrac{\sin30^\circ}{\sin50^\circ}=\dfrac{1}{2\sin50^\circ}=\dfrac{1}{2\cos40^\circ}.\]
+In triangle $BDE$, $\angle EBD=70^\circ-30^\circ=40^\circ$, so $\angle BDE=140^\circ-x^\circ$ and, by the law of sines, $\dfrac{BD}{BE}=\dfrac{\sin x^\circ}{\sin(140^\circ-x^\circ)}$. The value $x=40$ works:
+\[\dfrac{\sin40^\circ}{\sin100^\circ}=\dfrac{\sin40^\circ}{\sin80^\circ}=\dfrac{\sin40^\circ}{2\sin40^\circ\cos40^\circ}=\dfrac{1}{2\cos40^\circ}.\]
+It is the only value, since $\dfrac{\sin t}{\sin(140^\circ-t)}=\dfrac{1}{\sin140^\circ\cot t-\cos140^\circ}$ is strictly increasing for $0^\circ<t<140^\circ$. Hence $x=\boxed{40}$ (also checked with coordinates).
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0), B=(1,0);
+pair C=extension(A,A+dir(50),B,B+dir(110));
+pair D=extension(A,A+dir(30),B,C);
+pair Ep=extension(B,B+dir(150),A,C);
+draw(A--B--C--cycle);
+draw(A--D,blue); draw(B--Ep,blue); draw(D--Ep,red);
+dot(D);dot(Ep);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$D$",D,E);label("$E$",Ep,NW);
+label("$30^\circ$",A+0.2*dir(15),fontsize(7pt));label("$30^\circ$",B+0.2*dir(165),fontsize(7pt));
+label("$70^\circ$",B+0.1*dir(140),NE,fontsize(7pt));
+label("$x$",Ep+0.08*dir(-20),red+fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

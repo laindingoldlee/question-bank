@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h3687963_ag__dg_if_cd__ce_2_angle_bisectors_lithuania_mo_2023_ixx_p2
+% Stable identity: aops-topic-3687963-q01
+Write $\alpha,\beta,\gamma$ for the angles of the triangle. Triangle $CDE$ is isosceles, so $\angle CDE=90^\circ-\dfrac{\gamma}{2}$. In triangle $ADC$, $\angle ADC=180^\circ-\gamma-\dfrac{\alpha}{2}$. Since $E$ lies on side $AC$, ray $DE$ lies inside angle $ADC$, and
+\[\angle ADE=\angle ADC-\angle EDC=90^\circ-\dfrac{\alpha}{2}-\dfrac{\gamma}{2}=\dfrac{\beta}{2} .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(4,3),C=(5,0);
+real a=abs(B-C),bb=abs(A-C),c=abs(A-B);
+pair D=B+(C-B)*c/(bb+c),Ep=C+(A-C)*abs(C-D)/bb,I=(a*A+bb*B+c*C)/(a+bb+c);
+pair G=extension(D,Ep,B,I);
+draw(A--B--C--cycle); draw(A--D,blue); draw(B--G,blue); draw(Ep--G,red); draw(A--G,red);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(G);
+draw(D--G,red); label("$A$",A,SW);label("$B$",B,N);label("$C$",C,SE);label("$D$",D,NE);label("$E$",Ep,NW);label("$G$",G,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Now let $G'$ be the midpoint of the arc $AD$ of the circumcircle of triangle $ABD$ that does not contain $B$. Then:
+\begin{itemize}
+\item $BG'$ bisects angle $ABD=\angle ABC$, since the arcs $AG'$ and $G'D$ are equal; so $G'$ lies on the bisector of angle $B$;
+\item $\angle ADG'=\angle ABG'=\dfrac{\beta}{2}$ (inscribed angles on the arc $AG'$), and $G'$ lies on the opposite side of line $AD$ from $B$, which is the side of $C$ and $E$ (as $D$ lies between $B$ and $C$).
+\end{itemize}
+The ray from $D$ making the angle $\dfrac{\beta}{2}$ with $DA$ on the side of $C$ is the ray $DE$ (by the computation above). So $G'$ lies on line $DE$ and on the bisector of angle $B$, and as these lines meet in only one point, $G'=G$. Being the midpoint of the arc $AD$, $G$ satisfies $GA=GD$. $\blacksquare$

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3862913_2026_lynbrook_math_open_online_p12
+% Stable identity: aops-topic-3862913-q12
+Write $E_1=a^2b+c^n$, $E_2=c^2a+b^n$, $E_3=a^n+b^2c$ and $G=\gcd(E_1,E_2,E_3)$.
+
+\textbf{Primes dividing $G$ do not divide $abc$.} If a prime $p\mid G$ and $p\mid a$, then $p\mid E_1$ gives $p\mid c$, and $p\mid E_2$ gives $p\mid b$, contradicting $\gcd(a,b,c)=1$. The cases $p\mid b$ ($E_2$ then $E_3$) and $p\mid c$ ($E_3$ then $E_1$) are the same.
+
+\textbf{Odd $n$.} Let $p\mid n=G$. Modulo $p$, $a^n\equiv-b^2c$, $b^n\equiv-c^2a$, $c^n\equiv-a^2b$; multiplying, $(abc)^n\equiv-(abc)^3$, so $(abc)^{n-3}\equiv-1\pmod p$ with $abc$ invertible. If $n$ is odd, $n-3$ is even, so $-1$ is a square modulo $p$; since $p$ is odd, $p\equiv1\pmod 4$. The odd primes dividing $12!$ are $3,5,7,11$, and only $5\equiv1\pmod4$. So an odd $n$ must be $1$, $5$ or $25$. All three occur:
+\begin{itemize}
+\item $n=1$: $(a,b,c)=(1,1,2)$ gives $\gcd(3,5,3)=1$.
+\item $n=5$: $(2,2,7)$ gives $E_2=130$, $E_3=60$, so $G\mid10$; $E_1=8+7^5$ is odd and $E_1\equiv8+2=10\equiv0\pmod5$, so $G=5$.
+\item $n=25$: $(7,7,32)$. Here $E_3-E_2=ac(a-c)=7\cdot32\cdot(-25)$; $G$ is odd ($E_3=7^{25}+49\cdot32$ is odd) and prime to $7$, so $G\mid25$. Since $7^4\equiv1$ and $32\equiv7\pmod{25}$, we get $E_1\equiv343+7$, $E_2\equiv7168+7$, $E_3\equiv7+1568\pmod{25}$, which are $350$, $7175$, $1575$, all multiples of $25$. So $G=25$.
+\end{itemize}
+
+\textbf{Even $n$: every even divisor works.} For $n=2$ take $a=b=c=1$: $G=2$. For even $n\ge4$ take $a=b=n-1$; we choose $c$ below with $\gcd(a,c)=1$. Then no prime divides both $G$ and $a$, and
+\[G=\gcd\left(a^3+c^n,\ c^2+a^{n-1},\ a^{n-2}+c\right)\]
+(the factors $a$ and $a^2$ of $E_2=a(c^2+a^{n-1})$ and $E_3=a^2(a^{n-2}+c)$ can be dropped). Let $M=a^{n-3}+1$ and $d=a^{n-2}+c$. Modulo $d$ we have $c\equiv-a^{n-2}$, so
+\[c^2+a^{n-1}\equiv a^{n-1}M,\qquad a^3+c^n\equiv a^3\left(1+a^{(n-3)(n+1)}\right),\]
+using $n(n-2)=(n-3)(n+1)+3$ and $n$ even. As $n+1$ is odd, $M\mid a^{(n-3)(n+1)}+1$. Hence every common divisor of $d$ and $M$ divides $G$; conversely $G\mid d$ and $G\mid a^{n-1}M$ with $\gcd(G,a)=1$, so $G\mid M$. Thus $G=\gcd(M,d)$.
+
+Since $a\equiv-1\pmod n$ and $n-3$ is odd, $n\mid M$; write $M=nm$. Choose $c=nt-a^{n-2}$ with $t=1+a\,m\,r$ and $r$ large enough that $c>0$. Then $d=nt$ and $G=\gcd(nm,nt)=n\gcd(m,t)=n$, because $t\equiv1\pmod m$. Also $\gcd(a,c)=\gcd(a,nt)=1$, since $\gcd(a,n)=1$ and $t\equiv1\pmod a$. So $\gcd(a,b,c)=1$ and $G=n$.
+
+\textbf{Count.} $12!=2^{10}\cdot3^5\cdot5^2\cdot7\cdot11$ has $11\cdot6\cdot3\cdot2\cdot2=792$ divisors, of which $6\cdot3\cdot2\cdot2=72$ are odd. The answer is $(792-72)+3=\boxed{723}$.

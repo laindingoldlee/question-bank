@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3711946_weird_angle_identity
+% Stable identity: aops-topic-3711946-q01
+\emph{Uniqueness.} With $b=158-a$, the function $g(a)=\dfrac{\sin a^\circ}{\sin(158-a)^\circ}$ on $0<a<158$ has derivative proportional to $\cos a\sin(158-a)+\sin a\cos(158-a)=\sin158^\circ>0$, so it is strictly increasing and at most one $a$ works.
+
+\emph{Claim: $(a,b)=(74,84)$}, i.e. $\sin64^\circ\sin50^\circ\sin84^\circ=\sin74^\circ\sin46^\circ\sin82^\circ$. Using product-to-sum formulas,
+\[4\sin64^\circ\sin84^\circ\sin50^\circ=2\sin50^\circ(\cos20^\circ+\cos32^\circ)=\sin70^\circ+\sin30^\circ+\sin82^\circ+\sin18^\circ,\]
+\[4\sin74^\circ\sin46^\circ\sin82^\circ=2\sin82^\circ\left(\cos28^\circ+\dfrac{1}{2}\right)=\sin110^\circ+\sin54^\circ+\sin82^\circ=\sin70^\circ+\sin54^\circ+\sin82^\circ .\]
+So the claim is equivalent to $\sin54^\circ-\sin18^\circ=\dfrac{1}{2}$, i.e. $\cos36^\circ-\cos72^\circ=\dfrac{1}{2}$. This is a known identity: with $c=\cos36^\circ=\dfrac{1+\sqrt5}{4}$ we have $\cos72^\circ=2c^2-1=\dfrac{\sqrt5-1}{4}$, and the difference is $\dfrac{1}{2}$. Hence $(a,b)=\boxed{(74,84)}$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-1.1,0)--(1.1,0),gray); draw((0,-0.2)--(0,1.1),gray);
+pair P=dir(54),Q=dir(18);
+draw((0,0)--P,blue); draw((0,0)--Q,red);
+draw(P--(P.x,0),blue+dashed); draw(Q--(Q.x,0),red+dashed);
+draw((P.x,Q.y)--P,linewidth(1.2));
+label("$54^\circ$",(0,0),5*dir(36));
+label("$\sin54^\circ-\sin18^\circ=\dfrac{1}{2}$",(-0.55,-0.45));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

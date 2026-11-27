@@ -1,0 +1,38 @@
+% Source: https://artofproblemsolving.com/community/c4h3461358_geometry_problem_vietnam
+% Stable identity: aops-topic-3461358-q01
+We show that $L$ and $X$ are the reflections of $P$ and $O$ in line $BC$; then $POXL$ is symmetric in $BC$ and is cyclic. Vectors are taken from any origin.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+pair A=(1.2,2.3),B=(-1.000,0.000),C=(2.000,0.000),O=(0.5,0.767),H=(1.2,0.765),M=(0.5,0.000),P=(0.772,0.895),L=(0.772,-0.895),X=(0.5,-0.767),Z=(1.027,0);
+draw(circle(O,1.6849),gray);
+draw(circle(Z,0.9307),blue+dashed);
+draw(A--B--C--cycle);
+draw((-1.6,0)--(2.6,0),gray+dotted);
+draw(A--M,gray); draw(A--L,gray+dashed);
+draw(H--P,red); draw(H--X,red); draw(A--O,red+dashed);
+draw(P--L,gray+dotted); draw(O--X,gray+dotted);
+draw(P--O--X--L--cycle,blue);
+dot(A);dot(B);dot(C);dot(O);dot(H);dot(M);dot(P);dot(L);dot(X);dot(Z);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$O$",O,W);label("$H$",H,E);label("$M$",M,SW);label("$P$",P,N);label("$L$",L,SE);label("$X$",X,SW);label("$Z$",Z,SE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{1. $AL$ is the $A$-symmedian.} Since $AE=AB\cos A$ and $AF=AC\cos A$, reflecting in the bisector of $\angle A$ and then scaling by $\cos A$ about $A$ sends $B\mapsto E$ and $C\mapsto F$. So it sends the midpoint $M$ of $BC$ to the midpoint $I$ of $EF$. Hence $AI$ is the reflection of the median $AM$ in the angle bisector, i.e. the symmedian. Let $T$ be the point where the tangents at $B$ and $C$ meet. It is well known that the symmedian passes through $T$. Also $O,M,T$ are collinear on the perpendicular bisector of $BC$.
+
+\textbf{2. Line $ML$ is the reflection of line $MA$ in $BC$.} Look at the right triangle $OBT$ with altitude $BM$, and at the tangent $TB$. They give $TM\cdot TO=TB^2=TL\cdot TA$. So $A,L,M,O$ are concyclic. With directed angles mod $180^\circ$, and $OA=OL$:
+\[\measuredangle(MA,MO)=\measuredangle(LA,LO)=\measuredangle(AO,AL)=\measuredangle(MO,ML).\]
+So the lines $MA$ and $ML$ are symmetric about the line $MO\perp BC$. Two lines through $M$ that are symmetric about $MO$ are also symmetric about $BC$, since the two reflections differ by a half-turn about $M$.
+
+\textbf{3. The reflection of $L$ is $P$.} Reflect everything in $BC$. Then $(O)$ goes to the circle $(BHC)$, whose centre is $O'$, the reflection of $O$. Since $OM\perp BC$, $O'=2M-O$. So the reflection $L'$ of $L$ lies on line $AM$ (by step 2) and on $(BHC)$.
+
+Now $H=A+B+C-2O=A+2M-2O$, so the antipode of $H$ on $(BHC)$ is $2O'-H=2M-A=A^*$, the reflection of $A$ in $M$. This point lies on line $AM$. The second intersection $Q$ of line $AM$ with $(BHC)$ therefore satisfies $\angle HQA^*=90^\circ$, i.e. $HQ\perp AM$, so $Q=P$.
+
+$L$ lies on the arc $BC$ not containing $A$, so $L'$ lies on the same side of $BC$ as $A$, whereas $A^*$ lies on the other side. Hence $L'\ne A^*$, and so $L'=P$.
+
+\textbf{4. $X$ is the reflection $O'$ of $O$.} $O'$ is the centre of $(BHC)$, which contains $H$ and $P$, so $O'H=O'P$ and $O'$ lies on the perpendicular bisector of $HP$. Also $O'-H=(2M-O)-(A+2M-2O)=O-A$, so $HO'\parallel AO$. Hence $O'$ is the point $X$.
+
+\textbf{5. Conclusion.} $P\leftrightarrow L$ and $O\leftrightarrow X$ under reflection in $BC$. So every point $Z$ of line $BC$ has $ZP=ZL$ and $ZO=ZX$. The perpendicular bisector of $PO$ meets line $BC$ at a point $Z$, because $PO$ is not perpendicular to $BC$: otherwise $P$ would lie on $OM$, so $A$ would lie on $OM$ and $AB=AC$. Then $ZP=ZO=ZX=ZL$, so $P,O,X,L$ lie on the circle with centre $Z$. $\blacksquare$
+
+($P$ is the $A$-"Humpty point" and $POXL$ is an isosceles trapezoid with axis $BC$.)

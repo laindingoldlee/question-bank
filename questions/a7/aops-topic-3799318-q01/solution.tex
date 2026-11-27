@@ -1,0 +1,20 @@
+% Source: https://artofproblemsolving.com/community/c4h3799318_mtrp_2026_junior_integer_2
+% Stable identity: aops-topic-3799318-q01
+Compare the two displays $1\,9\,4\,0$ and $0\,0\,2\,7$. Positions that work show the correct digit both times.
+
+\textbf{Minutes.} The actual minute values at the two moments differ by $31$ modulo $60$.
+\begin{itemize}
+\item If both minute positions worked, the minutes would be $40$ and $27$, but $40+31=71\equiv11\ne27$.
+\item If both minute positions were faulty, both hour positions would work, so the hours would be $19$ and $00$; but $31$ minutes after a time in hour $19$ is in hour $19$ or $20$. Impossible.
+\end{itemize}
+So exactly one minute position and exactly one hour position are faulty.
+\begin{itemize}
+\item Tens of minutes correct ($4$ then $2$) and units faulty: the minutes are $4x$ then $2y$, so the hour changes and $4x+31=60+2y$, i.e. $x=y+9$, so $x=9$, $y=0$: minutes $49\to20$. The units digits shown, $0$ and $7$, are indeed wrong.
+\item Units of minutes correct ($0$ then $7$) and tens faulty: $\overline{x0}+31\equiv\overline{y7}\pmod{60}$ forces units $1\ne7$. Impossible.
+\end{itemize}
+So the time goes from $\dots:49$ to $\dots:20$ and the hour increases by $1$. For the hours $\overline{h_1h_2}\to\overline{h_1'h_2'}$ with one position correct:
+\begin{itemize}
+\item tens correct ($1$ then $0$): hours $1h\to0h'$ with $0h'=1h+1$, impossible;
+\item units correct ($9$ then $0$): hours $\overline{a9}\to\overline{b0}$ with $b=a+1$; the shown tens digits $1$ and $0$ must both be wrong, so $a\ne1$ and $b\ne0$; $a=0$, $b=1$ gives $09\to10$, while $a=2$ is impossible ($29$ is not an hour).
+\end{itemize}
+So the actual times were $09:49$ and $10:20$, and $A+B+C+D=0+9+4+9=\boxed{22}$.

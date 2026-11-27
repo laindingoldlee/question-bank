@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3701049_area_of_regular_hexagon_3_equal_rectangles_2025_estonia_juniors_75
+% Stable identity: aops-topic-3701049-q01
+Let the side be $1$ and the centre be the origin, with $A=\left(-\dfrac{1}{2},\dfrac{\sqrt3}{2}\right)$, $B=\left(\dfrac{1}{2},\dfrac{\sqrt3}{2}\right)$, $C=(1,0)$, $D=\left(\dfrac{1}{2},-\dfrac{\sqrt3}{2}\right)$. Let $h$ be the common height of the rectangles.
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair[] V; for(int k=0;k<6;++k) V.push(dir(120-60*k));
+pair A=V[0],B=V[1],C=V[2],D=V[3],Ep=V[4],F=V[5]; real h=1/sqrt(3);
+pair Y=A+h*(0,-1), Z=B+h*(0,-1), Xp=(0,-sqrt(3)/3);
+fill(A--B--Z--Y--cycle,rgb(0.8,0.88,1)); fill(C--D--Xp--Z--cycle,rgb(0.8,0.88,1)); fill(Ep--F--Y--Xp--cycle,rgb(0.8,0.88,1));
+draw(A--B--C--D--Ep--F--cycle,linewidth(1));
+draw(A--B--Z--Y--cycle); draw(C--D--Xp--Z--cycle); draw(Ep--F--Y--Xp--cycle);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,E); label("$D$",D,SE); label("$E$",Ep,SW); label("$F$",F,W);
+label("$Y$",Y,SW); label("$Z$",Z,SE); label("$X$",Xp,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+From rectangle $ABZY$, $Z=B+h(0,-1)=\left(\dfrac{1}{2},\dfrac{\sqrt3}{2}-h\right)$. From $CDXZ$, $Z=C+h\left(-\dfrac{\sqrt3}{2},\dfrac{1}{2}\right)$ (inward normal of $CD$), so $Z=\left(1-\dfrac{\sqrt3}{2}h,\dfrac {h}{2}\right)$. Comparing $x$-coordinates gives $h=\dfrac{1}{\sqrt3}$, and then the $y$-coordinates agree: $\dfrac{\sqrt3}{2}-\dfrac{\sqrt3}{3}=\dfrac{\sqrt3}{6}=\dfrac {h}{2}$. By the symmetry of the hexagon the same holds at $X$ and $Y$.
+
+Each rectangle has area $1\cdot\dfrac{1}{\sqrt3}$. The rectangles meet only at the points $X,Y,Z$ (at $Z$, $ABZY$ occupies the angle between directions $ZY$ and $ZB$, and $CDXZ$ the angle between $ZC$ and $ZX$, which do not overlap), so they cover $\dfrac{3}{\sqrt3}=\sqrt3$. The hexagon has area $\dfrac{3\sqrt3}{2}$, so the fraction covered is
+\[\dfrac{\sqrt3}{\dfrac{3\sqrt3}{2}}=\boxed{\dfrac{2}{3}}.\]
+(The uncovered part is the equilateral triangle $XYZ$ of side $1$ and three small triangles such as $BZC$.)

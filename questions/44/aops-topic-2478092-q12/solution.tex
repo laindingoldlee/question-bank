@@ -1,0 +1,9 @@
+% Source: https://artofproblemsolving.com/community/c4h2478092_gcime_p12_a_tough_probability_problem
+% Stable identity: aops-topic-2478092-q12
+The process stops at the first toss when the number of heads reaches $5$ or the number of tails reaches $7$; in particular it lasts at most $11$ tosses. Let $T$ be the number of tosses. Then
+\[E(5,7)=\sum_{k\ge0}P(T>k)=\sum_{k=0}^{10}P(\text{after }k\text{ tosses: at most }4\text{ heads and at most }6\text{ tails}).\]
+For $k\le4$ the probability is $1$. For $5\le k\le10$ the number of heads $h$ must satisfy $k-6\le h\le4$:
+\[\begin{array}{c|cccccc}k&5&6&7&8&9&10\\ \hline \text{favourable sequences}&2^5-1&2^6-7&\binom73+\binom74+\binom72+\binom71&\binom82+\binom83+\binom84&\binom93+\binom94&\binom{10}4\end{array}\]
+that is $31$, $57$, $35+35+21+7=98$, $28+56+70=154$, $84+126=210$, $210$. Hence
+\[E(5,7)=5+\dfrac{31}{32}+\dfrac{57}{64}+\dfrac{98}{128}+\dfrac{154}{256}+\dfrac{210}{512}+\dfrac{210}{1024}=\dfrac{9054}{1024}=\dfrac{4527}{512}.\]
+(Check with the recursion $E(a,b)=1+\dfrac{1}{2}E(a-1,b)+\dfrac{1}{2}E(a,b-1)$, $E(0,b)=E(a,0)=0$.) Then $m+n=4527+512=5039$, and the remainder is $\boxed{39}$.

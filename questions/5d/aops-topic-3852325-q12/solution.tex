@@ -1,0 +1,26 @@
+% Source: https://artofproblemsolving.com/community/c4h3852325_a_level_maths
+% Stable identity: aops-topic-3852325-q12
+\emph{(a)} $y=\sin\theta(3-2\cos\theta)$, and $3-2\cos\theta>0$, so $y\ge0$ for $0\le\theta\le\pi$ and $y\le0$ for $\pi\le\theta\le2\pi$. Replacing $\theta$ by $-\theta$ changes $y$ to $-y$ and keeps $x$, so the curve is symmetric in the $x$-axis. Rotating the region through $\pi$ therefore sweeps out the same solid as rotating the upper half (shaded) through $2\pi$:
+
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+import graph;
+pair c(real t){return (5*cos(t),3*sin(t)-sin(2*t));}
+fill(graph(c,0,pi,200)--cycle,lightgray);
+draw(graph(c,0,2pi,300),linewidth(0.8));
+draw((-6,0)--(6.3,0),Arrow); draw((0,-4.6)--(0,4.6),Arrow);
+label("$x$",(6.3,0),N); label("$y$",(0,4.6),W);
+dot((5,0)); dot((-5,0)); label("$\theta=0$",(5,0),SE,fontsize(8pt)); label("$\theta=\pi$",(-5,0),SW,fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\[V=\pi\int_{-5}^{5}y^2\,dx .\]
+As $\theta$ goes from $\pi$ to $0$, $x$ goes from $-5$ to $5$, and $dx=-5\sin\theta\,d\theta$. Hence
+\[V=\pi\int_\pi^0\sin^2\theta(3-2\cos\theta)^2(-5\sin\theta)\,d\theta=5\pi\int_0^\pi\sin^3\theta(3-2\cos\theta)^2\,d\theta,\]
+with $\boxed{\alpha=0,\ \beta=\pi}$.
+
+\emph{(b)} With $u=\cos\theta$, $du=-\sin\theta\,d\theta$ and $\sin^2\theta=1-u^2$:
+\[\int_0^\pi\sin^3\theta(3-2\cos\theta)^2\,d\theta=\int_{-1}^{1}(1-u^2)(3-2u)^2\,du=\int_{-1}^{1}\left(9-12u-5u^2+12u^3-4u^4\right)du .\]
+The odd terms integrate to $0$, leaving $18-\dfrac{10}{3}-\dfrac{8}{5}=\dfrac{196}{15}$. So $V=5\pi\cdot\dfrac{196}{15}=\dfrac{196}{3}\pi$, i.e.\ $\boxed{k=\dfrac{196}{3}}$.

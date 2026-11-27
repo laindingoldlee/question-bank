@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3244268_2004_mildorf_mock_aime_15_12_folding_a_rectangular_paper
+% Stable identity: aops-topic-3244268-q01
+Let $\alpha=\angle B'EA=\angle AB'C'$. Folding preserves lengths and angles: $EB'=EB=23$, $B'C'=BC$ and $\angle EB'C'=\angle EBC=90^\circ$.
+
+\emph{Triangle $AB'E$.} The ray $B'C'$ lies between $B'E$ and $B'A$ (see the figure), so $\angle AB'E=90^\circ+\alpha$ and $\angle EAB'=180^\circ-\alpha-(90^\circ+\alpha)=90^\circ-2\alpha$. By the law of sines,
+\[\dfrac{5}{\sin\alpha}=\dfrac{23}{\sin(90^\circ-2\alpha)}=\dfrac{23}{1-2\sin^2\alpha}\ \Longrightarrow\ 10\sin^2\alpha+23\sin\alpha-5=0\ \Longrightarrow\ \sin\alpha=\dfrac{1}{5},\]
+so $\cos\alpha=\dfrac{2\sqrt6}{5}$ and $AE=\dfrac{5\sin(90^\circ+\alpha)}{\sin\alpha}=25\cos\alpha=10\sqrt6$. Thus $AB=AE+EB=23+10\sqrt6$.
+
+\emph{Triangle $AB'C'$.} $B'$ lies below line $AB$ and $C'$ on $AD$, so $\angle B'AC'=\angle B'AE+\angle EAD=(90^\circ-2\alpha)+90^\circ=180^\circ-2\alpha$. With $\angle AB'C'=\alpha$, the third angle is also $\alpha$, so the triangle is isosceles with $AC'=AB'=5$ and
+\[BC=B'C'=2\cdot5\cos\alpha=4\sqrt6 .\]
+
+The area is $\left(23+10\sqrt6\right)\cdot4\sqrt6=240+92\sqrt6$, so $a+b+c=240+92+6=\boxed{338}$.
+\begin{asy}
+usepackage("amsmath");
+size(7cm);
+defaultpen(fontsize(10pt));
+real w=23+10*sqrt(6), h=4*sqrt(6);
+pair A=(0,0), B=(w,0), C=(w,h), D=(0,h), Ep=(w-23,0), F=(23.505,h);
+pair Bp=(1.9596,-4.6), Cp=(0,5);
+draw(A--B--C--D--cycle,gray);
+filldraw(Ep--Bp--Cp--F--cycle,paleblue+opacity(0.5),blue);
+draw(Ep--F,dashed);
+draw(A--Bp,red);
+dot(Bp); dot(Cp); dot(Ep); dot(F);
+label("$A$",A,W); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$E$",Ep,S); label("$F$",F,N); label("$B'$",Bp,S); label("$C'$",Cp,W);
+label("$5$",(A+Bp)/2,W,red); label("$23$",(Ep+Bp)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

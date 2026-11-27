@@ -1,0 +1,24 @@
+% Source: https://artofproblemsolving.com/community/c4h3700568_2023_german_mo_r1_g1112_p3
+% Stable identity: aops-topic-3700568-q03
+Write $[\cdot]$ for area.
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(2,-2.5),D=(5,2); pair C=B+0.6*D; pair Ep=-0.6*(B-D);
+pair M=(C+D)/2,Nn=(D+Ep)/2; pair Q=extension(A,M,B,Nn);
+fill(M--D--Nn--Q--cycle,rgb(0.8,0.88,1)); fill(A--B--Q--cycle,rgb(1,0.85,0.8));
+draw(A--B--C--D--Ep--cycle,linewidth(1)); draw(A--D,gray(0.6)); draw(B--D,gray(0.6)); draw(A--M); draw(B--Nn);
+dot(M); dot(Nn); dot(Q);
+label("$A$",A,W); label("$B$",B,S); label("$C$",C,SE); label("$D$",D,NE); label("$E$",Ep,N); label("$M$",M,E); label("$N$",Nn,N); label("$Q$",Q,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Adding the triangle $AQN$ to both figures, the claim is equivalent to
+\[[ABN]=[AMDN]=[AMD]+[ADN].\]
+(Here $[ABN]=[ABQ]+[AQN]$ and $[AMDN]=[MDNQ]+[AQN]$, as $Q$ lies on segments $AM$ and $BN$ inside the convex pentagon.)
+
+Since $M$ is the midpoint of $CD$, $[AMD]=\dfrac{1}{2}[ACD]$; since $N$ is the midpoint of $DE$, $[ADN]=\dfrac{1}{2}[ADE]$. Since $N$ is the midpoint of $DE$ and $D,E$ lie on the same side of $AB$, the distance from $N$ to $AB$ is the average of those from $D$ and $E$, so $[ABN]=\dfrac{1}{2}\left([ABD]+[ABE]\right)$. So we need
+\[[ABD]+[ABE]=[ACD]+[ADE].\]
+Now $BC\parallel AD$, so $B$ and $C$ are at the same distance from line $AD$, and $[ABD]=[ACD]$. Also $BD\parallel AE$, so $B$ and $D$ are at the same distance from line $AE$, and $[ABE]=[ADE]$. Adding gives the required identity. $\blacksquare$

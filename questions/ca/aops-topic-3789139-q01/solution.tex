@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h3789139_angles_bw_lines
+% Stable identity: aops-topic-3789139-q01
+If two of the lines are parallel, they form an angle of $0^\circ$ and we are done. Otherwise translate all seven lines so that they pass through one point $O$; translation does not change the angles between lines.
+
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+real[] t={5,31,54,80,103,130,155};
+for(int i=0;i<7;++i) draw(2*dir(t[i])--2*dir(t[i]+180),i==2||i==3?red+linewidth(0.9):gray);
+dot((0,0));
+draw(arc((0,0),1.1,54,80),red); label("$<26^\circ$",1.55*dir(67),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Each line through $O$ is determined by its direction $\theta\in[0^\circ,180^\circ)$. Order the seven directions $\theta_1<\theta_2<\dots<\theta_7$. The seven gaps
+\[\theta_2-\theta_1,\ \theta_3-\theta_2,\ \dots,\ \theta_7-\theta_6,\ 180^\circ+\theta_1-\theta_7\]
+are positive and add up to $180^\circ$, so the smallest is at most $\dfrac{180^\circ}{7}<25.8^\circ$. The two lines realizing the smallest gap form an angle equal to that gap (the gap is below $90^\circ$), which is less than $26^\circ$. $\blacksquare$

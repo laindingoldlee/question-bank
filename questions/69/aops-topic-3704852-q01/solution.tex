@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3704852_geometry
+% Stable identity: aops-topic-3704852-q01
+Let the quadrilateral be $ABCD$ with $AB=a$, $BC=b$, $CD=c$, $DA=d$.
+
+\textbf{Tangential.} The tangent segments from a vertex to the incircle are equal, so $a+c=b+d$ (each side is the sum of two tangent segments, and each tangent segment is used once on each side of this equation). Hence $a-b=d-c$; squaring, $a^2-2ab+b^2=c^2-2cd+d^2$, i.e.
+\[a^2+b^2-c^2-d^2=2(ab-cd).\]
+
+\textbf{Cyclic.} Opposite angles are supplementary, so $\cos D=-\cos B$ and $\sin D=\sin B$. The law of cosines for the diagonal $AC$ in triangles $ABC$ and $ACD$ gives
+\[a^2+b^2-2ab\cos B=c^2+d^2+2cd\cos B,\qquad\text{so}\qquad\cos B=\dfrac{a^2+b^2-c^2-d^2}{2(ab+cd)}=\dfrac{ab-cd}{ab+cd}.\]
+Then
+\[\sin B=\sqrt{1-\cos^2B}=\dfrac{\sqrt{(ab+cd)^2-(ab-cd)^2}}{ab+cd}=\dfrac{2\sqrt{abcd}}{ab+cd}.\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+pair A=(-4,0),B=(4,0),C=(1,4),D=(-1,4),I=(0,2),O=(0,0.125);
+draw(circle(O,sqrt(16+1/64)),blue); draw(circle(I,2),red);
+draw(A--B--C--D--cycle,linewidth(1));
+label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NE); label("$D$",D,NW);
+label("$a$",(0,0),S); label("$b$",(B+C)/2,E); label("$c$",(C+D)/2,N); label("$d$",(D+A)/2,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Area.} Splitting along $AC$,
+\[K=\dfrac{1}{2}ab\sin B+\dfrac{1}{2}cd\sin D=\dfrac{1}{2}(ab+cd)\sin B=\sqrt{abcd}.\ \blacksquare\]
+(For example, the isosceles trapezoid in the figure has $a=8$, $b=d=5$, $c=2$, height $4$ and area $20=\sqrt{8\cdot5\cdot2\cdot5}$.)

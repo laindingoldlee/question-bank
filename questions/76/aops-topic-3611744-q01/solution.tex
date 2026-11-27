@@ -1,0 +1,21 @@
+% Source: https://artofproblemsolving.com/community/c4h3611744_trig_summation_problem
+% Stable identity: aops-topic-3611744-q01
+\textbf{Simplify each term.} $\cot\theta-\tan\theta=\dfrac{\cos^2\theta-\sin^2\theta}{\sin\theta\cos\theta}=\dfrac{2\cos2\theta}{\sin2\theta}=2\cot2\theta$. So
+\[U=4\sum_{k=1}^{9}\cot^2\dfrac{(2k-1)\pi}{18},\]
+over the angles $10^\circ,30^\circ,\ldots,170^\circ$. Since $\cot^2(180^\circ-x)=\cot^2x$ and $\cot90^\circ=0$,
+\[U=8\left(\cot^210^\circ+\cot^230^\circ+\cot^250^\circ+\cot^270^\circ\right)=8\left(\tan^280^\circ+3+\tan^240^\circ+\tan^220^\circ\right).\]
+\begin{asy}
+usepackage("amsmath");
+size(4cm);
+defaultpen(fontsize(10pt));
+draw(unitcircle,gray); draw((-0.2,0)--(1.25,0),gray); draw((0,-0.2)--(0,1.25),gray);
+real[] dg={10,30,50,70}; pen[] pp={blue,red,deepgreen,orange};
+for(int i=0;i<4;++i){pair P=dir(dg[i]); draw((0,0)--P,pp[i]); dot(P,pp[i]); label("$"+string(dg[i])+"^\circ$",P,P,pp[i]);}
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The sum $\tan^220^\circ+\tan^240^\circ+\tan^280^\circ$.} The angles $\theta=20^\circ,80^\circ,140^\circ$ satisfy $\tan3\theta=\sqrt3$, and their tangents are distinct. With $t=\tan\theta$, $\tan3\theta=\dfrac{3t-t^3}{1-3t^2}=\sqrt3$ becomes
+\[t^3-3\sqrt3\,t^2-3t+\sqrt3=0,\]
+whose three roots are $\tan20^\circ$, $\tan80^\circ$ and $\tan140^\circ=-\tan40^\circ$. By Vieta, $\sum t=3\sqrt3$ and $\sum t_it_j=-3$, so
+\[\sum t^2=(3\sqrt3)^2-2(-3)=33 .\]
+Therefore $U=8(33+3)=\boxed{288}$.

@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3556688_equilateral_geo_2024_tmc_aime_mock_12
+% Stable identity: aops-topic-3556688-q01
+In triangle $DEF$ the angles are $120^\circ$ at $E$ and $30^\circ$ at $F$ and $D$, so $ED=EF=m$, say. Let $\angle BED=\theta$; then $\angle CEF=180^\circ-120^\circ-\theta=60^\circ-\theta$, so $\angle BDE=120^\circ-\theta$ and $\angle CFE=60^\circ+\theta$.
+
+Law of sines in triangles $BDE$ and $CEF$ (both with a $60^\circ$ angle at $B$, $C$):
+\[BE=\dfrac{m\sin(120^\circ-\theta)}{\sin60^\circ},\quad BD=\dfrac{m\sin\theta}{\sin60^\circ},\quad CE=\dfrac{m\sin(60^\circ+\theta)}{\sin60^\circ},\quad CF=\dfrac{m\sin(60^\circ-\theta)}{\sin60^\circ}.\]
+Since $\sin(120^\circ-\theta)=\sin(60^\circ+\theta)$, we get $BE=CE=54$: $E$ is the midpoint of $BC$. Moreover $\sin(60^\circ+\theta)-\sin(60^\circ-\theta)=2\cos60^\circ\sin\theta=\sin\theta$, so
+\[BD=CE-CF=54-38=16,\qquad AD=108-16=\boxed{92}.\]
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0,0),B=(108,0),C=(54,54*sqrt(3));
+pair F=C+(A-C)*38/108, Ep=(B+C)/2, D=(92,0);
+draw(A--B--C--cycle);
+draw(D--Ep--F--cycle,blue);
+dot(D);dot(Ep);dot(F);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$D$",D,SW);label("$E$",Ep,NE);label("$F$",F,W);
+label("$120^\circ$",Ep+13*dir(188),blue);
+label("$38$",(C+F)/2,NW);label("$16$",(D+B)/2,S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

@@ -1,0 +1,47 @@
+% Source: https://artofproblemsolving.com/community/c4h2035282_dab90oadc___bam____adb___cam_kharkiv_city_x_2017_ukr
+% Stable identity: aops-topic-2035282-q01
+\emph{Step 1: $AM\perp CD$.} Orient $ABCD$ counterclockwise and measure rotations counterclockwise. Since $M$ lies inside the angle $DAB$, the rotation taking line $AB$ to line $AM$ is $\angle BAM$; the rotation taking $AB$ to $AD$ is $90^\circ$; and the rotation taking $DA$ to $DC$ is the interior angle $\angle ADC$. Hence the rotation from line $AM$ to line $DC$ is
+\[-\angle BAM+90^\circ+\angle ADC=90^\circ ,\]
+so $AM\perp CD$.
+
+\emph{Step 2: an orthocentre.} Let $A'$ be the reflection of $A$ in $M$; then $ABA'C$ is a parallelogram, so $CA'\parallel AB\perp AD$. Also $AA'$ is the line $AM$, so $CD\perp AA'$. Thus $C$ lies on two altitudes of triangle $ADA'$ (from $D$ and from $A'$): $C$ is its orthocentre, and therefore also $AC\perp DA'$.
+
+\emph{Step 3: a circumcentre.} Let $O$ be the midpoint of $BD$. Since $\angle DAB=90^\circ$, $OA=OB=OD$. In triangle $BCD$, $OM$ joins midpoints, so $OM\parallel DC$, hence $OM\perp AA'$; as $M$ is the midpoint of $AA'$, $O$ lies on the perpendicular bisector of $AA'$ and $OA'=OA$. So $O$ is the circumcentre of triangle $ADA'$, and it lies on $BD$.
+
+\emph{Step 4.} In the configuration of a convex quadrilateral, triangle $ADA'$ is acute (its orthocentre $C$ lies inside it, as in the figure). Let $\gamma=\angle AA'D$. The central angle is $\angle AOD=2\gamma$, and triangle $AOD$ is isosceles, so
+\[\angle ADB=\angle ADO=90^\circ-\gamma .\]
+On the other hand $AC\perp A'D$, so in the right triangle formed by $A$, $A'$ and the foot of the perpendicular from $A$ to $A'D$,
+\[\angle CAM=\angle CAA'=90^\circ-\gamma .\]
+Hence $\angle ADB=\angle CAM$. $\blacksquare$
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair A=(0.0000,0.0000);
+pair B=(1.8000,0.0000);
+pair C=(2.2200,3.3000);
+pair D=(0.0000,6.0000);
+pair M=(2.0100,1.6500);
+pair A2=(4.0200,3.3000);
+pair O=(0.9000,3.0000);
+draw(circle(O,3.1321),gray+dotted);
+draw(A--B--C--D--cycle); draw(B--D); draw(A--A2,blue); draw(C--A2,heavygreen+dashed); draw(B--A2,heavygreen+dashed);
+draw(A--C,red); draw(D--A2,gray+dashed);
+draw((0.3,0)--(0.3,0.3)--(0,0.3));
+dot(A);
+label("$A$",A,SW);
+dot(B);
+label("$B$",B,SE);
+dot(C);
+label("$C$",C,E);
+dot(D);
+label("$D$",D,NW);
+dot(M);
+label("$M$",M,E);
+dot(A2);
+label("$A'$",A2,E);
+dot(O);
+label("$O$",O,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

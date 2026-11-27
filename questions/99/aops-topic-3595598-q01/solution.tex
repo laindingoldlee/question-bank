@@ -1,0 +1,32 @@
+% Source: https://artofproblemsolving.com/community/c4h3595598_original_problem_1
+% Stable identity: aops-topic-3595598-q01
+Two edges of a tetrahedron are either opposite (no common vertex) or adjacent (one common vertex).
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+pair pr(real x,real y,real z){return (x+0.45*y,z+0.3*y);}
+real u=sqrt(4.5), h=sqrt(11.5);
+pair P1=pr(0,0,0), P2=pr(u,u,0), P3=pr(u,0,h), P4=pr(0,u,h);
+draw(P1--P3^^P1--P4^^P2--P3^^P3--P4); draw(P1--P4); draw(P2--P4,dashed);
+draw(P1--P2,red+1.2); draw(P3--P4,red+1.2);
+label("$3$",(P1+P2)/2,SE,red); label("$3$",(P3+P4)/2,N,red);
+label("Case 1",(1.5,-0.9));
+pair sh=(7,0);
+real zz=sqrt(239/48);
+pair B2=sh+pr(-2,0,0), C2=sh+pr(2,0,0), D2=sh+pr(0,2*sqrt(3),0), A2=sh+pr(0,sqrt(3)/12,zz);
+draw(B2--C2--D2^^A2--D2); draw(B2--D2,dashed);
+draw(A2--B2^^A2--C2,red+1.2);
+label("$A$",A2,N); label("$B$",B2,SW); label("$C$",C2,SE); label("$D$",D2,E);
+label("$3$",(A2+B2)/2,W,red); label("$3$",interp(A2,C2,0.3),NE,red);
+label("Case 2",sh+(0.5,-0.9));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Case 1: the two $3$-edges are opposite.} Then opposite edges are pairwise equal ($3,3$; $4,4$; $4,4$), so the tetrahedron is an isosceles tetrahedron and can be inscribed in a box with edges $x,y,z$ whose face diagonals are its edges: $x^2+y^2=9$, $y^2+z^2=16$, $z^2+x^2=16$. Thus $x^2=y^2=\dfrac{9}{2}$, $z^2=\dfrac{23}{2}$, and the tetrahedron is the box minus four corner pyramids, so
+\[V=xyz-4\cdot\dfrac{xyz}{6}=\dfrac{xyz}{3},\qquad V^2=\dfrac{1}{9}\cdot\dfrac{9}{2}\cdot\dfrac{9}{2}\cdot\dfrac{23}{2}=\dfrac{207}{8}.\]
+
+\textbf{Case 2: the two $3$-edges share a vertex}, say $AB=AC=3$ and $AD=BC=BD=CD=4$. Then $BCD$ is equilateral with side $4$. Take $B=(-2,0,0)$, $C=(2,0,0)$, $D=(0,2\sqrt3,0)$ and $A=(0,y,z)$ (equidistant from $B$ and $C$). From $AB^2=9$: $y^2+z^2=5$; from $AD^2=16$: $y^2-4\sqrt3y+12+z^2=16$, so $y=\dfrac{1}{4\sqrt3}$ and $z^2=5-\dfrac{1}{48}=\dfrac{239}{48}>0$. With $[BCD]=4\sqrt3$,
+\[V^2=\left(\dfrac{1}{3}\cdot4\sqrt3\right)^2z^2=\dfrac{16}{3}\cdot\dfrac{239}{48}=\dfrac{239}{9}.\]
+
+Both tetrahedra exist (the computed squared heights are positive), and the sum is $\dfrac{207}{8}+\dfrac{239}{9}=\dfrac{1863+1912}{72}=\dfrac{3775}{72}$, already in lowest terms. So $a+b=\boxed{3847}$. (Both values agree with the Cayley--Menger determinant.)

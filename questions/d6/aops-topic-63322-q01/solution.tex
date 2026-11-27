@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c4h63322_stars
+% Stable identity: aops-topic-63322-q01
+A regular $n$-pointed star is obtained by placing $n$ points equally spaced on a circle and joining each point to the one $m$ steps further on. For the path to visit all $n$ points before closing we need $\gcd(m,n)=1$. The choice $m=1$ (and $m=n-1$) gives the convex regular polygon, whose sides do not cross, so it is excluded; and $m$ and $n-m$ give mirror-image (similar) stars. So the non-similar stars correspond to the $m$ with
+\[1<m<\dfrac {n}{2},\qquad\gcd(m,n)=1 .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(9cm);
+defaultpen(fontsize(10pt));
+void star(pair o, int n, int m, real r){ for(int i=0;i<n;++i){ draw(o+r*dir(90+360*i/n)--o+r*dir(90+360*(i+m)/n),blue+1);} for(int i=0;i<n;++i) dot(o+r*dir(90+360*i/n)); }
+star((0,0),5,2,1); star((2.6,0),7,2,1); star((5.2,0),7,3,1);
+label("$m=2,\ n=5$",(0,-1.25),fontsize(8pt)); label("$m=2,\ n=7$",(2.6,-1.25),fontsize(8pt)); label("$m=3,\ n=7$",(5.2,-1.25),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+The integers in $[1,n-1]$ coprime to $n$ come in $\dfrac{\varphi(n)}{2}$ pairs $\{m,n-m\}$ (for $n>2$), and one pair is $\{1,n-1\}$. So the count is $\dfrac{\varphi(n)}{2}-1$; this gives $1$ for $n=5$, $2$ for $n=7$ and $0$ for $n=3,4,6$, matching the statement.
+
+For $n=1000=2^3\cdot5^3$: $\varphi(1000)=1000\cdot\dfrac{1}{2}\cdot\dfrac{4}{5}=400$, so there are $\dfrac{400}{2}-1=\boxed{199}$ non-similar regular $1000$-pointed stars.

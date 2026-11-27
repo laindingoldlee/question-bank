@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3545621_circle_and_square
+% Stable identity: aops-topic-3545621-q01
+Use coordinates with $D=(0,0)$, $C=(s,0)$, $B=(s,s)$, $A=(0,s)$.
+
+\textbf{The circle.} The centre $O$ lies on the perpendicular bisector $x=\dfrac {s}{2}$ of the chord $AB$. Since $CD$ (the line $y=0$) is tangent at $E$, the radius $OE$ is perpendicular to $CD$. So $O=\left(\dfrac {s}{2},r\right)$ and $E=\left(\dfrac {s}{2},0\right)$, where $r$ is the radius. From $OA=r$,
+\[\dfrac{s^2}{4}+(s-r)^2=r^2\iff\dfrac{5s^2}{4}=2sr\iff r=\dfrac{5s}{8}.\]
+
+\textbf{The point $F$.} Line $AD$ is $x=0$. Its intersections with the circle satisfy
+\[\dfrac{s^2}{4}+(y-r)^2=r^2\iff(y-r)^2=\dfrac{25s^2}{64}-\dfrac{16s^2}{64}=\dfrac{9s^2}{64},\]
+so $y=r\pm\dfrac{3s}{8}$, i.e. $y=s$ (the point $A$) or $y=\dfrac {s}{4}$. Hence $F=\left(0,\dfrac {s}{4}\right)$.
+
+Since $M=\left(0,\dfrac {s}{2}\right)$, we get $MF=\dfrac {s}{2}-\dfrac {s}{4}=\dfrac {s}{4}=FD$. $\blacksquare$
+
+(Alternatively, by power of the point $D$: $DF\cdot DA=DE^2=\dfrac{s^2}{4}$, so $DF=\dfrac {s}{4}$.)
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real s=4; pair D=(0,0), C=(s,0), B=(s,s), A=(0,s);
+real r=5*s/8; pair O=(s/2,r); pair Ep=(s/2,0), F=(0,s/4), M=(0,s/2);
+draw(A--B--C--D--cycle); draw(circle(O,r),blue);
+draw(O--Ep,dashed+gray); draw(O--A,dashed+gray);
+dot(O);dot(Ep);dot(F);dot(M);
+label("$A$",A,NW); label("$B$",B,NE); label("$C$",C,SE); label("$D$",D,SW);
+label("$O$",O,E); label("$E$",Ep,S); label("$F$",F,W); label("$M$",M,W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

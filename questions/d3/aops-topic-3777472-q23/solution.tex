@@ -1,0 +1,22 @@
+% Source: https://artofproblemsolving.com/community/c4h3777472_2025_kazakhstan_district_olympiad_for_rural_schools_10_grade_q1625
+% Stable identity: aops-topic-3777472-q23
+Let $c=\cos36^\circ$ and $c'=\cos72^\circ$. Take the golden triangle $ABC$ with $\angle A=36^\circ$, $\angle B=\angle C=72^\circ$, $BC=1$, $AB=AC=x$, and let the bisector of $\angle B$ meet $AC$ at $D$.
+
+\begin{asy}
+usepackage("amsmath");
+size(3.5cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(1,0),A=(0.5,0.5*Tan(72));
+pair Dp=A+(C-A)*(1/length(C-A))*(length(A-C)-1);
+draw(A--B--C--cycle,linewidth(0.9)); draw(B--Dp,blue);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",Dp,E);
+label("$36^\circ$",A+(0,-0.42),fontsize(8pt)); label("$1$",(B+C)/2,S); label("$x$",(A+B)/2,W);
+label("$1$",(B+Dp)/2,NW,blue);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Then $\angle ABD=36^\circ=\angle A$ and $\angle BDC=72^\circ=\angle C$, so $AD=BD=BC=1$ and $DC=x-1$. Triangles $ABC$ and $BCD$ are similar, so $\dfrac{x}{1}=\dfrac{1}{x-1}$, i.e. $x^2-x-1=0$ and $x=\dfrac{1+\sqrt5}{2}$.
+
+Dropping perpendiculars: $\cos72^\circ=\dfrac{1}{2x}$ (from $A$ to the midpoint of $BC$ in triangle $ABC$) and $\cos36^\circ=\dfrac{x}{2}$ (from $D$ to the midpoint of $AB$ in the isosceles triangle $ABD$ with $AB=x$, $AD=BD=1$). Hence
+\[\cos36^\circ-\cos72^\circ=\dfrac{x}{2}-\dfrac{1}{2x}=\dfrac{x^2-1}{2x}=\dfrac{x}{2x}=\boxed{\dfrac{1}{2}}\ \textbf{(C)},\]
+using $x^2-1=x$.

@@ -1,0 +1,27 @@
+% Source: https://artofproblemsolving.com/community/c4h3597951_trigevalutation
+% Stable identity: aops-topic-3597951-q01
+\textbf{The identity.} For $\sin\theta\ne0$,
+\[\cot\dfrac{\theta}{2}-\cot\theta=\dfrac{1+\cos\theta}{\sin\theta}-\dfrac{\cos\theta}{\sin\theta}=\csc\theta,\]
+using $\cot\dfrac{\theta}{2}=\dfrac{2\cos^2\dfrac{\theta}{2}}{2\sin\dfrac{\theta}{2}\cos\dfrac{\theta}{2}}=\dfrac{1+\cos\theta}{\sin\theta}$. Geometrically: if $P$ is at angle $\theta$ on the unit circle and $A=(-1,0)$, the inscribed angle $\angle PAH$ is $\dfrac{\theta}{2}$, and $\cot\dfrac{\theta}{2}=\dfrac{AH}{PH}=\dfrac{1+\cos\theta}{\sin\theta}$.
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+real th=48;
+pair O=(0,0), P=dir(th), A=(-1,0), H=(P.x,0);
+draw(unitcircle,gray); draw((-1.2,0)--(1.2,0),gray);
+draw(O--P,blue); draw(A--P,red); draw(P--H,dashed);
+draw(arc(O,0.25,0,th),blue); draw(arc(A,0.6,0,th/2),red);
+dot(O);dot(P);dot(A);dot(H);
+label("$O$",O,S); label("$P$",P,NE); label("$A$",A,W); label("$H$",H,S);
+label("$\theta$",O,(4.2,1.6),blue); label("$\dfrac{\theta}{2}$",A+0.85*dir(9),red+fontsize(7pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{The sum.} Applying the identity to each term, the sum telescopes:
+\[\sum_{k=0}^{3}\csc\left(2^k\cdot24^\circ\right)=\sum_{k=0}^{3}\left(\cot\left(2^{k-1}\cdot24^\circ\right)-\cot\left(2^k\cdot24^\circ\right)\right)=\cot12^\circ-\cot192^\circ .\]
+Since $\cot$ has period $180^\circ$, $\cot192^\circ=\cot12^\circ$, and the value is $\boxed{0}$.
+
+\textbf{Generalisation.} In the same way, whenever all the terms are defined,
+\[\sum_{k=0}^{n-1}\csc\left(2^k\theta\right)=\cot\dfrac{\theta}{2}-\cot\left(2^{n-1}\theta\right),\]
+which is $0$ exactly when $2^{n-1}\theta\equiv\dfrac{\theta}{2}\pmod{180^\circ}$, i.e. when $(2^n-1)\theta$ is a multiple of $360^\circ$: $\theta=\dfrac{360^\circ m}{2^n-1}$ (with no $2^k\theta$ a multiple of $180^\circ$). Here $n=4$ and $15\cdot24^\circ=360^\circ$. Another example is $\csc\dfrac{2\pi}{7}+\csc\dfrac{4\pi}{7}+\csc\dfrac{8\pi}{7}=0$.

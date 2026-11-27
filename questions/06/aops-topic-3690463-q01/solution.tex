@@ -1,0 +1,19 @@
+% Source: https://artofproblemsolving.com/community/c4h3690463_angle_bisector_theorem
+% Stable identity: aops-topic-3690463-q01
+By the angle bisector theorem, $\dfrac{BD}{DC}=\dfrac{AB}{AC}=\dfrac{15}{18}$, so $CD=21\cdot\dfrac{18}{33}=\dfrac{126}{11}$; and $\dfrac{AE}{EC}=\dfrac{AB}{BC}=\dfrac{15}{21}$, so $CE=18\cdot\dfrac{21}{36}=\dfrac{21}{2}$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair B=(0,0),C=(21,0); real x=(15^2-18^2+21^2)/42; pair A=(x,sqrt(15^2-x^2));
+pair D=B+(C-B)*15/33, Ep=A+(C-A)*15/36;
+draw(A--B--C--cycle,linewidth(0.9)); draw(A--D,blue); draw(B--Ep,red);
+dot(A);dot(B);dot(C);dot(D);dot(Ep);
+label("$A$",A,N);label("$B$",B,SW);label("$C$",C,SE);label("$D$",D,S);label("$E$",Ep,NE);
+label("$15$",(A+B)/2,NW);label("$18$",(A+C)/2,NE);label("$21$",(B+C)/2+(2.5,0),S);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+Hence
+\[\dfrac{CD}{CE}=\dfrac{126}{11}\cdot\dfrac{2}{21}=\boxed{\dfrac{12}{11}}.\]
+(The triangle is acute since $21^2=441<15^2+18^2=549$.)

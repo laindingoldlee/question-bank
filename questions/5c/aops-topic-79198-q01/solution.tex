@@ -1,0 +1,25 @@
+% Source: https://artofproblemsolving.com/community/c4h79198_parallel_chords
+% Stable identity: aops-topic-79198-q01
+A chord of length $c$ with central angle $\theta$ in a circle of radius $r$ has $c=2r\sin\dfrac{\theta}{2}$. Put $a=\dfrac{\alpha}{2}$, $b=\dfrac{\beta}{2}$:
+\[\sin a=\dfrac{1}{r},\qquad \sin b=\dfrac{3}{2r},\qquad \sin(a+b)=\dfrac{2}{r}.\]
+Since $a+b<\dfrac{\pi}{2}$ all cosines are positive. Then the chords of lengths $2,3,4$ form a triangle with angles $a,b,\pi-(a+b)$ inscribed in a circle of radius $r$ (law of sines: side $=2r\sin(\text{opposite angle})$). By the law of cosines in that triangle, with the side $2$ opposite the angle $a$,
+\[\cos a=\dfrac{3^2+4^2-2^2}{2\cdot3\cdot4}=\dfrac{21}{24}=\dfrac{7}{8}.\]
+Hence $\cos\alpha=2\cos^2a-1=\dfrac{49}{32}-1=\dfrac{17}{32}$, and the answer is $17+32=\boxed{49}$.
+\begin{asy}
+usepackage("amsmath");
+size(5cm);
+defaultpen(fontsize(10pt));
+real r=1/sin(acos(7/8));
+draw(circle((0,0),r),gray);
+pair O=(0,0);
+real a=acos(7/8), bb=asin(1.5/r);
+pair P1=r*dir(90-degrees(a)), P2=r*dir(90+degrees(a));
+pair Q1=r*dir(-90+degrees(bb)), Q2=r*dir(-90-degrees(bb));
+pair R1=r*dir(-90+degrees(a+bb)), R2=r*dir(-90-degrees(a+bb));
+draw(P2--P1,blue);draw(Q2--Q1,red);draw(R2--R1,heavygreen);
+draw(O--P1,dashed);draw(O--P2,dashed);
+dot(O);label("$O$",O,S);
+label("$2$",(P1+P2)/2,N,blue);label("$3$",(Q1+Q2)/2,N,red);label("$4$",(R1+R2)/2+(0.5*r,0),N,heavygreen);
+label("$\alpha$",(0,0.45*r),fontsize(8pt));
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

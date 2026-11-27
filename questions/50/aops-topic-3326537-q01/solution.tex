@@ -1,0 +1,29 @@
+% Source: https://artofproblemsolving.com/community/c4h3326537_draw_cosx__y2__cosx__y2_v_soros_olympiad_199899_round_1_102
+% Stable identity: aops-topic-3326537-q01
+Use the identity $\cos^2u-\cos^2v=(\cos u-\cos v)(\cos u+\cos v)=\left(-2\sin\dfrac{u+v}{2}\sin\dfrac{u-v}{2}\right)\left(2\cos\dfrac{u+v}{2}\cos\dfrac{u-v}{2}\right)=-\sin(u+v)\sin(u-v)$.
+With $u=x+y$ and $v=x-y$ we get $u+v=2x$, $u-v=2y$, so
+\[\cos^2(x+y)-\cos^2(x-y)=-\sin2x\,\sin2y .\]
+The inequality is therefore equivalent to $\sin2x\sin2y\ge0$.
+
+In the first quadrant, $\sin2x>0$ for $x\in\left(k\pi,k\pi+\dfrac{\pi}{2}\right)$ and $\sin2x<0$ for $x\in\left(k\pi+\dfrac{\pi}{2},(k+1)\pi\right)$, and similarly for $y$. Divide the quadrant into squares
+\[Q_{k,l}=\left[\dfrac{k\pi}{2},\dfrac{(k+1)\pi}{2}\right]\times\left[\dfrac{l\pi}{2},\dfrac{(l+1)\pi}{2}\right],\qquad k,l\ge0 .\]
+On the interior of $Q_{k,l}$ the signs of $\sin2x$ and $\sin2y$ are $(-1)^k$ and $(-1)^l$. So the set consists of
+\begin{itemize}
+\item all squares $Q_{k,l}$ with $k+l$ even (a checkerboard pattern, starting with the square at the origin), together with
+\item all the grid lines $x=\dfrac{k\pi}{2}$ and $y=\dfrac{l\pi}{2}$ (where one factor is $0$), including the two coordinate half-axes.
+\end{itemize}
+In the square $[0,\pi]^2$ there are four squares $Q_{k,l}$, of which $Q_{0,0}$ and $Q_{1,1}$ belong to the set; the grid lines have zero area. The area is
+\[2\left(\dfrac{\pi}{2}\right)^2=\boxed{\dfrac{\pi^2}{2}}.\]
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+real h=pi/2;
+for(int k=0;k<4;++k) for(int l=0;l<4;++l) if((k+l)%2==0) fill(box((k*h,l*h),((k+1)*h,(l+1)*h)),lightgray);
+for(int k=0;k<=4;++k){ draw((k*h,0)--(k*h,4*h),blue); draw((0,k*h)--(4*h,k*h),blue);}
+draw((0,0)--(4*h+0.5,0),Arrow); draw((0,0)--(0,4*h+0.5),Arrow);
+label("$x$",(4*h+0.5,0),S); label("$y$",(0,4*h+0.5),W);
+label("$\dfrac{\pi}{2}$",(h,0),S); label("$\pi$",(2*h,0),S); label("$\dfrac{3\pi}{2}$",(3*h,0),S);
+label("$\dfrac{\pi}{2}$",(0,h),W); label("$\pi$",(0,2*h),W); label("$\dfrac{3\pi}{2}$",(0,3*h),W);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}

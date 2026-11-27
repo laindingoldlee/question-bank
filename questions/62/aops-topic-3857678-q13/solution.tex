@@ -1,0 +1,18 @@
+% Source: https://artofproblemsolving.com/community/c3h3857678_tbitak_2026_middle_school_first_round_first_16_problems
+% Stable identity: aops-topic-3857678-q13
+$DA=DC$ (equal tangents), and by the tangent--chord angle, $\angle DAC=\angle DCA=\angle ABC$.
+
+\begin{asy}
+usepackage("amsmath");
+size(4.5cm);
+defaultpen(fontsize(10pt));
+pair C=(0,0),A=(60,0),B=(0,30); pair O=(A+B)/2; real R=abs(A-O); draw(circle(O,R),gray);
+pair D=extension(A,A+rotate(90)*(A-O),C,C+rotate(90)*(C-O)); pair Ep=extension(B,D,A,C);
+draw(A--B--C--cycle,linewidth(1)); draw(A--D--C,blue); draw(B--D,red);
+label("$A$",A,NE);label("$B$",B,NW);label("$C$",C,W);label("$D$",D,S);label("$E$",Ep,NE);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+So $\angle BAD=\angle BAC+\angle ABC$ and $\angle BCD=\angle BCA+\angle ABC$, whose sines are $\sin C$ and $\sin A$. Then
+\[\dfrac{AE}{EC}=\dfrac{[ABD]}{[CBD]}=\dfrac{AB\cdot AD\sin\angle BAD}{CB\cdot CD\sin\angle BCD}=\dfrac{AB\sin C}{CB\sin A}=\dfrac{AB^2}{CB^2},\]
+by the law of sines. Here $AB^2=60^2+30^2=4500$ and $CB^2=900$, so $AE:EC=5:1$ and $EC=\dfrac{60}{6}=\boxed{10}$ $\textbf{(C)}$.

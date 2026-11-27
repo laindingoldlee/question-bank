@@ -1,0 +1,33 @@
+% Source: https://artofproblemsolving.com/community/c4h3619827_sqp_is_isosceles
+% Stable identity: aops-topic-3619827-q01
+We use the Simson line theorem: the feet of the perpendiculars from a point of the circumcircle of a triangle to the three side lines are collinear. Let $H$ be the orthocentre.
+
+\textbf{$M$ and $N$ are feet from $D$.} Since $BD$ is a diameter, $\angle BMD=\angle BND=90^\circ$, so $M$ and $N$ are the feet of the perpendiculars from $D$ to $AB$ and to $BE$.
+
+\textbf{$Q$ is the foot from $D$ to $AC$.} Because $\angle ADB=\angle AEB=90^\circ$, the points $D$ and $E$ lie on the circle with diameter $AB$, so $D$ lies on the circumcircle of triangle $ABE$. The Simson line of $D$ with respect to triangle $ABE$ passes through the feet of the perpendiculars from $D$ to $AB$, $BE$ and $EA$; the first two are $M$ and $N$, so line $MN$ is this Simson line, and it meets $AC$ (the line $EA$) at the foot of the perpendicular from $D$. Hence $DQ\perp AC$.
+
+\textbf{$P$ is the foot from $D$ to $CF$.} The lines $AC$, $BE$, $CF$ form triangle $CEH$. Since $\angle CEH=\angle CDH=90^\circ$, the point $D$ lies on the circle with diameter $CH$, the circumcircle of triangle $CEH$. Its Simson line passes through the feet from $D$ to $CE$, $EH$, $HC$, that is through $Q$, $N$ and the foot from $D$ to $CF$. So this foot lies on line $QN$, which is line $MN$; therefore it is the intersection point $P$, and $DP\perp CF$.
+\begin{asy}
+usepackage("amsmath");
+size(6cm);
+defaultpen(fontsize(10pt));
+pair ft(pair X, pair U, pair V){ return U+dot(X-U,V-U)/dot(V-U,V-U)*(V-U); }
+pair A=(-1.6,0), B=(1.6,0), C=(0,3), F=(0,0);
+pair D=ft(A,B,C), Ep=ft(B,A,C);
+pair M=ft(D,A,B), Nn=ft(D,B,Ep), Q=ft(D,A,C), P=ft(D,C,F), Sm=(D+C)/2;
+draw(A--B--C--cycle,linewidth(0.9));
+draw(A--D,gray); draw(B--Ep,gray); draw(C--F,gray);
+draw(circle((B+D)/2,abs(B-D)/2),blue);
+draw(circle(Sm,abs(D-C)/2),dashed+deepgreen);
+draw(Q+(Q-M)*0.15--M+(M-Q)*0.1,red);
+draw(D--Q,dotted); draw(D--P,dotted);
+draw(Sm--Q,deepgreen+linewidth(1)); draw(Sm--P,deepgreen+linewidth(1));
+dot(A);dot(B);dot(C);dot(D);dot(Ep);dot(F);dot(M);dot(Nn);dot(Q);dot(P);dot(Sm);
+label("$A$",A,SW);label("$B$",B,SE);label("$C$",C,N);label("$D$",D,E);label("$E$",Ep,W);label("$F$",F,S);
+label("$M$",M,S);label("$N$",Nn,SW);label("$Q$",Q,W);label("$P$",P,NW);label("$S$",Sm,E);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+\textbf{Conclusion.} Now $\angle DQC=\angle DPC=90^\circ$, so $Q$ and $P$ lie on the circle with diameter $DC$, whose centre is the midpoint $S$ of $DC$. Hence
+\[SQ=SP=\dfrac{DC}{2},\]
+and triangle $SQP$ is isosceles. (The argument does not use $AC=BC$: the result holds in every acute triangle.)

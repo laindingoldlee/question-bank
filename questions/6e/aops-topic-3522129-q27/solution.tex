@@ -1,0 +1,28 @@
+% Source: https://artofproblemsolving.com/community/c3h3522129_20232024_mathcounts_sprint_problem
+% Stable identity: aops-topic-3522129-q27
+The radius of circle $O$ is $25$, so $AD=50$ and $AC=50-16=34$. Since $AD$ is a diameter, $\angle ABD=90^\circ$, so
+\[\cos\angle BAC=\cos\angle BAD=\dfrac{AB}{AD}=\dfrac{30}{50}=\dfrac{3}{5},\qquad\sin\angle BAC=\dfrac{4}{5} .\]
+
+\begin{asy}
+usepackage("amsmath");
+size(5.5cm);
+defaultpen(fontsize(10pt));
+pair O=(0,0), A=(-15,-20), B=(15,-20), D=(15,20);
+pair C=A+34/50*(D-A), K=(0,-10);
+fill(circle(K,sqrt(325)),lightgray);
+draw(circle(O,25));
+draw(circle(K,sqrt(325)),blue);
+draw(A--B); draw(A--D); draw(B--D,dashed); draw(B--C,dashed);
+dot(O);dot(A);dot(B);dot(C);dot(D);dot(K);
+label("$O$",O,NW); label("$A$",A,SW); label("$B$",B,SE); label("$C$",C,NW); label("$D$",D,NE);
+label("$30$",(A+B)/2,S); label("$16$",(C+D)/2,NW);
+label("\mbox{}",(min(currentpicture,user=true)+max(currentpicture,user=true))/2,black); // keeps the text after the figure black when LaTeX typesets the labels inline
+\end{asy}
+
+By the law of cosines in triangle $ABC$,
+\[BC^2=30^2+34^2-2\cdot30\cdot34\cdot\dfrac{3}{5}=900+1156-1224=832 .\]
+By the extended law of sines, the circumradius $r$ of triangle $ABC$ satisfies $2r=\dfrac{BC}{\sin\angle BAC}$, so
+\[r^2=\dfrac{BC^2}{4\sin^2\angle BAC}=\dfrac{832}{4\cdot\dfrac{16}{25}}=325 .\]
+The area of the circle through $A$, $B$, $C$ is $\boxed{325\pi}$.
+
+(Synthetic check, as the poster asked: with $M$ the midpoint of $AB$, $OM=20$; the centre lies on line $OM$, and placing $O=(0,0)$, $A=(-15,-20)$, $B=(15,-20)$, $C=\left(\dfrac{27}{5},\dfrac{36}{5}\right)$, the point $(0,-10)$ is at distance $\sqrt{325}$ from all three.)
