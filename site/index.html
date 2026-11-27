@@ -71,7 +71,18 @@ button { cursor: pointer; }
 .chip.exc { background: var(--exclude-soft); border-color: var(--exclude); color: var(--exclude); text-decoration: line-through; }
 .chip.zero { opacity: .45; }
 .tagfilter { width: 100%; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); margin-bottom: 8px; font-size: 12px; }
-.taglist { max-height: 260px; overflow-y: auto; }
+.taglist { display: flex; flex-direction: column; gap: 2px; }
+.tgroup { border-bottom: 1px solid var(--rule); padding: 2px 0; }
+.tgroup:last-child { border-bottom: 0; }
+.tg-head { display: flex; align-items: center; gap: 8px; }
+.tg-head input { accent-color: var(--accent); margin: 0; flex: none; }
+.tg-toggle { flex: 1; display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 0; text-align: left; font-weight: 600; font-size: 13.5px; min-width: 0; }
+.tg-toggle:hover .tg-name { color: var(--accent); }
+.tg-toggle .chev { display: inline-block; font-size: 10px; color: var(--muted); transition: transform .15s; }
+.tgroup.open .chev { transform: rotate(90deg); }
+.tg-sel { font-weight: 500; font-size: 11px; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 0 5px; }
+.tg-head .n { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.tg-body { padding: 2px 0 10px 22px; }
 .row2 { display: flex; gap: 8px; align-items: center; }
 .row2 input { width: 80px; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
 .folders { list-style: none; margin: 0; padding: 0; }
@@ -206,8 +217,8 @@ dialog textarea { min-height: 80px; resize: vertical; }
         <button type="button" id="mode-any" aria-pressed="false">Has any</button>
       </div>
       <input class="tagfilter" id="tagfilter" type="search" placeholder="Find a tag" aria-label="Find a tag">
-      <div class="hint" style="margin:-4px 0 6px">Click once to include, twice to exclude.</div>
-      <div class="chips taglist" id="tags"></div>
+      <div class="hint" style="margin:-4px 0 8px">Open a subject to see its tags. Click a tag once to include it, twice to exclude it. Tick a subject to match any of its tags.</div>
+      <div class="taglist" id="tags"></div>
     </div>
 
     <div class="group">
@@ -312,7 +323,7 @@ async function sha1hex(s) {
 }
 
 const D = {
-  built: "", tags: [], tagIndex: new Map(), comps: [], compIndex: new Map(),
+  built: "", tags: [], tagIndex: new Map(), groups: [], comps: [], compIndex: new Map(),
   qs: [],              // [{id, tags:int[], diff, comp, year, div, qn, ndiag, h, imported}]
   byId: new Map(),
   text: {},            // h -> {id: {m,q,s}}
@@ -320,6 +331,16 @@ const D = {
   svg: {},             // chunk -> {id: {path: svg}}
   svgLoading: {},
 };
+function tagGroups() { // subject groups from the tag vocabulary; tags outside it go under "Other"
+  const known = new Set(D.groups.flatMap(g => g.tags));
+  const other = D.tags.map((_, i) => i).filter(i => !known.has(i));
+  return other.length ? [...D.groups, { name: "Other", tags: other }] : D.groups;
+}
+let tagGroupOf = null; // tag index -> group index, rebuilt when tags change
+function groupOf(i) {
+  if (!tagGroupOf || tagGroupOf.length !== D.tags.length) { tagGroupOf = []; tagGroups().forEach((g, gi) => g.tags.forEach(t => tagGroupOf[t] = gi)); }
+  return tagGroupOf[i];
+}
 function tagId(name) { if (!D.tagIndex.has(name)) { D.tagIndex.set(name, D.tags.length); D.tags.push(name); } return D.tagIndex.get(name); }
 function compId(name) { if (name == null || name === "") return -1; if (!D.compIndex.has(name)) { D.compIndex.set(name, D.comps.length); D.comps.push(name); } return D.compIndex.get(name); }
 
@@ -327,6 +348,7 @@ async function loadIndex() {
   const ix = await fetchJsonGz("data/index.json");
   D.built = ix.built;
   ix.tags.forEach(tagId); ix.comps.forEach(compId);
+  D.groups = (ix.groups || []).map(g => ({ name: g.name, tags: g.tags.map(t => tagId(t)) }));
   for (const r of ix.rows) {
     const q = { id: r[0], tags: r[1], diff: r[2], comp: r[3], year: r[4], div: r[5], qn: r[6], ndiag: r[7], h: r[8], imported: false };
     D.qs.push(q); D.byId.set(q.id, q);
@@ -447,7 +469,7 @@ function refreshSoon() { // many snapshots arrive during an import; redraw at mo
 }
 
 /* ---------- filter state ---------- */
-const state = { query: "", inc: new Set(), exc: new Set(), mode: "all", diffs: new Set(), comps: new Set(), ymin: null, ymax: null,
+const state = { query: "", inc: new Set(), exc: new Set(), groups: new Set(), mode: "all", diffs: new Set(), comps: new Set(), ymin: null, ymax: null,
                 view: "all", diag: false, sort: "id", page: 0, tagFind: "" };
 const sel = new Set();
 let results = [];
@@ -478,6 +500,7 @@ function matches(q, skip) {
   if (!inView(q)) return false;
   if (skip !== "tags") {
     for (const e of state.exc) if (q.tags.includes(e)) return false;
+    for (const g of state.groups) if (!q.tags.some(i => groupOf(i) === g)) return false;
     if (state.inc.size) {
       if (state.mode === "all") { for (const i of state.inc) if (!q.tags.includes(i)) return false; }
       else if (!q.tags.some(i => state.inc.has(i))) return false;
@@ -502,17 +525,18 @@ function compute() {
   };
   results.sort(cmp[state.sort]);
   // facet counts: each facet counted over results of all *other* facets
-  const tagN = new Map(), diffN = new Map(), compN = new Map();
+  const tagN = new Map(), diffN = new Map(), compN = new Map(), groupN = new Map();
   for (const q of pre) {
     if (matches(q, "tags")) {
       if (state.mode === "any" && state.inc.size) { // in "any" mode show what each tag would add/keep
         for (const i of q.tags) tagN.set(i, (tagN.get(i) || 0) + 1);
       } else if (matches(q)) { for (const i of q.tags) tagN.set(i, (tagN.get(i) || 0) + 1); }
+      if (matches(q)) for (const g of new Set(q.tags.map(groupOf))) groupN.set(g, (groupN.get(g) || 0) + 1);
     }
     if (matches(q, "diff")) diffN.set(q.diff ?? 0, (diffN.get(q.diff ?? 0) || 0) + 1);
     if (matches(q, "comp")) compN.set(q.comp, (compN.get(q.comp) || 0) + 1);
   }
-  return { tagN, diffN, compN };
+  return { tagN, diffN, compN, groupN };
 }
 
 /* ---------- rendering: rail ---------- */
@@ -537,14 +561,31 @@ function renderFolders() {
   $("#folders").innerHTML = item("all", "All questions", n.all) + item("unfiled", "Unfiled", n.unfiled) + tree("") +
     item("flagged", "Flagged for Claude", n.flagged) + (n.imported ? item("imported", "Imported, waiting for backup", n.imported) : "") + item("trash", "Trash", n.trash);
 }
+const openGroups = new Set((() => { try { return JSON.parse(localStorage.getItem("qb-open-groups") || "[]"); } catch (e) { return []; } })());
+let lastCounts = null;
 function renderFacets(c) {
+  lastCounts = c;
   const find = state.tagFind.toLowerCase();
-  const order = D.tags.map((t, i) => i).filter(i => !find || D.tags[i].toLowerCase().includes(find))
-    .sort((a, b) => (state.inc.has(b) || state.exc.has(b)) - (state.inc.has(a) || state.exc.has(a)) || (c.tagN.get(b) || 0) - (c.tagN.get(a) || 0) || D.tags[a].localeCompare(D.tags[b]));
-  $("#tags").innerHTML = order.map(i => {
+  const chip = i => {
     const cls = state.inc.has(i) ? "inc" : state.exc.has(i) ? "exc" : (c.tagN.get(i) ? "" : "zero");
     return `<button type="button" class="chip ${cls}" data-tag="${i}" aria-pressed="${state.inc.has(i) || state.exc.has(i)}">${esc(D.tags[i])}<span class="n">${(c.tagN.get(i) || 0).toLocaleString()}</span></button>`;
-  }).join("") || `<span class="hint">No tags match.</span>`;
+  };
+  const byCount = (a, b) => (c.tagN.get(b) || 0) - (c.tagN.get(a) || 0) || D.tags[a].localeCompare(D.tags[b]);
+  const html = tagGroups().map((g, gi) => {
+    const tags = g.tags.filter(i => !find || D.tags[i].toLowerCase().includes(find)).sort(byCount);
+    if (find && !tags.length) return "";
+    const open = !!find || openGroups.has(g.name);
+    const nsel = g.tags.filter(i => state.inc.has(i) || state.exc.has(i)).length;
+    return `<div class="tgroup${open ? " open" : ""}">
+      <div class="tg-head">
+        <input type="checkbox" data-group="${gi}" aria-label="Any ${esc(g.name)} tag" title="Questions with any ${esc(g.name)} tag" ${state.groups.has(gi) ? "checked" : ""}>
+        <button type="button" class="tg-toggle" data-gtoggle="${esc(g.name)}" aria-expanded="${open}"><span class="chev" aria-hidden="true">▸</span><span class="tg-name">${esc(g.name)}</span>${nsel ? `<span class="tg-sel">${nsel} picked</span>` : ""}</button>
+        <span class="n">${(c.groupN.get(gi) || 0).toLocaleString()}</span>
+      </div>
+      ${open ? `<div class="chips tg-body">${tags.map(chip).join("")}</div>` : ""}
+    </div>`;
+  }).join("");
+  $("#tags").innerHTML = html || `<span class="hint">No tags match.</span>`;
   const ds = [...new Set([1, 2, 3, 4, 5, 6, 7, ...D.qs.map(q => q.diff ?? 0)])].sort((a, b) => a - b);
   $("#diffs").innerHTML = ds.map(d => `<button type="button" class="chip ${state.diffs.has(d) ? "inc" : c.diffN.get(d) ? "" : "zero"}" data-diff="${d}" aria-pressed="${state.diffs.has(d)}">${d ? "Level " + d : "Unrated"}<span class="n">${(c.diffN.get(d) || 0).toLocaleString()}</span></button>`).join("");
   const cs = [-1, ...D.comps.map((_, i) => i)].filter(i => c.compN.get(i) || state.comps.has(i))
@@ -555,6 +596,7 @@ function renderFacets(c) {
 }
 function renderActive() {
   const parts = [];
+  if (state.groups.size) parts.push(`<span class="chip inc">Subjects: ${[...state.groups].map(g => esc((tagGroups()[g] || {}).name)).join(" and ")}</span>`);
   if (state.inc.size) parts.push(`<span class="chip inc">${state.mode === "all" ? "All of" : "Any of"}: ${[...state.inc].map(i => esc(D.tags[i])).join(", ")}</span>`);
   if (state.exc.size) parts.push(`<span class="chip exc" style="text-decoration:none">Without: ${[...state.exc].map(i => esc(D.tags[i])).join(", ")}</span>`);
   $("#active").innerHTML = parts.join("");
@@ -949,25 +991,40 @@ function exportTex(ids) {
 }
 
 /* ---------- import ---------- */
-/* Each ZIP is an import job. Jobs run side by side; their writes share one queue
-   (a few at a time, retried with back-off when the database says to slow down).
+/* Each ZIP is an import job. Jobs run side by side; their writes share one queue.
+   How many writes run at once adapts to the database ("additive increase,
+   multiplicative decrease"): start at 4, add one after each full round of
+   successful writes, halve when the database says to slow down, then climb again.
    Progress shows in the tray and is saved to the database (imports/<job>), so it
    is still visible after closing and reopening the page. */
 const JOBS = {};             // running in this tab: id -> job
-const POOL = { active: 0, max: 4, waiting: [] };
+const POOL = { active: 0, max: 4, floor: 1, ceiling: 64, ok: 0, lastCut: 0, pauseUntil: 0, pumpTimer: null, waiting: [] };
+function poolPump() {
+  const wait = POOL.pauseUntil - Date.now();
+  if (wait > 0) { if (!POOL.pumpTimer) POOL.pumpTimer = setTimeout(() => { POOL.pumpTimer = null; poolPump(); }, wait); return; }
+  while (POOL.active < Math.floor(POOL.max) && POOL.waiting.length) POOL.waiting.shift()();
+}
 function poolRun(fn) {
   return new Promise((resolve, reject) => {
-    const go = async () => { POOL.active++; try { resolve(await fn()); } catch (e) { reject(e); } finally { POOL.active--; const n = POOL.waiting.shift(); if (n) n(); } };
-    POOL.active < POOL.max ? go() : POOL.waiting.push(go);
+    POOL.waiting.push(async () => { POOL.active++; try { resolve(await fn()); } catch (e) { reject(e); } finally { POOL.active--; poolPump(); } });
+    poolPump();
   });
+}
+function poolSuccess() { // additive increase: +1 after a full round of successes at the current level
+  if (++POOL.ok >= POOL.max) { POOL.ok = 0; POOL.max = Math.min(POOL.ceiling, POOL.max + 1); poolPump(); }
+}
+function poolSlowDown() { // multiplicative decrease, at most once per second so one burst of refusals cuts once
+  const now = Date.now(); if (now - POOL.lastCut < 1000) return;
+  POOL.lastCut = now; POOL.ok = 0; POOL.max = Math.max(POOL.floor, Math.floor(POOL.max / 2));
+  POOL.pauseUntil = now + 700; // let the database's rate window drain before starting new writes
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function writeWithRetry(fn) {
   for (let tries = 0; ; tries++) {
-    try { return await fn(); }
+    try { const r = await poolRun(fn); poolSuccess(); return r; }
     catch (e) {
       const c = e && e.code;
-      if ((c === "resource_exhausted" || c === "unavailable") && tries < 6) { await sleep(800 * 2 ** tries + Math.random() * 400); continue; }
+      if ((c === "resource_exhausted" || c === "unavailable") && tries < 8) { poolSlowDown(); await sleep(Math.min(8000, 400 * 2 ** tries) + Math.random() * 400); continue; }
       throw e;
     }
   }
@@ -1005,17 +1062,22 @@ async function importZip(file) {
       const doc = { m, q: await rd(m.question_file || "question.tex"), s: await rd(m.solution_file || "solution.tex"), assets, at: new Date().toISOString(), from: file.name };
       if (JSON.stringify(doc).length > 250000) { j.failed.push(id + " (too large)"); return; }
       if (j.cancel) return;
-      await poolRun(() => writeWithRetry(() => store.putImported(id, doc)));
+      await writeWithRetry(() => store.putImported(id, doc));
       j.added++;
     } catch (e) {
       if (e && e.code === "quota_exceeded") { j.cancel = true; j.message = "The page's database is full. Ask Claude to fold imported questions into the main data, then import again."; }
       j.failed.push(id + (e && e.code ? ` (${e.code})` : ""));
     }
   };
-  // feed the shared pool in small waves so cancelling stops quickly
-  for (let i = 0; i < ids.length && !j.cancel; i += 8) {
-    await Promise.all(ids.slice(i, i + 8).map(async id => { await one(id); j.done++; }));
-    renderJob(j); saveJobSoon(j);
+  // keep up to 96 questions per ZIP prepared and queued; the shared pool decides how many write at once
+  let next = 0; const inflight = new Set();
+  for (;;) {
+    while (!j.cancel && next < ids.length && inflight.size < 96) {
+      const p = one(ids[next++]).then(() => { j.done++; inflight.delete(p); renderJobSoon(j); saveJobSoon(j); });
+      inflight.add(p);
+    }
+    if (!inflight.size) break;
+    await Promise.race(inflight);
   }
   if (j.cancel && !j.message) return finish("stopped", `Stopped after ${j.done.toLocaleString()} of ${j.total.toLocaleString()}. Import the same ZIP again to continue; questions already imported are skipped.`);
   finish(j.message ? "failed" : "done", j.message);
@@ -1032,7 +1094,7 @@ function jobHtml(v) {
   const counts = `${(v.added || 0).toLocaleString()} added · ${(v.skipped || 0).toLocaleString()} already in the bank${nf ? ` · ${nf.toLocaleString()} failed` : ""}`;
   const state = {
     reading: ["", "Reading the ZIP…"],
-    uploading: ["", `Uploading ${v.done.toLocaleString()} of ${v.total.toLocaleString()} (${pct}%)${v.live ? "" : " in another tab"}`],
+    uploading: ["", `Uploading ${v.done.toLocaleString()} of ${v.total.toLocaleString()} (${pct}%)${v.live ? ` · ${Math.floor(POOL.max)} at a time` : " in another tab"}`],
     done: ["ok", `Finished: ${v.total.toLocaleString()} questions checked`],
     stopped: ["warn", v.message || "Stopped"],
     interrupted: ["warn", `Interrupted at ${(v.done || 0).toLocaleString()} of ${(v.total || 0).toLocaleString()}: the page was closed or reloaded. Import the same ZIP again to finish; questions already imported are skipped.`],
@@ -1057,6 +1119,8 @@ function renderTray() {
   $("#tray-title").textContent = running ? `Importing ${running} ZIP${running > 1 ? "s" : ""}…` : "Imports";
   $("#tray-body").innerHTML = views.map(jobHtml).join("");
 }
+let jobRenderTimer = null;
+function renderJobSoon(j) { if (!jobRenderTimer) jobRenderTimer = setTimeout(() => { jobRenderTimer = null; if (JOBS[j.id]) renderJob(j); else renderTray(); }, 250); }
 function renderJob(j) {
   const el = document.querySelector(`.job[data-job="${CSS.escape(j.id)}"]`);
   if (el) el.outerHTML = jobHtml(jobView(j.id)); else renderTray();
@@ -1088,13 +1152,23 @@ $("#q").addEventListener("input", e => {
 });
 $("#tagfilter").addEventListener("input", e => { state.tagFind = e.target.value; renderFacets(compute()); });
 $("#tags").addEventListener("click", e => {
+  const tg = e.target.closest("[data-gtoggle]");
+  if (tg) {
+    const n = tg.dataset.gtoggle; openGroups.has(n) ? openGroups.delete(n) : openGroups.add(n);
+    try { localStorage.setItem("qb-open-groups", JSON.stringify([...openGroups])); } catch (err) {}
+    renderFacets(lastCounts || compute()); return;
+  }
   const b = e.target.closest("[data-tag]"); if (!b) return; const i = +b.dataset.tag;
   if (state.inc.has(i)) { state.inc.delete(i); state.exc.add(i); } else if (state.exc.has(i)) state.exc.delete(i); else state.inc.add(i);
   refresh();
 });
 $("#mode-all").onclick = () => { state.mode = "all"; refresh(); };
 $("#mode-any").onclick = () => { state.mode = "any"; refresh(); };
-$("#cleartags").onclick = () => { state.inc.clear(); state.exc.clear(); refresh(); };
+$("#cleartags").onclick = () => { state.inc.clear(); state.exc.clear(); state.groups.clear(); refresh(); };
+$("#tags").addEventListener("change", e => {
+  const g = e.target.closest("[data-group]"); if (!g) return;
+  const gi = +g.dataset.group; g.checked ? state.groups.add(gi) : state.groups.delete(gi); refresh();
+});
 $("#diffs").addEventListener("click", e => { const b = e.target.closest("[data-diff]"); if (!b) return; const d = +b.dataset.diff; state.diffs.has(d) ? state.diffs.delete(d) : state.diffs.add(d); refresh(); });
 $("#cleardiff").onclick = () => { state.diffs.clear(); refresh(); };
 $("#comps").addEventListener("click", e => { const b = e.target.closest("[data-comp]"); if (!b) return; const c = +b.dataset.comp; state.comps.has(c) ? state.comps.delete(c) : state.comps.add(c); refresh(); });

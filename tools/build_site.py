@@ -45,9 +45,10 @@ def build(out):
         text[shard1(qid)][qid] = {"m": meta, "q": q, "s": s}
         if assets:
             svg[svgchunk(qid)][qid] = assets
+    groups = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tag_groups.json"), encoding="utf-8"))
     raw = gz(os.path.join(out, "index.json"),
              {"built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-              "tags": tags, "comps": comps, "rows": rows})
+              "tags": tags, "comps": comps, "rows": rows, "groups": groups})
     for h in "0123456789abcdef":
         raw += gz(os.path.join(out, "text", f"t{h}.json"), text.get(h, {}))
     for k in range(64):
